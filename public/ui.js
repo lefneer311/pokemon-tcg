@@ -1,3 +1,4 @@
+import { matchAudio, cue } from './audio.js';
 import { DECKS, CARDS, CARD_BACK, PRIZES, DECK_GROUPS, MODERN_GROUPS, loadDeck } from './cards.js';
 import { Game, isType } from './engine.js';
 import { AIController, rankActions, aiConfig } from './ai.js';
@@ -2349,6 +2350,7 @@ function loadSave() {
 }
 
 function resetTable() {
+  matchAudio(true);
   lastDamage.clear();
   arrivingCards.clear();
   seenHand = new Set();
@@ -2365,22 +2367,37 @@ function resetTable() {
 }
 
 function gameHooks(myGame) {
+  const withCue = (name, handler) => (...args) => {
+    if (myGame !== gameId) return stale();
+    cue(name);
+    return handler(...args);
+  };
   return {
     onLog: (e) => myGame === gameId && log(e),
     onUpdate: () => myGame === gameId && render(),
     pause: (ms) => sleep(ms),
-    onCoin: (ctx) => (myGame === gameId ? showCoin(ctx) : stale()),
+    onCoin: withCue('coin', showCoin),
     onRps: (ctx) => (myGame === gameId ? showRps(ctx) : stale()),
     onAttack: (info) => (myGame === gameId ? arenaOpen(info) : stale()),
-    onAttach: (info) => (myGame === gameId ? onAttach(info) : stale()),
-    onEvolve: (info) => (myGame === gameId ? onEvolve(info) : stale()),
-    onBench: (info) => (myGame === gameId ? onBench(info) : undefined),
-    onTrainer: (info) => (myGame === gameId ? onTrainer(info) : stale()),
-    onHit: (info) => (myGame === gameId ? onHit(info) : stale()),
+    onAttach: withCue('card', onAttach),
+    onEvolve: withCue('evolve', onEvolve),
+    onBench: (info) => {
+      if (myGame !== gameId) return;
+      cue('card');
+      return onBench(info);
+    },
+    onTrainer: withCue('card', onTrainer),
+    onHit: withCue('hit', onHit),
     onAttackEnd: () => (myGame === gameId ? arenaClose() : stale()),
-    onPrize: (p, card) => (myGame === gameId ? onPrize(p, card) : stale()),
+    onPrize: withCue('prize', onPrize),
     onCheckpoint: (g) => myGame === gameId && saveGame(g),
-    onGameOver: (g) => { if (myGame === gameId) { clearSave(); gameOver(g); } },
+    onGameOver: (g) => {
+      if (myGame !== gameId) return;
+      matchAudio(false);
+      cue(g.winner?.idx === 0 ? 'victory' : 'finish');
+      clearSave();
+      gameOver(g);
+    },
   };
 }
 
@@ -2565,6 +2582,7 @@ function renderStartBar() {
 }
 
 function openStart() {
+  matchAudio(false);
   renderDeckChoices();
   $('#start').hidden = false;
 }

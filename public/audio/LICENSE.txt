@@ -1,0 +1,7 @@
+Table (32-second music loop), Card, Coin, Evolve, Hit, Prize, Victory and Finish
+are original synthesized audio files created for this project. No samples or
+third-party recordings were used.
+
+All eight MP3 files in this directory are dedicated to the public domain under
+CC0 1.0 Universal. You may copy, modify and redistribute them without credit.
+https://creativecommons.org/publicdomain/zero/1.0/

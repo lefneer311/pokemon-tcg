@@ -87,6 +87,7 @@ export const STRINGS = {
   'win.0': 'very unlikely', 'win.1': 'unlikely', 'win.2': 'even', 'win.3': 'likely', 'win.4': 'very likely',
 
   // ---- Log ----
+  'ui.audio': 'Audio', 'ui.music': 'Match music', 'ui.effects': 'Sound effects',
   'ui.diceStyle': 'Damage dice:', 'ui.dicePips': 'Pips', 'ui.diceNumbers': 'Numbered',
   'ui.diceChart': 'Each die face shows damage counters. The pip die and the numbered die mean the same thing: face 1 = 10 damage … face 6 = 60 damage. Past 60, add a second die.',
   'ex.what': 'What this card does', 'ex.when': 'When to use it', 'ex.attacks': 'Attacks', 'ex.any': 'any type', 'ex.cost': 'Needs:',

@@ -154,6 +154,7 @@ export const STRINGS = {
   "win.2": "五分五分",
   "win.3": "高い",
   "win.4": "とても高い",
+  'ui.audio': 'サウンド', 'ui.music': '対戦中の音楽', 'ui.effects': '効果音',
   "ui.diceStyle": "ダメージダイス：",
   "ui.dicePips": "点の目",
   "ui.diceNumbers": "数字",
