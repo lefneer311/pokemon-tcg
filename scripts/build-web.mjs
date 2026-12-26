@@ -8,10 +8,12 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { join, dirname, sep, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import * as esbuild from 'esbuild';
+import { EXTRA } from './brand-images.mjs';
 
+
+const gameOnly = process.argv.includes('--game-only');
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const pub = join(root, 'public'), site = join(root, 'site'), play = join(site, 'play');
+const pub = join(root, 'public'), site = join(root, gameOnly ? 'dist/standalone' : 'site'), play = join(site, 'play');
 const CDN = 'https://images.pokemontcg.io/';
 const sources = JSON.parse(await readFile(join(pub, 'img', 'sources.json'), 'utf8'));
 // img/cards/<set>/<n>[_hires].webp → the remote PNG it was made from.
@@ -35,7 +37,12 @@ let rewritten = 0;
 const unknown = new Set();
 async function rewrite(file) {
   const text = await readFile(file, 'utf8');
-  const out = text.replace(CARD_PATH, (p) => { rewritten++; const r = remote(p); if (!/^https:\/\//.test(r)) unknown.add(p); return r; });
+  let out = text.replace(CARD_PATH, (p) => { rewritten++; const r = remote(p); if (!/^https:\/\//.test(r)) unknown.add(p); return r; });
+  if (gameOnly) {
+    if (file === join(play, 'api.js')) out = out.replace('../#download', 'https://pokemon.space.fast/#download');
+    for (const [path, url] of Object.entries(EXTRA)) out = out.replaceAll(path, url);
+    out = out.replaceAll('img/pokemon-logo-white.svg', EXTRA['img/pokemon-logo.svg']);
+  }
   if (out !== text) await writeFile(file, out);
 }
 async function walk(dir) {
@@ -58,6 +65,18 @@ for (const k of deckIndex.decks) classic[k] = JSON.parse(await readFile(join(dec
 await writeFile(join(decksDir, 'classic.json'), JSON.stringify(classic));
 await writeFile(join(decksDir, 'index.json'), JSON.stringify({ ...deckIndex, classicBundle: 'classic.json' }, null, 2) + '\n');
 
+// On a LAN native modules need no bundler or package installation.
+const indexFile = join(play, 'index.html');
+const index = (await readFile(indexFile, 'utf8'))
+  .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <meta name="tcg-build" content="web">');
+if (!index.includes('name="tcg-build"')) throw new Error('could not enable browser-only mode');
+if (gameOnly) {
+  await writeFile(indexFile, index);
+  console.log('Standalone game ready in dist/standalone/play');
+  process.exit(0);
+}
+
+const esbuild = await import('esbuild');
 await esbuild.build({
   entryPoints: [join(play, 'ui.js')], bundle: true, format: 'esm', platform: 'browser', target: 'es2022',
   external: ['node:*'], minify: true, legalComments: 'none', outfile: join(play, 'app.js'), logLevel: 'warning',
@@ -78,11 +97,7 @@ for (const css of ['style.css', 'rps.css']) {
   console.log(`${css}: ${inlined} icons inlined`);
 }
 
-// Mark the page as the web build: api.js then answers with the CPU engine and never calls a server.
-const indexFile = join(play, 'index.html');
-const index = await readFile(indexFile, 'utf8');
 await writeFile(indexFile, index
-  .replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <meta name="tcg-build" content="web">')
   .replace('<script type="module" src="ui.js"></script>', '<script type="module" src="app.js"></script>')
   .replace('<title>Pokémon TCG Academy</title>', `<title>Play the Pokémon TCG in your browser · Pokémon TCG Academy</title>
   <meta name="description" content="Play the Pokémon Trading Card Game in your browser against Gary, with the Professor as your coach. 109 real decks, four languages.">

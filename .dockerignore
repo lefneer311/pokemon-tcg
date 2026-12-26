@@ -1,0 +1,9 @@
+**
+!scripts/
+!scripts/build-web.mjs
+!scripts/brand-images.mjs
+!public/
+!public/**
+public/img/*
+!public/img/sources.json
+!nginx.conf

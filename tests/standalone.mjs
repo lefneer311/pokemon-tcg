@@ -1,0 +1,29 @@
+// Run after docker compose up --build -d --wait
+import assert from 'node:assert/strict';
+
+const base = process.argv[2] || 'http://127.0.0.1:30878/';
+async function get(path) {
+  const r = await fetch(new URL(path, base));
+  assert.equal(r.status, 200, path);
+  if (path.endsWith('.js')) assert.match(r.headers.get('content-type'), /javascript/);
+  return r.text();
+}
+
+const page = await get('/');
+assert.match(page, /name="tcg-build" content="web"/);
+assert.match(page, /src="ui.js"/);
+for (const path of ['ui.js', 'api.js', 'cards.js', 'engine.js', 'style.css', 'vendor/fonts.css']) {
+  assert.ok((await get(path)).length);
+}
+const decks = async file => JSON.parse(await get('data/decks/' + file));
+const index = await decks('index.json');
+const classic = await decks(index.classicBundle);
+assert.ok(index.decks.length && index.modern.length);
+function checkDeck(deck) {
+  const data = JSON.stringify(deck);
+  assert.match(data, /https:\/\//);
+  assert.doesNotMatch(data, /img\/cards\//);
+}
+for (const key of index.decks) checkDeck(classic[key]);
+for (const { key } of index.modern) checkDeck(await decks(key + '/cards.json'));
+console.log('Standalone game OK:', index.decks.length + index.modern.length, 'decks');

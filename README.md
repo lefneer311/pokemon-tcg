@@ -49,6 +49,54 @@ This installs **Pokemon TCG** to your Applications folder (Apple Silicon, macOS 
 
 The app is ad-hoc signed, not notarized with an Apple Developer ID. The cask removes the download quarantine for you. If you install the DMG from [Releases](https://github.com/f/pokemon-tcg/releases) by hand, macOS blocks the app the first time: allow it in **System Settings → Privacy & Security**, then open it again.
 
+### TrueNAS SCALE Custom App
+
+Use SCALE 24.10 or later with an Apps pool configured. This serves the game at the
+site root using the browser CPU engine. Saves and settings stay in each browser,
+so keep the same address and port across upgrades. No database, API key or host
+volume is needed. The NAS needs Docker Hub access during builds. Players need
+internet access for artwork from images.pokemontcg.io, assets.tcgdex.net,
+images.scrydex.com, tcg.pokemon.com and upload.wikimedia.org.
+
+1. Copy this checkout, including the hidden `.dockerignore`, to a dataset such
+   as `/mnt/tank/apps/pokemon-tcg`. Only trusted administrators should have write
+   access to the build directory.
+2. In **Apps → Discover Apps → ⋮ → Install via YAML**, name the app
+   `pokemon-tcg` and paste [compose.yaml](compose.yaml). Change `context: .` to
+   `context: /mnt/tank/apps/pokemon-tcg` using your actual absolute dataset path.
+   TrueNAS stores the pasted YAML separately from your checkout.
+3. If port 30878 is taken, change the left side of `30878:8080`. Save and wait
+   for the app to start. Open `http://NAS-IP:30878/` on the LAN and pick a deck.
+   The app has no login or TLS. Keep it on a trusted network.
+
+For upgrades, or if your TrueNAS version cannot build from YAML, build a
+versioned image in the NAS shell with Docker privileges from the checkout:
+
+```sh
+docker build --pull -t pokemon-tcg:local-1 .
+```
+
+In the app YAML replace the entire `build:` section (including `context`) with
+the following two service properties, keeping `ports` and the other settings:
+
+```yaml
+    image: pokemon-tcg:local-1
+    pull_policy: never
+```
+
+Use a fresh tag for each update and save the edited YAML to redeploy. Keep the
+previous image tag available for rollback. A locally built image must be rebuilt
+if the NAS image cache is cleared.
+
+To test on a Docker Compose host from the repository root, use the unmodified
+Compose file. The smoke test requires Node 22+ on the test host only.
+
+```sh
+docker compose up -d --build --wait
+node tests/standalone.mjs
+docker compose down
+```
+
 ### Run it from source
 
 You need Node 21.7+ and `cwebp` (`brew install webp`). This version can use every engine (CPU, Kev and Jev).
