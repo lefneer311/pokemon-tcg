@@ -154,6 +154,7 @@ export const STRINGS = {
   "win.2": "五分五分",
   "win.3": "高い",
   "win.4": "とても高い",
+  'ui.quit': '終了', 'ui.quitHelp': 'ウィンドウを閉じて終了してください。Windows では Alt+F4 を押してください。',
   'ui.audio': 'サウンド', 'ui.music': '対戦中の音楽', 'ui.effects': '効果音',
   "ui.diceStyle": "ダメージダイス：",
   "ui.dicePips": "点の目",

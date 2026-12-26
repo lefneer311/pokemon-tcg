@@ -2663,6 +2663,14 @@ for (const id of ['opt-coach', 'opt-hints', 'opt-anim']) {
   $('#' + id).addEventListener('change', (e) => { try { localStorage.setItem(id, e.target.checked ? '1' : '0'); } catch { /* ignore */ } });
 }
 // The rules page highlights the rules you are playing with (or the tab picked on the start screen).
+// A single-window kiosk may allow close(). Browser policy can still deny it.
+$('#start-quit').onclick = () => {
+  window.close();
+  setTimeout(() => {
+    if (!window.closed && !$('#start').hidden) window.alert(t('ui.quitHelp'));
+  }, 500);
+};
+
 $('#btn-rules').onclick = $('#start-rules').onclick = () => {
   const fmt = game && $('#start').hidden ? (game.modern ? 'modern' : 'classic') : deckFormat;
   $('#rules-body').dataset.format = fmt;

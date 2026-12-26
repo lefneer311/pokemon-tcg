@@ -69,6 +69,18 @@ images.scrydex.com, tcg.pokemon.com and upload.wikimedia.org.
    for the app to start. Open `http://NAS-IP:30878/` on the LAN and pick a deck.
    The app has no login or TLS. Keep it on a trusted network.
 
+For a single-window Microsoft Edge kiosk, launch Edge directly at the game
+URL so there is no earlier page in the tab history. For example, on Windows:
+
+```cmd
+start msedge --kiosk http://NAS-IP:30878/ --edge-kiosk-type=fullscreen
+```
+
+**Quit** on the deck selection screen requests that the browser close the
+current window. If Edge refuses, the game shows a reminder to press Alt+F4.
+A web page cannot send Windows keystrokes or force Edge to exit. Windows
+Assigned Access may automatically relaunch the kiosk after it closes.
+
 For upgrades, or if your TrueNAS version cannot build from YAML, build a
 versioned image in the NAS shell with Docker privileges from the checkout:
 

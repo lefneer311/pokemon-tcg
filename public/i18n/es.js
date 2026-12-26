@@ -154,6 +154,7 @@ export const STRINGS = {
   "win.2": "igualadas",
   "win.3": "altas",
   "win.4": "muy altas",
+  'ui.quit': 'Salir', 'ui.quitHelp': 'Cierra esta ventana para salir. En Windows, pulsa Alt+F4.',
   'ui.audio': 'Audio', 'ui.music': 'Música de partida', 'ui.effects': 'Efectos de sonido',
   "ui.diceStyle": "Dados de daño:",
   "ui.dicePips": "Puntos",
