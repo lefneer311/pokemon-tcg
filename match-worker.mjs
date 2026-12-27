@@ -1,10 +1,34 @@
 // Each worker owns one engine, including its module-level stadium and card counters.
 import { parentPort, workerData } from 'node:worker_threads';
 import { Game } from './public/engine.js';
-import { loadDeck } from './public/cards.js';
+import { loadDeck, CARDS } from './public/cards.js';
 
 await Promise.all(workerData.map(loadDeck));
-const card = c => c && ({ id: c.id, uid: c.uid });
+// Engine UIDs are assigned in deck-list order. Replace them with stable
+// references that carry no information about a card's original position.
+const refs = new Map();
+function card(c) {
+  if (!c) return;
+  if (!refs.has(c.uid)) refs.set(c.uid, refs.size + 1);
+  return { id: c.id, uid: refs.get(c.uid) };
+}
+
+// Each client receives definitions only when a card becomes visible to it.
+// Ordered, replayable frames let later updates refer to those cards by ID.
+const sent = [new Set(), new Set()];
+function definitions(view, seat) {
+  const cards = [];
+  function visit(value) {
+    if (!value || typeof value !== 'object') return;
+    if (value.uid != null && CARDS[value.id] && !sent[seat].has(value.id)) {
+      sent[seat].add(value.id);
+      cards.push(CARDS[value.id]);
+    }
+    for (const child of Object.values(value)) visit(child);
+  }
+  visit(view);
+  return cards;
+}
 const events = [];
 let seq = 0;
 
@@ -21,7 +45,7 @@ function mon(m) {
 function side(p, mine) {
   const hidden = !mine && game.phase === 'setup';
   return {
-    deckKey: p.deckKey, deck: p.deck.length, prizes: p.prizes.length,
+    deck: p.deck.length, prizes: p.prizes.length,
     discard: p.discard.map(card), lost: (p.lost || []).map(card),
     count: hidden ? 0 : p.hand.length, hand: mine ? p.hand.map(card) : undefined,
     active: hidden ? null : mon(p.active), bench: hidden ? [] : p.bench.map(mon),
@@ -39,6 +63,7 @@ function publish(player, prompt) {
     reason: game.winReason,
     result: !game.winner ? null : game.winner === 'draw' ? 'draw' : game.winner === p ? 'win' : 'loss',
   }));
+  views.forEach((view, i) => { view.cards = definitions(view, i); });
   parentPort.postMessage({ views, player });
   events.length = 0;
 }

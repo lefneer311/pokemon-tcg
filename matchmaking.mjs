@@ -1,9 +1,51 @@
-import { randomUUID } from 'node:crypto';
+import { randomInt, randomUUID } from 'node:crypto';
 import { Worker } from 'node:worker_threads';
 import { DECKS } from './public/cards.js';
 
 const sessions = new Map();
 const ttl = 60000;
+let revision = 0;
+const waiting = seat => !seat.room && !seat.view && Date.now() - seat.seen < ttl;
+function publicId() {
+  let id;
+  do { id = 'P-' + randomInt(10000, 100000); }
+  while ([...sessions.values()].some(s => s.id === id));
+  return id;
+}
+
+function lobby(seat) {
+  const players = [...sessions.values()].filter(s => s !== seat && waiting(s))
+    .map(s => ({ id: s.id, format: s.format, invited: s.choice === seat.id }));
+  return { revision, id: seat.id, format: seat.format, choice: seat.choice, players };
+}
+
+function changed() {
+  revision++;
+  const available = new Set([...sessions.values()].filter(waiting).map(s => s.id));
+  for (const seat of sessions.values()) {
+    if (!waiting(seat)) continue;
+    if (seat.choice !== '*' && !available.has(seat.choice)) seat.choice = null;
+    seat.wake?.();
+  }
+}
+
+// One outstanding long poll per session. Wake it immediately for a new frame
+// or lobby change, and periodically return to refresh the player's heartbeat.
+function waitForChange(seat, res) {
+  seat.wake?.();
+  return new Promise(resolve => {
+    const finish = () => {
+      clearTimeout(timer);
+      res.off('close', finish);
+      if (seat.wake === finish) delete seat.wake;
+      resolve();
+    };
+    const timer = setTimeout(finish, 6000);
+    seat.wake = finish;
+    res.once('close', finish);
+  });
+}
+
 function stop(room, result) {
   if (!room.worker) return;
   room.worker.terminate();
@@ -11,35 +53,45 @@ function stop(room, result) {
   for (const seat of room.seats) {
     if (result) { seat.view = { result }; seat.frames = []; }
     seat.room = null;
+    seat.wake?.();
   }
 }
 function leave(seat) {
   if (seat.room) stop(seat.room, 'left');
   sessions.delete(seat.token);
+  seat.wake?.();
+  if (!seat.view) changed();
 }
 setInterval(() => {
   for (const seat of sessions.values()) if (Date.now() - seat.seen > ttl) leave(seat);
 }, 5000).unref();
 
 function pair(a, b) {
+  if (a === b || a.format !== b.format || !waiting(a) || !waiting(b)) return false;
   const seats = [a, b];
   const worker = new Worker(new URL('./match-worker.mjs', import.meta.url), { workerData: [a.deck, b.deck] });
   const room = { seats, worker };
   a.room = b.room = room;
+  a.opponent = b.id;
+  b.opponent = a.id;
+  changed();
   worker.on('message', ({ views, player }) => {
     if (!room.worker) return;
     // Keep intermediate moves until each browser has fetched them. A slow
     // animation or a background tab must not swallow the next attack.
     for (const [i, seat] of seats.entries()) {
       if (seat.frames.length >= 96) return stop(room, 'error');
+      views[i].opponent = seat.opponent;
       seat.view = views[i];
       seat.frames.push(views[i]);
+      seat.wake?.();
     }
     room.actor = seats[player];
     if (player === null) stop(room);
   });
   worker.on('error', err => { console.error(err); stop(room, 'error'); });
   worker.on('exit', () => stop(room, 'error'));
+  return true;
 }
 
 // A token identifies exactly one seat. Only the current actor can consume a prompt.
@@ -67,22 +119,38 @@ export async function matchmaking(req, res) {
     if (typeof deck !== 'string' || !Object.hasOwn(DECKS, deck)) return reply(400);
     if (sessions.size >= 32) return reply(503);
     const format = DECKS[deck].format || 'classic';
-    const waiting = [...sessions.values()].find(s => !s.room && !s.view && s.format === format && Date.now() - s.seen < ttl);
-    const seat = { token: randomUUID(), frames: [], deck, format, seen: Date.now() };
+    const seat = { id: publicId(), token: randomUUID(), frames: [], deck, format, choice: null, seen: Date.now() };
     sessions.set(seat.token, seat);
-    if (waiting) pair(waiting, seat);
-    return reply(200, { token: seat.token });
+    changed();
+    return reply(200, { token: seat.token, lobby: lobby(seat) });
   }
   const seat = sessions.get(token);
   if (!seat) return reply(404);
   seat.seen = Date.now();
   if (op === 'leave') { leave(seat); return reply(200); }
+  if (op === 'select') {
+    if (!waiting(seat)) return reply(409);
+    const { target } = data;
+    const compatible = [...sessions.values()].filter(s => s !== seat && waiting(s) && s.format === seat.format);
+    const other = target === '*' ? compatible.find(s => s.choice === '*') : compatible.find(s => s.id === target);
+    if (!other && target !== '*' && target !== null) return reply(409);
+    seat.choice = target;
+    if (other && (target === '*' || other.choice === seat.id)) {
+      if (!pair(other, seat)) return reply(409);
+    } else changed();
+    return reply(200);
+  }
   if (op === 'poll') {
-    if (!seat.view?.seq) return reply(200, seat.view);
+    if (seat.view?.result && !seat.view.seq) return reply(200, seat.view);
     const ack = seq ?? 0;
-    if (!Number.isSafeInteger(ack) || ack < 0 || ack > seat.view.seq) return reply(400);
+    if (!Number.isSafeInteger(ack) || ack < 0 || ack > (seat.view?.seq ?? 0)) return reply(400);
     while (seat.frames.length && seat.frames[0].seq <= ack) seat.frames.shift();
-    return reply(200, seat.frames[0]);
+    if (data.wait && !seat.frames.length && !seat.view?.result &&
+        (seat.room || data.revision === revision)) await waitForChange(seat, res);
+    if (res.destroyed) return;
+    if (!sessions.has(token)) return reply(404);
+    if (waiting(seat)) return reply(200, { lobby: lobby(seat) });
+    return reply(200, seat.view?.seq ? seat.frames[0] : seat.view);
   }
   if (op !== 'move') return reply(400);
   if (seat.room?.actor !== seat || seq !== seat.view.seq) return reply(409);

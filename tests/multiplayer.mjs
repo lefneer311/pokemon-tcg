@@ -12,10 +12,13 @@ async function post(op, data, status = 200) {
   return res.json();
 }
 async function join(deck) {
-  const seat = await post('join', { deck });
+  const { token, lobby } = await post('join', { deck });
+  assert.match(lobby.id, /^P-\d{5}$/);
+  const seat = { token, id: lobby.id };
   seats.push(seat);
   return seat;
 }
+const select = (seat, target, status) => post('select', { token: seat.token, target }, status);
 async function next(seat, seq) {
   for (let retry = 0; retry < 200; retry++) {
     const view = await post('poll', { ...seat, seq });
@@ -38,7 +41,20 @@ async function play(pair, complete) {
     assert.deepEqual(shared(a), shared(b));
     seq = a.seq;
     for (const v of views) {
+      assert.ok(!JSON.stringify(v).includes('"deckKey"'));
       assert.equal(v.other.hand, undefined);
+      const visible = new Set();
+      function collect(obj) {
+        if (!obj || typeof obj !== 'object') return;
+        if (obj.uid != null) visible.add(obj.id);
+        Object.values(obj).forEach(collect);
+      }
+      const { cards, ...state } = v;
+      collect(state);
+      for (const c of cards) {
+        assert.ok(visible.has(c.id));
+        assert.equal(c.count, undefined);
+      }
       assert.ok(Array.isArray(v.mine.hand));
       assert.equal(typeof v.mine.prizes, 'number');
       assert.equal(typeof v.mine.deck, 'number');
@@ -91,6 +107,8 @@ try {
   await post('join', { deck: '__proto__' }, 400);
   // One client plays through the toss before the other has polled even once.
   const caller = await join('ash'), slow = await join('brock');
+  await select(caller, '*');
+  await select(slow, '*');
   const first = await next(caller, 0);
   assert.equal(first.prompt.kind, 'call');
   await post('move', { ...caller, seq: first.seq, index: 1 });
@@ -106,6 +124,25 @@ try {
 
   const a = await join('ash'), b = await join(modern[0]);
   const c = await join('brock'), d = await join(modern[1]);
+  const spare = await join('misty');
+  const { lobby } = await post('poll', a);
+  assert.equal(new Set([a, b, c, d, spare].map(s => s.id)).size, 5);
+  assert.deepEqual(lobby.players.map(p => p.format), ['modern', 'classic', 'modern', 'classic']);
+  for (const p of lobby.players) assert.deepEqual(Object.keys(p).sort(), ['format', 'id', 'invited']);
+  await select(a, a.id, 409);
+  await select(a, b.id, 409);
+  await select(d, c.id, 409);
+  await select(a, spare.id);
+  await post('leave', spare);
+  assert.equal((await post('poll', a)).lobby.choice, null);
+  await select(a, c.id);
+  const pending = (await post('poll', c)).lobby;
+  assert.ok(pending.players.find(p => p.id === a.id).invited);
+  const update = post('poll', { ...a, seq: 0, wait: true, revision: pending.revision });
+  await select(c, a.id);
+  assert.equal((await update).prompt.kind, 'call');
+  await select(b, d.id);
+  await select(d, b.id);
   await Promise.all([play([a, c], true), play([b, d], false)]);
   console.log('Classic match finished, modern match exited, privacy and move checks passed');
 } finally {

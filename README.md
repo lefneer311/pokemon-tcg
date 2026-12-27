@@ -115,16 +115,24 @@ Rebuild the TrueNAS image from this branch and redeploy it. The Node container
 serves the game and matchmaking on the existing port. No new ports, accounts,
 cloud services or storage mounts are required.
 
-1. On two devices open the same game URL. Pick Classic on both or Modern on both.
-2. Each player selects a deck and clicks **Find match**. The server pairs the
-   first two waiting players in that format. The Gary dropdown only affects
-   single-player **Start battle**.
-3. The first player in the queue calls the opening coin toss. Choose an Active
+1. Open the same game URL on both devices. Select a deck and click **Find
+   match**. Your temporary player ID (for example, `P-31415`) appears at the
+   top of the lobby. Rejoining assigns a new ID.
+2. The lobby lists waiting player IDs and their formats. Classic players can
+   only battle Classic players, and Modern players can only battle Modern
+   players. Deck selections stay private. As in a tabletop game, cards revealed
+   during play may give clues about the deck.
+3. Choose **Invite** next to a compatible ID. The other player clicks **Accept**
+   next to yours. You can cancel a pending invitation. Alternatively, both
+   players can select **Quick match** to play the next available player in
+   their format who also chose Quick match.
+4. The inviter (or first Quick match player) calls the opening toss. Both IDs
+   appear above the playmat with yours first. Choose an Active
    Pokémon and optional Bench Pokémon. Both players see their own hand at the
    bottom of the same full-window table used for solo games. Drag cards onto
    the board or use the action buttons. Animation, dice and audio preferences
    are local to each device.
-4. **Leave match** ends play for both players. Closing or refreshing the page
+5. **Leave match** ends play for both players. Closing or refreshing the page
    ends the session. A disconnected player times out after about a minute.
 
 Use a single server instance on a trusted LAN. Matches and queues are in memory,

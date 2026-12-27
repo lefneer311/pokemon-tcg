@@ -87,6 +87,14 @@ export const STRINGS = {
   'win.0': 'very unlikely', 'win.1': 'unlikely', 'win.2': 'even', 'win.3': 'likely', 'win.4': 'very likely',
 
   // ---- Log ----
+  'mp.id': "Your player ID",
+  'mp.select': "Choose a player in your format. Select Accept to start a battle.",
+  'mp.empty': "No other players yet. Keep this window open to receive invitations.",
+  'mp.invite': "Invite",
+  'mp.accept': "Accept",
+  'mp.mismatch': "Other format",
+  'mp.quick': "Quick match",
+  'mp.sent': "Waiting for {id} to accept…",
   'mp.first': 'Your opponent goes first',
   'mp.move': '{P} · {move}', 'mp.turn': 'Opponent’s turn',
   'mp.find': "Find match",

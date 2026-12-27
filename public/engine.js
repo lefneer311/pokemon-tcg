@@ -99,9 +99,9 @@ export class Mon {
 }
 
 export class Game {
-  constructor({ decks, controllers, hooks = {} }) {
+  constructor({ decks, controllers, hooks = {}, restoring = false }) {
     this.players = [0, 1].map((i) => ({
-      idx: i, deckKey: decks[i], deck: makeDeck(decks[i]),
+      idx: i, deckKey: decks[i], deck: restoring ? [] : makeDeck(decks[i]),
       hand: [], discard: [], prizes: [], active: null, bench: [], lost: [], // lost: the Lost Zone (cards out of the game)
       flags: { energy: false, retreat: false, powers: {} },
       until: {}, // effects the opponent put on this player for one turn: { noTrainers: turn }
@@ -373,7 +373,9 @@ export class Game {
   }
 
   static restore(data, { controllers, hooks }) {
-    const g = new Game({ decks: data.players.map((p) => p.deckKey), controllers, hooks });
+    // Restored zones replace the initial deal. Network snapshots omit deck identities.
+    const g = new Game({ decks: data.players.map((p) => p.deckKey), controllers, hooks, restoring: true });
+    if (data.modern != null) g.modern = data.modern;
     const card = (c) => { nextUid = Math.max(nextUid, c.uid + 1); return { uid: c.uid, ...CARDS[c.id] }; };
     const mon = (d) => {
       if (!d) return null;

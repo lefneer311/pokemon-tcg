@@ -1357,17 +1357,21 @@ function render() {
   }
   // the opponent's hand: card backs held upside down along the top edge, fanned like a real hand seen from across the table.
   const n = opp.hand.length, mid = (n - 1) / 2;
-  $('#opp-hand').innerHTML = `<div class="ofan">${opp.hand.map((_, i) =>
+  put($('#opp-hand'), `<div class="ofan">${opp.hand.map((_, i) =>
     `<div class="ocard ${oppArriving.has(i + 1) ? 'arriving' : ''}" style="--r:${((i - mid) * Math.min(4, 24 / Math.max(n, 1))).toFixed(2)}deg;--y:${(Math.abs(i - mid) * 1.5).toFixed(1)}px">${backImg()}</div>`).join('')}</div>
-    <span class="ocount" title="${esc(t('ui.handCount'))}">${n}</span>`;
+    <span class="ocount" title="${esc(t('ui.handCount'))}">${n}</span>`);
 
   const newCards = you.hand.filter((c) => !seenHand.has(c.uid));
-  $('#hand').innerHTML = you.hand.map((c) => {
+  const handMarkup = you.hand.map((c) => {
     inspectables.set('c' + c.uid, c);
     const arriving = arrivingCards.has(c.uid) || (animateDraws && newCards.includes(c)) ? 'arriving' : '';
     return `<div class="hcard ${arriving}" data-inspect="c${c.uid}" data-card="${c.uid}"><img src="${c.img}" alt="${esc(cardName(c))}" draggable="false"></div>`;
   }).join('');
-  layoutHand();
+  const hand = $('#hand');
+  if (hand._html !== handMarkup || !hand.childElementCount) {
+    put(hand, handMarkup);
+    layoutHand();
+  }
   markPlayable();
   dropStalePreview();
   flyNewCards(you, opp, newCards);
@@ -2627,9 +2631,10 @@ if (!inApp) {
 // Both modes use the same table, controller, choice stages and animation hooks.
 // Multiplayer decisions return to the server instead of advancing a local game.
 const networkTable = {
-  enter(close) {
+  enter(close, myId, opponent) {
     const id = ++gameId;
     leaveMatch = close;
+    $('#match-ids').textContent = myId + '  vs  ' + opponent;
     game = null;
     setMultiplayer(true);
     document.body.classList.add('network-game');
@@ -2652,7 +2657,7 @@ const networkTable = {
     oppStatus(!prompt && !next.winner ? 'mp.wait' : '');
     clearActions(!prompt && !next.winner ? `<div class="waiting" data-i18n="mp.wait" role="status">${esc(t('mp.wait'))}</div>` : '');
     render();
-    if (pendingAnims.size) await Promise.all([...pendingAnims]);
+    // Keep card flights running while the next legal moves become interactive.
   },
   finish(g) {
     matchAudio(false);

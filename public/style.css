@@ -1423,7 +1423,7 @@ a.eng-mac-link:hover { filter: brightness(1.06); }
 a.eng-mac-link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 /* Matchmaking only. Battles use the main game table. */
-dialog.mp { width: min(1240px, 97vw); max-height: 94dvh; padding: 0; border: 0; border-radius: 18px; color: var(--navy); background: #eff4fc; }
+dialog.mp { width: min(540px, 97vw); max-height: 94dvh; padding: 0; border: 0; border-radius: 18px; color: var(--navy); background: #eff4fc; }
 .mp::backdrop { background: #061331e8; }
 .mp header { background: var(--navy); position: sticky; top: 0; z-index: 1; min-height: 56px; }
 .mp-content { padding: 16px; }
@@ -1435,3 +1435,15 @@ body.network-game #btn-new span { display: inline; }
   .start-bar:has(#find-match:not([hidden])) { flex-wrap: wrap; }
   .bar-actions { flex-wrap: wrap; }
 }
+#match-ids { display: none; }
+.network-game #match-ids { display: block; color: var(--yellow); font-size: 13px; font-weight: 800; white-space: nowrap; }
+.mp-me, .mp-players > div { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: white; }
+.mp-me { justify-content: space-between; background: #182f63; color: white; }
+.mp-me strong { display: block; color: var(--yellow); font-size: 25px; letter-spacing: .06em; }
+.mp-me span, .mp-players span { font-size: 13px; border: 1px solid currentColor; padding: 3px 8px; border-radius: 14px; }
+.mp-content p { font-size: 15px; color: var(--ink); }
+.mp-players { display: grid; gap: 6px; }
+.mp-players > div { flex-wrap: wrap; }
+.mp-players button { margin-left: auto; }
+.mp-content button { min-height: 42px; }
+.mp-quick { margin-top: 14px; width: 100%; }

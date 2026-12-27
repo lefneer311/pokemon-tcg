@@ -1,4 +1,4 @@
-import { CARDS, loadDeck } from './cards.js';
+import { CARDS } from './cards.js';
 import { Game } from './engine.js';
 import { t } from './i18n.js';
 
@@ -7,6 +7,7 @@ async function request(data) {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data), signal: AbortSignal.timeout(10000), keepalive: data.op === 'leave',
   });
+  if (response.status === 409 && data.op === 'select') return; // Lobby changed in flight.
   if (!response.ok) throw Error('Match request failed: ' + response.status);
   return response.json();
 }
@@ -68,17 +69,53 @@ async function choose(human, game, prompt) {
 export function findMatch(deck, format, table) {
   const dialog = document.createElement('dialog');
   dialog.className = 'mp';
-  dialog.innerHTML = '<header><b></b><button></button></header><div class="mp-content"></div>';
-  dialog.querySelector('b').textContent = t('mp.find') + ' · ' + t('format.' + format);
-  dialog.querySelector('button').textContent = t('ui.cancel');
-  dialog.querySelector('.mp-content').textContent = t('mp.search');
+  dialog.innerHTML = `<header><b></b><button class="mp-close"></button></header>
+    <div class="mp-content">
+      <div class="mp-me"><div><small></small><strong></strong></div><span></span></div>
+      <p role="status"></p>
+      <div class="mp-players"></div>
+      <button class="mp-quick primary" hidden></button>
+    </div>`;
+  const el = selector => dialog.querySelector(selector);
+  el('header b').textContent = t('mp.find');
+  el('.mp-close').textContent = t('ui.cancel');
+  el('.mp-me small').textContent = t('mp.id');
+  el('.mp-me span').textContent = t('format.' + format);
+  el('p').textContent = t('mp.search');
   document.body.append(dialog);
-  let token, timer, closed = false, seq = 0, player;
+  let token, closed = false, seq = 0, player, revision, myId;
+  function roster(lobby) {
+    if (revision === lobby.revision) return;
+    revision = lobby.revision;
+    myId = lobby.id;
+    el('.mp-me strong').textContent = myId;
+    const quick = lobby.choice === '*';
+    el('p').textContent = quick ? t('mp.search') : lobby.choice ? t('mp.sent', { id: lobby.choice })
+      : t(lobby.players.length ? 'mp.select' : 'mp.empty');
+    el('.mp-players').replaceChildren(...lobby.players.map(other => {
+      const row = document.createElement('div');
+      row.innerHTML = '<b></b><span></span><button></button>';
+      row.querySelector('b').textContent = other.id;
+      row.querySelector('span').textContent = t('format.' + other.format);
+      const button = row.querySelector('button');
+      const selected = lobby.choice === other.id;
+      button.disabled = other.format !== lobby.format;
+      button.textContent = t(button.disabled ? 'mp.mismatch' : selected ? 'ui.cancel' : other.invited ? 'mp.accept' : 'mp.invite');
+      if (other.invited) button.className = 'primary';
+      button.onclick = () => select(selected ? null : other.id);
+      return row;
+    }));
+    el('.mp-quick').hidden = false;
+    el('.mp-quick').textContent = t(quick ? 'ui.cancel' : 'mp.quick');
+    el('.mp-quick').onclick = () => select(quick ? null : '*');
+  }
+  function select(target) {
+    request({ op: 'select', token, target }).catch(fail);
+  }
   let playback = Promise.resolve();
   function close() {
     if (closed) return;
     closed = true;
-    clearTimeout(timer);
     window.removeEventListener('pagehide', close);
     dialog.remove();
     if (token) request({ token, op: 'leave' }).catch(() => {});
@@ -90,7 +127,7 @@ export function findMatch(deck, format, table) {
     if (error !== 'left') console.error(error);
     window.alert(t(error === 'left' ? 'mp.left' : 'mp.error'));
   }
-  dialog.querySelector('button').onclick = close;
+  el('.mp-close').onclick = close;
   dialog.oncancel = close;
   window.addEventListener('pagehide', close);
   dialog.showModal();
@@ -100,12 +137,12 @@ export function findMatch(deck, format, table) {
   async function play(view) {
     if (closed) return;
     if (!player) {
-      await Promise.all([loadDeck(view.mine.deckKey), loadDeck(view.other.deckKey)]);
-      if (closed) return;
       dialog.remove();
-      player = table.enter(close);
+      player = table.enter(close, myId, view.opponent);
     }
+    for (const card of view.cards) CARDS[card.id] ??= card;
     const state = localize(view);
+    state.modern = format === 'modern';
     for (const { type, data } of view.events) {
       if (closed) return;
       if (type === 'move') table.move(data);
@@ -133,20 +170,21 @@ export function findMatch(deck, format, table) {
   // a disconnect dismiss a pending selection instead of leaving a frozen UI.
   async function poll() {
     try {
-      const view = await request({ token, op: 'poll', seq });
+      const view = await request({ token, op: 'poll', seq, revision, wait: true });
       if (closed) return;
       if (view.result === 'left' || view.result === 'error') return fail(view.result);
+      if (view.lobby) roster(view.lobby);
       if (view.seq) {
         seq = view.seq;
         playback = playback.then(() => play(view)).catch(fail);
         if (view.result) return;
       }
-      timer = setTimeout(poll, view.seq ? 50 : 400);
+      poll();
     } catch (err) { fail(err); }
   }
   request({ op: 'join', deck }).then(data => {
     token = data.token;
-    if (!closed) poll();
+    if (!closed) { roster(data.lobby); poll(); }
     else request({ token, op: 'leave' }).catch(() => {});
   }).catch(fail);
 }
