@@ -51,36 +51,45 @@ The app is ad-hoc signed, not notarized with an Apple Developer ID. The cask rem
 
 ### TrueNAS SCALE Custom App
 
-Use SCALE 24.10 or later with an Apps pool configured. This serves the game at the
-site root and at `/play`. Arcade solo saves and settings stay in each browser.
-Keep the same address and port across upgrades. Story Mode uses SQLite in
-the `story-data` volume mounted at `/data`. No separate database service is required. The NAS needs Docker Hub access during builds. Players need
-internet access for artwork from images.pokemontcg.io, assets.tcgdex.net,
-images.scrydex.com, tcg.pokemon.com and upload.wikimedia.org.
+On SCALE 24.10 or newer, use [compose.yaml](compose.yaml) for a self-updating
+Custom App. The NAS needs access to Docker Hub for Node 24 and to
+`codeload.github.com` for the public game archive. Players need internet
+access for artwork. Keep the app on a trusted LAN. Registration is open.
+Use an HTTPS reverse proxy for passwords and set `STORY_SECURE: "1"` under
+`environment` when using HTTPS. Use a unique password. There is no password recovery.
 
-1. Copy this checkout, including the hidden `.dockerignore`, to a dataset such
-   as `/mnt/tank/apps/pokemon-tcg`. Only trusted administrators should have write
-   access to the build directory.
-2. In **Apps → Discover Apps → ⋮ → Install via YAML**, name the app
-   `pokemon-tcg` and paste [compose.yaml](compose.yaml). Change `context: .` to
-   `context: /mnt/tank/apps/pokemon-tcg` using your actual absolute dataset path.
-   TrueNAS stores the pasted YAML separately from your checkout.
-3. If port 30878 is taken, change the left side of `30878:8080`. Save and wait
-   for the app to start. Open `http://NAS-IP:30878/` on the LAN and pick a deck.
-   Arcade is available without a login. The server supports open registration
-   and has no built-in TLS. Keep it on a trusted LAN. Use an HTTPS reverse
-   proxy for account passwords and set `STORY_SECURE=1` on the service
-   when using HTTPS. Use a unique password. There is no password recovery.
+1. Create two directories or datasets. Give the Apps user and group (UID/GID
+   568) read, write and traversal access. Only trusted admins and the app
+   should have write access. The game directory contains executable code.
+   * `/mnt/vApps/ptcg-academy/game` holds the managed game cache under `.ptcg`.
+   * `/mnt/vApps/ptcg-academy/data` holds accounts and saves in `story.sqlite`.
+2. **If upgrading with existing accounts**, stop the old app first. Back up
+   the entire old `/data` volume and copy its contents into the new data
+   directory, including any SQLite sidecar files. If you already used a host
+   path for saves, point the YAML at that same directory. Switching from
+   `story-data` to a host path does not migrate files automatically. Keep
+   the old volume until you verify login and progress.
+3. Edit the existing Custom App YAML or choose **Apps → Discover Apps → ⋮ →
+   Install via YAML**. Paste the entire [compose.yaml](compose.yaml).
+   Adjust the host paths to the left of `:/game` and `:/data` if needed.
+   Keep the same port and hostname for browser-local arcade saves.
+4. Save and open `http://NAS-IP:30878/play` after startup. The container
+   fetches the game, prepares the browser files and runs story tests on
+   new downloads. There is no source checkout or Docker build to manage.
 
-**Upgrading from the multiplayer branch** — replace the saved app YAML as
-well as rebuilding the image. Include both the service mount and the top-level
-`volumes` declaration from [compose.yaml](compose.yaml). The old read-only
-configuration cannot save accounts. Keep the same app name and volume across
-upgrades. For a dedicated TrueNAS dataset instead, replace `story-data:/data`
-with e.g. `/mnt/tank/apps/pokemon-story:/data`, omit the top-level `volumes`
-section and give UID/GID 568 write access. Keep this dataset outside the
-checkout. Stop the app before backing up or restoring the complete data
-directory. Removing the volume or dataset deletes all accounts and saves.
+**Updating** — use **Stop** then **Start** in TrueNAS after a push to
+`feature/story-mode`. Every container start, including automatic restarts,
+checks that branch. Active battles end on restart. The game stays on the
+same version during play. To hold a version or roll back, set `GAME_REF`
+to a full compatible Git commit SHA and save the YAML. Back up data first.
+The updater keeps the current and previous game versions. If download or
+preparation fails, it logs a warning and starts the cached active version
+when available. First startup requires a successful download. Check the
+app logs for the archive hash and any fallback warning.
+
+TrueNAS stores the pasted YAML separately. Only changes to the deployment
+configuration itself require repasting it. Stop the app before backing up
+or restoring the complete data directory. Protect this directory as private.
 
 For a single-window Microsoft Edge kiosk, launch Edge directly at the game
 URL so there is no earlier page in the tab history. For example, on Windows:
@@ -94,32 +103,17 @@ current window. If Edge refuses, the game shows a reminder to press Alt+F4.
 A web page cannot send Windows keystrokes or force Edge to exit. Windows
 Assigned Access may automatically relaunch the kiosk after it closes.
 
-For upgrades, or if your TrueNAS version cannot build from YAML, build a
-versioned image in the NAS shell with Docker privileges from the checkout:
+### Local Docker development
+
+To build your checkout with the Dockerfile and a named save volume, use
+[compose.local.yaml](compose.local.yaml). This tests local edits without
+fetching the GitHub branch. Run the smoke tests on an idle instance.
 
 ```sh
-docker build --pull -t pokemon-tcg:local-1 .
-```
-
-In the app YAML replace the entire `build:` section (including `context`) with
-the following two service properties, keeping `ports` and the other settings:
-
-```yaml
-    image: pokemon-tcg:local-1
-    pull_policy: never
-```
-
-Use a fresh tag for each update and save the edited YAML to redeploy. Keep the
-previous image tag available for rollback. A locally built image must be rebuilt
-if the NAS image cache is cleared.
-
-To test on a Docker Compose host from the repository root, use the unmodified
-Compose file. The smoke test requires Node 22+ on the test host only.
-
-```sh
-docker compose up -d --build --wait
+docker compose -f compose.local.yaml up -d --build --wait
 node tests/standalone.mjs
-docker compose down
+node tests/multiplayer.mjs
+docker compose -f compose.local.yaml down
 ```
 
 ### Kanto Story Mode
@@ -149,7 +143,7 @@ Static hosting and the desktop build omit Story Mode.
 
 ### Multiplayer on the same server
 
-Rebuild the TrueNAS image from this branch and redeploy it. The Node container
+The Node container
 serves the game and matchmaking on the existing port. Guests can still play.
 
 In the Classic lobby, **Allow custom decks** puts you in a separate queue

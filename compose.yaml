@@ -1,9 +1,15 @@
 services:
   pokemon-tcg:
-    build:
-      context: .
+    image: node:24-alpine
+    user: "568:568"
+    environment:
+      GAME_REF: feature/story-mode
+      STORY_DB: /data/story.sqlite
+      TCG_STANDALONE: "1"
+      PORT: "8080"
     volumes:
-      - story-data:/data
+      - /mnt/vApps/ptcg-academy/game:/game
+      - /mnt/vApps/ptcg-academy/data:/data
     ports:
       - "30878:8080"
     restart: unless-stopped
@@ -14,6 +20,64 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
-
-volumes:
-  story-data:
+    healthcheck:
+      test: ["CMD", "wget", "-Y", "off", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/match"]
+      start_period: 90s
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    # Self-contained so TrueNAS needs only this YAML. Prepare updates away
+    # from the running copy, then atomically select the validated release.
+    command:
+      - node
+      - --input-type=module
+      - -e
+      - |
+        import fs from 'node:fs';
+        import { createHash } from 'node:crypto';
+        import { execFileSync } from 'node:child_process';
+        const cache = '/game/.ptcg';
+        const ref = process.env.GAME_REF;
+        fs.mkdirSync(cache, { recursive: true });
+        fs.accessSync('/data', fs.constants.W_OK);
+        process.chdir(cache);
+        const current = fs.existsSync('active') ? fs.readFileSync('active', 'utf8') : '';
+        const usable = id => /^[a-f0-9]{64}$/.test(id) && fs.existsSync(id + '/server.js');
+        let release = current;
+        try {
+          const url = 'https://codeload.github.com/lefneer311/pokemon-tcg/tar.gz/' + ref;
+          const response = await fetch(url, { signal: AbortSignal.timeout(45000) });
+          if (!response.ok) throw Error('GitHub HTTP ' + response.status);
+          const archive = Buffer.from(await response.arrayBuffer());
+          const id = createHash('sha256').update(archive).digest('hex');
+          if (!usable(id)) {
+            const run = (cmd, args, input) => execFileSync(cmd, args, {
+              cwd: '/tmp/source', input, stdio: ['pipe', 'inherit', 'inherit']
+            });
+            fs.mkdirSync('/tmp/source');
+            run('tar', ['-xzf', '-', '--strip-components=1'], archive);
+            run('node', ['scripts/build-web.mjs', '--game-only']);
+            run('node', ['tests/story.mjs']);
+            fs.rmSync('staging', { recursive: true, force: true });
+            fs.mkdirSync('staging');
+            fs.cpSync('/tmp/source/dist/standalone/play', 'staging/public', { recursive: true });
+            for (const file of ['server.js', 'matchmaking.mjs', 'match-worker.mjs', 'story.mjs', 'package.json'])
+              fs.copyFileSync('/tmp/source/' + file, 'staging/' + file);
+            execFileSync('node', ['--check', 'staging/server.js']);
+            fs.renameSync('staging', id);
+          }
+          if (id !== current) {
+            fs.writeFileSync('next', id);
+            fs.renameSync('next', 'active');
+            release = id;
+            for (const dir of fs.readdirSync('.'))
+              if (dir !== id && dir !== current && usable(dir))
+                fs.rmSync(dir, { recursive: true });
+          }
+        } catch (error) {
+          if (!usable(release)) throw error;
+          console.warn('Update failed. Starting cached game.', error.message);
+        }
+        console.log('Starting game archive', release);
+        process.chdir(cache + '/' + release);
+        process.execve(process.execPath, [process.execPath, 'server.js'], process.env);

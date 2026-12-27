@@ -1,4 +1,4 @@
-// Run after docker compose up --build -d --wait
+// Run against a started deployment or docker compose -f compose.local.yaml up --build -d --wait
 import assert from 'node:assert/strict';
 
 const base = process.argv[2] || 'http://127.0.0.1:30878/';
