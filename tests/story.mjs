@@ -72,8 +72,16 @@ try {
   victory(latest);
   assert.equal(victory(latest), null);
   assert.equal(victory(await challenge(0)).coins, 35);
+  let trainers = 0;
+  for (const r of route) {
+    if (r.badge) {
+      assert.ok(trainers >= 2 && trainers <= 4);
+      trainers = 0;
+    } else trainers++;
+  }
+  const lab = route.findIndex(r => r.name === 'Scientist Ada');
   for (let i = 1; i < route.length; i++) {
-    if (i <= 13) await account('pack', { id: 'base3' }, 400);
+    if (i <= lab) await account('pack', { id: 'base3' }, 400);
     const reward = victory(await challenge(i));
     if (route[i].badge) {
       assert.equal(reward.deck, route[i].deck);
@@ -84,7 +92,18 @@ try {
     const { reward } = await account('pack', { id: s.id });
     assert.ok(reward.cards.every(id => CARDS[id].set === s.id));
   }
+  let balance = (await account('profile')).coins;
+  for (const count of [0, -1, 2, 25, 1.5, '5', null]) {
+    await account('pack', { id: 'base1', count }, 400);
+  }
+  for (const [count, cost] of [[1,80], [5,400], [10,800], [24,1600]]) {
+    const purchase = await account('pack', { id: 'base3', count, cost: 1 });
+    assert.equal(purchase.coins, balance -= cost);
+    assert.equal(purchase.reward.cards.length, count * 10);
+    assert.ok(purchase.reward.cards.every(id => CARDS[id].set === 'base3'));
+  }
   const profile = await account('deck', { id: 'lockdown' });
+  assert.equal(profile.coins, balance - 400);
   assert.equal(profile.progress, route.length);
   assert.ok(profile.decks.includes('lockdown'));
   assert.equal(profile.decks.length, 10);

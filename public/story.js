@@ -1,5 +1,5 @@
 import { CARDS, DECKS } from './cards.js';
-import { route, stock, prices, deckError } from './kanto.js';
+import { route, stock, prices, bundles, deckError } from './kanto.js';
 
 export async function storyRequest(op, fields = {}) {
   const res = await fetch('/api/story', {
@@ -13,7 +13,7 @@ export async function storyRequest(op, fields = {}) {
 const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const sum = list => Object.values(list).reduce((n, v) => n + v, 0);
 const art = id => `<img loading="lazy" src="${esc(CARDS[id].img)}" alt="${esc(CARDS[id].name)}">`;
-const tabs = ['Journey', 'Shop', 'Collection & decks'];
+const tabs = ['Journey', 'Shop', 'Collection', 'Decks'];
 
 export function openStory(start) {
   const dialog = document.createElement('dialog');
@@ -71,12 +71,14 @@ export function openStory(start) {
     }
     el('#kt-out').onclick = () => refresh('logout');
     all('nav button').forEach((b, i) => b.onclick = () => { page = i; render(); });
-    [journey, shop, builder][page]();
+    [journey, shop, () => library(false), () => library(true)][page]();
     if (reward) {
+      const pulls = new Map();
+      for (const id of reward.cards || []) pulls.set(id, (pulls.get(id) || 0) + 1);
       el('section').insertAdjacentHTML('afterbegin', `<div class="kt-prize">
-        <button>Continue</button><h3>${reward.coins ? 'Victory! +' + reward.coins + ' coins' : 'Added to collection'}</h3>
+        <button>Continue</button><h3>${reward.coins ? 'Victory! +' + reward.coins + ' coins' : reward.count ? reward.cards.length + ' cards added' : 'Added to collection'}</h3>
         ${reward.deck ? `Deck unlocked · ${esc(DECKS[reward.deck].name)}` : ''}
-        ${reward.cards ? `<div class="kt-pulls">${reward.cards.map(id => `<div>${art(id)}${esc(CARDS[id].name)}</div>`).join('')}</div>` : ''}</div>`);
+        ${reward.cards ? `<div class="kt-pulls">${[...pulls].map(([id,n]) => `<div>${art(id)}${n}× ${esc(CARDS[id].name)}</div>`).join('')}</div>` : ''}</div>`);
       el('.kt-prize button').onclick = () => el('.kt-prize').remove();
     }
   }
@@ -112,48 +114,81 @@ export function openStory(start) {
     }
     all('.kt-stops button').forEach((b, i) => b.onclick = () => focus(i));
     focus(index);
-    el('.kt-stops').scrollTop = Math.max(0, (index - 2) * 44);
+    const stops = el('.kt-stops');
+    const active = stops.children[index];
+    stops.scrollTop = active.offsetTop - stops.offsetTop - (stops.clientHeight - active.offsetHeight) / 2;
   }
   function shop() {
-    el('section').innerHTML = `<h2>Poké Mart</h2><p>Each booster adds 10 random cards from this set’s playable pool. Decks add all 60 cards.</p>
-      ${stock.map(s => `<div class="kt-stock"><b>${s.name}</b>
+    const covers = { base1: 'base1-4', base2: 'base2-33', base3: 'base3-10', base4: 'base4-6',
+      base5: 'base5-45', gym1: 'gym1-69', gym2: 'gym2-16' };
+    el('section').innerHTML = `<h2>Poké Mart</h2>
+      <p>10 cards per booster • 60 per deck • Choose 24 boosters and pay for 20.</p>
+      ${stock.map(s => `<div class="kt-stock"><h3>${s.name}</h3>
         ${s.unlock > p.progress ? 'Unlock after defeating ' + s.after : `
-          <button data-pack="${s.id}" ${p.coins < prices.pack ? 'disabled' : ''}>Booster · ${prices.pack}</button>
-          ${s.decks.map(key => `<button data-deck="${key}" ${p.decks.includes(key) || p.coins < prices.deck ? 'disabled' : ''}>
-            ${esc(DECKS[key].name)} · ${p.decks.includes(key) ? 'Owned' : prices.deck}</button>`).join('')}`}</div>`).join('')}`;
-    all('.kt-stock button').forEach(b => b.onclick = () => {
-      const [op, id] = Object.entries(b.dataset)[0];
-      refresh(op, { id });
+          <div class="kt-products">
+            <div class="kt-product"><div class="kt-wrapper">${art(covers[s.id])}</div>
+              <b>${s.name} boosters</b>
+              <select aria-label="${s.name} booster quantity">${bundles.map(b =>
+                `<option value="${b.count}">${b.count}× · ${b.cost} coins</option>`).join('')}</select>
+              <button class="primary" data-pack="${s.id}">Buy boosters</button>
+            </div>
+            ${s.decks.map(key => `<div class="kt-product">
+              <div class="kt-fan">${DECKS[key].featured.map(art).join('')}</div>
+              <b>${esc(DECKS[key].name)}</b><small>Preconstructed deck</small>
+              <button data-deck="${key}" ${p.decks.includes(key) || p.coins < prices.deck ? 'disabled' : ''}>
+                ${p.decks.includes(key) ? 'Owned' : 'Buy · ' + prices.deck + ' coins'}</button></div>`).join('')}
+          </div>`}</div>`).join('')}`;
+    all('[data-pack]').forEach(b => {
+      const select = b.previousElementSibling;
+      select.onchange = () => {
+        const bundle = bundles[select.selectedIndex];
+        b.disabled = p.coins < bundle.cost;
+        b.textContent = bundle.count === 1 ? 'Buy booster' : 'Buy ' + bundle.count + ' boosters';
+      };
+      select.onchange();
+      b.onclick = () => refresh('pack', { id: b.dataset.pack, count: Number(select.value) });
     });
+    all('[data-deck]').forEach(b => b.onclick = () => refresh('deck', { id: b.dataset.deck }));
   }
-  function builder() {
+  function library(editing) {
     const base = choices().find(d => d.id === selected);
     const list = { ...base.list };
-    el('section').innerHTML = `<div class="kt-controls">
+    const editor = `<div class="kt-controls">
       <label>Load deck <select id="kt-load">${options()}</select></label>
       <input maxlength="32" id="kt-name" aria-label="Deck name" value="${esc(base.format ? base.name + ' remix' : base.name)}">
       <button class="primary" id="kt-save">Save ${base.format ? 'copy' : 'changes'}</button>
       ${base.format ? '' : '<button id="kt-copy">Save copy</button><button id="kt-delete">Delete</button>'}
       <button id="kt-clear">Clear list</button></div>
-      <div class="kt-controls"><strong></strong><span id="kt-hint"></span></div>
+      <div class="kt-controls"><strong></strong><span id="kt-hint"></span></div>`;
+    el('section').innerHTML = `${editing ? editor : '<h2>Card collection</h2>'}
       <div class="kt-controls"><b>${sum(p.owned)} owned</b>
       <input type="search" placeholder="Search name or type" aria-label="Search collection">
-      <select aria-label="Filter collection" id="kt-kind"><option value="">All cards</option><option value="list">In deck</option><option value="pokemon">Pokémon</option><option value="energy">Energy</option><option value="trainer">Trainer</option></select>
-      <select id="kt-set" aria-label="Filter set"><option value="">All sets</option>${stock.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</select></div>
+      <select aria-label="Filter collection" id="kt-kind"><option value="">All cards</option>${editing ? '<option value="list" selected>In deck</option>' : ''}<option value="pokemon">Pokémon</option><option value="energy">Energy</option><option value="trainer">Trainer</option></select>
+      <select id="kt-set" aria-label="Filter set"><option value="">All sets</option>${stock.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</select>
+      <select id="kt-sort" aria-label="Sort cards">
+        <option value="name">Name · A–Z</option><option value="reverse">Name · Z–A</option>
+        <option value="set">Set &amp; number</option><option value="owned">Most owned</option>
+        <option value="fewest">Fewest owned</option><option value="type">Type</option>
+        <option value="hp">Highest HP</option>
+      </select></div>
       <div class="kt-cards"></div>`;
-    el('#kt-load').onchange = e => { selected = e.target.value; builder(); };
-    const save = id => refresh('save', { id, name: el('#kt-name').value, list });
-    el('#kt-save').onclick = () => save(base.format ? null : selected);
-    if (!base.format) {
-      el('#kt-copy').onclick = () => save(null);
-      el('#kt-delete').onclick = () => { if (confirm('Delete this custom deck? Your cards will stay in your collection.')) refresh('delete', { id: selected }); };
+    if (editing) {
+      el('#kt-load').onchange = e => { selected = e.target.value; library(true); };
+      const save = id => refresh('save', { id, name: el('#kt-name').value, list });
+      el('#kt-save').onclick = () => save(base.format ? null : selected);
+      if (!base.format) {
+        el('#kt-copy').onclick = () => save(null);
+        el('#kt-delete').onclick = () => { if (confirm('Delete this custom deck? Your cards will stay in your collection.')) refresh('delete', { id: selected }); };
+      }
+      el('#kt-clear').onclick = () => { for (const id in list) delete list[id]; el('#kt-kind').value = ''; grid(); };
     }
-    el('#kt-clear').onclick = () => { for (const id in list) delete list[id]; grid(); };
     function grid() {
-      const error = deckError(list, p.owned, CARDS);
-      el('.kt-controls strong').textContent = sum(list) + ' / 60 cards';
-      el('#kt-hint').textContent = error || 'Ready to save';
-      all('#kt-save,#kt-copy').forEach(b => b.disabled = !!error);
+      if (editing) {
+        const error = deckError(list, p.owned, CARDS);
+        el('.kt-controls strong').textContent = sum(list) + ' / 60 cards';
+        el('#kt-hint').textContent = error || 'Ready to save';
+        all('#kt-save,#kt-copy').forEach(b => b.disabled = !!error);
+      }
       const kind = el('#kt-kind').value, set = el('#kt-set').value;
       const query = el('input[type=search]').value.trim().toLowerCase();
       const ids = Object.keys(p.owned).filter(id => {
@@ -161,9 +196,20 @@ export function openStory(start) {
         return (!set || set === c.set) && (!kind || (kind === 'list' ? list[id] : c.kind === kind))
           && [c.name,c.type,c.energyType].join(' ').toLowerCase().includes(query);
       });
+      const sort = el('#kt-sort').value;
+      const byName = (a, b) => CARDS[a].name.localeCompare(CARDS[b].name);
+      const type = id => CARDS[id].type || CARDS[id].energyType || CARDS[id].kind;
+      const compare = {
+        name: byName, reverse: (a,b) => byName(b,a),
+        set: (a,b) => a.localeCompare(b, 'en', { numeric: true }),
+        owned: (a,b) => p.owned[b] - p.owned[a], fewest: (a,b) => p.owned[a] - p.owned[b],
+        type: (a,b) => type(a).localeCompare(type(b)),
+        hp: (a,b) => (CARDS[b].hp || 0) - (CARDS[a].hp || 0),
+      };
+      ids.sort((a,b) => compare[sort](a,b) || byName(a,b));
       el('.kt-cards').innerHTML = ids.map(id => `<div>${art(id)}<b>${esc(CARDS[id].name)}</b><small>${id} · ${p.owned[id]} owned</small>
-        <div><button aria-label="Remove ${esc(CARDS[id].name)}" ${!list[id] ? 'disabled' : ''}>−</button>
-        <strong>${list[id] || 0}</strong><button aria-label="Add ${esc(CARDS[id].name)}" ${list[id] === p.owned[id] ? 'disabled' : ''}>+</button></div></div>`).join('') || 'No matching cards.';
+        ${editing ? `<div><button aria-label="Remove ${esc(CARDS[id].name)}" ${!list[id] ? 'disabled' : ''}>−</button>
+        <strong>${list[id] || 0}</strong><button aria-label="Add ${esc(CARDS[id].name)}" ${list[id] === p.owned[id] ? 'disabled' : ''}>+</button></div>` : ''}</div>`).join('') || 'No matching cards.';
       all('.kt-cards button').forEach((b, i) => b.onclick = () => {
         const id = ids[Math.floor(i / 2)];
         list[id] = (list[id] || 0) + (i % 2 ? 1 : -1);
@@ -171,7 +217,7 @@ export function openStory(start) {
         grid();
       });
     }
-    all('#kt-kind,#kt-set,input[type=search]').forEach(e => e.oninput = grid);
+    all('#kt-kind,#kt-set,#kt-sort,input[type=search]').forEach(e => e.oninput = grid);
     grid();
   }
   render();

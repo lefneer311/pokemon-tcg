@@ -3,7 +3,7 @@ import { promisify } from 'node:util';
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { DECKS, CARDS } from './public/cards.js';
-import { route, stock, prices, deckError } from './public/kanto.js';
+import { route, stock, prices, bundles, deckError } from './public/kanto.js';
 
 let db;
 async function connect() {
@@ -24,8 +24,20 @@ const cookie = req => req.headers.cookie?.match(/(?:^|; *)tcg_session=([\da-f]{6
 function current(req) {
   return db.prepare('SELECT name FROM sessions WHERE token=? AND expires>?').get(cookie(req), Date.now())?.name;
 }
+// Original saves counted wins along the shorter route. Resume immediately
+// after the last cleared trainer, preserving every earned badge and shop gate.
+const originalRoute = ['Bug Catcher Sam', 'Brock', 'Youngster Ben', 'Misty', 'Picnicker June', 'Lt. Surge', 'Hiker Finn', 'Erika', 'Biker Rex', 'Koga', 'Rocket Grunt', 'Sabrina', 'Swimmer Kai', 'Scientist Ada', 'Blaine', 'Ace Trainer Lee', 'Giovanni', 'Black Belt Jin', 'Champion Gary'];
 function read(name) {
-  return JSON.parse(db.prepare('SELECT profile FROM users WHERE name=?').get(name).profile);
+  const p = JSON.parse(db.prepare('SELECT profile FROM users WHERE name=?').get(name).profile);
+  if (!p.routeVersion) {
+    if (p.progress) {
+      const last = route.findIndex(r => r.name === originalRoute[p.progress - 1]);
+      check(last >= 0, 'Unknown campaign progress.');
+      p.progress = last + 1;
+    }
+    p.routeVersion = 2;
+  }
+  return p;
 }
 function save(name, p) {
   db.prepare('UPDATE users SET profile=? WHERE name=?').run(JSON.stringify(p), name);
@@ -96,9 +108,16 @@ function edit(p, data) {
   if (op === 'pack' || op === 'deck') {
     const set = stock.find(s => op === 'pack' ? s.id === id : s.decks.includes(id));
     check(set && p.progress >= set.unlock, 'Stock is locked.');
-    check(p.coins >= prices[op], 'Not enough coins.');
-    p.coins -= prices[op];
-    if (op === 'pack') return { cards: pack(p, id) };
+    const count = data.count === undefined ? 1 : data.count;
+    const bundle = bundles.find(b => b.count === count);
+    check(bundle && (op === 'pack' || count === 1), 'Invalid quantity.');
+    const cost = op === 'pack' ? bundle.cost : prices.deck;
+    check(p.coins >= cost, 'Not enough coins.');
+    p.coins -= cost;
+    if (op === 'pack') {
+      const cards = Array.from({ length: count }, () => pack(p, id)).flat();
+      return { cards, count };
+    }
     check(!p.decks.includes(id), 'Already owned.');
     grant(p, id);
     return { deck: id };
@@ -130,7 +149,7 @@ async function authenticate(data, res) {
   try { hash = await promisify(scrypt)(data.password, salt, 64); }
   finally { hashing--; }
   if (data.op === 'register') {
-    const p = { coins: 0, progress: 0, owned: {}, decks: [], custom: [] };
+    const p = { routeVersion: 2, coins: 0, progress: 0, owned: {}, decks: [], custom: [] };
     grant(p, 'ash');
     check(db.prepare('INSERT OR IGNORE INTO users VALUES(?,?,?,?)').run(name, salt, hash, JSON.stringify(p)).changes, 'Trainer name taken.');
   } else check(row && timingSafeEqual(row.hash, hash), 'Incorrect name or password.');
