@@ -124,8 +124,9 @@ Sessions expire after 30 days. Battles run on the server with the Classic CPU
 rules. Progress saves between battles. Leaving a battle forfeits it. Starting
 another story battle on the same account supersedes the previous battle.
 
-* **Journey** begins with Ash and runs through 31 battles. Choose a trainer or gym on
-  the **Map** or **Battle list**. Pick a cleared stop for a rematch. There are two to four trainers between gyms. Saves from
+* **Journey** begins with Ash and runs through 31 battles. Use the dark bar
+  directly below the tabs to switch between **Map** and **Battle List**.
+  Pick a cleared stop for a rematch. There are two to four trainers between gyms. Saves from
   the 19-battle route resume after the last trainer defeated. Earlier additions
   are available as rematches. First wins give 120 coins and a booster, or 350 coins,
   a badge and the leader’s deck at a gym. Rematches pay 85 coins for trainers or
@@ -136,12 +137,17 @@ another story battle on the same account supersedes the previous battle.
   Five boosters cost 400 coins, ten cost 800 and 24 cost 1,600 (the price of 20).
   Each preconstructed deck costs 400 coins and adds every copy to your collection.
 * **Collection** lets you search and filter your cards and sort by name,
-  set and number, quantity, type or HP.
-* **Decks** opens the selected deck list. Switch from **In deck** to **All cards**
+  set and number, quantity, type or HP. **Hide basic Energy** keeps Special
+  Energy visible and has no effect on the deck editor.
+* **Decks** shows your unlocked and custom decks. Choose one to view its
+  cards or use **All decks** to go back. Switch from **In deck** to **All cards**
   to add other cards you own. Edit a copy of any unlocked deck or clear
   its list and build from scratch. Each of up to 20 custom decks can reuse
   your collection. Choose 60 owned cards, at least one Basic Pokémon and
   at most four copies of each name across sets except basic Energy.
+
+Story product designs, opponent avatars and map landmarks use local
+[OpenMoji illustrations](public/vendor/openmoji/README.md) under CC BY-SA 4.0.
 
 For local development use Node 24. The default SQLite file is
 `.story/story.sqlite`. Set `STORY_DB` to choose a different writable path outside `public/`.

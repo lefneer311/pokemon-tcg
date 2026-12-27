@@ -5,6 +5,8 @@ import { once } from 'node:events';
 import { story, battle, victory } from '../story.mjs';
 import { matchmaking } from '../matchmaking.mjs';
 import { DECKS, CARDS } from '../public/cards.js';
+import { existsSync } from 'node:fs';
+import { portraits, illustration, product } from '../public/story-art.js';
 import { regionMap } from '../public/kanto-map.js';
 import { route, stock, deckError } from '../public/kanto.js';
 
@@ -31,6 +33,15 @@ const list = DECKS.ash.list;
 try {
   await match('story', { deck: 'ash', index: 0 }, 400);
   const map = regionMap(2);
+  const images = [
+    map, ...route.map(r => illustration(portraits[r.name])),
+    ...stock.flatMap(s => [product(s.id, true), ...s.decks.map(key => product(key))]),
+  ];
+  for (const markup of images) {
+    for (const [, src] of markup.matchAll(/src="([^"]+)"/g)) {
+      assert.ok(existsSync(new URL('../public/' + src, import.meta.url)), src);
+    }
+  }
   assert.equal(map.match(/class="kt-pin /g).length, route.length);
   assert.equal(map.match(/ disabled/g).length, route.length - 3);
   assert.match(map, /kt-pin gym Next/);

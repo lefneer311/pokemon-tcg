@@ -87,5 +87,9 @@ export function regionMap(progress) {
         <text x="139" y="413">Pallet Town</text>${labels}
       </g>
       <text x="598" y="569" fill="#216185" font-size="24" font-weight="900" letter-spacing="6">KANTO</text>
-    </svg>${pins}</div></div>`;
+    </svg>
+    <img class="kt-landmark" style="left:46%;top:6%" src="vendor/openmoji/1F3D4.svg" alt="">
+    <img class="kt-landmark" style="left:19%;top:34%" src="vendor/openmoji/1F332.svg" alt="">
+    <img class="kt-landmark" style="left:43%;top:83%" src="vendor/openmoji/1F3DD.svg" alt="">
+    ${pins}</div></div>`;
 }

@@ -1491,10 +1491,28 @@ dialog.kanto { width: 100%; height: 100dvh; max-width: none; max-height: none; m
 .kt-stock h3 { margin: 0 0 12px; }
 .kt-products { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(195px,100%), 1fr)); gap: 12px; }
 .kt-product { background: linear-gradient(145deg,#edf6ff,#dde9fb); border-radius: 14px; display: grid; grid-template-rows: 165px auto 42px auto; align-items: center; gap: 6px; text-align: center; padding: 12px; }
-.kt-product .kt-fan img { max-width: 92px; }
 .kt-product select { width: 100%; }
-.kt-wrapper { justify-self: center; padding: 12px 6px; background: linear-gradient(110deg,#172f69,#5387ce,#172f69); border-block: 5px double #ffdb66; box-shadow: 0 5px 12px #10296640; transform: rotate(-5deg); }
-.kt-wrapper img { display: block; width: 88px; aspect-ratio: 5/7; border-radius: 6%; color: white; }
+.kt-package {
+  display: grid; place-items: center; align-self: center; justify-self: center;
+  width: 108px; height: 144px; padding: 6px; color: white;
+  background: linear-gradient(125deg,hsl(var(--hue) 60% 23%), hsl(var(--hue) 68% 48%) 60%,hsl(var(--hue) 62% 24%));
+  box-shadow: 0 6px 10px #10296636;
+}
+.kt-package small { font-size: 11px; font-weight: 900; letter-spacing: 2px; text-shadow: 0 1px 3px #121e44; }
+.kt-package .kt-icon { width: 72px; filter: drop-shadow(0 3px 3px #14224c55); }
+.kt-package.foil { transform: rotate(-6deg); border-block: 8px double #ffdb66; }
+.kt-package.box { border-radius: 5px; border-block: 4px solid #ffffff87; box-shadow: 9px 4px hsl(var(--hue) 65% 18%), 4px 9px 12px #14224c44; }
+.kt-decks { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill,minmax(min(180px,100%),1fr)); }
+.kt-decks button { display: grid; gap: 10px; padding: 20px 10px; color: var(--navy); }
+.kt-decks button:hover { outline: 3px solid var(--yellow); }
+.kt-decks b { margin-top: 8px; overflow-wrap: anywhere; }
+.kt-credit { padding: 18px; text-align: center; font-size: 12px; }
+.kt-credit a { color: inherit; }
+.kt-opponent { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.kt-opponent img { width: 72px; }
+.kt-stops .kt-icon { float: left; width: 40px; margin-right: 8px; }
+.kt-landmark { position: absolute; width: 6%; transform: translate(-50%, -50%); pointer-events: none; }
+#kt-hide-basic { width: 18px; height: 18px; vertical-align: middle; accent-color: var(--navy); }
 @media(min-width: 900px) {
   .kt-encounter { min-height: min(650px, calc(100dvh - 246px)); display: grid; align-content: center; justify-items: center; }
   .kt-encounter .kt-fan { width: 100%; }
@@ -1518,8 +1536,11 @@ dialog.kanto { width: 100%; height: 100dvh; max-width: none; max-height: none; m
 }
 
 /* Kanto journey map */
-.kt-switch { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-.kt-switch small { margin-left: 6px; font-weight: 700; }
+.kt-switch { display: flex; justify-content: center; gap: 8px; padding: 9px; background: #192f60; }
+.kt-switch button { display: flex; align-items: center; justify-content: center; gap: 6px; width: min(165px,46%); color: #192f60; padding: 5px; }
+.kt-switch .kt-icon { width: 28px; }
+.kanto .kt-switch [aria-pressed=true] { background: var(--yellow); color: #192f60; }
+.kt-key { margin: 0 0 12px; text-align: center; font-size: 14px; }
 .kt-stops button small { display: block; font-weight: 500; }
 .kt-road.mapped { grid-template-columns: minmax(0, 2fr) minmax(310px, 1fr); gap: 16px; }
 .kt-atlas { overflow: auto; border: 4px solid white; border-radius: 18px; background: #74cbe8; box-shadow: 0 3px 0 #10296618; }
