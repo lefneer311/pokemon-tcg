@@ -2625,7 +2625,7 @@ document.querySelectorAll('input[name="dice"]').forEach((r) => (r.onchange = () 
 // Static hosting and the desktop app do not have a matchmaking service.
 if (!inApp) {
   fetch('/api/match').then(r => r.ok && r.json()).then(info => {
-    if (info?.available) $('#find-match').hidden = false;
+    if (info?.available) $('#story-start').hidden = $('#find-match').hidden = false;
   }).catch(() => {});
 }
 // Both modes use the same table, controller, choice stages and animation hooks.
@@ -2666,6 +2666,23 @@ const networkTable = {
   },
   exit: abandonGame,
 };
+import { openStory } from './story.js';
+let returnToStory;
+$('#story-start').onclick = () => openStory((deck, campaign, resume) => {
+  let reward;
+  findMatch(deck, 'classic', {
+    ...networkTable,
+    enter(...args) {
+      returnToStory = () => resume(reward);
+      return networkTable.enter(...args);
+    },
+    finish(g, prize) {
+      reward = prize;
+      networkTable.finish(g);
+      $('#over-new').textContent = prize ? 'Collect rewards' : 'Return to Kanto';
+    },
+  }, campaign);
+});
 $('#find-match').onclick = () => findMatch(selectedDeck, deckFormat, networkTable);
 $('#btn-start').onclick = () => startGame(selectedDeck);
 $('#opt-opp').onchange = (e) => { oppChoice = e.target.value; renderStartBar(); };
@@ -2711,12 +2728,15 @@ function abandonGame() {
   rpsAgain = false;
   arena = null;
   document.body.classList.remove('arena-on');
-  clearSave();
+  if (!returnToStory) clearSave();
   closeModal();
   clearActions();
   oppStatus();
   $('#table').hidden = true;
   openStart();
+  const resume = returnToStory;
+  returnToStory = null;
+  resume?.();
 }
 $('#btn-tour').onclick = () => runTour();
 $('#btn-settings').onclick = openSettings;

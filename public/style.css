@@ -1447,3 +1447,61 @@ body.network-game #btn-new span { display: inline; }
 .mp-players button { margin-left: auto; }
 .mp-content button { min-height: 42px; }
 .mp-quick { margin-top: 14px; width: 100%; }
+
+/* Classic campaign */
+#story-start { flex: none; padding: 12px 20px; white-space: nowrap; }
+.mp-rules { margin-top: 12px; }
+.mp-rules select, .mp-rules small { margin-left: 8px; max-width: 100%; }
+dialog.kanto { width: min(1050px, 97vw); height: min(830px, 94dvh); padding: 0; border: none; border-radius: 20px; background: #edf3fc; color: var(--navy); }
+.kanto::backdrop { background: #081634e8; }
+.kanto[aria-busy] section { pointer-events: none; }
+.kanto section { padding: clamp(12px, 3vw, 28px); }
+.kanto button { min-height: 38px; font-weight: 700; }
+.kanto [role=alert]:not(:empty) { padding: 12px; color: #8c1930; background: #ffebdd; }
+.kanto h2 { font-size: clamp(25px, 4vw, 36px); line-height: 1.1; margin: 10px 0; }
+.kanto input, .kanto select { padding: 8px; border-radius: 9px; border: 1px solid #b3c1d9; font: inherit; color: inherit; max-width: 100%; }
+.kt-bar, .kanto nav, .kt-controls, .kt-badges, .kt-stock { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.kt-bar { padding: 12px 20px; color: white; background: var(--navy); }
+.kt-bar strong { margin-right: auto; font-size: 22px; }
+.kt-bar b { color: var(--yellow); }
+.kt-bar button { font-size: 13px; color: var(--navy); }
+.kanto nav { padding: 10px; justify-content: center; background: white; position: sticky; top: 0; z-index: 1; }
+.kanto [aria-pressed=true] { color: white; background: #244999; border-color: #244999; }
+.kt-login, .kt-road { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; }
+.kt-login { padding: 5% 3%; }
+.kt-login form, .kt-encounter, .kt-stock, .kt-cards > div, .kt-prize { border-radius: 16px; padding: 18px; background: white; box-shadow: 0 3px 0 #10296613; }
+.kt-login form { display: grid; gap: 14px; }
+.kt-login input { display: block; width: 100%; margin-top: 6px; }
+.kt-login small, .kt-encounter small { font-weight: bold; color: #436096; }
+.kt-road { grid-template-columns: minmax(220px, 30%) 1fr; align-items: start; }
+.kt-stops { display: grid; gap: 6px; max-height: min(480px,55dvh); overflow: auto; }
+.kt-stops button { text-align: left; }
+.kt-encounter { text-align: center; background: linear-gradient(#fff,#e4f6ff); padding: 24px 12px; }
+.kt-fan { display: flex; justify-content: center; padding: 18px 0; }
+.kt-fan img { width: min(29%,135px); aspect-ratio: 5/7; border-radius: 6%; background: #153983; color: white; box-shadow: 0 6px 14px #15295840; }
+.kt-fan img:first-child { transform: rotate(-12deg) translateY(10px); margin-right: -7%; }
+.kt-fan img:last-child { transform: rotate(12deg) translateY(10px); margin-left: -7%; }
+.kt-fan img:nth-child(2) { position: relative; z-index: 0; transform: translateY(-4px); }
+.kt-controls { margin: 0 0 12px; }
+.kt-encounter .kt-controls { justify-content: center; margin: 18px 0 0; }
+.kt-badges { margin-bottom: 18px; justify-content: center; }
+.kt-badges span { padding: 6px 12px; border: 1px dashed #adbed9; border-radius: 18px; color: #526487; font-size: 13px; }
+.kt-badges .earned { background: var(--yellow); color: var(--navy); border-style: solid; }
+.kt-stock, .kt-prize { margin-bottom: 12px; }
+.kt-stock b { min-width: 140px; }
+.kt-prize { border: 3px solid var(--yellow); }
+.kt-prize button { float: right; }
+.kt-pulls, .kt-cards { display: grid; grid-template-columns: repeat(auto-fill,minmax(145px,1fr)); gap: 10px; text-align: center; }
+.kt-cards > div { display: grid; gap: 6px; padding: 10px; }
+.kt-cards strong { display: inline-block; min-width: 32px; }
+.kt-cards img, .kt-pulls img { width: 100%; aspect-ratio: 5/7; display: block; border-radius: 6%; }
+@media(max-width: 680px) {
+  .kt-login, .kt-road { grid-template-columns: 1fr; gap: 12px; }
+  .kt-stops { max-height: 115px; }
+  .kt-login .kt-fan { display: none; }
+  .kanto nav { gap: 4px; }
+  .kanto nav button { padding: 6px; font-size: 13px; }
+  .kt-badges { gap: 4px; }
+  .kt-cards { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .kt-cards button { padding: 4px 8px; }
+}

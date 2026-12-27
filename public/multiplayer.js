@@ -66,12 +66,19 @@ async function choose(human, game, prompt) {
   return options.findIndex(o => o.id === id);
 }
 
-export function findMatch(deck, format, table) {
+import { storyRequest } from './story.js';
+
+export function findMatch(deck, format, table, campaign) {
   const dialog = document.createElement('dialog');
   dialog.className = 'mp';
   dialog.innerHTML = `<header><b></b><button class="mp-close"></button></header>
     <div class="mp-content">
       <div class="mp-me"><div><small></small><strong></strong></div><span></span></div>
+      <div class="mp-rules" hidden>
+        <label><input type="checkbox"> Allow custom decks</label>
+        <select aria-label="Match deck" hidden><option value="">Selected arcade deck</option></select>
+        <small hidden>Save decks in Story Mode to use them here.</small>
+      </div>
       <p role="status"></p>
       <div class="mp-players"></div>
       <button class="mp-quick primary" hidden></button>
@@ -84,10 +91,27 @@ export function findMatch(deck, format, table) {
   el('p').textContent = t('mp.search');
   document.body.append(dialog);
   let token, closed = false, seq = 0, player, revision, myId;
+  const rules = el('.mp-rules'), allow = el('input'), picker = el('select');
+  if (!campaign && format === 'classic') {
+    storyRequest('profile').then(profile => {
+      for (const d of profile.custom || []) picker.add(new Option(d.name, d.id));
+      el('.mp-rules small').hidden = picker.length > 1 || !allow.checked;
+    }).catch(() => {});
+    allow.onchange = picker.onchange = async () => {
+      if (!allow.checked) picker.value = '';
+      picker.hidden = !allow.checked;
+      el('.mp-rules small').hidden = picker.length > 1 || !allow.checked;
+      allow.disabled = picker.disabled = true;
+      try { await request({ op: 'preferences', token, allow: allow.checked, deck: picker.value }); }
+      catch (err) { if (dialog.isConnected) fail(err); }
+      finally { allow.disabled = picker.disabled = false; }
+    };
+  }
   function roster(lobby) {
     if (revision === lobby.revision) return;
     revision = lobby.revision;
     myId = lobby.id;
+    rules.hidden = format !== 'classic';
     el('.mp-me strong').textContent = myId;
     const quick = lobby.choice === '*';
     el('p').textContent = quick ? t('mp.search') : lobby.choice ? t('mp.sent', { id: lobby.choice })
@@ -96,10 +120,10 @@ export function findMatch(deck, format, table) {
       const row = document.createElement('div');
       row.innerHTML = '<b></b><span></span><button></button>';
       row.querySelector('b').textContent = other.id;
-      row.querySelector('span').textContent = t('format.' + other.format);
+      row.querySelector('span').textContent = t('format.' + other.format) + (other.allow ? ' + Custom' : '');
       const button = row.querySelector('button');
       const selected = lobby.choice === other.id;
-      button.disabled = other.format !== lobby.format;
+      button.disabled = other.format !== lobby.format || !!other.allow !== !!lobby.allow;
       button.textContent = t(button.disabled ? 'mp.mismatch' : selected ? 'ui.cancel' : other.invited ? 'mp.accept' : 'mp.invite');
       if (other.invited) button.className = 'primary';
       button.onclick = () => select(selected ? null : other.id);
@@ -159,7 +183,7 @@ export function findMatch(deck, format, table) {
     if (closed) return;
     if (view.result) {
       close();
-      table.finish(game);
+      table.finish(game, view.reward);
     } else if (view.prompt) {
       const index = await choose(player.human, game, view.prompt);
       if (!closed) await request({ op: 'move', token, seq: view.seq, index });
@@ -182,9 +206,15 @@ export function findMatch(deck, format, table) {
       poll();
     } catch (err) { fail(err); }
   }
-  request({ op: 'join', deck }).then(data => {
+  if (campaign) {
+    myId = campaign.name;
+    el('header b').textContent = 'Story Mode';
+    el('.mp-me').hidden = true;
+    el('p').textContent = 'Preparing battle…';
+  }
+  request(campaign ? { op: 'story', deck, index: campaign.index } : { op: 'join', deck }).then(data => {
     token = data.token;
-    if (!closed) { roster(data.lobby); poll(); }
+    if (!closed) { if (data.lobby) roster(data.lobby); poll(); }
     else request({ token, op: 'leave' }).catch(() => {});
   }).catch(fail);
 }

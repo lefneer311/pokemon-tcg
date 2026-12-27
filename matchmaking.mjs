@@ -2,6 +2,9 @@ import { randomInt, randomUUID } from 'node:crypto';
 import { Worker } from 'node:worker_threads';
 import { DECKS } from './public/cards.js';
 
+import { battle, victory } from './story.mjs';
+
+const compatible = (a, b) => a.format === b.format && a.allow === b.allow;
 const sessions = new Map();
 const ttl = 60000;
 let revision = 0;
@@ -15,8 +18,8 @@ function publicId() {
 
 function lobby(seat) {
   const players = [...sessions.values()].filter(s => s !== seat && waiting(s))
-    .map(s => ({ id: s.id, format: s.format, invited: s.choice === seat.id }));
-  return { revision, id: seat.id, format: seat.format, choice: seat.choice, players };
+    .map(s => ({ id: s.id, format: s.format, ...(s.allow && { allow: true }), invited: s.choice === seat.id }));
+  return { revision, id: seat.id, format: seat.format, allow: seat.allow, choice: seat.choice, players };
 }
 
 function changed() {
@@ -66,10 +69,10 @@ setInterval(() => {
   for (const seat of sessions.values()) if (Date.now() - seat.seen > ttl) leave(seat);
 }, 5000).unref();
 
-function pair(a, b) {
-  if (a === b || a.format !== b.format || !waiting(a) || !waiting(b)) return false;
-  const seats = [a, b];
-  const worker = new Worker(new URL('./match-worker.mjs', import.meta.url), { workerData: [a.deck, b.deck] });
+function pair(a, b, campaign) {
+  if (a === b || !compatible(a, b) || !waiting(a) || !waiting(b)) return false;
+  const seats = campaign ? [a] : [a, b];
+  const worker = new Worker(new URL('./match-worker.mjs', import.meta.url), { workerData: { decks: [a.deck, b.deck], cpu: !!campaign } });
   const room = { seats, worker };
   a.room = b.room = room;
   a.opponent = b.id;
@@ -77,6 +80,10 @@ function pair(a, b) {
   changed();
   worker.on('message', ({ views, player }) => {
     if (!room.worker) return;
+    if (campaign && views[0].result === 'win') {
+      try { views[0].reward = victory(campaign); }
+      catch (err) { console.error(err); return stop(room, 'error'); }
+    }
     // Keep intermediate moves until each browser has fetched them. A slow
     // animation or a background tab must not swallow the next attack.
     for (const [i, seat] of seats.entries()) {
@@ -87,7 +94,7 @@ function pair(a, b) {
       seat.wake?.();
     }
     room.actor = seats[player];
-    if (player === null) stop(room);
+    if (views[0].result) stop(room);
   });
   worker.on('error', err => { console.error(err); stop(room, 'error'); });
   worker.on('exit', () => stop(room, 'error'));
@@ -115,11 +122,22 @@ export async function matchmaking(req, res) {
   } catch { return reply(400); }
   if (!data || typeof data !== 'object') return reply(400);
   const { op, deck, token, seq, index } = data;
+  if (op === 'story') {
+    if (!Number.isInteger(data.index)) return reply(400);
+    let campaign;
+    try { campaign = await battle(req, deck, data.index); }
+    catch { return reply(400); }
+    if (sessions.size >= 32) return reply(503);
+    const seat = { id: campaign.name, token: randomUUID(), frames: [], deck: campaign.deck, format: 'classic', seen: Date.now() };
+    sessions.set(seat.token, seat);
+    pair(seat, { id: campaign.label, deck: campaign.enemy, format: 'classic', seen: Date.now() }, campaign);
+    return reply(200, { token: seat.token });
+  }
   if (op === 'join') {
     if (typeof deck !== 'string' || !Object.hasOwn(DECKS, deck)) return reply(400);
     if (sessions.size >= 32) return reply(503);
     const format = DECKS[deck].format || 'classic';
-    const seat = { id: publicId(), token: randomUUID(), frames: [], deck, format, choice: null, seen: Date.now() };
+    const seat = { id: publicId(), token: randomUUID(), frames: [], deck, original: deck, allow: false, format, choice: null, seen: Date.now() };
     sessions.set(seat.token, seat);
     changed();
     return reply(200, { token: seat.token, lobby: lobby(seat) });
@@ -128,11 +146,26 @@ export async function matchmaking(req, res) {
   if (!seat) return reply(404);
   seat.seen = Date.now();
   if (op === 'leave') { leave(seat); return reply(200); }
+  if (op === 'preferences') {
+    if (seat.format !== 'classic' || typeof data.allow !== 'boolean' || (!data.allow && deck)) return reply(400);
+    let selected = seat.original;
+    if (deck) {
+      try { selected = (await battle(req, deck)).deck; }
+      catch { return reply(400); }
+    }
+    if (!waiting(seat) || !sessions.has(token)) return reply(409);
+    seat.deck = selected;
+    seat.allow = data.allow;
+    seat.choice = null;
+    for (const s of sessions.values()) if (s.choice === seat.id) s.choice = null;
+    changed();
+    return reply(200);
+  }
   if (op === 'select') {
     if (!waiting(seat)) return reply(409);
     const { target } = data;
-    const compatible = [...sessions.values()].filter(s => s !== seat && waiting(s) && s.format === seat.format);
-    const other = target === '*' ? compatible.find(s => s.choice === '*') : compatible.find(s => s.id === target);
+    const candidates = [...sessions.values()].filter(s => s !== seat && waiting(s) && compatible(s, seat));
+    const other = target === '*' ? candidates.find(s => s.choice === '*') : candidates.find(s => s.id === target);
     if (!other && target !== '*' && target !== null) return reply(409);
     seat.choice = target;
     if (other && (target === '*' || other.choice === seat.id)) {

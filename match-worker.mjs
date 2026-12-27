@@ -1,9 +1,16 @@
 // Each worker owns one engine, including its module-level stadium and card counters.
 import { parentPort, workerData } from 'node:worker_threads';
 import { Game } from './public/engine.js';
-import { loadDeck, CARDS } from './public/cards.js';
+import { AIController } from './public/ai.js';
+import { loadDeck, CARDS, DECKS } from './public/cards.js';
 
-await Promise.all(workerData.map(loadDeck));
+const decks = workerData.decks.map((deck, i) => {
+  if (typeof deck === 'string') return deck;
+  const key = 'custom-' + i;
+  DECKS[key] = { format: 'classic', list: deck.list };
+  return key;
+});
+await Promise.all(decks.map(loadDeck));
 // Engine UIDs are assigned in deck-list order. Replace them with stable
 // references that carry no information about a card's original position.
 const refs = new Map();
@@ -101,7 +108,15 @@ const controller = {
 // the first player's draws and search results, so forwarding the whole log leaks cards.
 const publicLogs = new Set(['log.first', 'log.turn', 'log.damage', 'log.ko', 'log.coin', 'log.prizesSet', 'log.win', 'log.draw']);
 const record = type => data => { events.push({ type, data }); };
-const game = new Game({ decks: workerData, controllers: [controller, controller], hooks: {
+class CampaignCPU extends AIController {
+  async chooseAction(g, p, actions) {
+    publish(null, null);
+    const action = await super.chooseAction(g, p, actions);
+    events.push({ type: 'move', data: { p: p.idx, label: action.label } });
+    return action;
+  }
+}
+const game = new Game({ decks, controllers: [controller, workerData.cpu ? new CampaignCPU() : controller], hooks: {
   onAttack: record('onAttack'), onHit: record('onHit'), onAttackEnd: record('onAttackEnd'),
   onCoin: record('onCoin'), onRps: record('onRps'),
   onAttach: ({ p, mon, card: c }) => record('onAttach')({ p, mon, card: card(c) }),

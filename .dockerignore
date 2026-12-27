@@ -10,3 +10,4 @@ public/img/*
 !matchmaking.mjs
 !match-worker.mjs
 !package.json
+!story.mjs

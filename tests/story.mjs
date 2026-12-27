@@ -1,0 +1,112 @@
+// Use an isolated in-memory database. Rewards are never accepted from HTTP.
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { once } from 'node:events';
+import { story, battle, victory } from '../story.mjs';
+import { matchmaking } from '../matchmaking.mjs';
+import { DECKS, CARDS } from '../public/cards.js';
+import { route, stock, deckError } from '../public/kanto.js';
+
+process.env.STORY_DB = ':memory:';
+const server = createServer((req, res) => (req.url === '/story' ? story : matchmaking)(req, res));
+server.listen(0, '127.0.0.1');
+await once(server, 'listening');
+let cookie = '';
+async function post(path, op, fields = {}, status = 200) {
+  const res = await fetch('http://127.0.0.1:' + server.address().port + '/' + path, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', cookie },
+    body: JSON.stringify({ op, ...fields }),
+  });
+  const data = await res.json();
+  assert.equal(res.status, status, op + ' ' + data.error);
+  if (res.headers.has('set-cookie')) cookie = res.headers.get('set-cookie').split(';')[0];
+  return data;
+}
+const account = (...args) => post('story', ...args);
+const match = (...args) => post('match', ...args);
+const login = { name: 'Trainer', password: 'example password' };
+const challenge = index => battle({ headers: { cookie } }, 'ash', index);
+const list = DECKS.ash.list;
+try {
+  await match('story', { deck: 'ash', index: 0 }, 400);
+  const starter = await account('register', login);
+  assert.deepEqual(starter.owned, list);
+  assert.deepEqual(starter.decks, ['ash']);
+  await account('register', login, 400);
+  await account('pack', { id: 'base1' }, 400);
+  await account('victory', { index: 0 }, 400);
+  await account('save', { name: 'Bad', list: { ...list, 'base1-45': 3 } }, 400);
+  await account('save', { name: 'Bad', list: { ...list, 'base1-45': 1 } }, 400);
+  assert.match(deckError({ 'base1-45': 5 }, { 'base1-45': 5 }, CARDS), /four/);
+  assert.match(deckError({ 'base1-98': 60 }, { 'base1-98': 60 }, CARDS), /Basic/);
+  const saved = await account('save', { name: 'My deck', list });
+  const deck = saved.custom[0].id;
+  const firstCookie = cookie;
+  cookie = '';
+  await account('login', { ...login, password: 'bad password' }, 400);
+  assert.deepEqual((await account('login', login)).custom, saved.custom);
+  assert.notEqual(cookie, firstCookie);
+  await match('story', { deck, index: 1 }, 400);
+  await match('story', { deck: 'misty', index: 0 }, 400);
+  const { token } = await match('story', { deck, index: 0 });
+  let seq = 0, finished = false;
+  for (let i = 0; i < 500; i++) {
+    const v = await match('poll', { token, seq, wait: true });
+    assert.equal(v.opponent, route[0].name);
+    assert.equal(v.seq, ++seq);
+    if (v.result) {
+      assert.ok(['win','loss','draw'].includes(v.result));
+      assert.equal(!!v.reward, v.result === 'win');
+      finished = true;
+      break;
+    }
+    if (!v.prompt) continue;
+    const end = v.prompt.options.findIndex(o => o.label?.key === 'act.end');
+    await match('move', { token, seq, index: v.prompt.kind === 'setup-bench' ? [] : Math.max(0, end) });
+  }
+  assert.ok(finished);
+  await match('leave', { token });
+  const old = await challenge(0);
+  const latest = await challenge(0);
+  assert.equal(victory(old), null);
+  victory(latest);
+  assert.equal(victory(latest), null);
+  assert.equal(victory(await challenge(0)).coins, 35);
+  for (let i = 1; i < route.length; i++) {
+    if (i <= 13) await account('pack', { id: 'base3' }, 400);
+    const reward = victory(await challenge(i));
+    if (route[i].badge) {
+      assert.equal(reward.deck, route[i].deck);
+      assert.ok(victory(await challenge(i)).coins < reward.coins);
+    } else assert.equal(reward.cards.length, 10);
+  }
+  for (const s of stock) {
+    const { reward } = await account('pack', { id: s.id });
+    assert.ok(reward.cards.every(id => CARDS[id].set === s.id));
+  }
+  const profile = await account('deck', { id: 'lockdown' });
+  assert.equal(profile.progress, route.length);
+  assert.ok(profile.decks.includes('lockdown'));
+  assert.equal(profile.decks.length, 10);
+  await account('deck', { id: 'lockdown' }, 400);
+  const a = await match('join', { deck: 'ash' });
+  const b = await match('join', { deck: 'zap' });
+  await match('preferences', { token: a.token, allow: false, deck }, 400);
+  await match('preferences', { token: a.token, allow: true, deck });
+  await match('select', { token: b.token, target: a.lobby.id }, 409);
+  await match('select', { token: a.token, target: '*' });
+  await match('select', { token: b.token, target: '*' });
+  const wait = await match('poll', { token: b.token });
+  assert.equal(wait.lobby.players[0].allow, true);
+  assert.ok(!JSON.stringify(wait).includes(deck));
+  await match('preferences', { token: b.token, allow: true });
+  await match('select', { token: b.token, target: '*' });
+  assert.equal((await match('poll', { token: a.token, wait: true })).prompt.kind, 'call');
+  for (const seat of [a,b]) await match('leave', { token: seat.token });
+  await account('delete', { id: deck });
+  await account('logout');
+  assert.deepEqual(await account('profile'), {});
+  console.log('Story battle, accounts, economy, progression, deck rules and custom matchmaking passed');
+} finally {
+  server.close();
+}
