@@ -1,47 +1,6 @@
+import { CARDS, loadDeck } from './cards.js';
+import { Game } from './engine.js';
 import { t } from './i18n.js';
-import { cue, matchAudio } from './audio.js';
-
-const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
-const label = x => esc(t(x.key, x.params));
-
-function card(c) {
-  const extra = c.hp == null ? '' : [c.hp + '/' + c.max + ' HP', ...c.energy, ...c.tools,
-    ...c.status.map(s => t('st.' + s))].map(esc).join(' · ');
-  return `<span class="mp-card"><img src="${esc(c.img)}" alt="" loading="lazy">
-    <b>${esc(c.name)}</b><small>${extra}</small></span>`;
-}
-
-function inspectable(c) {
-  return `<button class="mp-inspect" data-large="${esc(c.large || c.img)}">${card(c)}</button>`;
-}
-
-function side(p, who) {
-  const stats = [['ui.deck', p.deck], ['ui.prizes', p.prizes], ['ui.handCount', p.count]]
-    .filter(([, n]) => n != null).map(([key, n]) => esc(t(key)) + ' ' + n).join(' · ');
-  return `<section><strong>${esc(t(who))}</strong> · ${stats}
-    <div class="mp-row">${p.active ? '<small>' + esc(t('ui.active')) + '</small>' + inspectable(p.active) : ''}
-      ${p.bench.length ? '<small>' + esc(t('ui.bench')) + '</small>' + p.bench.map(inspectable).join('') : ''}</div>
-    ${p.discard.length ? '<details><summary>' + esc(t('ui.discard')) + ' (' + p.discard.length + ')</summary><div class="mp-row">' + p.discard.map(inspectable).join('') + '</div></details>' : ''}
-  </section>`;
-}
-
-function render(view) {
-  const q = view.prompt;
-  const status = view.result ? { win: 'ui.youWin', loss: 'mp.loss', draw: 'ui.drawGame' }[view.result]
-    : q ? q.title : 'mp.wait';
-  const options = q?.options.map((o, i) => {
-    const content = o.label ? label(o.label) : o.card ? card(o.card) : esc(t('ui.prizes')) + ' ' + (i + 1);
-    return `<button data-choice="${i}">${content}</button>`;
-  }).join('') || '';
-  return `<div class="mp-board"><div>
-    ${side(view.other, 'mp.other')}
-    <p>${esc(t('ui.turn', { n: view.turn }))} · ${esc(view.stadium || '')} ${view.lastMove ? label(view.lastMove) : ''}</p>
-    ${side(view.mine, 'pl.0')}
-    <section><strong>${esc(t('ui.hand'))}</strong><div class="mp-row">${view.mine.hand.map(inspectable).join('')}</div></section>
-    </div><section class="mp-choices"><h2 role="status">${esc(t(status, q?.params))}</h2>
-    ${q?.text ? '<p>' + esc(t(q.text, q.params)) + '</p>' : ''}
-    <div class="mp-row">${options}</div></section></div>`;
-}
 
 async function request(data) {
   const response = await fetch('/api/match', {
@@ -52,82 +11,142 @@ async function request(data) {
   return response.json();
 }
 
-export function findMatch(deck, format) {
+// The shared table always seats the local player at the bottom (index 0).
+// Restore only the public board and our cards. The engine never runs on this copy.
+const backs = count => Array.from({ length: count }, (_, i) => ({ uid: -1 - i }));
+const localCard = ref => ref && ({ ...CARDS[ref.id], uid: ref.uid });
+function localize(view) {
+  const relative = i => i == null ? i : i ^ view.seat;
+  function translatePlayers(obj) {
+    if (!obj || typeof obj !== 'object') return;
+    if ('$pl' in obj) obj.$pl = relative(obj.$pl);
+    else Object.values(obj).forEach(translatePlayers);
+  }
+  translatePlayers(view.events);
+  translatePlayers(view.prompt);
+  translatePlayers(view.reason);
+  for (const { type, data } of view.events) {
+    if (!data) continue;
+    if (data.p != null) data.p = relative(data.p);
+    if (type === 'onCoin' && data.why === 'first' && view.seat) {
+      [data.heads, data.tails] = [data.tails, data.heads];
+    }
+    if (type === 'onEvolve') {
+      data.from = localCard(data.from);
+      data.to = localCard(data.to);
+    }
+    if (data.card) data.card = localCard(data.card);
+  }
+  if (view.prompt?.kind === 'rps') view.prompt.params.by = relative(view.prompt.params.by);
+  if (view.stadium) view.stadium.owner = relative(view.stadium.owner);
+  return {
+    turn: view.turn, phase: view.phase, first: relative(view.first), current: relative(view.current),
+    stadium: view.stadium, learned: [],
+    players: [view.mine, view.other].map(p => ({
+      ...p, deck: backs(p.deck), hand: p.hand || backs(p.count), prizes: backs(p.prizes),
+    })),
+  };
+}
+
+async function choose(human, game, prompt) {
+  const p = game.players[0];
+  const mons = game.players.flatMap(player => game.allMons(player));
+  const options = prompt.options.map((o, i) => ({
+    ...o, id: o.id ?? String(i), card: localCard(o.card),
+    target: mons.find(m => m.id === o.target), mon: mons.find(m => m.id === o.mon),
+  }));
+  if (prompt.kind === 'call') return (await human.callCoin()) === 'heads' ? 0 : 1;
+  if (prompt.kind === 'action') return options.indexOf(await human.chooseAction(game, p, options));
+  if (prompt.kind === 'setup-bench') {
+    const ids = await human.setupBench(game, p, options.map(o => o.card));
+    return ids.map(uid => options.findIndex(o => o.card.uid === uid));
+  }
+  const id = await human.choose(game, p, { ...prompt, options });
+  return options.findIndex(o => o.id === id);
+}
+
+export function findMatch(deck, format, table) {
   const dialog = document.createElement('dialog');
   dialog.className = 'mp';
-  dialog.innerHTML = `<header><b>${esc(t('mp.find'))} · ${esc(t('format.' + format))}</b>
-    <button>${esc(t('ui.cancel'))}</button></header><div class="mp-content"></div>`;
+  dialog.innerHTML = '<header><b></b><button></button></header><div class="mp-content"></div>';
+  dialog.querySelector('b').textContent = t('mp.find') + ' · ' + t('format.' + format);
+  dialog.querySelector('button').textContent = t('ui.cancel');
+  dialog.querySelector('.mp-content').textContent = t('mp.search');
   document.body.append(dialog);
-  const content = dialog.querySelector('.mp-content');
-  const leave = dialog.querySelector('button');
-  content.textContent = t('mp.search');
-  let token, seq = 0, finished = false, timer;
-  function release() {
-    clearTimeout(timer);
-    if (token) request({ token, op: 'leave' }).catch(() => {});
-    token = null;
-    matchAudio(false);
-  }
+  let token, timer, closed = false, seq = 0, player;
+  let playback = Promise.resolve();
   function close() {
-    if (seq && !finished && !confirm(t('mp.confirm'))) return;
-    release();
-    window.removeEventListener('pagehide', release);
+    if (closed) return;
+    closed = true;
+    clearTimeout(timer);
+    window.removeEventListener('pagehide', close);
     dialog.remove();
+    if (token) request({ token, op: 'leave' }).catch(() => {});
   }
-  function end(key) {
-    finished = true;
-    if (key) content.textContent = t(key);
-    leave.textContent = t('ui.close');
-    release();
+  function fail(error) {
+    if (closed) return;
+    close();
+    if (player) table.exit();
+    if (error !== 'left') console.error(error);
+    window.alert(t(error === 'left' ? 'mp.left' : 'mp.error'));
   }
-  leave.onclick = close;
-  dialog.oncancel = e => { e.preventDefault(); close(); };
-  window.addEventListener('pagehide', release);
+  dialog.querySelector('button').onclick = close;
+  dialog.oncancel = close;
+  window.addEventListener('pagehide', close);
   dialog.showModal();
 
+  // Render effects against the previous board (the Energy is still in hand,
+  // both combatants are still in play), then install the authoritative result.
+  async function play(view) {
+    if (closed) return;
+    if (!player) {
+      await Promise.all([loadDeck(view.mine.deckKey), loadDeck(view.other.deckKey)]);
+      if (closed) return;
+      dialog.remove();
+      player = table.enter(close);
+    }
+    const state = localize(view);
+    for (const { type, data } of view.events) {
+      if (closed) return;
+      if (type === 'move') table.move(data);
+      else if (type === 'onPrize') await player.hooks.onPrize({ idx: 0, prizes: state.players[0].prizes }, localCard(data));
+      else await player.hooks[type](data);
+    }
+    if (closed) return;
+    const game = Game.restore(state, { controllers: [], hooks: {} });
+    if (view.result) {
+      game.winner = view.result === 'draw' ? 'draw' : game.players[view.result === 'win' ? 0 : 1];
+      game.winReason = view.reason;
+    }
+    await table.draw(game, view.prompt);
+    if (closed) return;
+    if (view.result) {
+      close();
+      table.finish(game);
+    } else if (view.prompt) {
+      const index = await choose(player.human, game, view.prompt);
+      if (!closed) await request({ op: 'move', token, seq: view.seq, index });
+    }
+  }
+
+  // Keep polling while a player thinks or an animation plays. This also lets
+  // a disconnect dismiss a pending selection instead of leaving a frozen UI.
   async function poll() {
     try {
       const view = await request({ token, op: 'poll', seq });
-      if (!token) return;
-      if (view.result === 'left' || view.result === 'error') return end('mp.' + view.result);
+      if (closed) return;
+      if (view.result === 'left' || view.result === 'error') return fail(view.result);
       if (view.seq) {
-        if (!seq) matchAudio(true);
         seq = view.seq;
-        leave.textContent = t('mp.leave');
-        content.innerHTML = render(view);
-        if (view.result) {
-          cue(view.result === 'win' ? 'victory' : 'finish');
-          return end();
-        }
-        if (view.sound) cue(view.sound);
+        playback = playback.then(() => play(view)).catch(fail);
+        if (view.result) return;
       }
-      timer = setTimeout(poll, 750);
-    } catch { if (token) end('mp.error'); }
+      timer = setTimeout(poll, view.seq ? 50 : 400);
+    } catch (err) { fail(err); }
   }
-  content.onclick = async event => {
-    const picture = event.target.closest('[data-large]');
-    if (picture) {
-      const preview = document.createElement('dialog');
-      preview.className = 'mp-preview';
-      preview.innerHTML = `<img src="${esc(picture.dataset.large)}" alt="${esc(picture.innerText)}">
-        <button>${esc(t('ui.close'))}</button>`;
-      dialog.append(preview);
-      preview.onclick = () => preview.close();
-      preview.onclose = () => preview.remove();
-      preview.showModal();
-      return;
-    }
-    const button = event.target.closest('[data-choice]');
-    if (!button || !token) return;
-    content.querySelectorAll('[data-choice]').forEach(b => { b.disabled = true; });
-    cue('card');
-    try {
-      await request({ op: 'move', token, seq, index: Number(button.dataset.choice) });
-    } catch { if (token) end('mp.error'); }
-  };
   request({ op: 'join', deck }).then(data => {
     token = data.token;
-    if (dialog.isConnected) poll();
+    if (!closed) poll();
     else request({ token, op: 'leave' }).catch(() => {});
-  }).catch(() => end('mp.error'));
+  }).catch(fail);
 }

@@ -81,6 +81,8 @@ export const STRINGS = {
   'rule.coin': 'Yazı tura: birçok kartta "Yazı tura at" yazar. Tura ve yazının her birinin %50 şansı vardır, kart da her birinin ne yaptığını söyler. Nakavt önemliyse, şansa bağlı saldırı yerine güvenilir bir saldırı genelde daha iyidir.',
   'rule.dice': 'Hasar sayaçları: her sayaç 10 hasardır. Gerçek masada oyuncular hasarı Pokémon\'un üzerine konan altı yüzlü zarlarla takip eder. Bazı zarlarda nokta, bazılarında rakam vardır; ikisinde de 3 gösteren zar 30 hasar demektir, 60\'ı geçince ikinci bir zar eklenir. Evdeki zarına uyan türü Ayarlar\'daki Hasar zarı seçeneğinden seçebilirsin.',
   'win.0': 'çok düşük', 'win.1': 'düşük', 'win.2': 'eşit', 'win.3': 'yüksek', 'win.4': 'çok yüksek',
+  'mp.first': 'Rakibin başlıyor',
+  'mp.move': '{P} · {move}', 'mp.turn': 'Rakibin sırası',
   'mp.find': "Rakip bul",
   'mp.search': "Bu sunucuda başka bir oyuncu aranıyor…",
   'mp.other': "Rakip",

@@ -154,6 +154,8 @@ export const STRINGS = {
   "win.2": "igualadas",
   "win.3": "altas",
   "win.4": "muy altas",
+  'mp.first': 'Tu rival empieza',
+  'mp.move': '{P} · {move}', 'mp.turn': 'Turno del rival',
   'mp.find': "Buscar partida",
   'mp.search': "Buscando a otra persona en este servidor…",
   'mp.other': "Rival",

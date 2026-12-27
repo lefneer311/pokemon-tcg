@@ -49,7 +49,22 @@ function resolve(v) {
 // Spanish Energy names agree with "Energía" (feminine), unlike the type names on their own ("tipo Psíquico").
 const ENERGY_ES = [[/Energía Psíquico/g, 'Energía Psíquica'], [/Energía Oscuridad/g, 'Energía Oscura'], [/Energía Metal\b/g, 'Energía Metálica'], [/Energía Incoloro/g, 'Energía Incolora']];
 
+let multiplayer = false;
+export function setMultiplayer(active) { multiplayer = active; }
+
 export function t(key, params = {}) {
-  const s = (DICT[lang][key] ?? EN[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => resolve(params[k]));
+  if (multiplayer) {
+    if (key === 'pl.1' || key === 'rps.gary') key = 'mp.other';
+    if (key === 'ui.oppWins') key = 'mp.loss';
+    if (key === 'ui.oppTurn') key = 'mp.turn';
+    if (key === 'coin.o.first.opp') key = 'mp.first';
+  }
+  let template = DICT[lang][key] ?? EN[key] ?? key;
+  // Only adapt opponent references in play instructions, never a card name.
+  if (multiplayer && /^(tip|why|now|rps)\./.test(key)) {
+    template = template.replaceAll('Gary’nin', 'Rakibin').replaceAll('Gary’ye', 'rakibe')
+      .replaceAll(DICT[lang]['pl.1'], DICT[lang]['mp.other']);
+  }
+  const s = template.replace(/\{(\w+)\}/g, (_, k) => resolve(params[k]));
   return lang === 'es' ? ENERGY_ES.reduce((x, [re, to]) => x.replace(re, to), s) : s;
 }

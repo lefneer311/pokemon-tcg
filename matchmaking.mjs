@@ -9,7 +9,7 @@ function stop(room, result) {
   room.worker.terminate();
   room.worker = null;
   for (const seat of room.seats) {
-    if (result) seat.view = { result };
+    if (result) { seat.view = { result }; seat.frames = []; }
     seat.room = null;
   }
 }
@@ -28,7 +28,13 @@ function pair(a, b) {
   a.room = b.room = room;
   worker.on('message', ({ views, player }) => {
     if (!room.worker) return;
-    seats.forEach((seat, i) => { seat.view = views[i]; });
+    // Keep intermediate moves until each browser has fetched them. A slow
+    // animation or a background tab must not swallow the next attack.
+    for (const [i, seat] of seats.entries()) {
+      if (seat.frames.length >= 96) return stop(room, 'error');
+      seat.view = views[i];
+      seat.frames.push(views[i]);
+    }
     room.actor = seats[player];
     if (player === null) stop(room);
   });
@@ -62,7 +68,7 @@ export async function matchmaking(req, res) {
     if (sessions.size >= 32) return reply(503);
     const format = DECKS[deck].format || 'classic';
     const waiting = [...sessions.values()].find(s => !s.room && !s.view && s.format === format && Date.now() - s.seen < ttl);
-    const seat = { token: randomUUID(), deck, format, seen: Date.now() };
+    const seat = { token: randomUUID(), frames: [], deck, format, seen: Date.now() };
     sessions.set(seat.token, seat);
     if (waiting) pair(waiting, seat);
     return reply(200, { token: seat.token });
@@ -71,10 +77,20 @@ export async function matchmaking(req, res) {
   if (!seat) return reply(404);
   seat.seen = Date.now();
   if (op === 'leave') { leave(seat); return reply(200); }
-  if (op === 'poll') return reply(200, seat.view && seat.view.seq !== seq ? seat.view : {});
+  if (op === 'poll') {
+    if (!seat.view?.seq) return reply(200, seat.view);
+    const ack = seq ?? 0;
+    if (!Number.isSafeInteger(ack) || ack < 0 || ack > seat.view.seq) return reply(400);
+    while (seat.frames.length && seat.frames[0].seq <= ack) seat.frames.shift();
+    return reply(200, seat.frames[0]);
+  }
   if (op !== 'move') return reply(400);
   if (seat.room?.actor !== seat || seq !== seat.view.seq) return reply(409);
-  if (!Number.isInteger(index) || index < 0 || index >= seat.view.prompt.options.length) return reply(400);
+  const { kind, options } = seat.view.prompt;
+  const valid = i => Number.isInteger(i) && i >= 0 && i < options.length;
+  if (kind === 'setup-bench') {
+    if (!Array.isArray(index) || index.length > 5 || new Set(index).size !== index.length || !index.every(valid)) return reply(400);
+  } else if (!valid(index)) return reply(400);
   seat.room.actor = null;
   seat.room.worker.postMessage(index);
   return reply(200);

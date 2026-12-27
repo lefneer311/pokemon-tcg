@@ -7,7 +7,7 @@ import { RPS_CANCEL, chooseThrow, showdown, rpsReset, rpsClose } from './rps.js'
 import { api, inApp, online, webOnly, MAC_DOWNLOAD } from './api.js';
 
 if (inApp) document.documentElement.classList.add('in-app'); // the macOS app (see the in-app rules in style.css)
-import { t, setLang, getLang, cardName, CARD_TEXT_TR, RULES_HTML } from './i18n.js';
+import { t, setMultiplayer, setLang, getLang, cardName, CARD_TEXT_TR, RULES_HTML } from './i18n.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -17,6 +17,7 @@ const stale = () => new Promise(() => {}); // an abandoned game just stops here
 
 let game = null;
 let gameId = 0;
+let leaveMatch = null;
 let inspectables = new Map(); // element key → card, for the inspector panel
 let logEntries = [];
 let decision = null;          // current human decision: {actions, ranking, p, pick}
@@ -193,6 +194,7 @@ async function arenaOpen({ p, from, to, atk, type }) {
   el.classList.add('cut-in');
   // Title slams in, then the attacker charges up.
   await sleep(380);
+  if (arena?.el !== el) return;
   const ac = arena.cards.get(from);
   ac.classList.add('charging');
   ac.style.setProperty('--c', `var(--${type})`);
@@ -483,6 +485,7 @@ async function arenaClose() {
     return home ? moveTo(c, home.getBoundingClientRect(), 420) : Promise.resolve();
   });
   await Promise.all(moves);
+  if (arena !== a) return;
   arena = null;
   a.el.remove();
   document.body.classList.remove('arena-on');
@@ -1044,6 +1047,7 @@ const coin3d = () => `<div class="coin-shadow"></div><div class="coin-toss"><div
 
 // The coin stage: a dark vignette with a big 3D coin resting on a felt spot. Calling heads/tails and the toss
 // itself use the same stage, so after you call, the very same coin is tossed.
+let cancelCoinKeys;
 let callStage = null; // stage element kept open between the call and the first toss
 
 const miniFace = (side) => `<span class="mini-face ${side}">${coinFace(side)}</span>`;
@@ -1071,7 +1075,7 @@ function showCoin(ctx) {
   if (!$('#opt-anim').checked) { callStage?.remove(); callStage = null; return Promise.resolve(); }
   return new Promise((resolve) => {
     const title = t('coin.why.' + ctx.why, ctx.params);
-    const sub = ctx.why === 'first' ? t('ui.youCalled', { c: ctx.params.call }) : t('ui.coinSub');
+    const sub = ctx.why === 'first' && (!leaveMatch || callStage) ? t('ui.youCalled', { c: ctx.params.call }) : t('ui.coinSub');
     let el = callStage;
     callStage = null;
     if (el) {
@@ -1140,13 +1144,14 @@ function callCoinStage() {
     el.classList.add('calling');
     const pick = (call) => {
       if (!el.isConnected || !el.classList.contains('calling')) return;
-      document.removeEventListener('keydown', onKey);
+      cancelCoinKeys();
       el.querySelector(`.cs-side.${call === 'heads' ? 'h' : 't'}`).classList.add('pick');
       el.classList.remove('calling');
       callStage = el;
       resolve(call);
     };
     const onKey = (e) => { if (e.key === 'h' || e.key === 'H') pick('heads'); if (e.key === 't' || e.key === 'T') pick('tails'); };
+    cancelCoinKeys = () => document.removeEventListener('keydown', onKey);
     document.addEventListener('keydown', onKey);
     for (const [cls, call, label] of [['h', 'heads', t('ui.heads')], ['t', 'tails', t('ui.tails')]]) {
       const s = el.querySelector(`.cs-side.${cls}`);
@@ -1353,7 +1358,7 @@ function render() {
   // the opponent's hand: card backs held upside down along the top edge, fanned like a real hand seen from across the table.
   const n = opp.hand.length, mid = (n - 1) / 2;
   $('#opp-hand').innerHTML = `<div class="ofan">${opp.hand.map((_, i) =>
-    `<div class="ocard ${oppArriving.has(i + 1) ? 'arriving' : ''}" style=""--r:${((i - mid) * Math.min(4, 24 / Math.max(n, 1))).toFixed(2)}deg;--y:${(Math.abs(i - mid) * 1.5).toFixed(1)}px">${backImg()}</div>`).join('')}</div>
+    `<div class="ocard ${oppArriving.has(i + 1) ? 'arriving' : ''}" style="--r:${((i - mid) * Math.min(4, 24 / Math.max(n, 1))).toFixed(2)}deg;--y:${(Math.abs(i - mid) * 1.5).toFixed(1)}px">${backImg()}</div>`).join('')}</div>
     <span class="ocount" title="${esc(t('ui.handCount'))}">${n}</span>`;
 
   const newCards = you.hand.filter((c) => !seenHand.has(c.uid));
@@ -1962,14 +1967,14 @@ class HumanController {
 
   async chooseAction(g, p, actions) {
     if (this.myGame !== gameId) return stale();
-    if (!tourDone()) await runTour();
+    if (!leaveMatch && !tourDone()) await runTour();
     const id = ++this.n;
     return new Promise((resolve) => {
       decision = {
         actions, p, ranking: null,
         pick: (a) => {
           highlight(a, false);
-          rememberForUndo(g, a);
+          if (!leaveMatch) rememberForUndo(g, a);
           const ranking = decision.ranking;
           decision = null;
           if (drag) endDrag(true);
@@ -1977,13 +1982,13 @@ class HumanController {
           this.n++;
           clearActions('<div class="waiting">…</div>');
           $('#tips').innerHTML = '';
-          if ($('#opt-coach').checked) this.feedback(a, actions, ranking);
+          if (!leaveMatch && $('#opt-coach').checked) this.feedback(a, actions, ranking);
           resolve(a);
         },
       };
       renderDecision();
 
-      if (!$('#opt-coach').checked && !$('#opt-hints').checked) return;
+      if (leaveMatch || (!$('#opt-coach').checked && !$('#opt-hints').checked)) return;
       const withWin = this.lastWinTurn !== g.turn;
       coachMsg('coach.thinking');
       rankActions(g, p, actions, { withWinChance: withWin }).then((r) => {
@@ -2470,11 +2475,11 @@ function gameOver(g) {
   openModal(() => {
     const [ic, title] = g.winner === 'draw' ? ['handshake', t('ui.drawGame')] : g.winner.idx === 0 ? ['trophy', t('ui.youWin')] : ['frown', t('ui.oppWins')];
     return `<p class="over-title">${icon(ic)} ${esc(title)}</p><p>${esc(t(g.winReason.key, g.winReason.params))}</p>
-      <p>${esc(t('ui.overText'))}</p>
+      ${leaveMatch ? '' : `<p>${esc(t('ui.overText'))}</p>`}
       <div class="row"><button id="over-close">${esc(t('ui.lookBoard'))}</button><button class="primary" id="over-new">${esc(t('ui.new'))}</button></div>`;
   }, () => {
     $('#over-close').onclick = closeModal;
-    $('#over-new').onclick = () => { closeModal(); openStart(); };
+    $('#over-new').onclick = () => { if (leaveMatch) abandonGame(); else { closeModal(); openStart(); } };
   });
 }
 
@@ -2619,10 +2624,51 @@ if (!inApp) {
     if (info?.available) $('#find-match').hidden = false;
   }).catch(() => {});
 }
-$('#find-match').onclick = () => findMatch(selectedDeck, deckFormat);
+// Both modes use the same table, controller, choice stages and animation hooks.
+// Multiplayer decisions return to the server instead of advancing a local game.
+const networkTable = {
+  enter(close) {
+    const id = ++gameId;
+    leaveMatch = close;
+    game = null;
+    setMultiplayer(true);
+    document.body.classList.add('network-game');
+    $('#btn-new span').dataset.i18n = 'mp.leave';
+    applyStaticText();
+    undoStack = [];
+    logEntries = [];
+    renderLog();
+    clearActions();
+    $('#tips').innerHTML = '';
+    resetTable();
+    animateDraws = true;
+    return { human: new HumanController(id), hooks: gameHooks(id) };
+  },
+  move({ p, label }) {
+    log({ key: 'mp.move', params: { P: { $pl: p }, move: { $t: label } }, kind: p ? 'opp' : 'you' });
+  },
+  async draw(next, prompt) {
+    game = next;
+    oppStatus(!prompt && !next.winner ? 'mp.wait' : '');
+    clearActions(!prompt && !next.winner ? `<div class="waiting" data-i18n="mp.wait" role="status">${esc(t('mp.wait'))}</div>` : '');
+    render();
+    if (pendingAnims.size) await Promise.all([...pendingAnims]);
+  },
+  finish(g) {
+    matchAudio(false);
+    cue(g.winner?.idx === 0 ? 'victory' : 'finish');
+    gameOver(g);
+  },
+  exit: abandonGame,
+};
+$('#find-match').onclick = () => findMatch(selectedDeck, deckFormat, networkTable);
 $('#btn-start').onclick = () => startGame(selectedDeck);
 $('#opt-opp').onchange = (e) => { oppChoice = e.target.value; renderStartBar(); };
 $('#btn-new').onclick = () => {
+  if (leaveMatch) {
+    if (game?.winner || confirm(t('mp.confirm'))) abandonGame();
+    return;
+  }
   const inProgress = game && !game.winner && !$('#table').hidden;
   if (!inProgress) { closeModal(); openStart(); return; }
   openModal(() => `<h2>${icon('rotate-ccw')} ${esc(t('ui.newConfirm.title'))}</h2><p>${esc(t('ui.newConfirm.text'))}</p>
@@ -2635,11 +2681,24 @@ $('#btn-new').onclick = () => {
 
 // Cancel the current game: its async turn loop goes stale, overlays close and the saved state is deleted.
 function abandonGame() {
+  if (leaveMatch) {
+    leaveMatch();
+    leaveMatch = null;
+    setMultiplayer(false);
+    document.body.classList.remove('network-game');
+    $('#btn-new span').dataset.i18n = 'ui.new';
+    applyStaticText();
+    $('#rules').hidden = true;
+    $('#settings').hidden = true;
+    document.querySelectorAll('.prize-ov, .trainer-stage, .evolve-stage').forEach(el => el.remove());
+    prizeStage = prizeFrom = null;
+  }
   gameId++;
   game = null;
   decision = null;
   undoStack = [];
   if (drag) endDrag(true);
+  cancelCoinKeys?.();
   callStage?.remove();
   callStage = null;
   document.querySelectorAll('.coin-ov, .arena, .fly, .tumble, .float-dmg, .burst, .drop-menu').forEach((x) => x.remove());

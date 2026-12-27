@@ -119,17 +119,20 @@ cloud services or storage mounts are required.
 2. Each player selects a deck and clicks **Find match**. The server pairs the
    first two waiting players in that format. The Gary dropdown only affects
    single-player **Start battle**.
-3. Choose an Active Pokémon and optional Bench Pokémon. The server flips for
-   first turn. Select moves in the choice panel and click cards on the board
-   or in your hand to inspect them. Only your own hand is visible.
+3. The first player in the queue calls the opening coin toss. Choose an Active
+   Pokémon and optional Bench Pokémon. Both players see their own hand at the
+   bottom of the same full-window table used for solo games. Drag cards onto
+   the board or use the action buttons. Animation, dice and audio preferences
+   are local to each device.
 4. **Leave match** ends play for both players. Closing or refreshing the page
    ends the session. A disconnected player times out after about a minute.
 
 Use a single server instance on a trusted LAN. Matches and queues are in memory,
 with a limit of 32 player sessions. Restarting the server clears them. Multiplayer
-uses a separate board without the solo coach, undo or save/resume. Static hosting
-and the macOS app omit matchmaking. The local Node development server also
-supports two tabs at the same address.
+keeps the solo table and turn tips. Coach ratings, undo and save/resume are
+disabled during online battles. Static hosting and the macOS app omit
+matchmaking. The local Node development server also supports two tabs at
+the same address.
 
 To check matchmaking on an idle test deployment, run
 `node tests/multiplayer.mjs http://NAS-IP:30878` from the checkout. This joins real

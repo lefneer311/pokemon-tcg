@@ -154,6 +154,8 @@ export const STRINGS = {
   "win.2": "五分五分",
   "win.3": "高い",
   "win.4": "とても高い",
+  'mp.first': '相手が先攻',
+  'mp.move': '{P} · {move}', 'mp.turn': '相手の番',
   'mp.find': "対戦相手を探す",
   'mp.search': "このサーバーで対戦相手を探しています…",
   'mp.other': "相手",

@@ -87,6 +87,8 @@ export const STRINGS = {
   'win.0': 'very unlikely', 'win.1': 'unlikely', 'win.2': 'even', 'win.3': 'likely', 'win.4': 'very likely',
 
   // ---- Log ----
+  'mp.first': 'Your opponent goes first',
+  'mp.move': '{P} · {move}', 'mp.turn': 'Opponent’s turn',
   'mp.find': "Find match",
   'mp.search': "Looking for another player on this server…",
   'mp.other': "Opponent",

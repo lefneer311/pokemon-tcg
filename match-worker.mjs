@@ -1,70 +1,90 @@
 // Each worker owns one engine, including its module-level stadium and card counters.
 import { parentPort, workerData } from 'node:worker_threads';
 import { Game } from './public/engine.js';
-import { loadDeck, MAX_BENCH } from './public/cards.js';
+import { loadDeck } from './public/cards.js';
 
 await Promise.all(workerData.map(loadDeck));
-const image = c => ({ name: c.name, img: c.img, large: c.imgLarge });
+const card = c => c && ({ id: c.id, uid: c.uid });
+const events = [];
+let seq = 0;
+
+// Build a board for rendering only. Never serialize a hidden zone, even temporarily
+// in a message. The browser fills these counts with anonymous card backs.
 function mon(m) {
-  return { ...image(m.card), hp: m.hpLeft, max: m.maxHp, energy: m.energyTypes,
-    tools: m.tools.map(t => t.card.name), status: Object.keys(m.status).filter(k => m.status[k]) };
-}
-function side(p, mine) {
-  // Neither player sees the other's initial selections before both are ready.
-  const hidden = !mine && game.phase === 'setup';
-  return {
-    deck: p.deck.length, prizes: p.prizes.length, discard: p.discard.map(image),
-    count: hidden ? null : p.hand.length, hand: mine ? p.hand.map(image) : undefined,
-    active: !hidden && p.active ? mon(p.active) : null,
-    bench: hidden ? [] : p.bench.map(mon),
+  return m && {
+    id: m.id, stack: m.stack.map(card), energy: m.energy.map(card),
+    tools: m.tools.map(t => ({ card: card(t.card) })),
+    playedTurn: m.playedTurn, damage: m.damage, status: m.status,
+    effects: Object.fromEntries(Object.keys(m.effects).map(key => [key, true])),
   };
 }
-let seq = 0, lastMove, sound;
+function side(p, mine) {
+  const hidden = !mine && game.phase === 'setup';
+  return {
+    deckKey: p.deckKey, deck: p.deck.length, prizes: p.prizes.length,
+    discard: p.discard.map(card), lost: (p.lost || []).map(card),
+    count: hidden ? 0 : p.hand.length, hand: mine ? p.hand.map(card) : undefined,
+    active: hidden ? null : mon(p.active), bench: hidden ? [] : p.bench.map(mon),
+    flags: mine ? { energy: p.flags.energy, retreat: p.flags.retreat, supporter: p.flags.supporter } : {},
+  };
+}
 function publish(player, prompt) {
   seq++;
   const views = game.players.map((p, i) => ({
-    seq, turn: game.turn, mine: side(p, true), other: side(game.opp(p), false),
-    stadium: game.stadium?.card.name, lastMove, sound,
+    seq, seat: i, turn: game.turn, phase: game.phase, current: game.current?.idx, first: game.first?.idx,
+    mine: side(p, true), other: side(game.opp(p), false),
+    stadium: game.stadium && { card: card(game.stadium.card), owner: game.stadium.owner },
+    events: events.filter(e => e.only == null || e.only === i),
     prompt: i === player ? prompt : null,
+    reason: game.winReason,
     result: !game.winner ? null : game.winner === 'draw' ? 'draw' : game.winner === p ? 'win' : 'loss',
   }));
   parentPort.postMessage({ views, player });
-  sound = undefined;
+  events.length = 0;
 }
 function ask(p, prompt) {
   publish(p.idx, prompt);
   return new Promise(resolve => parentPort.once('message', resolve));
 }
 const controller = {
-  async chooseAction(g, p, actions) {
-    const index = await ask(p, { title: 'ui.yourMove', options: actions.map(a => ({ label: a.label })) });
-    const action = actions[index];
-    lastMove = action.label;
-    return action;
+  async callCoin(g) {
+    const index = await ask(g.players[0], { kind: 'call', options: [{ id: 'heads' }, { id: 'tails' }] });
+    return index === 0 ? 'heads' : 'tails';
   },
-  async choose(g, p, { title, text, params, options }) {
-    const index = await ask(p, { title, text, params, options: options.map(o => ({
-      label: o.label, card: o.back ? null : o.mon ? mon(o.mon) : o.card && image(o.card),
+  async chooseAction(g, p, actions) {
+    const options = actions.map(a => ({
+      kind: a.kind, label: a.label, tkind: a.tkind, card: card(a.card), target: a.target?.id,
+    }));
+    const index = await ask(p, { kind: 'action', options });
+    events.push({ type: 'move', data: { p: p.idx, label: actions[index].label } });
+    return actions[index];
+  },
+  async choose(g, p, { kind, title, text, params, options }) {
+    const index = await ask(p, { kind, title, text, params, options: options.map(o => ({
+      label: o.label, back: o.back, card: !o.back ? card(o.card) : undefined,
+      mon: o.mon?.id, id: kind === 'rps' ? o.id : undefined,
     })) });
     return options[index].id;
   },
   async setupBench(g, p, cards) {
-    const picked = [];
-    const left = [...cards];
-    while (left.length && picked.length < MAX_BENCH) {
-      const options = left.map(c => ({ card: image(c) }));
-      options.push({ label: { key: 'ui.confirm' } });
-      const index = await ask(p, { title: 'ui.benchTitle', options });
-      if (index === left.length) break;
-      picked.push(left.splice(index, 1)[0].uid);
-    }
-    return picked;
+    const indices = await ask(p, { kind: 'setup-bench', options: cards.map(c => ({ card: card(c) })) });
+    return indices.map(i => cards[i].uid);
   },
 };
+
+// Only broadcast public effects and public log lines. Some engine logs contain
+// the first player's draws and search results, so forwarding the whole log leaks cards.
+const publicLogs = new Set(['log.first', 'log.turn', 'log.damage', 'log.ko', 'log.coin', 'log.prizesSet', 'log.win', 'log.draw']);
+const record = type => data => { events.push({ type, data }); };
 const game = new Game({ decks: workerData, controllers: [controller, controller], hooks: {
-  onHit: () => { sound = 'hit'; }, onEvolve: () => { sound = 'evolve'; },
-  onPrize: () => { sound = 'prize'; }, onAttach: () => { sound = 'card'; },
-  onCoin: () => { sound = 'coin'; },
+  onAttack: record('onAttack'), onHit: record('onHit'), onAttackEnd: record('onAttackEnd'),
+  onCoin: record('onCoin'), onRps: record('onRps'),
+  onAttach: ({ p, mon, card: c }) => record('onAttach')({ p, mon, card: card(c) }),
+  onBench: ({ p, card: c }) => record('onBench')({ p, card: card(c) }),
+  onTrainer: ({ p, card: c, label }) => record('onTrainer')({ p, card: card(c), label }),
+  onEvolve: ({ p, mon, from, to }) => record('onEvolve')({ p, mon, from: card(from), to: card(to) }),
+  onPrize: (p, c) => { events.push({ type: 'onPrize', only: p.idx, data: card(c) }); },
+  onLog: entry => { if (publicLogs.has(entry.key)) record('onLog')(entry); },
 }});
 await game.run();
 publish(null, null);
