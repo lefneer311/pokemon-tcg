@@ -52,9 +52,9 @@ The app is ad-hoc signed, not notarized with an Apple Developer ID. The cask rem
 ### TrueNAS SCALE Custom App
 
 Use SCALE 24.10 or later with an Apps pool configured. This serves the game at the
-site root with CPU play and same-server multiplayer. Solo saves and settings stay in each browser,
-so keep the same address and port across upgrades. No database, API key or host
-volume is needed. The NAS needs Docker Hub access during builds. Players need
+site root and at `/play`. Arcade solo saves and settings stay in each browser.
+Keep the same address and port across upgrades. Story Mode uses SQLite in
+the `story-data` volume mounted at `/data`. No separate database service is required. The NAS needs Docker Hub access during builds. Players need
 internet access for artwork from images.pokemontcg.io, assets.tcgdex.net,
 images.scrydex.com, tcg.pokemon.com and upload.wikimedia.org.
 
@@ -67,7 +67,20 @@ images.scrydex.com, tcg.pokemon.com and upload.wikimedia.org.
    TrueNAS stores the pasted YAML separately from your checkout.
 3. If port 30878 is taken, change the left side of `30878:8080`. Save and wait
    for the app to start. Open `http://NAS-IP:30878/` on the LAN and pick a deck.
-   The app has no login or TLS. Keep it on a trusted network.
+   Arcade is available without a login. The server supports open registration
+   and has no built-in TLS. Keep it on a trusted LAN. Use an HTTPS reverse
+   proxy for account passwords and set `STORY_SECURE=1` on the service
+   when using HTTPS. Use a unique password. There is no password recovery.
+
+**Upgrading from the multiplayer branch** — replace the saved app YAML as
+well as rebuilding the image. Include both the service mount and the top-level
+`volumes` declaration from [compose.yaml](compose.yaml). The old read-only
+configuration cannot save accounts. Keep the same app name and volume across
+upgrades. For a dedicated TrueNAS dataset instead, replace `story-data:/data`
+with e.g. `/mnt/tank/apps/pokemon-story:/data`, omit the top-level `volumes`
+section and give UID/GID 568 write access. Keep this dataset outside the
+checkout. Stop the app before backing up or restoring the complete data
+directory. Removing the volume or dataset deletes all accounts and saves.
 
 For a single-window Microsoft Edge kiosk, launch Edge directly at the game
 URL so there is no earlier page in the tab history. For example, on Windows:
@@ -109,11 +122,40 @@ node tests/standalone.mjs
 docker compose down
 ```
 
+### Kanto Story Mode
+
+Open **Story Mode** on the deck selection screen. Create a trainer account
+or sign in on another device using the same server. Sign out on shared devices.
+Sessions expire after 30 days. Battles run on the server with the Classic CPU
+rules. Progress saves between battles. Leaving a battle forfeits it. Starting
+another story battle on the same account supersedes the previous battle.
+
+* **Journey** begins with Ash and runs through 19 battles. Pick a cleared
+  stop for a rematch. First wins give 120 coins and a booster, or 350 coins,
+  a badge and the leader’s deck at a gym. Rematches pay 35 or 60 coins.
+* **Shop** unlocks sets as you advance, including Fossil after the Cinnabar
+  Lab scientist. Boosters cost 80 coins and contain ten random cards from
+  the playable set, including at least one Pokémon. Duplicates are possible.
+  Each preconstructed deck costs 300 coins and adds every copy to your collection.
+* **Collection & decks** lets you edit a copy of any unlocked deck or clear
+  its list and build from scratch. Each of up to 20 custom decks can reuse
+  your collection. Choose 60 owned cards, at least one Basic Pokémon and
+  at most four copies of each name across sets except basic Energy.
+
+For local development use Node 24. The default SQLite file is
+`.story/story.sqlite`. Set `STORY_DB` to choose a different writable path outside `public/`.
+Run `node tests/story.mjs` for an isolated test with an in-memory database.
+Static hosting and the desktop build omit Story Mode.
+
 ### Multiplayer on the same server
 
 Rebuild the TrueNAS image from this branch and redeploy it. The Node container
-serves the game and matchmaking on the existing port. No new ports, accounts,
-cloud services or storage mounts are required.
+serves the game and matchmaking on the existing port. Guests can still play.
+
+In the Classic lobby, **Allow custom decks** puts you in a separate queue
+with others who selected that option. Use the original arcade deck or choose
+one of your saved Story Mode decks when signed in. Changing these settings
+clears pending invitations. Modern remains preconstructed only.
 
 1. Open the same game URL on both devices. Select a deck and click **Find
    match**. Your temporary player ID (for example, `P-31415`) appears at the
