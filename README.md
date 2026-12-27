@@ -52,7 +52,7 @@ The app is ad-hoc signed, not notarized with an Apple Developer ID. The cask rem
 ### TrueNAS SCALE Custom App
 
 Use SCALE 24.10 or later with an Apps pool configured. This serves the game at the
-site root using the browser CPU engine. Saves and settings stay in each browser,
+site root with CPU play and same-server multiplayer. Solo saves and settings stay in each browser,
 so keep the same address and port across upgrades. No database, API key or host
 volume is needed. The NAS needs Docker Hub access during builds. Players need
 internet access for artwork from images.pokemontcg.io, assets.tcgdex.net,
@@ -108,6 +108,32 @@ docker compose up -d --build --wait
 node tests/standalone.mjs
 docker compose down
 ```
+
+### Multiplayer on the same server
+
+Rebuild the TrueNAS image from this branch and redeploy it. The Node container
+serves the game and matchmaking on the existing port. No new ports, accounts,
+cloud services or storage mounts are required.
+
+1. On two devices open the same game URL. Pick Classic on both or Modern on both.
+2. Each player selects a deck and clicks **Find match**. The server pairs the
+   first two waiting players in that format. The Gary dropdown only affects
+   single-player **Start battle**.
+3. Choose an Active Pokémon and optional Bench Pokémon. The server flips for
+   first turn. Select moves in the choice panel and click cards on the board
+   or in your hand to inspect them. Only your own hand is visible.
+4. **Leave match** ends play for both players. Closing or refreshing the page
+   ends the session. A disconnected player times out after about a minute.
+
+Use a single server instance on a trusted LAN. Matches and queues are in memory,
+with a limit of 32 player sessions. Restarting the server clears them. Multiplayer
+uses a separate board without the solo coach, undo or save/resume. Static hosting
+and the macOS app omit matchmaking. The local Node development server also
+supports two tabs at the same address.
+
+To check matchmaking on an idle test deployment, run
+`node tests/multiplayer.mjs http://NAS-IP:30878` from the checkout. This joins real
+queues and plays a Classic match while checking a separate Modern match.
 
 ### Run it from source
 

@@ -1421,3 +1421,37 @@ a.eng-mac-link { display: inline-block; margin: 12px 0 6px; padding: 9px 18px; b
   background: var(--yellow); color: #1d2a5a; font-weight: 800; text-decoration: none; }
 a.eng-mac-link:hover { filter: brightness(1.06); }
 a.eng-mac-link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Network battles use a private hand and a server-supplied choice panel. */
+dialog.mp { width: min(1240px, 97vw); max-height: 94dvh; padding: 0; border: 0; border-radius: 18px; color: var(--navy); background: #eff4fc; }
+.mp::backdrop { background: #061331e8; }
+.mp header { background: var(--navy); position: sticky; top: 0; z-index: 1; min-height: 56px; }
+.mp-content { padding: 16px; }
+.mp-board { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+.mp-board section { padding: 12px; border-radius: 12px; background: white; margin-bottom: 8px; }
+.mp-board p { margin: 8px 0; }
+.mp-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.mp-card { display: grid; width: 94px; gap: 3px; text-align: center; font-size: 12px; overflow-wrap: anywhere; }
+.mp-card img { width: 100%; aspect-ratio: 5/7; object-fit: contain; border-radius: 6px; background: #e5edfb; }
+.mp-card small { font-size: 11px; }
+.mp-choices { align-self: start; position: sticky; top: 64px; max-height: 80dvh; overflow: auto; }
+.mp-choices h2 { margin: 0 0 10px; font-size: 22px; }
+.mp-choices button { flex-grow: 1; min-height: 42px; background: #edf3ff; color: var(--navy); }
+.mp-choices button:hover { background: var(--yellow); }
+.mp-choices .mp-card { margin: auto; }
+@media (max-width: 740px) {
+  .mp-board { display: flex; flex-direction: column-reverse; gap: 4px; }
+  .mp-choices { position: static; width: 100%; max-height: none; }
+  .mp-card { width: 76px; }
+}
+
+.mp-inspect { border: 0; padding: 3px; color: var(--ink); cursor: zoom-in; }
+.mp-inspect:hover { background: #e3edff; }
+.mp-preview { border: 0; background: transparent; text-align: center; }
+.mp-preview::backdrop { background: #07122dda; }
+.mp-preview img { display: block; max-height: 78dvh; max-width: 80vw; margin-bottom: 8px; }
+#find-match { min-height: 42px; }
+@media (max-width: 1150px) {
+  .start-bar:has(#find-match:not([hidden])) { flex-wrap: wrap; }
+  .bar-actions { flex-wrap: wrap; }
+}

@@ -5,6 +5,7 @@
 //   jev   – TypeSafe's hosted Jev API; the key is kept in .env and never sent to the browser.
 //   local – an open decision model from Hugging Face, run by this server as a child process
 //           (Kev via its own repo, Laya via uvx). Weights download on first start.
+import { matchmaking } from './matchmaking.mjs';
 import { createServer } from 'node:http';
 import { spawn, execFile } from 'node:child_process';
 import { readFile, writeFile, readdir, stat } from 'node:fs/promises';
@@ -256,8 +257,11 @@ async function setEngine(req, res) {
   send(res, 200, await engineState());
 }
 
+const standalone = process.env.TCG_STANDALONE === '1';
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
+  if (url.pathname === '/api/match') return matchmaking(req, res);
+  if (standalone && url.pathname.startsWith('/api/')) return send(res, 404, 'Not found', 'text/plain');
   if (url.pathname === '/api/decide' && req.method === 'POST') return proxyDecision(req, res);
   if (url.pathname === '/api/engine' && req.method === 'GET') return send(res, 200, await engineState());
   if (url.pathname === '/api/engine' && req.method === 'POST') return setEngine(req, res);
@@ -278,8 +282,9 @@ const server = createServer(async (req, res) => {
 for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { stopLocal(); process.exit(0); });
 process.on('exit', () => { if (local.proc) killGroup(local.proc); });
 
-server.listen(PORT, '127.0.0.1', () => {
+server.listen(PORT, standalone ? '0.0.0.0' : '127.0.0.1', () => {
   console.log(`Pokémon TCG Academy → http://localhost:${PORT}`);
+  if (standalone) return;
   console.log(`Decision engine: ${config.engine}${config.engine === 'local' ? ` (${config.model})` : ''}`);
   if (config.engine === 'local') startLocal(config.model);
 });

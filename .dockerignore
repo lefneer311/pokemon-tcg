@@ -6,4 +6,7 @@
 !public/**
 public/img/*
 !public/img/sources.json
-!nginx.conf
+!server.js
+!matchmaking.mjs
+!match-worker.mjs
+!package.json

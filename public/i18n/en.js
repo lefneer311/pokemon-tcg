@@ -87,6 +87,15 @@ export const STRINGS = {
   'win.0': 'very unlikely', 'win.1': 'unlikely', 'win.2': 'even', 'win.3': 'likely', 'win.4': 'very likely',
 
   // ---- Log ----
+  'mp.find': "Find match",
+  'mp.search': "Looking for another player on this server…",
+  'mp.other': "Opponent",
+  'mp.wait': "Waiting for your opponent…",
+  'mp.leave': "Leave match",
+  'mp.confirm': "Leave this match? Both players will return to deck selection.",
+  'mp.left': "Your opponent left the match.",
+  'mp.error': "Connection lost or match unavailable. Please try again.",
+  'mp.loss': "Your opponent wins",
   'ui.quit': 'Quit', 'ui.quitHelp': 'Close this window to quit. On Windows, press Alt+F4.',
   'ui.audio': 'Audio', 'ui.music': 'Match music', 'ui.effects': 'Sound effects',
   'ui.diceStyle': 'Damage dice:', 'ui.dicePips': 'Pips', 'ui.diceNumbers': 'Numbered',

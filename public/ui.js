@@ -1,3 +1,4 @@
+import { findMatch } from './multiplayer.js';
 import { matchAudio, cue } from './audio.js';
 import { DECKS, CARDS, CARD_BACK, PRIZES, DECK_GROUPS, MODERN_GROUPS, loadDeck } from './cards.js';
 import { Game, isType } from './engine.js';
@@ -2577,6 +2578,7 @@ function renderStartBar() {
   $('#match-you').innerHTML = `<small>${esc(t('pl.0'))}</small><b>${esc(mine)}</b>`;
   $('#match-you').classList.toggle('empty', !selectedDeck);
   $('#opt-opp').title = theirs;
+  $('#find-match').disabled = !selectedDeck || deckLoading;
   $('#btn-start').disabled = !selectedDeck || deckLoading;
   $('#btn-start').innerHTML = deckLoading ? `${icon('loader')} ${esc(t('ui.loadingDeck'))}` : selectedDeck ? esc(t('ui.start')) : esc(t('ui.pickFirst'));
 }
@@ -2611,6 +2613,13 @@ document.querySelectorAll('input[name="dice"]').forEach((r) => (r.onchange = () 
   render();
   applyStaticText();
 }));
+// Static hosting and the desktop app do not have a matchmaking service.
+if (!inApp) {
+  fetch('/api/match').then(r => r.ok && r.json()).then(info => {
+    if (info?.available) $('#find-match').hidden = false;
+  }).catch(() => {});
+}
+$('#find-match').onclick = () => findMatch(selectedDeck, deckFormat);
 $('#btn-start').onclick = () => startGame(selectedDeck);
 $('#opt-opp').onchange = (e) => { oppChoice = e.target.value; renderStartBar(); };
 $('#btn-new').onclick = () => {
