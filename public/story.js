@@ -1,5 +1,6 @@
 import { CARDS, DECKS } from './cards.js';
-import { route, stock, prices, bundles, deckError } from './kanto.js';
+import { regionMap } from './kanto-map.js';
+import { route, winCoins, stock, prices, bundles, deckError } from './kanto.js';
 
 export async function storyRequest(op, fields = {}) {
   const res = await fetch('/api/story', {
@@ -82,23 +83,30 @@ export function openStory(start) {
       el('.kt-prize button').onclick = () => el('.kt-prize').remove();
     }
   }
+  let mapMode = true;
   function journey() {
     const badges = route.slice(0, p.progress).filter(r => r.badge);
     let index = Math.min(p.progress, route.length - 1);
     el('section').innerHTML = `<div class="kt-badges"><b>${badges.length}/8 badges</b>
       ${route.filter(r => r.badge).map(r => `<span class="${badges.includes(r) ? 'earned' : ''}">${r.badge}</span>`).join('')}</div>
-      <div class="kt-road"><div class="kt-stops">${route.map((r, i) =>
-        `<button ${i > p.progress ? 'disabled' : ''}>${i < p.progress ? '✓' : i + 1} · ${r.place}${r.badge ? ' ◆' : ''}</button>`).join('')}</div>
+      <div class="kt-switch" role="group" aria-label="Journey view">
+        <button id="kt-map-view">Map</button><button id="kt-list-view">Battle list</button>
+        <small>Choose a trainer or gym. ✓ Cleared · Gold next · Gray locked</small>
+      </div>
+      <div class="kt-road">${regionMap(p.progress)}<div class="kt-stops">${route.map((r, i) =>
+        `<button ${i > p.progress ? 'disabled' : ''}>${i < p.progress ? '✓' : i + 1} · ${r.place}${r.badge ? ' ◆' : ''}<small>${r.name}</small></button>`).join('')}</div>
       <div class="kt-encounter"></div></div>`;
     function focus(i) {
       index = i;
       const r = route[i], repeat = i < p.progress;
-      all('.kt-stops button').forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+      for (const selector of ['.kt-stops button', '.kt-pin']) {
+        all(selector).forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+      }
       const featured = DECKS[r.deck]?.featured || (i === 0 ? ['base1-45','base2-33','base1-69'] : ['base1-57','base1-27','base1-48']);
       el('.kt-encounter').innerHTML = `
         <small>${p.progress === route.length ? 'Kanto Champion • ' : ''}${r.place} • ${r.badge ? r.badge + ' Badge' : 'Classic'}</small>
         <h2>${r.name}</h2><div class="kt-fan">${featured.map(art).join('')}</div>
-        <p>${r.text}</p><b>${repeat ? (r.badge ? 60 : 35) + ' coins' : r.badge ? '350 coins + ' + esc(DECKS[r.deck].name) : '120 coins + booster'}</b>
+        <p>${r.text}</p><b>${winCoins(r, repeat)} coins${repeat ? '' : ' + ' + (r.badge ? esc(DECKS[r.deck].name) : 'booster')}</b>
         <div class="kt-controls"><label>Battle deck <select>${options()}</select></label>
         <button class="primary">${repeat ? 'Rematch' : 'Battle'}</button></div>`;
       el('select').onchange = e => selected = e.target.value;
@@ -112,11 +120,26 @@ export function openStory(start) {
         });
       };
     }
-    all('.kt-stops button').forEach((b, i) => b.onclick = () => focus(i));
+    function switchView(map) {
+      mapMode = map;
+      el('#kt-map-view').setAttribute('aria-pressed', map);
+      el('#kt-list-view').setAttribute('aria-pressed', !map);
+      el('.kt-road').classList.toggle('mapped', map);
+      el('.kt-stops').hidden = map;
+      el('.kt-atlas').hidden = !map;
+      const pane = el(map ? '.kt-atlas' : '.kt-stops');
+      const pin = pane.querySelector('[aria-pressed=true]');
+      const box = pane.getBoundingClientRect(), target = pin.getBoundingClientRect();
+      pane.scrollLeft += target.left - box.left + (target.width - pane.clientWidth) / 2;
+      pane.scrollTop += target.top - box.top + (target.height - pane.clientHeight) / 2;
+    }
+    el('#kt-map-view').onclick = () => switchView(true);
+    el('#kt-list-view').onclick = () => switchView(false);
+    for (const selector of ['.kt-stops button', '.kt-pin']) {
+      all(selector).forEach((b, i) => b.onclick = () => focus(i));
+    }
     focus(index);
-    const stops = el('.kt-stops');
-    const active = stops.children[index];
-    stops.scrollTop = active.offsetTop - stops.offsetTop - (stops.clientHeight - active.offsetHeight) / 2;
+    switchView(mapMode);
   }
   function shop() {
     const covers = { base1: 'base1-4', base2: 'base2-33', base3: 'base3-10', base4: 'base4-6',

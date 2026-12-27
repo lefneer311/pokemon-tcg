@@ -5,6 +5,7 @@ import { once } from 'node:events';
 import { story, battle, victory } from '../story.mjs';
 import { matchmaking } from '../matchmaking.mjs';
 import { DECKS, CARDS } from '../public/cards.js';
+import { regionMap } from '../public/kanto-map.js';
 import { route, stock, deckError } from '../public/kanto.js';
 
 process.env.STORY_DB = ':memory:';
@@ -29,6 +30,11 @@ const challenge = index => battle({ headers: { cookie } }, 'ash', index);
 const list = DECKS.ash.list;
 try {
   await match('story', { deck: 'ash', index: 0 }, 400);
+  const map = regionMap(2);
+  assert.equal(map.match(/class="kt-pin /g).length, route.length);
+  assert.equal(map.match(/ disabled/g).length, route.length - 3);
+  assert.match(map, /kt-pin gym Next/);
+  for (const r of route) assert.ok(map.includes(r.place + ' · ' + r.name));
   const starter = await account('register', login);
   assert.deepEqual(starter.owned, list);
   assert.deepEqual(starter.decks, ['ash']);
@@ -71,7 +77,7 @@ try {
   assert.equal(victory(old), null);
   victory(latest);
   assert.equal(victory(latest), null);
-  assert.equal(victory(await challenge(0)).coins, 35);
+  assert.deepEqual(victory(await challenge(0)), { coins: 85 });
   let trainers = 0;
   for (const r of route) {
     if (r.badge) {
@@ -85,7 +91,8 @@ try {
     const reward = victory(await challenge(i));
     if (route[i].badge) {
       assert.equal(reward.deck, route[i].deck);
-      assert.ok(victory(await challenge(i)).coins < reward.coins);
+      assert.equal(reward.coins, 350);
+      assert.deepEqual(victory(await challenge(i)), { coins: 245 });
     } else assert.equal(reward.cards.length, 10);
   }
   for (const s of stock) {

@@ -32,6 +32,11 @@ export const route = [
   ['Indigo Plateau', 'Champion Gary', 'psych-out', 'Beat your rival to become the Kanto Champion.'],
 ].map(([place, name, deck, text, badge]) => ({ place, name, deck, text, badge }));
 
+export function winCoins(encounter, repeat) {
+  if (encounter.badge) return repeat ? 245 : 350;
+  return repeat ? 85 : 120;
+}
+
 // Stock opens after clearing the named encounter.
 export const stock = [
   ['base1', 'Base Set', null, 'brushfire', 'overgrowth', 'zap', 'blackout'],

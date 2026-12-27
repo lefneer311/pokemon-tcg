@@ -3,7 +3,7 @@ import { promisify } from 'node:util';
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { DECKS, CARDS } from './public/cards.js';
-import { route, stock, prices, bundles, deckError } from './public/kanto.js';
+import { route, winCoins, stock, prices, bundles, deckError } from './public/kanto.js';
 
 let db;
 async function connect() {
@@ -90,7 +90,7 @@ export function victory({ name, id, index }) {
   const r = route[index];
   const first = index === p.progress;
   if (first) p.progress++;
-  const coins = first ? (r.badge ? 350 : 120) : (r.badge ? 60 : 35);
+  const coins = winCoins(r, !first);
   p.coins += coins;
   const reward = { coins };
   if (first && r.badge) {

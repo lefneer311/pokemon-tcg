@@ -1,0 +1,91 @@
+import { route } from './kanto.js';
+
+// Locations use the same 800 × 600 grid as the coast and roads below.
+// Optional label offsets keep adjacent stops legible in the city centers.
+const places = {
+  'Viridian Forest': [200, 238, 'Viridian Forest', 85, 5],
+  'Viridian Forest exit': [200, 174, 'Forest exit', 68, 5],
+  'Pewter City': [200, 90, 'Pewter', 0, -32],
+  'Route 3': [286, 90, 'R3'],
+  'Mt. Moon': [370, 90, 'Mt. Moon'],
+  'Route 4': [452, 90, 'R4'],
+  'Cerulean City': [540, 90, 'Cerulean', 0, -32],
+  'Route 6': [540, 310, 'R6', -43, 5],
+  'S.S. Anne': [610, 377, 'S.S. Anne', 0, -32],
+  'Vermilion City': [540, 377, 'Vermilion'],
+  'Rock Tunnel': [713, 141, 'Rock Tunnel', 0, -32],
+  'Lavender Town': [713, 238, 'Lavender'],
+  'Route 8': [623, 238, 'R8'],
+  'Celadon City': [395, 238, 'Celadon', 0, -32],
+  'Cycling Road': [353, 347, 'Cycling Rd', 71, 5],
+  'Safari Zone': [458, 422, 'Safari Zone', -79, 5],
+  'Fuchsia City': [458, 482, 'Fuchsia', 67, 6],
+  'Route 15': [618, 482, 'R15'],
+  'Route 12': [713, 361, 'R12'],
+  'Silph Co.': [480, 238, 'Silph Co.', 0, -32],
+  'Saffron City': [540, 238, 'Saffron'],
+  'Route 19': [458, 550, 'R19'],
+  'Seafoam Islands': [344, 550, 'Seafoam'],
+  'Route 21': [200, 468, 'R21', -44, 5],
+  'Cinnabar Lab': [260, 550, 'Lab'],
+  'Cinnabar Island': [200, 550, 'Cinnabar', -72, 5],
+  'Route 22': [81, 310, 'R22'],
+  'Viridian Gym entrance': [141, 310, 'Gym gate', 0, -32],
+  'Viridian City': [200, 310, 'Viridian', 67, 5],
+  'Victory Road': [65, 208, 'Victory Rd'],
+  'Indigo Plateau': [65, 90, 'Indigo Plateau', 0, -32],
+};
+
+const icons = {
+  trainer: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0ZM5 7h14v2H5Z"/>',
+  gym: '<path d="M1 9 12 2l11 7v2H1Zm2 11h18v2H3Zm2-8h3v7H5Zm6 0h2v7h-2Zm5 0h3v7h-3Z"/>',
+  league: '<path d="M6 3h12v3h5q0 9-7 9l-3 2v3h5v2H6v-2h5v-3l-3-2Q1 15 1 6h5Zm0 5H3q0 4 4 5Zm12 0-1 5q4-1 4-5Z" fill-rule="evenodd"/>',
+};
+
+export function regionMap(progress) {
+  const locations = route.map(r => places[r.place]);
+  const labels = locations.map(([x,y,label,dx=0,dy=39]) =>
+    `<text x="${x+dx}" y="${y+dy}">${label}</text>`).join('');
+  const pins = route.map((r, i) => {
+    const [x,y] = locations[i];
+    const kind = r.badge ? 'gym' : r.place === 'Indigo Plateau' ? 'league' : 'trainer';
+    const state = i < progress ? 'Cleared' : i === progress ? 'Next' : 'Locked';
+    const title = `${i+1}. ${r.place} · ${r.name} · ${state}`;
+    return `<button class="kt-pin ${kind} ${state}" style="left:${x/8}%;top:${y/6}%"
+      title="${title}" aria-label="${title}" ${i > progress ? 'disabled' : ''}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">${icons[kind]}</svg></button>`;
+  }).join('');
+  return `<div class="kt-atlas" role="group" aria-label="Kanto battle map">
+    <div class="kt-terrain">
+    <svg viewBox="0 0 800 600" aria-hidden="true">
+      <defs>
+        <pattern id="waves" width="42" height="24" patternUnits="userSpaceOnUse">
+          <path d="M3 12q6 6 12 0t12 0" fill="none" stroke="#fff" opacity=".35" stroke-width="2"/>
+        </pattern>
+        <pattern id="pines" width="32" height="32" patternUnits="userSpaceOnUse">
+          <path d="M6 1 0 15h12ZM22 16l-6 14h12Z" fill="#47966d"/>
+        </pattern>
+        <path id="roads" d="M200 408V90H713V482H353V238H713M540 90V377H610M65 90V310H200M458 422V482"/>
+      </defs>
+      <rect width="800" height="600" fill="#74cbe8"/>
+      <rect width="800" height="600" fill="url(#waves)"/>
+      <g stroke="#f9e9ad" stroke-width="9" stroke-linejoin="round" fill="#bde195">
+        <path d="M-10 480H84L116 442H236L262 416V389L310 350V277H378V320L415 359H476L516 393H570V334H648L680 366V438H510L480 413H440L407 448H364V488L390 511H749V312L777 276V195L816 160V-10H-10Z"/>
+        <path d="M159 548l30-25h78l22 27-15 23H178ZM313 550l22-21 32 5 8 25-47 6Z"/>
+      </g>
+      <path fill="#85c581" d="M0 0H800V50L749 92H625L590 44H217L124 141H0ZM95 183l55-54h110l66 59-29 89H156Z"/>
+      <path fill="url(#pines)" d="M101 174l42-38h122l64 55-39 78H150ZM366 256h92l38 56-41 22h-53ZM5 348h122v65H5ZM580 133h88v70h-88Z"/>
+      <g fill="#9e9879" stroke="#777c69" stroke-width="3" stroke-linejoin="round">
+        <path d="M296 76l44-55 21 28 27-41 56 68Z M652 162l35-56 24 35 33-64 36 85Z M8 188l29-56 18 25 30-42 28 73Z"/>
+      </g>
+      <path fill="#fffae4" d="M326 41l14-18 14 19-14-6ZM371 38l17-28 22 28-21-8ZM731 107l13-27 12 27-12-7Z"/>
+      <use href="#roads" stroke="#be935b" stroke-width="16" fill="none" stroke-linejoin="round"/>
+      <use href="#roads" stroke="#fff2bc" stroke-width="10" fill="none" stroke-linejoin="round"/>
+      <path d="M200 408V550H458V482M610 377H713" fill="none" stroke="#edfcff" stroke-width="6" stroke-dasharray="10 7"/>
+      <circle cx="200" cy="408" r="8" fill="#e77742" stroke="white" stroke-width="3"/>
+      <g text-anchor="middle" font-size="15" font-weight="800" fill="#173c4b" stroke="#fffde9" stroke-width="4" paint-order="stroke" stroke-linejoin="round">
+        <text x="139" y="413">Pallet Town</text>${labels}
+      </g>
+      <text x="598" y="569" fill="#216185" font-size="24" font-weight="900" letter-spacing="6">KANTO</text>
+    </svg>${pins}</div></div>`;
+}

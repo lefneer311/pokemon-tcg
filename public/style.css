@@ -1516,3 +1516,27 @@ dialog.kanto { width: 100%; height: 100dvh; max-width: none; max-height: none; m
   .kt-cards { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .kt-cards button { padding: 4px 8px; }
 }
+
+/* Kanto journey map */
+.kt-switch { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.kt-switch small { margin-left: 6px; font-weight: 700; }
+.kt-stops button small { display: block; font-weight: 500; }
+.kt-road.mapped { grid-template-columns: minmax(0, 2fr) minmax(310px, 1fr); gap: 16px; }
+.kt-atlas { overflow: auto; border: 4px solid white; border-radius: 18px; background: #74cbe8; box-shadow: 0 3px 0 #10296618; }
+.kt-terrain { position: relative; min-width: 720px; }
+.kt-terrain > svg { display: block; width: 100%; }
+.kanto .kt-pin { position: absolute; width: 40px; height: 40px; transform: translate(-50%,-50%); border: 3px solid white; border-radius: 50%; padding: 6px; box-shadow: 0 2px 4px #173c4b66; background: #146757; color: white; }
+.kt-pin svg { display: block; fill: currentColor; width: 100%; }
+.kanto .kt-pin.gym { border-radius: 10px; background: #6845a2; }
+.kanto .kt-pin.league { background: #92421e; }
+.kanto .kt-pin.Next { color: #243764; background: var(--yellow); }
+.kanto .kt-pin.Locked { opacity: 1; background: #687787; border-color: #dfe8ec; }
+.kt-pin.Cleared::after { content: '✓'; position: absolute; right: -7px; top: -7px; border-radius: 50%; background: white; color: #146757; width: 18px; font-size: 13px; }
+.kt-pin[aria-pressed=true] { outline: 4px solid #1b3164; z-index: 1; }
+.kt-pin:enabled:is(:hover,:focus-visible) { transform: translate(-50%,-50%) scale(1.14); outline: 3px solid #1b3164; }
+@media(max-width: 1050px) {
+  .kt-road.mapped { grid-template-columns: minmax(0,1fr); }
+  .kt-atlas { max-height: 46dvh; }
+  .mapped .kt-encounter { min-height: 0; padding: 12px; }
+  .mapped .kt-fan { display: none; }
+}
