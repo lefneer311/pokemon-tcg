@@ -151,9 +151,9 @@ try {
   const pending = (await post('poll', c)).lobby;
   assert.ok(pending.players.find(p => p.id === a.id).invited);
   const update = post('poll', { ...a, seq: 0, wait: true, revision: pending.revision });
-  await select(c, a.id);
+  await select(c, '*');
   assert.equal((await update).prompt.kind, 'call');
-  await select(b, d.id);
+  await select(b, '*');
   await select(d, b.id);
   await Promise.all([play([a, c], true), play([b, d], false)]);
   console.log('Classic match finished, modern match exited, privacy and move checks passed');

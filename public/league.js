@@ -1,4 +1,7 @@
-import { winCoins } from './kanto.js';
+import { designs } from './atelier.js';
+import { covers } from './deck-covers.js';
+import { badgeIcon } from './story-art.js';
+import { route, winCoins } from './kanto.js';
 
 export const baseCoins = winCoins({}, false);
 export const winnerCoins = winCoins({badge:true}, true);
@@ -9,9 +12,71 @@ export const skins = {
   nova: { kind:'back', name:'Supernova', colors:['471556','ff974b'], symbol:'☀' },
   iris: { kind:'coin', name:'Amethyst coin', colors:['62329e','efbaff'] },
 };
+// Cover and mint mark. Leaders stamp their actual Journey badge.
+const trainers = {
+  'Bug Catcher Sam':['grove','✤'], 'Lass Ivy':['rose','✿'],
+  Brock:['dune'], 'Youngster Ben':['summit','➤'], 'Fossil Hunter Cal':['jadepeak','◎'],
+  'Gambler Lou':['gold','♠'], Misty:['jade'], 'Picnicker June':['grove','☀'],
+  'Sailor Gus':['tide','⚓︎'], 'Lt. Surge':['flash'], 'Hiker Finn':['dune','▲'],
+  'Channeler Eve':['orbit','☽'], 'Rocker Ray':['flash','♫'], Erika:['grove'],
+  'Biker Rex':['forge','⚙︎'], 'Ranger May':['dusk','✥'], Koga:['dusk'],
+  'Beauty Kim':['rose','♥'], 'Fisher Ned':['jade','≈'], 'Rocket Grunt':['forge','R'],
+  Sabrina:['orbit'], 'Swimmer Jan':['frost','≋'], 'Explorer Sol':['frost','✳'],
+  'Swimmer Kai':['jade','≋'], 'Scientist Ada':['halo','⚛︎'], Blaine:['ember'],
+  'Ace Trainer Lee':['storm','♠'], 'Tamer Vic':['gold','✦'], Giovanni:['dune'],
+  'Black Belt Jin':['jadepeak','✊︎'], 'Champion Gary':['gold','♛'],
+  Zapdos:['storm','ϟ'], Articuno:['frost','❄︎'], Moltres:['ember','☀'], Mewtwo:['orbit','◈'],
+};
+
+export function trainerKit(index, name) {
+  const trainer=route[index];
+  const [cover,mark]=trainers[name] || ['halo','★'];
+  return { cover, title:name, badge:trainer?.badge, mark, trainer:true };
+}
+
+export const accessories = [];
+const leaders = [];
+export const rematchLimit = 2;
+for (const [index, {name,badge}] of route.entries()) {
+  const {cover,mark} = trainerKit(index,name);
+  const colors = [covers[cover][1], covers[cover][3]];
+  const id = (badge || name).toLowerCase().replace(/[^a-z]+/g,'-');
+  const coin = id+'-coin';
+  skins[coin] = { kind:'coin', name:name+' coin', colors, badge, mark };
+  if (badge) {
+    leaders.push(coin);
+    skins[badge] = {kind:'back', name:name+' · '+badge+' card back', colors, badge};
+  } else {
+    const box = id+'-box';
+    skins[box] = {kind:'box', name:name+' box', cover, title:name};
+    accessories.push({index, name, coin, box, cost:200});
+  }
+}
+
+export const premium = [];
+export const premiumCost = 1500;
+for (const {id,name,colors,face,art} of designs) {
+  const coin='mint-'+id, back='print-'+id;
+  skins[coin]={kind:'coin', name:name+' coin', colors, face};
+  skins[back]={kind:'back', name:name+' card back', colors, art};
+  premium.push({coin,back});
+}
+
+// Two gym months per quarter. Swap tiers six months later.
+// Continuous indices keep the collections rotating across calendar years.
+export function rotation(month) {
+  const [year,m]=month.split('-').map(Number);
+  const quarter=Math.floor((m-1)/3);
+  const slot=quarter*2+(m-1)%3;
+  const pair=(index,kind)=>[0,1].map(offset=>premium[(index*2+offset)%premium.length][kind]);
+  const [mid,top]=m%3 ? [leaders[(slot+4)%8],leaders[slot]] : pair(year*4+quarter,'coin');
+  const [early,late]=pair(year*12+m-1,'back');
+  return {early,mid,late,top};
+}
+
 export const tracks = {
   played: [
-    [1,40], [2,60], [5,'ocean'], [10,200], [12,'mint'], [15,320], [25,'nova'], [40,'iris'],
+    [1,40], [2,60], [5,'early'], [10,200], [12,'mid'], [15,320], [25,'late'], [40,'top'],
   ],
   wins: [
     [1,{single:1}], [2,{single:1}], [5,{single:3}], [7,{deck:1,single:2}],
@@ -30,9 +95,17 @@ export function season(p, month = new Date().toISOString().slice(0,7)) {
   p.styles ??= { unlocked:[], back:'', coin:'' };
   if (p.monthly?.month !== month) {
     p.monthly = { month, played:0, wins:0, priorStyles:[...p.styles.unlocked] };
+  } else if (p.monthly.played>=5) {
+    // Existing accounts may have reached this month's milestones on the old track.
+    const featured=rotation(month);
+    for (const [n,key] of tracks.played) {
+      const id=featured[key];
+      if (id && p.monthly.played>=n && !p.styles.unlocked.includes(id)) p.styles.unlocked.push(id);
+    }
   }
 }
 export function monthlyPrize(p,prize) {
+  if (typeof prize==='string') prize=rotation(p.monthly.month)[prize] ?? prize;
   return typeof prize==='string' && p.monthly.priorStyles?.includes(prize) ? 60 : prize;
 }
 export function award(p, result, month) {
@@ -57,12 +130,13 @@ export function award(p, result, month) {
 
 export function backArt(id) {
   if (skins[id]?.kind!=='back') return '';
-  const {colors:[dark,light],symbol}=skins[id];
+  if (skins[id].art) return skins[id].art;
+  const {colors:[dark,light],symbol,badge}=skins[id];
   const rays=Array.from({length:24},(_,i)=>`<path transform="rotate(${i*15} 100 140)" d="M100 140L85 -44H115Z"/>`).join('');
   return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280">
     <rect width="200" height="280" rx="12" fill="#${dark}"/>
     <g fill="#${light}" opacity=".22">${rays}</g>
     <g stroke="#${light}" stroke-width="4" fill="none"><rect x="9" y="9" width="182" height="262" rx="9"/>
     <circle cx="100" cy="140" r="78"/><circle cx="100" cy="140" r="68" fill="#${dark}"/></g>
-    <text x="100" y="171" font-size="95" text-anchor="middle" fill="#${light}">${symbol}</text></svg>`);
+    ${badge ? `<g transform="translate(46 86) scale(4)">${badgeIcon(badge)}</g>` : `<text x="100"  y="171" font-size="95" text-anchor="middle" fill="#${light}">${symbol}</text>`}</svg>`);
 }

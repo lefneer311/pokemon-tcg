@@ -326,12 +326,24 @@ at game end. No claim button is required.
 | ---: | --- | ---: | --- |
 | 1 | 40 coins | 1 | 1 booster |
 | 2 | 60 coins | 2 | 1 booster |
-| 5 | Midnight Current back | 5 | 3 boosters |
+| 5 | Rotating collector back | 5 | 3 boosters |
 | 10 | 200 coins | 7 | Preconstructed deck + 2 boosters |
-| 12 | Jade coin design | 8 | 4 boosters |
+| 12 | Rotating coin | 8 | 4 boosters |
 | 15 | 320 coins | 10 | 6 boosters |
-| 25 | Supernova back | 12 | Preconstructed deck + 4 boosters |
-| 40 | Amethyst coin design | 20 | 10 boosters |
+| 25 | Second collector back | 12 | Preconstructed deck + 4 boosters |
+| 40 | Second rotating coin | 20 | 10 boosters |
+
+The 40-match coins feature Brock, Misty, Lt. Surge and Erika in January,
+February, April and May. Koga, Sabrina, Blaine and Giovanni follow in July,
+August, October and November. The 12-match tier features the leader six months
+away. March, June, September and December feature two non-gym coins each.
+All 40 collector coins cycle over five years and all 40 collector backs over
+20 months. Each design is also available in the Shop for 1,500 coins.
+
+After defeating a regular trainer, buy their coin and deck box together for
+200 coins. To earn a gym leader’s badge card back, win a rematch using their
+preconstructed deck while letting them take at most two prizes. Equip each
+accessory separately under **PvP rewards → Battle designs**.
 
 Through 12 wins, boosters are individual tokens you can split across unlocked sets.
 The 20-win reward is a single 10-pack token.
@@ -347,17 +359,14 @@ Classic invitations and quick matches require the same match format on
 both sides. Changing the format or deck
 clears pending invitations. Modern remains preconstructed only.
 
-1. Open the same game URL on both devices. Select a deck and click **Find
-   match**. Your temporary player ID (for example, `P-31415`) appears at the
+1. Open the same game URL on both devices. Select a deck and click **Multiplayer**. Your temporary player ID (for example, `P-31415`) appears at the
    top of the lobby. Rejoining assigns a new ID.
 2. The lobby lists waiting player IDs and their formats. Classic players can
    only battle Classic players, and Modern players can only battle Modern
    players. Deck selections stay private. As in a tabletop game, cards revealed
    during play may give clues about the deck.
 3. Choose **Invite** next to a compatible ID. The other player clicks **Accept**
-   next to yours. You can cancel a pending invitation. Alternatively, both
-   players can select **Quick match** to play the next available player in
-   their format who also chose Quick match.
+   next to yours. You can cancel a pending invitation. **Quick match** automatically accepts pending and incoming invitations in your format and also pairs you with other compatible Quick match players.
 4. The inviter (or first Quick match player) calls the opening toss. Both IDs
    appear above the playmat with yours first. Choose an Active
    Pokémon and optional Bench Pokémon. Both players see their own hand at the

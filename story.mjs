@@ -1,4 +1,4 @@
-import { season, award, skins, tokens } from './public/league.js';
+import { season, award, skins, tokens, accessories, rematchLimit, premium, premiumCost } from './public/league.js';
 import { defaultReserve, available, surplus, price, trades, expeditions } from './public/exchanges.js';
 import { covers } from './public/deck-covers.js';
 import { createHash, randomBytes, randomInt, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
@@ -78,7 +78,7 @@ export async function entrant(req, story, deck) {
   const name=current(req);
   const profile=name && read(name);
   if (story) check(profile?.decks.includes(deck),'Select an unlocked deck.');
-  if (profile) return { name, token:cookie(req), story, coin:profile.styles.coin };
+  if (profile) return { name, token:cookie(req), story, box:profile.styles.box, coin:profile.styles.coin };
 }
 
 // Only called on a worker's terminal frame. Commit both accounts together.
@@ -158,8 +158,8 @@ export async function battle(req, key, index) {
   const id = randomUUID();
   p.active = id;
   save(name, p);
-  if (quest) return { coin:p.styles.coin,deck,enemy:quest.enemy,label:CARDS[quest.id].name,name,id,index};
-  return { coin:p.styles.coin, deck, enemy: opponent(route[index].deck), label: route[index].name, name, id, index };
+  if (quest) return { box:p.styles.box, coin:p.styles.coin,deck,enemy:quest.enemy,label:CARDS[quest.id].name,name,id,index};
+  return { box:p.styles.box, coin:p.styles.coin, deck, enemy: opponent(route[index].deck), label: route[index].name, name, id, index };
 }
 
 // Only called from a completed server worker. A newer battle supersedes an old one.
@@ -182,6 +182,10 @@ export function victory({ name, id, index, deck }, prizesTaken) {
   const coins = winCoins(r, !first);
   p.coins += coins;
   const reward = { coins };
+  if (!first && r.badge && deck===r.deck && prizesTaken<=rematchLimit && !p.styles.unlocked.includes(r.badge)) {
+    p.styles.unlocked.push(r.badge);
+    reward.design = skins[r.badge].name;
+  }
   const earned = earnedPromos(index, deck, prizesTaken);
   if (earned.length) {
     for (const key of earned) {
@@ -260,9 +264,29 @@ function edit(p, data) {
     p.dark=data.dark;
     return;
   }
+  if (op==='design') {
+    check(premium.some(pair=>pair.coin===id || pair.back===id));
+    check(!p.styles.unlocked.includes(id), 'Already owned.');
+    check(p.coins>=premiumCost, 'Not enough coins.');
+    p.coins-=premiumCost;
+    p.styles.unlocked.push(id);
+    // Buying a design before its milestone converts that award to coins.
+    (p.monthly.priorStyles ??= []).push(id);
+    return {design:skins[id].name,event:skins[id].name};
+  }
+  if (op==='accessory') {
+    const item = accessories.find(a=>a.box===id);
+    check(item && p.progress>item.index, 'Defeat this trainer first.');
+    check(!p.styles.unlocked.includes(id), 'Already owned.');
+    check(p.coins>=item.cost, 'Not enough coins.');
+    p.coins-=item.cost;
+    p.styles.unlocked.push(item.box,item.coin);
+    const design=item.name+' box and coin';
+    return {design,event:design};
+  }
   if (op==='style') {
     const {kind,style}=data;
-    check(['coin','back'].includes(kind) && (style==='' || (p.styles.unlocked.includes(style) && skins[style]?.kind===kind)));
+    check(['coin','back','box'].includes(kind) && (style==='' || (p.styles.unlocked.includes(style) && skins[style]?.kind===kind)));
     p.styles[kind]=style;
     return;
   }

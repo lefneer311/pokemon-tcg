@@ -1,0 +1,75 @@
+// Original enamel silhouettes in a 32-unit die. IDs stay with the artwork across rotations.
+const motifs = [
+  ['Spire','M4 29V19H8V11H12V6L16 1L20 6V11H24V19H28V29H18V13H14V29Z'],
+  ['Sunburst','M3 28L0 10L10 18L7 3L14 14L16 0L18 14L25 3L22 18L32 10L29 28Z'],
+  ['Prism','M2 11L9 4H23L30 11L16 29ZM7 12L16 23L12 12ZM20 12L16 23L25 12ZM13 9H19L16 6Z'],
+  ['Gatsby','M1 5L16 13L31 5V10L16 18L1 10ZM3 13L16 21L29 13V18L16 30L3 18Z'],
+  ['Marquee','M1 7L11 9L16 2L21 9L31 7L27 18L16 29L5 18ZM16 9L11 15L16 23L21 15Z'],
+  ['Eclipse','M25 4A14 14 0 1 0 29 23A13 13 0 0 1 25 4Z'],
+  ['Polaris','M16 0L20 12L32 16L20 20L16 32L12 20L0 16L12 12ZM16 11L13 16L16 21L19 16Z'],
+  ['Comet','M30 1L21 23A10 10 0 1 1 8 10ZM12 14A6 6 0 1 0 12 26A6 6 0 1 0 12 14Z'],
+  ['Orbit','M2 22Q-2 16 26 6Q36 4 29 13Q16 27 2 22ZM6 19Q17 19 27 9Q12 12 6 19ZM8 10Q14 1 22 6ZM10 25Q21 30 26 18Z'],
+  ['Nova','M16 1L20 11L31 12L23 19L25 30L16 24L7 30L9 19L1 12L12 11Z'],
+  ['Lotus','M16 26Q4 18 16 2Q28 18 16 26ZM13 28Q1 27 1 10Q10 14 13 28ZM19 28Q31 27 31 10Q22 14 19 28Z'],
+  ['Fern','M14 31V24Q3 24 2 14Q12 15 14 21V14Q6 12 7 5L14 10Q13 5 17 1Q24 8 18 14Q21 8 29 8Q28 18 18 18V24Q23 17 30 19Q27 28 18 28V31Z'],
+  ['Cedar','M16 1L26 14H22L30 25H19V31H13V25H2L10 14H6Z'],
+  ['Tulip','M5 3L12 9L16 2L20 9L27 3Q28 20 18 20V25L28 20L23 29H9L4 20L14 25V20Q4 20 5 3Z'],
+  ['Willow','M3 29Q-2 5 30 2Q30 31 8 29L24 9Z'],
+  ['Breaker','M1 25Q10 -4 30 10Q13 8 20 19Q24 24 31 19Q24 32 1 25Z'],
+  ['Pearl','M9 28L1 12Q16 -6 31 12L23 28ZM16 14A5 5 0 1 0 16 24A5 5 0 1 0 16 14Z'],
+  ['Anchor','M14 12A6 6 0 1 1 18 12V23L25 19L22 17L31 14L29 24L27 22L16 31L5 22L3 24L1 14L10 17L7 19L14 23ZM16 4A2 2 0 1 0 16 8A2 2 0 1 0 16 4Z'],
+  ['Regatta','M15 1V22H2ZM18 7L30 22H18ZM1 24H31L25 30H7Z'],
+  ['Rainfall','M16 1Q39 29 16 31Q-7 29 16 1ZM8 16Q6 27 17 27Q10 24 8 16Z'],
+  ['Caldera','M1 28L12 10H20L31 28ZM12 20L16 17L20 20L17 13H15ZM14 8L6 2L14 4L18 0L26 4L18 8Z'],
+  ['Campfire','M14 31Q-2 25 9 8L12 15Q18 11 14 1Q25 6 23 17L27 12Q33 25 18 31Q24 24 16 18Q10 25 14 31Z'],
+  ['Summit','M0 26L10 9L14 16L21 4L32 26ZM17 16L21 13L25 16L21 9Z'],
+  ['Canyon','M1 26L5 7H12L15 20L18 14L21 4H26L31 26H19L16 30L11 26Z'],
+  ['Daybreak','M1 21A15 15 0 0 1 31 21ZM3 23H29V25H3ZM9 27H23V29H9Z'],
+  ['Voltage','M16 1H27L19 13H28L8 31L13 18H4Z'],
+  ['Circuit','M3 2H12V12H9V22H15V17H21V10H18V2H28V10H25V21H19V30H10V26H5V12H3Z'],
+  ['Signal','M2 21H8V29H2ZM10 15H16V29H10ZM18 9H24V29H18ZM26 3H31V29H26Z'],
+  ['Vector','M1 14L30 2L19 30L14 19ZM10 14L16 16L18 22L24 8Z'],
+  ['Pulse','M0 14H8L13 2L19 20L23 10L27 14H32V18H25L24 17L19 31L13 13L10 18H0Z'],
+  ['Rook','M5 3H10V8H14V3H18V8H22V3H27V12L23 16V24L27 29H5L9 24V16L5 12Z'],
+  ['Diadem','M3 25L1 5L10 14L16 2L22 14L31 5L29 25ZM4 27H28V30H4Z'],
+  ['Chalice','M4 3H28Q27 17 18 19V25L25 29H7L14 25V19Q5 17 4 3Z'],
+  ['Shield','M3 6L16 1L29 6Q29 24 16 31Q3 24 3 6ZM16 6V25Q24 20 24 9Z'],
+  ['Key','M14 19A10 10 0 1 1 19 14L31 26L26 31L22 27L25 24L22 21L19 24ZM10 6A4 4 0 1 0 10 14A4 4 0 1 0 10 6Z'],
+  ['Crane','M1 5L15 15L23 5L31 9H25L18 26L6 24L13 20Z'],
+  ['Fox','M2 2L12 9H20L30 2L27 21L16 31L5 21ZM8 15L14 21V16ZM24 15L18 21V16Z'],
+  ['Moth','M15 12Q-7 -6 5 17Q0 31 14 23L16 30L18 23Q32 31 27 17Q39 -6 17 12Z'],
+  ['Koi','M1 16Q12 0 23 13L31 6V26L23 19Q12 32 1 16ZM9 13A2 2 0 1 0 9 17A2 2 0 1 0 9 13Z'],
+  ['Hare','M10 15Q-1 -4 9 2L16 15L23 2Q33 -4 22 15Q35 30 16 31Q-3 30 10 15ZM10 21H13V24H10ZM19 21H22V24H19Z'],
+];
+
+const patterns = [
+  'M0 40L20 0L40 40M6 40L20 12L34 40M13 40L20 24L27 40',
+  'M20 0L23 17L40 20L23 23L20 40L17 23L0 20L17 17Z',
+  'M0 40Q0 0 40 0Q40 40 0 40L40 0',
+  'M0 20Q10 0 20 20T40 20M0 30Q10 10 20 30T40 30',
+  'M0 40L20 5L40 40ZM10 40L20 23L30 40',
+  'M0 5H22V35H40M0 15H12V40M32 0V25H40',
+  'M0 20L20 0L40 20L20 40ZM10 20L20 10L30 20L20 30Z',
+  'M0 0L40 40H0L40 0V40L0 20Z',
+];
+const palettes = ['16162f f4c978','302061 e9bbff','10433a dcf597','083552 76f1ea','671e37 ffbc69','161c48 80eeff','501934 ffcac8','243065 fee8c0'];
+export const designs = motifs.map(([name,path],i)=>{
+  const family=Math.floor(i/5);
+  const [dark,light]=palettes[family].split(' ');
+  const colors=[dark,light];
+  const emblem='<path fill="currentColor" fill-rule="evenodd" d="'+path+'"/>';
+  const face=`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-dasharray="1 2"/><g transform="translate(4 4)">${emblem}</g></svg>`;
+  const size=32+i%5*6;
+  const back=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280">
+    <defs><pattern id="tile" width="${size}" height="${size}" viewBox="0 0 40 40" patternUnits="userSpaceOnUse">
+      <path d="${patterns[family]}" fill="none" stroke="#${light}" stroke-width="1.4"/></pattern></defs>
+    <rect width="200" height="280" fill="#${dark}"/><rect width="200" height="280" opacity=".35" fill="url(#tile)"/>
+    <g stroke="#${light}" fill="#${dark}" stroke-width="3">
+      <path fill="none" d="M10 10H190V270H10Z M18 18H182V262H18Z"/>
+      <path d="M100 27L180 140L100 253L20 140Z"/>
+      <rect x="34" y="74" width="132" height="132" rx="${[5,66,32,50,15][i%5]}"/>
+    </g>
+    <g color="#${light}" transform="translate(52 92) scale(3)">${emblem}</g>
+  </svg>`;
+  return {id:name.toLowerCase(),name,colors,face,art:'data:image/svg+xml,'+encodeURIComponent(back)};
+});

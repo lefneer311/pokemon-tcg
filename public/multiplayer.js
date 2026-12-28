@@ -136,7 +136,7 @@ export function findMatch(deck, format, table, campaign, story) {
     rules.hidden = format !== 'classic';
     el('.mp-me strong').textContent = myId;
     const quick = lobby.choice === '*';
-    el('p').textContent = quick ? t('mp.search') : lobby.choice ? t('mp.sent', { id: lobby.choice })
+    el('p').textContent = quick ? t('mp.auto') : lobby.choice ? t('mp.sent', { id: lobby.choice })
       : t(lobby.players.length ? 'mp.select' : 'mp.empty');
     el('.mp-players').replaceChildren(...lobby.players.map(other => {
       const row = document.createElement('div');

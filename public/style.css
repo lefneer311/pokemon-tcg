@@ -617,7 +617,7 @@ body.dragging #board .mon:not(.drop-ok) { opacity: .4; filter: grayscale(.4); tr
 .deck .d-stats { display: flex; gap: 12px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 7px; margin-top: auto; }
 .deck .d-stats b { color: var(--ink); font-size: 13px; }
 
-.start-bar { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 12px max(16px, calc((100% - 1120px) / 2));
+.start-bar { position: sticky; bottom: 0; z-index: 10; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 12px max(16px, calc((100% - 1120px) / 2));
   background: rgba(12, 22, 52, .97); border-top: 1px solid rgba(255,255,255,.12); color: #fff; }
 .matchup { display: flex; align-items: center; gap: 12px; }
 .matchup .side { display: flex; flex-direction: column; line-height: 1.1; min-width: 70px; }
@@ -1759,3 +1759,14 @@ dialog.kt-dark { color-scheme:dark; --ink:#e0ebfd; --line:#496081; background:#0
   .mat.you .bench { grid-row:2; }
   .mat-kit { --gear-size:42px; }
 }
+
+.kt-stock summary { cursor:pointer; padding:10px; font-weight:800; }
+.kt-offer { background:#718ab01f; border-radius:14px; padding:14px; text-align:center; display:grid; gap:10px; }
+.kt-offer > div,.kt-milestone,.kt-gear button { display:flex; align-items:center; gap:12px; }
+.kt-offer > div { justify-content:center; min-height:118px; }
+.kt-offer img:not(.deck-case img) { width:80px; border-radius:6px; }
+.kt-offer .kt-medal { width:80px; height:80px; font-size:36px; }
+.kt-medal { flex-shrink:0; }
+.kt-medal svg { width:80%; height:80%; }
+.kt-gear .deck-case { width:46px; }
+.kt-goal img { vertical-align:middle; }

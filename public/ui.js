@@ -1184,6 +1184,7 @@ function callCoinStage() {
       s.innerHTML = `<button class="call-btn" data-call="${call}">${miniFace(cls)}<span class="cs-label">${esc(label)}</span><span class="cs-key">${call === 'heads' ? 'H' : 'T'}</span></button>`;
       s.querySelector('button').onclick = () => pick(call);
     }
+    for (const face of el.querySelectorAll('.face.heads')) face.innerHTML=kits[0].face;
   });
 }
 

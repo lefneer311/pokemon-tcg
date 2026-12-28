@@ -116,6 +116,8 @@ try {
   assert.notEqual(cookie, firstCookie);
   await match('story', { deck, index: 1 }, 400);
   await match('story', { deck: 'misty', index: 0 }, 400);
+  await account('accessory',{id:'bug-catcher-sam-box'},400);
+  await account('design',{id:'mint-spire'},400);
   const { token } = await match('story', { deck, index: 0 });
   await match('sticker', { token, id: 'hello' }, 409);
   let seq = 0, finished = false;
@@ -166,6 +168,11 @@ try {
       assert.equal(reward.deck, route[i].deck);
       assert.equal(reward.coins, 350);
       assert.deepEqual(victory(await challenge(i)), { coins: 245 });
+      const rematch=()=>battle({headers:{cookie}},route[i].deck,i);
+      assert.equal(victory(await rematch(),3).design,undefined);
+      assert.ok(victory(await rematch(),2).design);
+      assert.equal(victory(await rematch(),1).design,undefined);
+      assert.ok((await account('profile')).styles.unlocked.includes(route[i].badge));
     } else checkBoosters(reward, area);
   }
   for (const s of stock) {
@@ -324,6 +331,13 @@ try {
   const remote = await match('poll', { token: b.token, wait: true });
   assert.deepEqual(remote.equipment[1], { cover: opening.equipment[0].cover || 'halo', coin: '' });
   for (const seat of [a,b]) await match('leave', { token: seat.token });
+  const id='bug-catcher-sam-box';
+  const before=(await account('profile')).coins;
+  const acquired=await account('accessory',{id});
+  assert.equal(acquired.coins,before-200);
+  assert.ok(acquired.styles.unlocked.includes('bug-catcher-sam-coin'));
+  await account('accessory',{id},400);
+  assert.equal((await account('style',{kind:'box',style:id})).styles.box,id);
   await account('delete', { id: deck });
   await account('logout');
   assert.deepEqual(await account('profile'), {});

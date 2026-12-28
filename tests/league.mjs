@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { story, entrant, settleMatch } from '../story.mjs';
 import { matchmaking } from '../matchmaking.mjs';
-import { award, season, tracks } from '../public/league.js';
+import { award, season, tracks, rotation, skins, premium, backArt } from '../public/league.js';
 
 process.env.STORY_DB=':memory:';
 const server=createServer((req,res)=>(req.url==='/story'?story:matchmaking)(req,res));
@@ -110,7 +110,18 @@ try {
   assert.equal(single.tickets.single,20);
   assert.equal(single.tickets.deck,1);
   assert.equal(single.coins,profile.coins);
-  assert.equal((await champ.account('style',{kind:'coin',style:'mint'})).styles.coin,'mint');
+  const {mid,early}=rotation(profile.monthly.month);
+  assert.equal((await champ.account('style',{kind:'coin',style:mid})).styles.coin,mid);
+  await champ.account('design',{id:early},400);
+  const purchase=await champ.account('design',{id:rotation(profile.monthly.month).late,cost:0});
+  assert.equal(purchase.coins,profile.coins-1500);
+  const current=rotation(profile.monthly.month);
+  await champ.account('design',{id:current.late},400);
+  await champ.account('design',{id:'boulder-coin'},400);
+  assert.ok(purchase.monthly.priorStyles.includes(current.late));
+  const legacy={monthly:{month:'2026-01',played:12,wins:0},styles:{unlocked:['mint','ocean']}};
+  season(legacy,'2026-01');
+  assert.deepEqual(legacy.styles.unlocked,['mint','ocean',rotation('2026-01').early,rotation('2026-01').mid]);
   const mixed=result();
   settleMatch([a,{...b,story:false}],mixed);
   assert.equal(mixed[0].reward.coins,245);
@@ -125,9 +136,34 @@ try {
   award(sample,'win','2026-12');
   season(sample,'2027-01');
   assert.deepEqual(sample.monthly,{month:'2027-01',played:0,wins:0,priorStyles:sample.styles.unlocked});
-  for (let i=0;i<4;i++) award(sample,'loss','2027-01');
-  assert.deepEqual(award(sample,'loss','2027-01').bonuses,['60 coins']);
+  sample.styles.unlocked.push(rotation('2029-01').early);
+  season(sample,'2029-01');
+  for (let i=0;i<4;i++) award(sample,'loss','2029-01');
+  assert.deepEqual(award(sample,'loss','2029-01').bonuses,['60 coins']);
   assert.equal(sample.tickets.single,1);
-  assert.equal(sample.styles.unlocked.length,4);
+  assert.equal(sample.styles.unlocked.length,5);
+  assert.equal(new Set(premium.map(x=>skins[x.coin].face)).size,40);
+  assert.equal(new Set(premium.map(x=>backArt(x.back))).size,40);
+  const mids=[], tops=[], coinIds=new Set(), backs=new Set();
+  for(let i=0;i<60;i++) {
+    const month=new Date(Date.UTC(2026,i,1)).toISOString().slice(0,7);
+    const {mid,top,early,late}=rotation(month);
+    backs.add(early).add(late);
+    if(i%3===2) {
+      assert.ok([mid,top].every(id=>skins[id].face));
+      coinIds.add(mid).add(top);
+    } else if(i<12) {
+      assert.notEqual(mid,top);
+      mids.push(skins[mid].badge);
+      tops.push(skins[top].badge);
+    }
+    const player={coins:0};
+    for(let j=0;j<40;j++) award(player,'loss',month);
+    assert.deepEqual(player.styles.unlocked,[early,mid,late,top]);
+  }
+  assert.equal(coinIds.size,40);
+  assert.equal(backs.size,40);
+  assert.equal(new Set(mids).size,8);
+  assert.deepEqual(mids.sort(),tops.sort());
   console.log('PvP settlement, disconnects, milestones, rollover and token redemption passed');
 } finally { server.close(); }

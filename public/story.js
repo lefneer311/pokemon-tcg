@@ -1,4 +1,4 @@
-import { tracks, tokens, label, monthlyPrize, skins, backArt, baseCoins, winnerCoins } from './league.js';
+import { accessories, premium, premiumCost, rematchLimit, rotation, tracks, tokens, label, monthlyPrize, skins, backArt, baseCoins, winnerCoins } from './league.js';
 import { available, price, values, surplus, trades, expeditions } from './exchanges.js';
 import { promoFace } from './promos.js';
 import { covers, theme, coverImage } from './deck-covers.js';
@@ -162,6 +162,7 @@ export function openStory(explainCard, start, online) {
         <button>Continue</button><h3>${reward.pvp ? (reward.pvp==='win'?'Multiplayer victory':'Match complete')+' · +'+reward.coins+' coins' : reward.proceeds ? 'Sold · +'+reward.proceeds+' coins' : reward.coins ? 'Victory! +' + reward.coins + ' coins' : reward.count ? reward.cards.length + ' cards added' : 'Added to collection'}</h3>
         ${reward.pvp ? `<p>${baseCoins} completion coins${reward.pvp==='win'?' + '+(winnerCoins-baseCoins)+' win bonus':''}</p>
           ${reward.bonuses.length ? '<b>Monthly bonuses · '+reward.bonuses.join(' · ')+'</b>':''}` : ''}
+        ${reward.design ? `<p>Unlocked · ${esc(reward.design)} · Equip under PvP rewards → Battle designs</p>` : ''}
         ${reward.received ? `<div class="kt-pulls"><div>${art(reward.received,true)}<b>${esc(CARDS[reward.received].name)}</b></div></div>` : ''}
         ${reward.promos ? `<h3>Black Star reward</h3><div class="kt-pulls">${reward.promos.map(id=>`<div>${art(id,true)}<b>★ ${promos[id].number} · ${esc(promos[id].name)}</b></div>`).join('')}</div>` : ''}
         ${reward.deck ? `${reward.repeat ? '60 more cards added' : 'Deck unlocked'} · ${esc(DECKS[reward.deck].name)}` : ''}
@@ -221,6 +222,7 @@ export function openStory(explainCard, start, online) {
         <small>${p.progress === route.length ? 'Kanto Champion • ' : ''}${r.place} • ${r.badge ? r.badge + ' Badge' : 'Classic'}</small>
         <h2 class="kt-opponent">${portrait(r,i)}${r.name}</h2><div class="kt-fan">${featured.map(id=>art(id)).join('')}</div>
         <p>${r.text}</p><b>${winCoins(r, repeat)} coins${repeat ? '' : ' + ' + (r.badge ? esc(DECKS[r.deck].name) : rewardSet(i).name + ' booster')}</b>
+        ${r.badge && repeat ? `<div class="kt-goal">${preview(r.badge)} <b>${r.badge} card back</b> · ${p.styles.unlocked.includes(r.badge)?'✓ Unlocked':'Win a rematch with '+esc(DECKS[r.deck].name)+' and let '+r.name+' take at most '+rematchLimit+' prizes.'}</div>` : ''}
         ${Object.values(promos).filter(c=>c.index===i).map(c=>`<div class="kt-goal"><b>★ #${c.number} ${esc(c.name)}</b> · ${(p.promos.includes(c.id)?'✓ Repeat · ':'')+objective(c)}</div>`).join('')}
         <div class="kt-controls"><label>Battle deck <select>${options()}</select></label>
         <button class="primary">${repeat ? 'Rematch' : 'Battle'}</button></div>`;
@@ -388,30 +390,39 @@ export function openStory(explainCard, start, online) {
     return `<div class="kt-wallet"><b>Redemption tokens</b>${Object.entries(tokens).map(([id,name])=>
       `<span>${name} <strong>× ${p.tickets[id]||0}</strong></span>`).join('')}</div>`;
   }
+  function preview(id) {
+    const item=skins[id];
+    if (!item) return '';
+    if (item.kind==='back') return `<img src="${backArt(id)}" width="48" alt="">`;
+    if (item.kind==='box') return deckBox(undefined,item.cover,item.title);
+    const [dark,light]=item.colors;
+    return `<span class="kt-medal" style="color:#${dark};background:radial-gradient(#${light} 35%,#${dark})">
+      ${item.face || (item.badge ? badgeIcon(item.badge) : item.mark || '★')}</span>`;
+  }
+
   function league() {
     const {month}=p.monthly;
+    const featured=rotation(month);
     const end=new Date(month+'-01T00:00:00Z');
     end.setUTCMonth(end.getUTCMonth()+1);
     el('section').innerHTML=`<h2>Multiplayer rewards · ${month}</h2>
       <p>Start with Multiplayer above. Finish a match for ${baseCoins} coins, plus ${winnerCoins-baseCoins} for a win.
       Leaving ends the match without rewards for either player. Matches against your own account don’t count.</p>
       <p>Bonuses arrive automatically. Both tracks reset ${end.toISOString().slice(0,10)} at 00:00 UTC. Tokens and designs carry over.</p>
+      <p>Gym coins swap tiers after six months. March, June, September and December feature collector coins. Repeat designs pay 60 coins.</p>
       <div class="kt-tracks">${Object.entries(tracks).map(([key,steps])=>{
         const total=p.monthly[key], goal=steps.at(-1)[0];
         return `<div class="kt-stock"><h3>${key==='wins'?'Wins':'Matches played'} · ${total} / ${goal}</h3>
           <progress value="${Math.min(total,goal)}" max="${goal}"></progress>
           ${steps.map(([n,prize])=>`<div class="kt-step ${total>=n?'earned':''}"><b>${n}</b>
-            <span>${label(monthlyPrize(p,prize))}</span><small>${total>=n?'✓ Earned':n-total+' to go'}</small></div>`).join('')}</div>`;
+            <span class="kt-milestone">${featured[prize] ? preview(featured[prize])+skins[featured[prize]].name+(monthlyPrize(p,prize)===60?' · 60 coins':'') : label(monthlyPrize(p,prize))}</span><small>${total>=n?'✓ Earned':n-total+' to go'}</small></div>`).join('')}</div>`;
       }).join('')}</div>
       ${wallet()}<button id="kt-spend">Redeem in Shop</button>
-      <h3>Battle designs</h3><p>Choose your local look for Story Mode battles and multiplayer. Repeat designs award 60 coins.</p>
-      <div class="kt-controls">${['back','coin'].map(kind=>['',...Object.keys(skins).filter(id=>skins[id].kind===kind)].map(id=>{
-        const item=skins[id], locked=id && !p.styles.unlocked.includes(id);
-        const preview=!id?'':kind==='back'?`<img src="${backArt(id)}" width="40" alt="">`:
-          `<span class="kt-medal" style="background:radial-gradient(#${item.colors[1]},#${item.colors[0]})">★</span>`;
-        return `<button data-style="${id}" data-kind="${kind}" ${locked?'disabled':''} aria-pressed="${p.styles[kind]===id}">
-          ${preview}${item?.name || 'Default '+kind}${locked?' · Locked':p.styles[kind]===id?' ✓':''}</button>`;
-      }).join('')).join('')}</div>`;
+      <h3>Battle designs</h3><p>Equip unlocked designs for Story Mode and multiplayer. Find more in the Shop and in gym rematches.</p>
+      ${['back','coin','box'].map(kind=>`<h4>${{back:'Card backs',coin:'Coins',box:'Deck boxes'}[kind]}</h4>
+        <div class="kt-controls kt-gear">${['',...p.styles.unlocked.filter(id=>skins[id]?.kind===kind)].map(id=>
+          `<button data-style="${id}" data-kind="${kind}" aria-pressed="${(p.styles[kind]||'')===id}">
+            ${preview(id)}${skins[id]?.name || 'Default '+kind}${(p.styles[kind]||'')===id?' ✓':''}</button>`).join('')}</div>`).join('')}`;
     el('#kt-spend').onclick=()=>{page=1;render();};
     all('[data-style]').forEach(b=>b.onclick=()=>refresh('style',b.dataset));
   }
@@ -451,8 +462,22 @@ export function openStory(explainCard, start, online) {
         ${available ? tokenChoices(key,true) : ''}
       </div>`;
     }
+    const offers=accessories.filter(item=>item.index<p.progress);
+    const featured=Object.values(rotation(p.monthly.month));
+    function offer(id,title,image,cost) {
+      const owned=p.styles.unlocked.includes(id);
+      return `<div class="kt-offer"><div>${image}</div><b>${title}</b>
+        ${featured.includes(id)?'<small>Also on this month’s track</small>':''}
+        <button data-offer="${id}" ${owned || p.coins<cost?'disabled':''}>${owned?'✓ Owned':'Buy · '+cost.toLocaleString('en-US')+' coins'}</button></div>`;
+    }
     el('section').innerHTML = `<h2>Poké Mart</h2>${wallet()}
       <p>Choose a quantity for a coin purchase, or use a token for the exact item shown on its button. Tokens cost no coins.</p><div class="kt-stock" id="kt-buyback"></div>
+      <details class="kt-stock"><summary>Trainer accessories · ${offers.length} sets available</summary>
+        <p>Defeat trainers on your Journey to buy their deck box and coin together. Equip each separately under PvP rewards.</p>
+        <div class="kt-products">${offers.map(a=>offer(a.box,a.name+' set',preview(a.box)+preview(a.coin),a.cost)).join('')}</div></details>
+      ${['coin','back'].map(kind=>`<details class="kt-stock"><summary>Collector ${kind==='coin'?'coins':'card backs'} · 40 designs</summary>
+        <p>Permanent cosmetic unlocks. Equip under PvP rewards → Battle designs. Owning a monthly reward converts it to 60 coins.</p>
+        <div class="kt-products">${premium.map(pair=>pair[kind]).map(id=>offer(id,skins[id].name,preview(id),premiumCost)).join('')}</div></details>`).join('')}
       <p>Each deck purchase adds all 60 cards to your collection, including duplicates.</p>
       <p>Each 11-card pack includes 3 uncommons and 1 rare. Common and basic Energy counts vary by set.</p>
       <p>Game odds per pack · 1 in 3 for a holo, including a 1 in 72 chance of a secret rare in Team Rocket. Buy 24 packs for the price of 20 or a 36-pack box for 2,100 coins.</p>
@@ -462,6 +487,11 @@ export function openStory(explainCard, start, online) {
       </div>`).join('')}`;
 
     buyback();
+    all('[data-offer]').forEach(b=>b.onclick=()=>{
+      const id=b.dataset.offer, set=offers.find(a=>a.box===id);
+      if (set) confirmPurchase('accessory',{id},set.name+' deck box and coin',set.cost);
+      else confirmPurchase('design',{id},skins[id].name,premiumCost);
+    });
     all('[data-ticket]').forEach(b=>b.onclick=()=>{
       const ticket=b.dataset.ticket, id=b.value, deck=ticket==='deck';
       const item=deck ? DECKS[id].name : stock.find(x=>x.id===id).name;

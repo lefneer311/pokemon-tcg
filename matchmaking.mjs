@@ -99,8 +99,8 @@ function pair(a, b, campaign) {
         const own=typeof seat.deck==='string' ? {key:seat.deck} : {cover:seat.deck.cover,title:seat.deck.name};
         const other=seats[1-i];
         views[i].equipment=[
-          {...own,coin:campaign?.coin ?? seat.entry?.coin},
-          campaign ? {index:campaign.index} : {cover:other.deck.cover || 'halo',coin:other.entry?.coin},
+          {...own,box:campaign?.box ?? seat.entry?.box,coin:campaign?.coin ?? seat.entry?.coin},
+          campaign ? {index:campaign.index} : {cover:other.deck.cover || 'halo',box:other.entry?.box,coin:other.entry?.coin},
         ];
       }
       views[i].opponent = seat.opponent;
@@ -202,10 +202,10 @@ export async function matchmaking(req, res) {
     if (!waiting(seat)) return reply(409);
     const { target } = data;
     const candidates = [...sessions.values()].filter(s => s !== seat && waiting(s) && compatible(s, seat));
-    const other = target === '*' ? candidates.find(s => s.choice === '*') : candidates.find(s => s.id === target);
+    const other = target === '*' ? candidates.find(s => s.choice === seat.id) || candidates.find(s => s.choice === '*') : candidates.find(s => s.id === target);
     if (!other && target !== '*' && target !== null) return reply(409);
     seat.choice = target;
-    if (other && (target === '*' || other.choice === seat.id)) {
+    if (other && (target === '*' || other.choice === '*' || other.choice === seat.id)) {
       if (!pair(other, seat)) return reply(409);
     } else changed();
     return reply(200);
