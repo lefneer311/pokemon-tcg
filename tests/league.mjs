@@ -68,8 +68,8 @@ try {
   assert.ok(final);
   const winner=final.findIndex(v=>v.result==='win');
   const champ=players[winner], loser=players[1-winner];
-  assert.equal(final[winner].reward.coins,245+20);
-  assert.equal((await loser.profile()).coins,120+20);
+  assert.equal(final[winner].reward.coins,245+40);
+  assert.equal((await loser.profile()).coins,120+40);
   assert.equal((await loser.profile()).monthly.wins,0);
   assert.deepEqual((await champ.profile()).tickets,{single:1});
   const a=await entrant(champ,true,'ash'), b=await entrant(loser,true,'ash');
@@ -77,9 +77,20 @@ try {
   settleMatch([a,a],result());
   settleMatch([a,b],[{result:'left'},{result:'win'}]);
   assert.equal((await champ.profile()).monthly.played,1);
-  for (let i=2;i<=20;i++) settleMatch([a,b],result());
+  const coins={2:60,10:200,15:320};
+  const boosters={2:1,5:3,7:2,8:4,10:6,12:4};
+  for (let i=2;i<=20;i++) {
+    const before=await champ.profile();
+    const views=result();
+    settleMatch([a,b],views);
+    const after=await champ.profile();
+    assert.equal(after.coins-before.coins,245+(coins[i]||0));
+    assert.equal(after.tickets.single-before.tickets.single,boosters[i]||0);
+    assert.equal((after.tickets.deck||0)-(before.tickets.deck||0),Number(i===7 || i===12));
+    if (i===7 || i===12) assert.ok(views[0].reward.bonuses.includes('Preconstructed deck token + '+boosters[i]+' booster tokens'));
+  }
   const profile=await champ.profile();
-  assert.deepEqual(profile.tickets,{single:2,five:3,deck:2,ten:1});
+  assert.deepEqual(profile.tickets,{single:21,deck:2,ten:1});
   assert.equal(profile.monthly.wins,20);
   assert.equal((await loser.profile()).monthly.played,20);
   const redeem={ticket:'ten',id:'base1',count:10};
@@ -94,6 +105,11 @@ try {
   assert.ok(deck.decks.includes('zap'));
   assert.equal(deck.coins,profile.coins);
   assert.equal(deck.tickets.deck,1);
+  assert.equal(deck.tickets.single,21);
+  const single=await champ.account('pack',{ticket:'single',id:'base1'});
+  assert.equal(single.tickets.single,20);
+  assert.equal(single.tickets.deck,1);
+  assert.equal(single.coins,profile.coins);
   assert.equal((await champ.account('style',{kind:'coin',style:'mint'})).styles.coin,'mint');
   const mixed=result();
   settleMatch([a,{...b,story:false}],mixed);

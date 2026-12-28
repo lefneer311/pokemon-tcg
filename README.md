@@ -315,14 +315,17 @@ at game end. No claim button is required.
 
 | Matches played | Bonus | Wins | Shop token |
 | ---: | --- | ---: | --- |
-| 1 | 20 coins | 1 | 1 booster |
-| 2 | 30 coins | 2 | 1 booster |
-| 5 | Midnight Current back | 5 | 5 boosters |
-| 10 | 50 coins | 7 | Preconstructed deck |
-| 12 | Jade coin design | 8 | 5 boosters |
-| 15 | 60 coins | 10 | Preconstructed deck |
-| 25 | Supernova back | 12 | 5 boosters |
+| 1 | 40 coins | 1 | 1 booster |
+| 2 | 60 coins | 2 | 1 booster |
+| 5 | Midnight Current back | 5 | 3 boosters |
+| 10 | 200 coins | 7 | Preconstructed deck + 2 boosters |
+| 12 | Jade coin design | 8 | 4 boosters |
+| 15 | 320 coins | 10 | 6 boosters |
+| 25 | Supernova back | 12 | Preconstructed deck + 4 boosters |
 | 40 | Amethyst coin design | 20 | 10 boosters |
+
+Through 12 wins, boosters are individual tokens you can split across unlocked sets.
+The 20-win reward is a single 10-pack token.
 
 The tracks reset on the first of each month at 00:00 UTC. Previously earned
 designs pay 60 coins on repeat. Unused tokens and designs stay on the account.

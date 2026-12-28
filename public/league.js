@@ -11,15 +11,19 @@ export const skins = {
 };
 export const tracks = {
   played: [
-    [1,20], [2,30], [5,'ocean'], [10,50], [12,'mint'], [15,60], [25,'nova'], [40,'iris'],
+    [1,40], [2,60], [5,'ocean'], [10,200], [12,'mint'], [15,320], [25,'nova'], [40,'iris'],
   ],
   wins: [
-    [1,'single'], [2,'single'], [5,'five'], [7,'deck'], [8,'five'], [10,'deck'], [12,'five'], [20,'ten'],
+    [1,{single:1}], [2,{single:1}], [5,{single:3}], [7,{deck:1,single:2}],
+    [8,{single:4}], [10,{single:6}], [12,{deck:1,single:4}], [20,{ten:1}],
   ],
 };
 export function label(prize) {
   if (typeof prize==='number') return prize+' coins';
-  return skins[prize] ? skins[prize].name : tokens[prize]+' token';
+  if (typeof prize==='string') return skins[prize].name;
+  return Object.entries(prize).map(([key,count]) =>
+    key==='single' ? count+' booster token'+(count===1?'':'s') : tokens[key]+' token'
+  ).join(' + ');
 }
 export function season(p, month = new Date().toISOString().slice(0,7)) {
   p.tickets ??= {};
@@ -29,7 +33,7 @@ export function season(p, month = new Date().toISOString().slice(0,7)) {
   }
 }
 export function monthlyPrize(p,prize) {
-  return skins[prize] && p.monthly.priorStyles?.includes(prize) ? 60 : prize;
+  return typeof prize==='string' && p.monthly.priorStyles?.includes(prize) ? 60 : prize;
 }
 export function award(p, result, month) {
   season(p,month);
@@ -41,8 +45,10 @@ export function award(p, result, month) {
     if (!milestone) continue;
     const prize = monthlyPrize(p,milestone[1]);
     if (typeof prize==='number') coins+=prize;
-    else if (skins[prize]) p.styles.unlocked.push(prize);
-    else p.tickets[prize]=(p.tickets[prize] || 0)+1;
+    else if (typeof prize==='string') p.styles.unlocked.push(prize);
+    else for (const [key,count] of Object.entries(prize)) {
+      p.tickets[key]=(p.tickets[key] || 0)+count;
+    }
     bonuses.push(label(prize));
   }
   p.coins+=coins;
