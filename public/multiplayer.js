@@ -71,14 +71,17 @@ import { storyRequest } from './story.js';
 
 export function findMatch(deck, format, table, campaign, story) {
   const dialog = document.createElement('dialog');
-  dialog.className = 'mp';
+  dialog.className = story?.profile.dark || campaign?.dark ? 'mp kt-dark' : 'mp';
   dialog.innerHTML = `<header><b></b><button class="mp-close"></button></header>
     <div class="mp-content">
       <div class="mp-me"><div><small></small><strong></strong></div><span></span></div>
       <div class="mp-rules" hidden>
-        <label><input type="checkbox"> Allow custom decks</label>
-        <select aria-label="Match deck" hidden><option value="">Selected arcade deck</option></select>
-        <small hidden>Save decks in Story Mode to use them here.</small>
+        <label>Match format<select class="mp-format">
+          <option value="limited">Limited · Preconstructed only</option>
+          <option value="unlimited">Unlimited · Custom decks allowed</option>
+        </select></label>
+        <label>Your deck · Private<select class="mp-deck" aria-label="Match deck"><option value=""></option></select></label>
+        <small hidden>Save a custom deck in Story Mode to use it here.</small>
       </div>
       <p role="status"></p>
       <div class="mp-players"></div>
@@ -92,40 +95,44 @@ export function findMatch(deck, format, table, campaign, story) {
   el('p').textContent = t('mp.search');
   document.body.append(dialog);
   let token, closed = false, seq = 0, player, revision, myId;
-  const rules = el('.mp-rules'), allow = el('input'), picker = el('select');
+  const rules = el('.mp-rules'), mode = el('.mp-format'), picker = el('.mp-deck');
+  const formatLabel = (type,allow) => t('format.'+type) + (type==='classic' ? (allow?' · Unlimited':' · Limited') : '');
   if (!campaign && format === 'classic') {
     let preferred = '';
-    const hint = () => el('.mp-rules small').hidden = !allow.checked || !!picker.querySelector('[data-custom]');
+    picker.options[0].textContent=DECKS[deck].name;
+    const syncPicker = () => {
+      const unlimited=mode.value==='unlimited';
+      const custom=picker.querySelectorAll('[data-custom]');
+      for (const option of custom) option.hidden=option.disabled=!unlimited;
+      el('.mp-rules small').hidden=!unlimited || !!custom.length;
+    };
     (story ? Promise.resolve(story.profile) : storyRequest('profile')).then(profile => {
-      if (story) {
-        el('.mp-me span').textContent += ' · '+DECKS[deck].name;
-        picker.options[0].textContent = DECKS[deck].name;
-        for (const id of profile.decks) if (id !== deck) picker.add(new Option(DECKS[id].name,id));
-      }
+      if (story) for (const id of profile.decks) if (id!==deck) picker.add(new Option(DECKS[id].name,id));
       for (const d of profile.custom || []) {
-        const option = new Option(d.name+' · Custom',d.id);
-        option.dataset.custom = '';
+        const option=new Option(d.name+' · Custom',d.id);
+        option.dataset.custom='';
         picker.add(option);
         if (story?.selected===d.id) preferred=d.id;
       }
-      hint();
+      syncPicker();
     }).catch(() => {});
-    allow.onchange = picker.onchange = async event => {
-      if (allow.checked && event.target===allow) picker.value=preferred;
-      if (story) el('.mp-me span').textContent = t('format.'+format)+' · '+(allow.checked ? picker.selectedOptions[0].textContent : DECKS[deck].name);
-      if (!allow.checked) picker.value = '';
-      picker.hidden = !allow.checked;
-      hint();
-      allow.disabled = picker.disabled = true;
-      try { await request({ op: 'preferences', token, allow: allow.checked, deck: picker.value }); }
+    mode.onchange = picker.onchange = async event => {
+      const allow=mode.value==='unlimited';
+      if (event.target===mode && allow && preferred) picker.value=preferred;
+      if (!allow && picker.selectedOptions[0]?.hasAttribute('data-custom')) picker.value='';
+      if (event.target===picker) preferred=picker.value;
+      syncPicker();
+      mode.disabled=picker.disabled=true;
+      try { await request({ op:'preferences', token, allow, deck:picker.value }); }
       catch (err) { if (dialog.isConnected) fail(err); }
-      finally { allow.disabled = picker.disabled = false; }
+      finally { mode.disabled=picker.disabled=false; }
     };
   }
   function roster(lobby) {
     if (revision === lobby.revision) return;
     revision = lobby.revision;
     myId = lobby.id;
+    el('.mp-me span').textContent=formatLabel(lobby.format,lobby.allow);
     rules.hidden = format !== 'classic';
     el('.mp-me strong').textContent = myId;
     const quick = lobby.choice === '*';
@@ -135,7 +142,7 @@ export function findMatch(deck, format, table, campaign, story) {
       const row = document.createElement('div');
       row.innerHTML = '<b></b><span></span><button></button>';
       row.querySelector('b').textContent = other.id;
-      row.querySelector('span').textContent = t('format.' + other.format) + (other.allow ? ' + Custom' : '');
+      row.querySelector('span').textContent = formatLabel(other.format,other.allow);
       const button = row.querySelector('button');
       const selected = lobby.choice === other.id;
       button.disabled = other.format !== lobby.format || !!other.allow !== !!lobby.allow;

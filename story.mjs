@@ -254,6 +254,11 @@ function exchange(p,data) {
 }
 function edit(p, data) {
   const { op, id, list, name } = data;
+  if (op==='theme') {
+    check(typeof data.dark==='boolean');
+    p.dark=data.dark;
+    return;
+  }
   if (op==='style') {
     const {kind,style}=data;
     check(['coin','back'].includes(kind) && (style==='' || (p.styles.unlocked.includes(style) && skins[style]?.kind===kind)));
@@ -441,7 +446,7 @@ function adminCookie(res, value, age) {
 }
 function summary(name) {
   const p = read(name);
-  return { name, coins:p.coins, progress:p.progress, suspended:!!p.suspended };
+  return { name, coins:p.coins, tickets:p.tickets, progress:p.progress, suspended:!!p.suspended };
 }
 
 export async function admin(req,res) {
@@ -507,6 +512,18 @@ export async function admin(req,res) {
         }
         if (username !== name) db.prepare('UPDATE ledger SET name=? WHERE name=?').run(username,name);
         if (p.coins !== coins) record(username,'Admin balance adjustment',coins-p.coins,coins,{});
+        if (data.tickets !== undefined) {
+          const keys=Object.keys(tokens);
+          check(data.tickets && Object.keys(data.tickets).length===keys.length,'Provide all token balances.');
+          for (const key of keys) {
+            const next=data.tickets[key], before=p.tickets[key] ?? 0;
+            check(Number.isSafeInteger(next) && next>=0 && next<=999999999,'Invalid token balance.');
+            check(original.tickets && (original.tickets[key] ?? 0)===before,'Token balance changed. Refresh before saving.');
+            if (before===next) continue;
+            record(username,`Admin · ${tokens[key]} tokens · ${before} → ${next}`,0,coins,{});
+            p.tickets[key]=next;
+          }
+        }
         p.coins = coins;
         p.suspended = suspended;
         db.prepare('UPDATE users SET name=?,salt=?,hash=?,profile=? WHERE name=?')

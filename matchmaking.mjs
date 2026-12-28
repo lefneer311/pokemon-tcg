@@ -167,13 +167,17 @@ export async function matchmaking(req, res) {
     return reply(200);
   }
   if (op === 'preferences') {
-    if (seat.format !== 'classic' || typeof data.allow !== 'boolean' || (!data.allow && deck)) return reply(400);
+    if (seat.format !== 'classic' || typeof data.allow !== 'boolean') return reply(400);
     let selected = seat.original;
     if (deck) {
       try {
         const owner=await entrant(req,false);
         if (owner?.name!==seat.entry?.name) return reply(400);
         selected = (await battle(req, deck)).deck;
+        // Only unlocked Classic precons resolve to a key. Custom decks are private snapshots.
+        if (typeof selected==='string') {
+          if (DECKS[selected]?.format!=='classic') return reply(400);
+        } else if (!data.allow) return reply(400);
       }
       catch { return reply(400); }
     }

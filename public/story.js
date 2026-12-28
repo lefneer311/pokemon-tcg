@@ -101,7 +101,8 @@ export function openStory(explainCard, start, online) {
       if (op === 'delete' || op === 'logout') editingDeck = false;
       if (op === 'save') selected = fields.id || p.custom.at(-1).id;
       if (!p.name || !choices().some(d => d.id === selected)) selected = 'ash';
-      if (op==='mark' && page===2) {
+      if (op==='theme') applyTheme();
+      else if (op==='mark' && page===2) {
         const scroll = dialog.scrollTop;
         el('#kt-ownership').dispatchEvent(new Event('input'));
         dialog.scrollTop = scroll;
@@ -113,14 +114,20 @@ export function openStory(explainCard, start, online) {
       dialog.removeAttribute('aria-busy');
     }
   }
+  function applyTheme() {
+    const dark=!!p?.dark;
+    dialog.classList.toggle('kt-dark',dark);
+    el('#kt-theme')?.setAttribute('aria-pressed',String(dark));
+  }
   function render(reward) {
     dialog.innerHTML = `
       <div class="kt-bar"><strong>Kanto League</strong>
-        ${p?.name ? `<span>${esc(p.name)}</span><b>● ${p.coins} coins</b><button id="kt-online">Multiplayer</button><button id="kt-out">Sign out</button>` : ''}
+        ${p?.name ? `<span>${esc(p.name)}</span><b>● ${p.coins} coins</b><button id="kt-theme">☾ Dark mode</button><button id="kt-online">Multiplayer</button><button id="kt-out">Sign out</button>` : ''}
         <button id="kt-back">Arcade</button></div>
       ${p?.name ? `<nav>${tabs.map((t, i) => `<button aria-pressed="${page === i}">${t}</button>`).join('')}</nav>` : ''}
       <div role="alert"></div><section></section>
       <footer class="kt-credit">Illustrations by <a href="https://openmoji.org/" target="_blank" rel="noopener">OpenMoji</a> · <a href="vendor/openmoji/LICENSE.txt" target="_blank" rel="noopener">CC BY-SA 4.0</a></footer>`;
+    applyTheme();
     el('#kt-back').onclick = () => dialog.close();
     dialog.scrollTop = 0;
     if (!p) return;
@@ -141,6 +148,7 @@ export function openStory(explainCard, start, online) {
       };
       return;
     }
+    el('#kt-theme').onclick=()=>refresh('theme',{dark:!p.dark});
     el('#kt-online').onclick = () => online({profile:p, selected}, dialog,
       reward => {
         if (reward?.pvp) page=tabs.indexOf('PvP rewards');
@@ -220,7 +228,7 @@ export function openStory(explainCard, start, online) {
       el('.kt-encounter button').onclick = () => {
         if (busy) return;
         dialog.close();
-        start(selected, { name: p.name, index, styles:p.styles }, reward => {
+        start(selected, { name: p.name, index, styles:p.styles,dark:p.dark }, reward => {
           document.body.append(dialog);
           dialog.showModal();
           refresh('profile', {}, reward);
@@ -362,7 +370,7 @@ export function openStory(explainCard, start, online) {
     all('[data-quest]').forEach(b=>b.onclick=()=>{
       if (busy) return;
       dialog.close();
-      start(selected,{name:p.name,styles:p.styles,index:Number(b.dataset.quest)},reward=>{
+      start(selected,{name:p.name,styles:p.styles,dark:p.dark,index:Number(b.dataset.quest)},reward=>{
         document.body.append(dialog);
         dialog.showModal();
         refresh('profile',{},reward);
@@ -409,16 +417,23 @@ export function openStory(explainCard, start, online) {
   }
 
   function shop() {
+    function tokenChoices(id,deck=false) {
+      const choices=deck ? [['deck',1]] : [['single',1],['five',5],['ten',10]];
+      const buttons=choices.filter(([key])=>p.tickets[key]).map(([key,count])=>
+        `<button data-ticket="${key}" data-count="${count}" value="${id}">Redeem ${deck?'deck':count+'× booster'} token · ${p.tickets[key]} owned</button>`);
+      return `<div class="kt-token-pay"><small>or pay with a token</small>
+        ${buttons.join('') || '<button disabled>No '+(deck?'deck':'booster')+' tokens</button>'}</div>`;
+    }
     function booster(set) {
       const locked = set.unlock > p.progress;
       const slots=slotsFor(set.id);
       return `<div class="kt-product">${product(set.id, true)}
         <b>${set.name} boosters<br><small>${slots.Common} common · ${slots['Basic Energy']} Energy</small></b>
         ${locked ? `<small>Defeat ${set.after}</small><button disabled>Locked</button>` : `
-          <select aria-label="${set.name} booster quantity">${bundles.map(b =>
+          <select aria-label="${set.name} coin purchase quantity">${bundles.map(b =>
             `<option value="${b.count}">${b.count}× · ${b.cost} coins</option>`).join('')}</select>
           <button class="primary" data-pack="${set.id}">Buy boosters</button>
-          ${[['single',1],['five',5],['ten',10]].map(([id,count])=>p.tickets[id]?`<button data-ticket="${id}" data-count="${count}" value="${set.id}">Redeem ${count}× token</button>`:'').join('')}`}
+          ${tokenChoices(set.id)}`}
       </div>`;
     }
     function precon(key) {
@@ -433,10 +448,11 @@ export function openStory(explainCard, start, online) {
       return `<div class="kt-product">
         ${deckBox(key)}<b>${esc(DECKS[key].name)}</b><small>${esc(source)}</small>
         <button data-deck="${key}" ${!available || p.coins < prices.deck ? 'disabled' : ''}>${action}</button>
-        ${available && p.tickets.deck?`<button data-ticket="deck" value="${key}">Redeem deck token</button>`:''}
+        ${available ? tokenChoices(key,true) : ''}
       </div>`;
     }
-    el('section').innerHTML = `<h2>Poké Mart</h2>${wallet()}<div class="kt-stock" id="kt-buyback"></div>
+    el('section').innerHTML = `<h2>Poké Mart</h2>${wallet()}
+      <p>Choose a quantity for a coin purchase, or use a token for the exact item shown on its button. Tokens cost no coins.</p><div class="kt-stock" id="kt-buyback"></div>
       <p>Each deck purchase adds all 60 cards to your collection, including duplicates.</p>
       <p>Each 11-card pack includes 3 uncommons and 1 rare. Common and basic Energy counts vary by set.</p>
       <p>Game odds per pack · 1 in 3 for a holo, including a 1 in 72 chance of a secret rare in Team Rocket. Buy 24 packs for the price of 20 or a 36-pack box for 2,100 coins.</p>
@@ -449,17 +465,17 @@ export function openStory(explainCard, start, online) {
     all('[data-ticket]').forEach(b=>b.onclick=()=>{
       const ticket=b.dataset.ticket, id=b.value, deck=ticket==='deck';
       const item=deck ? DECKS[id].name : stock.find(x=>x.id===id).name;
-      confirmExchange('Redeem token',`<p>Use one ${tokens[ticket]} token for ${esc(item)}? No coins will be spent.</p>`,
-        'Redeem',()=>refresh(deck?'deck':'pack',{ticket,id,count:Number(b.dataset.count||1)}));
+      confirmExchange('Redeem token',`<p>Use one ${tokens[ticket]} token for ${esc(item)}? No coins will be spent.</p><p>Tokens remaining · <b>${p.tickets[ticket]-1}</b></p>`,
+        'Redeem 1 token',()=>refresh(deck?'deck':'pack',{ticket,id,count:Number(b.dataset.count||1)}));
     });
     function confirmPurchase(op, fields, item, cost) {
       if (busy || cost > p.coins || el('.kt-confirm')) return;
       const modal = document.createElement('dialog');
       modal.className = 'kt-confirm';
       modal.setAttribute('aria-labelledby', 'kt-confirm-title');
-      modal.innerHTML = `<h2 id="kt-confirm-title">Confirm purchase</h2>
+      modal.innerHTML = `<h2 id="kt-confirm-title">Confirm coin purchase</h2>
         <p>${esc(item)}</p>
-        <p>Balance after purchase · <b>${(p.coins - cost).toLocaleString('en-US')} coins</b></p>
+        <p>Tokens unchanged. Balance after purchase · <b>${(p.coins - cost).toLocaleString('en-US')} coins</b></p>
         <form method="dialog">
           <button value="cancel" autofocus>Cancel</button>
           <button value="buy" class="primary">Buy for ${cost.toLocaleString('en-US')} coins</button>
@@ -477,7 +493,7 @@ export function openStory(explainCard, start, online) {
       select.onchange = () => {
         const bundle = bundles[select.selectedIndex];
         b.disabled = p.coins < bundle.cost;
-        b.textContent = bundle.count === 1 ? 'Buy booster' : 'Buy ' + bundle.count + ' boosters';
+        b.textContent = `Buy ${bundle.count}× · ${bundle.cost} coins`;
       };
       select.onchange();
       b.onclick = () => {

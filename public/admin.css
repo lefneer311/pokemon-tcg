@@ -26,3 +26,6 @@ p {color:#415678}
 #entries details {padding:12px 0;border-bottom:1px solid #dae3ef;overflow-wrap:anywhere}
 #entries summary {cursor:pointer;color:#21487a}
 #entries p {max-height:14rem;overflow:auto}
+#tickets {display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;min-width:0;border:1px solid #bccbe0;border-radius:12px;padding:14px}
+#tickets label {margin:0;font-size:14px}
+#tickets legend {font-weight:700;padding:0 6px}

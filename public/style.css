@@ -1688,3 +1688,34 @@ button.pile[data-pile="discard"]:is(:hover,:focus-visible) { outline: 2px solid 
 .kanto [data-style] { display:grid; place-items:center; gap:6px; }
 .kt-medal { display:grid; place-items:center; height:48px; width:48px; border-radius:50%; border:3px solid #192f60; }
 .league-coin :is(.coin,.coin3d) .face { background:var(--league-coin); box-shadow:inset 0 0 0 6px #14244455,inset 0 0 0 9px #ffffff55; }
+
+/* Story preferences, private deck selection and shop payment methods */
+.mp-rules:not([hidden]) { display:grid; gap:10px; }
+.mp-rules label { display:grid; gap:4px; min-width:0; font-weight:700; font-size:14px; }
+.mp-rules select { margin:0; padding:9px; border-radius:9px; border:1px solid #a7bad6; font:inherit; width:100%; }
+.kt-product { align-content:start; grid-template-rows:165px auto 44px auto auto; }
+.kt-product [data-deck]:enabled { background:var(--yellow); color:#162e60; }
+.kt-token-pay { display:grid; gap:6px; align-self:start; padding-top:7px; border-top:1px solid #809aba70; }
+.kt-token-pay small { font-weight:700; }
+.kt-token-pay button { background:#d5f7ef; border:1px solid #4b9d92; color:#10594f; font-size:14px; }
+.kt-token-pay button:enabled:hover { background:#a9f0de; }
+dialog.kt-dark { color-scheme:dark; --ink:#e0ebfd; --line:#496081; background:#0c1526; color:#edf3ff; }
+.kt-dark :is(nav,.kt-login form,.kt-encounter,.kt-stock,.kt-cards > div,.kt-prize,.kt-design,.kt-confirm,.kt-viewer,.mp-players > div) {
+  color:#edf3ff; background:#17263e; box-shadow:0 3px 0 #070e1c66;
+}
+.kt-dark :is(.kt-bar,.kt-switch,.kt-wallet,.mp-me) { background:#101e36; }
+.kt-dark .kt-product { background:#213452; }
+.kt-dark :is(input,select,textarea) { background:#0c182d; color:#edf3ff; border-color:#526b90; }
+.kt-dark button:not(:where(.primary,.kt-pin,.kt-side-pin,[data-ticket],[data-deck]:enabled,[aria-pressed=true])) {
+  background:#293f60; color:#edf3ff; border-color:#49668d;
+}
+.kt-dark button:enabled:hover { outline:2px solid #77c7ff; }
+.kt-dark :is(.kt-login small,.kt-encounter small,.kt-pulls small,.kt-cards summary,.kt-badges span:not(.earned),.kt-credit) { color:#bdd7ff; }
+.kt-dark .kt-goal, .kt-dark .kt-design label:has(:checked) { color:#ffe4a3; background:#503b20; }
+.kt-dark :is(.kt-token-pay button,.kt-step.earned) { color:#afffee; background:#134543; }
+.kt-dark .kt-token-pay button:enabled:hover { background:#20645d; }
+.kt-dark .kt-album strong { color:#83efc8; }
+.kt-dark .kt-step { border-color:#405476; }
+.kt-dark .kt-atlas { border-color:#304968; }
+.kt-dark .kt-badges .earned { color:#1a2847; }
+.kt-dark [role=alert]:not(:empty) { background:#542338; color:#ffdce6; }

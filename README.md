@@ -167,9 +167,12 @@ To skip interactive setup, supply a precomputed hash instead.
    Anyone with a copy can try password guesses offline. Use HTTPS and set
    `STORY_SECURE: "1"` behind an HTTPS proxy. Save and redeploy the app.
 3. Sign in at `/admin` as `admin` using the password you entered. You can
-   rename accounts, reset passwords, change coin balances and suspend or
+   rename accounts, reset passwords, change coin and redemption token balances, and suspend or
    restore login. Blank passwords preserve the existing password. Changes
    to access invalidate player sessions and pending story rewards.
+   Under **Redemption tokens**, enter the new totals for 1×, 5× and 10×
+   booster tokens and preconstructed deck tokens. Save changes to apply them.
+   If a balance changes during editing, refresh the list and review the new totals.
    A rename frees the previous trainer name. Choose **View transactions**
    to inspect purchases, sales, trades, victory rewards and balance adjustments
    recorded since this update. History follows the account through renames.
@@ -300,10 +303,11 @@ their selected language. Stickers disappear after a few seconds and are sent
 only to your opponent, with a three-second cooldown and no chat history.
 Select **Mute opponent stickers** in the picker to hide them for this match.
 
-From Story Mode, choose **Multiplayer** in the top bar. Check **Allow custom
-decks** to use a saved deck. The lobby preselects your current custom deck
-when you opt in. With custom decks off, it uses your selected preconstructed
-deck or Ash. Multiplayer games return to Kanto without advancing the campaign.
+In Story Mode the **Dark mode** toggle in the top bar saves your theme to
+your account. Choose **Multiplayer** and use **Match format** to select
+**Limited** (preconstructed only) or **Unlimited** (custom or preconstructed).
+Your deck is visible only in your private picker. Limited starts with your
+selected preconstructed deck or Ash. Unlimited can use your saved decks. Multiplayer games return to Kanto without advancing the campaign.
 
 **PvP rewards** shows monthly progress and lets you equip card backs and
 coin designs locally for story battles and matches started from Story Mode.
@@ -329,13 +333,13 @@ The 20-win reward is a single 10-pack token.
 
 The tracks reset on the first of each month at 00:00 UTC. Previously earned
 designs pay 60 coins on repeat. Unused tokens and designs stay on the account.
-Select **Redeem** on an unlocked product in **Shop** and confirm to use a
-token instead of coins. Pack tokens apply to one set of your choice and
+In **Shop**, the quantity selector sets the price of a coin purchase.
+The separate token buttons show the item and how many tokens you own.
+Check the remaining balance in the confirmation window before buying. Pack tokens apply to one set of your choice and
 deck tokens include all 60 cards, even for a deck you already own.
 
-In the Classic lobby, **Allow custom decks** puts you in a separate queue
-with others who selected that option. Use the original arcade deck or choose
-one of your saved Story Mode decks when signed in. Changing these settings
+Classic invitations and quick matches require the same match format on
+both sides. Changing the format or deck
 clears pending invitations. Modern remains preconstructed only.
 
 1. Open the same game URL on both devices. Select a deck and click **Find

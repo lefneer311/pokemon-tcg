@@ -80,6 +80,9 @@ try {
   for (const r of route) assert.ok(map.includes(r.place + ' · ' + r.name));
   const starter = await account('register', login);
   assert.deepEqual(starter.owned, list);
+  await account('theme',{dark:'false'},400);
+  await account('theme',{dark:true});
+  assert.equal((await account('profile')).dark,true);
   assert.deepEqual(starter.decks, ['ash']);
   await account('register', login, 400);
   await account('sell',{id:'base1-44',count:1},400);
@@ -292,6 +295,9 @@ try {
   assert.deepEqual(new Set(album),new Set(challenges.map(c=>c.id)));
   const a = await match('join', { deck: 'ash' });
   const b = await match('join', { deck: 'zap' });
+  await match('preferences', { token:a.token, allow:false, deck:'gym-brock' });
+  const limited=(await match('poll',{token:b.token})).lobby;
+  assert.deepEqual(limited.players,[{id:a.lobby.id,format:'classic',invited:false}]);
   await match('preferences', { token: a.token, allow: false, deck }, 400);
   await match('preferences', { token: a.token, allow: true, deck });
   await match('select', { token: b.token, target: a.lobby.id }, 409);
@@ -299,6 +305,7 @@ try {
   await match('select', { token: b.token, target: '*' });
   const wait = await match('poll', { token: b.token });
   assert.equal(wait.lobby.players[0].allow, true);
+  assert.deepEqual(wait.lobby.players,[{id:a.lobby.id,format:'classic',allow:true,invited:false}]);
   assert.ok(!JSON.stringify(wait).includes(deck));
   await match('preferences', { token: b.token, allow: true });
   await match('select', { token: b.token, target: '*' });

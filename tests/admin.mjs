@@ -47,7 +47,7 @@ try {
   const {cookie,data} = await call('admin',credentials);
   await call('admin',list,old.cookie,401);
   await call('admin',list,cookie,403,false);
-  assert.deepEqual(Object.keys(data.users[0]).sort(),['coins','name','progress','suspended']);
+  assert.deepEqual(Object.keys(data.users[0]).sort(),['coins','name','progress','suspended','tickets']);
   const edit = {op:'update',name:'admin',username:'trainer',password:randomUUID(),coins:500,suspended:false,original:data.users[0]};
   await call('admin',edit,existing.cookie,401);
   await call('admin',{...edit,coins:-1},cookie,400);
@@ -62,7 +62,16 @@ try {
   const updated = await call('story',login);
   assert.deepEqual(updated.data.owned,existing.data.owned);
   assert.equal(updated.data.coins,500);
-  const suspend = {...edit,name:'trainer',suspended:true,password:'',original:updated.data};
+  const tickets={single:6,five:2,ten:1,deck:3};
+  const adjust={...edit,original:updated.data,name:'trainer',password:'',tickets};
+  for (const deck of [-1,0.5,'1',1000000000]) await call('admin',{...adjust,tickets:{...tickets,deck}},cookie,400);
+  await call('admin',adjust,cookie);
+  await call('admin',adjust,cookie,400);
+  const profile=(await call('story',{op:'profile'},updated.cookie)).data;
+  assert.deepEqual(profile.tickets,tickets);
+  assert.equal(profile.coins,500);
+  assert.match((await call('admin',history,cookie)).data.history[0].event,/tokens/);
+  const suspend = {...adjust,suspended:true,original:profile};
   await call('admin',suspend,cookie);
   assert.deepEqual((await call('story',{op:'profile'},updated.cookie)).data,{});
   await call('story',login,'',400);

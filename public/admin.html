@@ -40,6 +40,13 @@
 <p id="progress"></p>
 <label>Trainer name<input name="username" autocomplete="off" required pattern="[a-z0-9_\-]{3,24}" maxlength="24"></label>
 <label>Coins<input name="coins" type="number" min="0" max="999999999" required></label>
+<fieldset id="tickets">
+<legend>Redemption tokens</legend>
+<label>1× booster<input name="single" type="number" min="0" max="999999999" required></label>
+<label>5× boosters<input name="five" type="number" min="0" max="999999999" required></label>
+<label>10× boosters<input name="ten" type="number" min="0" max="999999999" required></label>
+<label>Preconstructed deck<input name="deck" type="number" min="0" max="999999999" required></label>
+</fieldset>
 <label>Reset password<input name="password" type="password" autocomplete="new-password" placeholder="Leave blank to keep current password" minlength="8" maxlength="128"></label>
 <label><input type="checkbox" name="suspended"> Suspend login</label>
 <p>Renaming, resetting a password or suspending access signs the trainer out and invalidates any pending battle reward.</p>

@@ -1,4 +1,5 @@
 const $ = id => document.getElementById(id);
+const balances = [...document.querySelectorAll('#tickets input')];
 const setup = $('setup');
 const editor = $('editor'), login = $('login');
 let players = [], selected, timer;
@@ -33,6 +34,7 @@ function choose(player) {
     $('progress').textContent = player.progress + ' Kanto battles cleared';
     editor.elements.username.value = player.name;
     editor.elements.coins.value = player.coins;
+    for (const input of balances) input.value = player.tickets[input.name] ?? 0;
     editor.elements.suspended.checked = player.suspended;
   }
   drawList();
@@ -122,7 +124,8 @@ editor.onsubmit = e => {
   e.preventDefault();
   const fields = editor.elements;
   if (!confirm('Save changes to ' + selected.name + '?')) return;
-  request('update',{name:selected.name, original:selected, username:fields.username.value,
+  const tickets=Object.fromEntries(balances.map(input=>[input.name,input.valueAsNumber]));
+  request('update',{tickets, name:selected.name, original:selected, username:fields.username.value,
     password:fields.password.value, coins:fields.coins.valueAsNumber, suspended:fields.suspended.checked});
 };
 $('history').onclick = () => request('history',{name:selected.name,offset:0});
