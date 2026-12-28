@@ -47,7 +47,7 @@ function save(name, p) {
   db.prepare('UPDATE users SET profile=? WHERE name=?').run(JSON.stringify(p), name);
 }
 function grant(p, key) {
-  p.decks.push(key);
+  if (!p.decks.includes(key)) p.decks.push(key);
   for (const [id, n] of Object.entries(DECKS[key].list)) p.owned[id] = (p.owned[id] || 0) + n;
 }
 const pools = new Map(stock.map(({ id }) => {
@@ -144,9 +144,9 @@ function edit(p, data) {
       const cards = Array.from({ length: count }, () => pack(p, id)).flat();
       return { cards, count, set: id };
     }
-    check(!p.decks.includes(id), 'Already owned.');
+    const repeat = p.decks.includes(id);
     grant(p, id);
-    return { deck: id };
+    return { deck: id, repeat };
   }
   const i = p.custom.findIndex(d => d.id === id);
   if (op === 'delete') {

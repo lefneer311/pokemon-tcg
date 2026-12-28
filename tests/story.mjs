@@ -165,7 +165,13 @@ try {
   assert.equal(profile.progress, route.length);
   assert.ok(profile.decks.includes('lockdown'));
   assert.equal(profile.decks.length, 10);
-  await account('deck', { id: 'lockdown' }, 400);
+  const again = await account('deck', { id: 'lockdown' });
+  assert.equal(again.coins, profile.coins - 400);
+  assert.equal(again.reward.repeat, true);
+  assert.deepEqual(again.decks, profile.decks);
+  const expected = { ...profile.owned };
+  for (const [id, count] of Object.entries(DECKS.lockdown.list)) expected[id] += count;
+  assert.deepEqual((await account('profile')).owned, expected);
   const { challenges } = await import('../public/promos.js');
   assert.equal(new Set(challenges.map(c=>c.id)).size,53);
   assert.equal(victory(await challenge(2),2).promos,undefined);

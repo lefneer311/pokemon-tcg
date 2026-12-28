@@ -167,7 +167,7 @@ another story battle on the same account supersedes the previous battle.
   selected pool has an equal chance. These are game settings, not verified
   historical manufacturing odds.
   Five boosters cost 400 coins, ten cost 800 and 24 cost 1,600 (the price of 20).
-  Each purchasable deck costs 400 coins and adds every copy to your collection.
+  Each shop deck costs 400 coins. **Buy again** adds all 60 cards to your collection each time while keeping one deck entry.
 * **Promos** lists 53 Black Star challenges. Select **View challenge**
   to jump to an unlocked battle with the required original deck selected.
   The opponent must take no more than the stated number of Prizes.

@@ -141,7 +141,7 @@ export function openStory(explainCard, start) {
       el('section').insertAdjacentHTML('afterbegin', `<div class="kt-prize">
         <button>Continue</button><h3>${reward.coins ? 'Victory! +' + reward.coins + ' coins' : reward.count ? reward.cards.length + ' cards added' : 'Added to collection'}</h3>
         ${reward.promos ? `<h3>Black Star reward</h3><div class="kt-pulls">${reward.promos.map(id=>`<div>${art(id,true)}<b>★ ${promos[id].number} · ${esc(promos[id].name)}</b></div>`).join('')}</div>` : ''}
-        ${reward.deck ? `Deck unlocked · ${esc(DECKS[reward.deck].name)}` : ''}
+        ${reward.deck ? `${reward.repeat ? '60 more cards added' : 'Deck unlocked'} · ${esc(DECKS[reward.deck].name)}` : ''}
         ${reward.cards ? '<div class="kt-open-pack"></div>' : ''}</div>`);
       if (reward.cards) {
         const set = stock.find(s => s.id === reward.set);
@@ -249,13 +249,15 @@ export function openStory(explainCard, start) {
       const available = gate && gate.unlock <= p.progress;
       const source = leader ? 'Gym reward · ' + leader.name : key === 'ash' ? 'Starter deck'
         : available ? 'Preconstructed deck' : 'Defeat ' + gate.after;
-      const action = owned ? 'Owned' : leader ? 'Earn in Journey' : available ? 'Buy · ' + prices.deck + ' coins' : 'Locked';
+      const action = available ? (owned ? 'Buy again' : 'Buy') + ' · ' + prices.deck + ' coins'
+        : owned ? 'Owned' : leader ? 'Earn in Journey' : 'Locked';
       return `<div class="kt-product">
         ${deckBox(key)}<b>${esc(DECKS[key].name)}</b><small>${esc(source)}</small>
-        <button data-deck="${key}" ${owned || !available || p.coins < prices.deck ? 'disabled' : ''}>${action}</button>
+        <button data-deck="${key}" ${!available || p.coins < prices.deck ? 'disabled' : ''}>${action}</button>
       </div>`;
     }
     el('section').innerHTML = `<h2>Poké Mart</h2>
+      <p>Each deck purchase adds all 60 cards to your collection, including duplicates.</p>
       <p>Each 11-card pack includes 3 uncommons and 1 rare. Common and basic Energy counts vary by set.</p>
       <p>Game odds per pack · 1 in 3 for a holo, including a 1 in 72 chance of a secret rare in Team Rocket. Buy 24 packs for the price of 20.</p>
       ${catalog.map(({ group, set, decks }) => `<div class="kt-stock" data-group="${group}">
