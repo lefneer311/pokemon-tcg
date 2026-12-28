@@ -10,6 +10,7 @@ services:
     volumes:
       - /mnt/vApps/ptcg-academy/game:/game
       - /mnt/vApps/ptcg-academy/data:/data
+      - /mnt/vApps/ptcg-academy/assets:/assets:ro
     ports:
       - "30878:8080"
     restart: unless-stopped

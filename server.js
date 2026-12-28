@@ -258,9 +258,37 @@ async function setEngine(req, res) {
   send(res, 200, await engineState());
 }
 
+// Index only numbered card files in known set folders. Never serve arbitrary mount paths.
+const artwork = {}, files = new Map();
+const root = process.env.CARD_ASSETS || '/assets';
+for (const folder of await readdir(root, { withFileTypes: true }).catch(() => [])) {
+  if (!folder.isDirectory() || !/^(base[1-5p]|gym[12])$/i.test(folder.name)) continue;
+  const dir = join(root, folder.name);
+  for (const file of await readdir(dir, { withFileTypes: true }).catch(() => [])) {
+    const match = /^(\d{1,3})(_hires|_high_res|_highres)?\.(png|jpg|jpeg|webp)$/i.exec(file.name);
+    if (!file.isFile() || !match) continue;
+    const id = folder.name.toLowerCase() + '-' + Number(match[1]);
+    const path = '/card-art/' + folder.name + '/' + file.name;
+    (artwork[id] ??= {})[match[2] ? 'large' : 'small'] = path;
+    files.set(path, join(dir, file.name));
+  }
+}
+console.log('Mounted artwork for', Object.keys(artwork).length, 'cards');
+
 const standalone = process.env.TCG_STANDALONE === '1';
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
+  if (url.pathname === '/api/card-art') return send(res, 200, artwork);
+  if (url.pathname.startsWith('/card-art/')) {
+    const file = files.get(url.pathname);
+    if (file) try {
+      const data = await readFile(file);
+      const type = extname(file).slice(1).toLowerCase().replace(/^jpg$/, 'jpeg');
+      res.writeHead(200, { 'Content-Type': 'image/' + type, 'Cache-Control': 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff' });
+      return res.end(data);
+    } catch { /* removed since startup */ }
+    return send(res, 404, 'Missing artwork', 'text/plain');
+  }
   if (url.pathname === '/api/story') return story(req, res);
   if (url.pathname === '/play') { res.writeHead(302, { Location: '/play/' }); return res.end(); }
   if (url.pathname.startsWith('/play/')) url.pathname = url.pathname.slice(5);

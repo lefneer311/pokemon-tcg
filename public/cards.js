@@ -80,6 +80,18 @@ deckKeys.forEach((key, i) => {
   DECKS[key] = { name: d.name, group: d.group, format: d.format || 'classic', types: d.types, featured: d.featured, list: Object.fromEntries(d.cards.map((c) => [c.id, c.count])) };
 });
 for (const row of await loadJSON("./data/classic-prints.json")) CARDS[row.id] = prepare(printing(row, CARDS));
+export const promos = {};
+if (typeof window !== 'undefined' && /^https?:$/.test(location.protocol)) {
+  const art = await fetch('/api/card-art').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  for (const [id, {small, large}] of Object.entries(art)) {
+    const card = CARDS[id] || (id.startsWith('basep-') && (promos[id] = {
+      id, name: 'Black Star Promo #' + id.split('-')[1]
+    }));
+    if (!card) continue;
+    card.img = small || card.img || large;
+    card.imgLarge = large || card.img;
+  }
+}
 for (const s of index.modern || [])
   DECKS[s.key] = { name: s.name, group: s.group, format: 'modern', types: s.types, featured: s.featured.map((f) => f.id), featuredImgs: s.featured.map((f) => f.img), counts: s.counts, lazy: true };
 

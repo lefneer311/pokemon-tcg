@@ -16,7 +16,7 @@ for (const [set,total] of Object.entries(setSizes)) {
   const pool=cards.filter(c=>c.set===set);
   assert.ok(pool.some(c=>finish(c)==='Rare'));
   assert.ok(pool.some(c=>finish(c)==='Holo rare'));
-  for (const [level,n] of Object.entries(slotsFor(set,true)))
+  for (const [level,n] of Object.entries(slotsFor(set)))
     assert.ok(pool.filter(c=>rarity(c)===level).length>=n);
 }
 assert.equal(cards.filter(c=>c.set==='base1' && rarity(c)==='Rare').length,32);

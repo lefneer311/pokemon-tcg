@@ -115,7 +115,7 @@ function face(c) {
 export function printing(row, cards) {
   const { id, name, copy, ability, ...data } = row;
   const [set, number] = id.split('-');
-  const card = { ...(copy ? cards[copy] : data), id, name, set };
+  const card = { ...(copy ? cards[copy] : data), id, name, set, catalogFace:true };
   if (copy && !cards[copy]) throw Error('Missing reprint source '+copy);
   if (!copy && card.kind === 'pokemon') {
     card.attacks = card.attacks.map(({ rule, ...attack }, i) => {

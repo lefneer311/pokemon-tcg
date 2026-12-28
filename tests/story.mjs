@@ -13,18 +13,18 @@ import { route, catalog, stock, deckError } from '../public/kanto.js';
 
 function checkBoosters(reward, set, count = 1) {
   assert.equal(reward.set, set);
-  assert.equal(reward.cards.length, 10 * count);
+  assert.equal(reward.cards.length, 11 * count);
   for (let i = 0; i < count; i++) {
-    const pack = reward.cards.slice(i * 10, (i + 1) * 10);
-    assert.equal(new Set(pack).size, 10);
+    const pack = reward.cards.slice(i * 11, (i + 1) * 11);
+    assert.equal(new Set(pack).size, 11);
     const counts = {};
     for (const id of pack) {
       const level = rarity(CARDS[id]);
-      const fallback = level === 'Basic Energy' && ['base2','base3','base5'].includes(set);
-      assert.equal(CARDS[id].set, fallback ? 'base1' : set);
+      assert.equal(CARDS[id].set, set);
       counts[level] = (counts[level] || 0) + 1;
     }
-    assert.deepEqual(counts, { Common: 5, 'Basic Energy': 1, Uncommon: 3, Rare: 1 });
+    const energy = ({base1:2,base4:2,gym1:1,gym2:1})[set] || 0;
+    assert.deepEqual(counts, { Common: 7-energy, ...(energy && {'Basic Energy':energy}), Uncommon: 3, Rare: 1 });
   }
 }
 
@@ -163,20 +163,6 @@ try {
   assert.ok(profile.decks.includes('lockdown'));
   assert.equal(profile.decks.length, 10);
   await account('deck', { id: 'lockdown' }, 400);
-  await account('packFormat',{vintage:'true'},400);
-  await account('packFormat',{vintage:true});
-  assert.equal((await account('profile')).vintage,true);
-  for (const {id} of stock) {
-    const {reward:{cards}} = await account('pack',{id});
-    assert.equal(new Set(cards).size,11);
-    assert.equal(cards.length,11);
-    assert.ok(cards.every(c=>CARDS[c].set===id));
-    const levels=cards.map(c=>rarity(CARDS[c]));
-    assert.equal(levels.filter(l=>l==='Basic Energy').length,({base1:2,base4:2,gym1:1,gym2:1})[id]||0);
-    assert.equal(levels.filter(l=>l==='Rare').length,1);
-    assert.equal(levels.filter(l=>l==='Uncommon').length,3);
-  }
-  await account('packFormat',{vintage:false});
   const a = await match('join', { deck: 'ash' });
   const b = await match('join', { deck: 'zap' });
   await match('preferences', { token: a.token, allow: false, deck }, 400);

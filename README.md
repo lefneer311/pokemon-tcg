@@ -54,7 +54,7 @@ The app is ad-hoc signed, not notarized with an Apple Developer ID. The cask rem
 On SCALE 24.10 or newer, use [compose.yaml](compose.yaml) for a self-updating
 Custom App. The NAS needs access to Docker Hub for Node 24 and to
 `codeload.github.com` for the public game archive. Players need internet
-access for artwork. Keep the app on a trusted LAN. Registration is open.
+access for artwork that still uses remote URLs. Keep the app on a trusted LAN. Registration is open.
 Use an HTTPS reverse proxy for passwords and set `STORY_SECURE: "1"` under
 `environment` when using HTTPS. Use a unique password. There is no password recovery.
 
@@ -71,7 +71,19 @@ Use an HTTPS reverse proxy for passwords and set `STORY_SECURE: "1"` under
    the old volume until you verify login and progress.
 3. Edit the existing Custom App YAML or choose **Apps → Discover Apps → ⋮ →
    Install via YAML**. Paste the entire [compose.yaml](compose.yaml).
-   Adjust the host paths to the left of `:/game` and `:/data` if needed.
+   Adjust the host paths for `/game`, `/data` and `/assets` if needed.
+   Mount your existing image library read-only at `/assets`. The default host
+   path is `/mnt/vApps/ptcg-academy/assets`. Give UID 568 read and directory
+   traversal access. Omit the assets line if you have no library. Keep it
+   separate from the release cache and the database.
+   The mounted directory should directly contain `base1` through `base5`,
+   `gym1`, `gym2` and `basep`. For example, use `base1/4.png` and
+   `base1/4_hires.png`. The suffixes `_high_res` and `_highres` also work.
+   PNG, JPEG and WebP files are indexed on startup. Restart after adding files.
+   The startup log shows the count and `/api/card-art` lists available sizes.
+   Select a card image in Collection, Decks, pack results or Promos to enlarge it.
+   The Promos gallery displays mounted Black Star promos separately from playable
+   cards. Local development can set `CARD_ASSETS` to the image library path.
    Keep the same port and hostname for browser-local arcade saves.
 4. Save and open `http://NAS-IP:30878/play` after startup. The container
    fetches the game, prepares the browser files and runs story tests on
@@ -139,15 +151,12 @@ another story battle on the same account supersedes the previous battle.
   Sets unlock as you advance, including Fossil after the Cinnabar
   Lab scientist. Trainer first wins award the latest set unlocked by that
   battle, including Team Rocket from Biker Rex through the Silph Co. grunt.
-  Shop boosters cost 80 coins. Standard boosters contain ten distinct cards
-  (five commons, one basic Energy, three uncommons and one rare). Jungle,
-  Fossil and Team Rocket draw their basic Energy from Base Set. Cards can
-  repeat across packs. All purchased cards are credited immediately.
-  The optional **Vintage** setting applies to both purchases and trainer
-  wins on your account. Each pack has three uncommons and one rare. Base
+  Shop boosters cost 80 coins. Purchases and trainer rewards always contain
+  eleven distinct cards from their set. Cards can repeat across packs.
+  Each pack has three uncommons and one rare. Base
   Set and Base Set 2 add five commons and two basic Energy, the two Gym
   sets add six commons and one basic Energy, and the other sets add seven commons.
-  Both formats roll independently per pack. The game assigns one in three
+  Each pack rolls independently. The game assigns one in three
   rare slots to the holo pool. In Team Rocket, one in 24 of those rolls gives
   the secret rare instead (one in 72 overall). Each printing within the
   selected pool has an equal chance. These are game settings, not verified

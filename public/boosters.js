@@ -18,17 +18,13 @@ export function rarity(card) {
     ranges[card.set][level].some(([min, max]) => number >= min && number <= max));
 }
 
-export const packSlots = { Common: 5, 'Basic Energy': 1, Uncommon: 3, Rare: 1 };
-export const packSize = Object.values(packSlots).reduce((n, count) => n + count, 0);
-
 export const setSizes = { base1:102, base2:64, base3:62, base4:130, base5:83, gym1:132, gym2:132 };
 const holoEnds = { base1:16, base2:16, base3:15, base4:20, base5:17, gym1:19, gym2:20 };
 export function finish(card) {
   if (card.id === 'base5-83') return 'Secret rare';
   return Number(card.id.split('-')[1]) <= holoEnds[card.set] ? 'Holo rare' : rarity(card);
 }
-export function slotsFor(set, vintage) {
-  if (!vintage) return packSlots;
+export function slotsFor(set) {
   const energy = {base1:2,base4:2,gym1:1,gym2:1}[set] || 0;
   return { Common:7-energy, 'Basic Energy':energy, Uncommon:3, Rare:1 };
 }

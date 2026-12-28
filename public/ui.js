@@ -1708,7 +1708,7 @@ function explainCard(card, mon = null) {
   const attacks = card.attacks.map((a) => {
     const dmg = a.fx.timesSelfCounters || a.fx.flipMulti ? '' : a.base ? L('ex.dmg', { n: a.base }) : L('ex.noDmg');
     const fx = attackEffects(a);
-    if (card.img?.startsWith("data:") && a.text) fx.push(esc(a.text));
+    if (card.catalogFace && a.text) fx.push(esc(a.text));
     let ready = '';
     if (mon) {
       const miss = missingEnergy(mon.payTypes, a.cost);
