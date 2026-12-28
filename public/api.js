@@ -24,6 +24,3 @@ export async function api(path, { method = 'GET', body } = {}) {
 
 // Jev is a hosted model: without internet only the CPU engine and local models can play.
 export const online = () => typeof navigator === 'undefined' || navigator.onLine !== false;
-
-// Where the web version sends players who want the smarter engines (the landing page's download section).
-export const MAC_DOWNLOAD = '../#download';

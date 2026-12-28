@@ -39,7 +39,6 @@ async function rewrite(file) {
   const text = await readFile(file, 'utf8');
   let out = text.replace(CARD_PATH, (p) => { rewritten++; const r = remote(p); if (!/^https:\/\//.test(r)) unknown.add(p); return r; });
   if (gameOnly) {
-    if (file === join(play, 'api.js')) out = out.replace('../#download', 'https://pokemon.space.fast/#download');
     for (const [path, url] of Object.entries(EXTRA)) out = out.replaceAll(path, url);
     out = out.replaceAll('img/pokemon-logo-white.svg', EXTRA['img/pokemon-logo.svg']);
   }

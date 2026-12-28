@@ -1,3 +1,5 @@
+import { openAudio } from './audio.js';
+import { t } from './i18n.js';
 import { accessories, premium, premiumCost, rematchLimit, rotation, tracks, tokens, label, monthlyPrize, skins, backArt, baseCoins, winnerCoins } from './league.js';
 import { available, price, values, surplus, trades, expeditions } from './exchanges.js';
 import { promoFace } from './promos.js';
@@ -109,7 +111,10 @@ export function openStory(explainCard, start, online) {
         const scroll = dialog.scrollTop;
         el('#kt-ownership').dispatchEvent(new Event('input'));
         dialog.scrollTop = scroll;
-      } else render(reward || p.reward);
+      } else {
+        render(reward || p.reward);
+        if (op==='register' && dialog.open) introduction();
+      }
     } catch (e) {
       el('[role=alert]').textContent = e.message;
     } finally {
@@ -117,6 +122,42 @@ export function openStory(explainCard, start, online) {
       dialog.removeAttribute('aria-busy');
     }
   }
+  function introduction() {
+    const intro=document.createElement('dialog');
+    intro.className='kt-confirm kt-welcome';
+    intro.setAttribute('aria-labelledby','kt-welcome-title');
+    const pages=[
+      ['A deck of your own',deckBox('ash'),
+        `Welcome to the Academy, ${esc(p.name)}! I’m the professor here in Pallet Town. I’ve set aside Ash’s deck for you. Take a look through it. Which Pokémon would you like to send into battle first?`],
+      ['Into Viridian Forest',portrait(route[0],0),
+        `That’s ${route[0].name}. He knows every shortcut through the forest, but he’ll want a battle before he shows you the way. Find him on your Journey map or in the battle list. Your first win earns a booster pack and coins.`],
+      ['Try a new strategy',DECKS.ash.featured.slice(0,3).map(id=>art(id)).join(''),
+        'When you open a pack, look for a card that could have helped in your last battle. Visit Decks to try it in a copy of Ash’s deck. You can always come back to the original.'],
+      ['Eight badges to earn',route.filter(r=>r.badge).map(r=>badgeIcon(r.badge)).join(''),
+        'Brock is waiting in Pewter City. Beat him to earn your first badge and his deck. Collect all eight badges, then head to the Indigo Plateau to face Gary. Come back and tell me which cards surprised you!'],
+    ];
+    let step=0;
+    function show() {
+      const [title,image,text]=pages[step];
+      intro.innerHTML=`<small>PALLET TOWN · PROFESSOR’S LAB · ${step+1} / ${pages.length}</small>
+        <div class="kt-scene">${image}</div>
+        <div aria-live="polite"><h2 id="kt-welcome-title">${title}</h2><p>${text}</p></div>
+        <div class="kt-controls"><button data-skip>Skip</button>
+        <button data-prev ${step?'':'disabled'}>Back</button>
+        <button class="primary" data-next>${step===pages.length-1?'Finish':'Next'}</button></div>`;
+      intro.querySelector('[data-skip]').onclick=()=>intro.close();
+      intro.querySelector('[data-prev]').onclick=()=>{step--;show();};
+      const next=intro.querySelector('[data-next]');
+      next.onclick=()=>{if (++step===pages.length) intro.close(); else show();};
+      next.autofocus=true;
+      if (intro.open) next.focus();
+    }
+    intro.onclose=()=>intro.remove();
+    dialog.append(intro);
+    show();
+    intro.showModal();
+  }
+
   function applyTheme() {
     const dark=!!p?.dark;
     dialog.classList.toggle('kt-dark',dark);
@@ -126,11 +167,14 @@ export function openStory(explainCard, start, online) {
     dialog.innerHTML = `
       <div class="kt-bar"><strong>Kanto League</strong>
         ${p?.name ? `<span>${esc(p.name)}</span><b>● ${p.coins} coins</b><button id="kt-theme">☾ Dark mode</button><button id="kt-online">Multiplayer</button><button id="kt-out">Sign out</button>` : ''}
+        ${p?.name ? '<button id="kt-intro">Replay introduction</button>' : ''}
+        <button id="kt-audio">${esc(t('ui.audio'))}</button>
         <button id="kt-back">Arcade</button></div>
       ${p?.name ? `<nav>${tabs.map((t, i) => `<button aria-pressed="${page === i}">${t}</button>`).join('')}</nav>` : ''}
       <div role="alert"></div><section></section>
       <footer class="kt-credit">Illustrations by <a href="https://openmoji.org/" target="_blank" rel="noopener">OpenMoji</a> · <a href="vendor/openmoji/LICENSE.txt" target="_blank" rel="noopener">CC BY-SA 4.0</a></footer>`;
     applyTheme();
+    el('#kt-audio').onclick = openAudio;
     el('#kt-back').onclick = () => dialog.close();
     dialog.scrollTop = 0;
     if (!p) return;
@@ -151,6 +195,7 @@ export function openStory(explainCard, start, online) {
       };
       return;
     }
+    el('#kt-intro').onclick = introduction;
     el('#kt-theme').onclick=()=>refresh('theme',{dark:!p.dark});
     el('#kt-online').onclick = () => online({profile:p, selected}, dialog,
       reward => {
