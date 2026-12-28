@@ -237,7 +237,9 @@ another story battle on the same account supersedes the previous battle.
   bulk sales also respect an additional threshold, initially 24. Bulk sales apply across the whole collection.
   Preview the quantities and total before accepting. Basic Energy sells for
   1 coin, commons for 2, uncommons for 5, rares for 15, holo rares for 30
-  and secret rares for 75. Promos cannot be sold or traded.
+  and secret rares for 75. Promos are excluded from buyback.
+  A trade can award a promo only if the recipient has completed its challenge.
+  Trading currently uses NPCs only.
   Favorites and the largest quantity needed by any unlocked or saved deck
   are protected from sales and trades. **For trade** excludes a printing
   from bulk sales. Trade tags and wishlists are private collection filters.
@@ -246,9 +248,15 @@ another story battle on the same account supersedes the previous battle.
   The opponent must take no more than the stated number of Prizes.
   For example, defeat Brock with Ash while conceding at most one Prize for
   Mewtwo #3. Challenges work on first wins and rematches. The server awards
-  each promo once per account in addition to ordinary rewards. These are
-  album collectibles, separate from playable decks and expansion completion.
-* **Collection** tracks 705 printings across Base Set (102), Jungle (64),
+  a copy on every qualifying win. Existing accounts receive one playable
+  copy for each challenge previously completed. The album counts unique
+  challenges and displays the number of copies owned separately.
+  In **Decks**, filter by **Black Star Promos**. All 53 are listed as
+  [Unlimited legal](https://github.com/PokemonTCG/pokemon-tcg-data/blob/master/cards/en/basep.json)
+  and are playable under the game's Classic rules. The four-copy limit
+  applies across all printings of a name. Birthday Surprise uses an
+  honor-system prompt. Scizor can pay its Metal cost with Rainbow Energy.
+* **Collection** tracks 53 promos and 705 expansion printings across Base Set (102), Jungle (64),
   Fossil (62), Base Set 2 (130), Team Rocket (83 including number 83/82),
   Gym Heroes (132) and Gym Challenge (132). Reprints count separately.
   Select a set to check progress, filter by ownership or rarity and open
@@ -291,6 +299,11 @@ from three packs of six illustrated expressions. Each player sees captions in
 their selected language. Stickers disappear after a few seconds and are sent
 only to your opponent, with a three-second cooldown and no chat history.
 Select **Mute opponent stickers** in the picker to hide them for this match.
+
+From Story Mode, choose **Multiplayer** in the top bar. Check **Allow custom
+decks** to use a saved deck. The lobby preselects your current custom deck
+when you opt in. With custom decks off, it uses your selected preconstructed
+deck or Ash. Multiplayer games return to Kanto without campaign rewards.
 
 In the Classic lobby, **Allow custom decks** puts you in a separate queue
 with others who selected that option. Use the original arcade deck or choose

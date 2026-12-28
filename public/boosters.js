@@ -12,6 +12,7 @@ const ranges = {
 };
 
 export function rarity(card) {
+  if (card.set === 'basep') return 'Promo';
   if (card.kind === 'energy' && !card.special) return 'Basic Energy';
   const number = Number(card.id.split('-')[1]);
   return Object.keys(ranges[card.set]).find(level =>

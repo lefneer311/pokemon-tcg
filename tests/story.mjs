@@ -253,19 +253,37 @@ try {
     const card=Object.keys(before.owned).find(key=>CARDS[key].name===t.want && available(before)[key]>0);
     assert.ok(card);
     const fields={id:t.id,card};
+    if (t===trades[0]) {
+      const original=t.give;
+      try {
+        t.give='basep-53';
+        await account('trade',fields,400);
+      } finally { t.give=original; }
+    }
     const after=await account('trade',fields);
     assert.equal(after.owned[card]||0,before.owned[card]-1);
     assert.equal(after.owned[t.give],(before.owned[t.give]||0)+1);
     await account('trade',fields,400);
   }
-  const { challenges } = await import('../public/promos.js');
+  const { challenges, canReceiveTrade } = await import('../public/promos.js');
   assert.equal(new Set(challenges.map(c=>c.id)).size,53);
+  const prior=(await account('profile')).owned['basep-3'] || 0;
   assert.equal(victory(await challenge(2),2).promos,undefined);
   const wrong = await battle({headers:{cookie}},'gym-brock',2);
   assert.equal(victory(wrong,1).promos,undefined);
   assert.deepEqual(victory(await challenge(2),1).promos,['basep-3']);
-  assert.equal(victory(await challenge(2),1).promos,undefined);
+  assert.deepEqual(victory(await challenge(2),1).promos,['basep-3']);
+  const repeated=await account('profile');
+  assert.equal(repeated.owned['basep-3'],prior+2);
+  assert.ok(canReceiveTrade(repeated,'basep-3'));
+  assert.equal(repeated.promos.filter(id=>id==='basep-3').length,1);
+  await account('sell',{id:'basep-3',count:1},400);
+  const promoList={...list,'base1-98':7,'basep-3':1};
+  await account('save',{id:deck,name:'Promo deck',list:promoList});
+  const five={'base1-58':4,'basep-1':1};
+  assert.match(deckError(five,five,CARDS),/four/);
   for (const c of challenges) {
+    assert.equal(CARDS[c.id].name,c.name);
     const attempt = await battle({headers:{cookie}},c.deck,c.index);
     victory(attempt,c.limit);
   }

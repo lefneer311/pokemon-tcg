@@ -136,8 +136,45 @@ export function printing(row, cards) {
   }
   if (name === 'Rainbow Energy') {
     card.special = 'rainbow';
-    card.energyType = 'Grass|Fire|Water|Lightning|Fighting|Psychic';
+    card.energyType = 'Grass|Fire|Water|Lightning|Fighting|Psychic|Metal';
   }
   card.img = card.imgLarge = face(card);
   return card;
+}
+
+// English Black Star Promos (PokemonTCG/pokemon-tcg-data, cards/en/basep.json).
+// Use the same attack primitives as pack printings wherever the effects match.
+const promoRules = {
+  1:[{growl:10},para], 2:[{deflect:true},bonus(20)], 3:[{absorb:true}],
+  4:[{searchAttach:'Lightning'},{emptyEnergy:true}], 5:[fail],
+  6:[bonus(20),{...rage,discard:{type:'Fire',n:2}}], 7:[{heal:10},recoil(20)],
+  8:[{plusDefEnergy:10},{devolve:true}], 10:[{catPunch:true}],
+  12:[{energyControl:true},{snipeAny:{n:30}}], 13:[{drainHalf:true}],
+  15:[{texture:true},times(3)], 17:[{gustAfter:{flip:true}},venom],
+  18:[{comeback:true}], 19:[{},{needsEqualEnergy:true}], 20:[{headache:true},times(3)],
+  21:[{hyperFlame:true}], 22:[{diamondDust:true}], 23:[{lightningBurn:true}],
+  24:[{birthday:true}], 25:[para,{...fail,shield:'all'}], 26:[{},{emptyEnergy:true}],
+  27:[para,agile], 29:[{marill:true}], 30:[{growl:20},{flipMetronome:true}],
+  31:[{draw:2}], 32:[{paint:true}], 33:[{flipNoAttack:true},{metalPincer:true}],
+  34:[{protectBench:true}], 35:[{findBaby:true}], 36:[sleep],
+  37:[{flipUntilTails:true},{whirlwind:true,spin:true}],
+  39:[{painSplit:true},confuse], 43:[{seething:true},{whirlwind:true}],
+  44:[{burningFire:true}], 45:[{cooldown:true}], 46:[{rod:true},{bolt:true}],
+  47:[confuse], 48:[para], 49:[{selfStatus:'asleep',flipStatus:'asleep'}],
+  50:[times(2)], 51:[snipe(20,1,true),{flipStatus:'burned'}],
+  52:[{flipBonus:40}], 53:[{flipBonus:20,tailsStatus:'asleep'}],
+};
+export function promoPrinting(c) {
+  const n = Number(c.id.slice(6));
+  const rules = promoRules[n===9 ? 8 : n===14 ? 3 : n];
+  for (const [i,attack] of (c.attacks || []).entries()) {
+    attack.effect = rules?.[i] || {};
+    // Psywave is entirely variable. Sacred Wing starts at its tails damage.
+    if ((n===8 || n===9) && i===0) attack.base = 0;
+    if (n===52) attack.base = 20;
+    if (attack.text && !rules?.[i]) throw Error('Missing promo rule '+c.id);
+  }
+  c.img = c.imgLarge = face(c);
+  c.catalogFace = true;
+  return c;
 }

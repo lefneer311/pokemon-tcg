@@ -7,7 +7,9 @@ const N = Number(process.argv[2] || 3000);
 const all = Object.keys(DECKS); await Promise.all(all.map(loadDeck));
 // Everything the decks contain
 const want = { fx: new Set(), trainer: new Set(), power: new Set(), stadium: new Set(), tool: new Set(), special: new Set() };
-for (const c of Object.values(CARDS)) {
+// Collection-only printings have no source deck. tests/classic.mjs exercises them directly.
+const deckCards = [...new Set(all.flatMap(key => Object.keys(DECKS[key].list)))].map(id => CARDS[id]);
+for (const c of deckCards) {
   for (const a of c.attacks || []) for (const k of Object.keys(a.fx || {})) want.fx.add(k);
   if (c.kind === 'trainer') { if (c.stadium) want.stadium.add(c.stadium); else if (c.tool) want.tool.add(c.tool); else want.trainer.add(c.tkind); }
   if (c.powerKind) want.power.add(c.powerKind);
@@ -57,7 +59,7 @@ for (let i = 0; i < N; i++) {
   for (const p of g.players) { const n = p.deck.length + p.hand.length + p.discard.length + p.prizes.length + (p.lost?.length || 0) + g.allMons(p).reduce((s, m) => s + m.allCards().length, 0) + (g.stadium?.owner === p.idx ? 1 : 0); if (n !== 60) { console.error('COUNT', n, d); process.exit(1); } }
 }
 // Rules still missing: play the decks that have them (against opponents that make them usable, e.g. a Tera Pokémon for Gemstone Mimicry).
-const fxCards = (k) => Object.values(CARDS).filter((c) => (c.attacks || []).some((a) => a.fx?.[k]));
+const fxCards = (k) => deckCards.filter((c) => (c.attacks || []).some((a) => a.fx?.[k]));
 const deckHas = (key, ids) => Object.keys(DECKS[key].list || {}).some((id) => ids.has(id));
 for (let round = 0; round < 400; round++) {
   const missing = [...want.fx].filter((k) => !got.fx.has(k));
@@ -120,7 +122,7 @@ const DIRECT_POWERS = {
   fieryFlapping: (g, me, mon) => { me.bench.push(mon('Articuno'), mon('Zapdos')); me.hand.push({ ...Object.values(CARDS).find((x) => x.kind === 'energy' && !x.special && x.energyType === 'Fire'), uid: 990300 }); },
 };
 for (const k of [...want.power].filter((x) => activated.has(x) && !got.power.has(x) && DIRECT_POWERS[x])) {
-  const c = Object.values(CARDS).find((x) => x.powerKind === k);
+  const c = deckCards.find((x) => x.powerKind === k);
   const deck = all.find((d) => DECKS[d].list?.[c.id]);
   const g = new Game({ decks: [deck, deck], controllers: [bot, bot], hooks: {} });
   const [me, op] = g.players;

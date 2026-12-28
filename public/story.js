@@ -2,7 +2,7 @@ import { available, price, values, surplus, trades, expeditions } from './exchan
 import { promoFace } from './promos.js';
 import { covers, theme, coverImage } from './deck-covers.js';
 import { face } from './classic.js';
-import { illustration, portrait, product, deckBox } from './story-art.js';
+import { badgeIcon, illustration, portrait, product, deckBox } from './story-art.js';
 import { CARDS, DECKS, promos } from './cards.js';
 import { regionMap } from './kanto-map.js';
 import { finish, setSizes, slotsFor } from './boosters.js';
@@ -21,14 +21,15 @@ const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').repl
 const sum = list => Object.values(list).reduce((n, v) => n + v, 0);
 const artwork = id => CARDS[id] || promos[id];
 const art = (id, clickable = false) => `<img ${clickable ? 'role="button" tabindex="0"' : ''} loading="lazy" data-art="${id}" src="${esc(artwork(id).img)}" alt="${esc(artwork(id).name)}">`;
-const numbers = Object.keys(CARDS).filter(id=>Object.hasOwn(setSizes,CARDS[id].set));
+const numbers = Object.keys(CARDS).filter(id=>CARDS[id].set==='basep' || Object.hasOwn(setSizes,CARDS[id].set));
 const numberLabel = id => {
   const [set,n]=id.split('-');
+  if (set==='basep') return 'Black Star '+n+'/53';
   return stock.find(s=>s.id===set).name+' '+n+'/'+(set==='base5'?82:setSizes[set]);
 };
 const tabs = ['Journey', 'Shop', 'Collection', 'Decks', 'Promos', 'Side quests'];
 
-export function openStory(explainCard, start) {
+export function openStory(explainCard, start, online) {
   const dialog = document.createElement('dialog');
   dialog.className = 'kanto';
   document.body.append(dialog);
@@ -46,12 +47,12 @@ export function openStory(explainCard, start) {
   }
   function promoGallery() {
     el('section').innerHTML = `<h2>Black Star Promos · ${p.promos.length} / 53</h2>
-      <p>Earn each collectible once on a first win or rematch. Use the original deck. Promos are stored in this album and cannot enter battle decks.</p>
+      <p>Earn a playable copy on every qualifying win with the original deck. Filter by Black Star Promos in the deck builder.</p>
       <div class="kt-cards kt-album">${Object.values(promos).map(c => {
         const won = p.promos.includes(c.id), ready = c.index <= p.progress && p.decks.includes(c.deck);
         return `<div>${art(c.id,true)}<b>★ ${c.number} · ${esc(c.name)}</b>
           <small>${objective(c)}</small>
-          ${won ? '<strong>✓ Collected</strong>' : `<button data-goal="${c.id}" ${ready?'':'disabled'}>${ready?'View challenge':'Locked'}</button>`}</div>`;
+          ${won ? `<strong>✓ Completed · ${p.owned[c.id] || 0} owned</strong>` : ''}<button data-goal="${c.id}" ${ready?'':'disabled'}>${won?'Repeat challenge':ready?'View challenge':'Locked'}</button></div>`;
       }).join('')}</div>`;
     all('[data-goal]').forEach(b => b.onclick = () => {
       const c = promos[b.dataset.goal];
@@ -67,7 +68,7 @@ export function openStory(explainCard, start) {
     const img = e.target;
     if (!(img instanceof HTMLImageElement)) return;
     const card = artwork(img.dataset.art);
-    if (card && !img.src.startsWith('data:')) img.src = card.id.startsWith('basep-') ? promoFace(card) : face(card);
+    if (card && !img.src.startsWith('data:')) img.src = card.id.startsWith('basep-') ? promoFace(promos[card.id]) : face(card);
   }, true);
   function inspectImage(event) {
     const image = event.target.closest('.kt-cards img[data-art], .kt-pulls img[data-art], .kt-side img[data-art]');
@@ -114,7 +115,7 @@ export function openStory(explainCard, start) {
   function render(reward) {
     dialog.innerHTML = `
       <div class="kt-bar"><strong>Kanto League</strong>
-        ${p?.name ? `<span>${esc(p.name)}</span><b>● ${p.coins} coins</b><button id="kt-out">Sign out</button>` : ''}
+        ${p?.name ? `<span>${esc(p.name)}</span><b>● ${p.coins} coins</b><button id="kt-online">Multiplayer</button><button id="kt-out">Sign out</button>` : ''}
         <button id="kt-back">Arcade</button></div>
       ${p?.name ? `<nav>${tabs.map((t, i) => `<button aria-pressed="${page === i}">${t}</button>`).join('')}</nav>` : ''}
       <div role="alert"></div><section></section>
@@ -139,6 +140,8 @@ export function openStory(explainCard, start) {
       };
       return;
     }
+    el('#kt-online').onclick = () => online({profile:p, selected}, dialog,
+      () => { document.body.append(dialog); dialog.showModal(); refresh(); });
     el('#kt-out').onclick = () => refresh('logout');
     all('nav button').forEach((b, i) => b.onclick = () => { page = i; editingDeck = false; render(); });
     [journey, shop, () => library(false), editingDeck ? () => library(true) : deckPicker, promoGallery, sideQuests][page]();
@@ -185,7 +188,7 @@ export function openStory(explainCard, start) {
     let index = targetBattle ?? Math.min(p.progress, route.length - 1);
     targetBattle = undefined;
     el('section').innerHTML = `<div class="kt-badges"><b>${badges.length}/8 badges</b>
-      ${route.filter(r => r.badge).map(r => `<span class="${badges.includes(r) ? 'earned' : ''}">${r.badge}</span>`).join('')}</div>
+      ${route.filter(r => r.badge).map(r => `<span class="${badges.includes(r) ? 'earned' : ''}" title="${r.name} · ${badges.includes(r) ? 'Earned' : 'Locked'}">${badgeIcon(r.badge)}${r.badge}</span>`).join('')}</div>
       <p class="kt-key">Choose a trainer or gym. ✓ Cleared · Gold next · Gray locked</p>
       <div class="kt-road">${regionMap(p.progress,p.trades,p.legends)}<div class="kt-stops">${route.map((r, i) =>
         `<button ${i > p.progress ? 'disabled' : ''}>${portrait(r,i)}${i < p.progress ? '✓' : i + 1} · ${r.place}${r.badge ? ' ◆' : ''}<small>${r.name}</small></button>`).join('')}</div>
@@ -204,7 +207,7 @@ export function openStory(explainCard, start) {
         <small>${p.progress === route.length ? 'Kanto Champion • ' : ''}${r.place} • ${r.badge ? r.badge + ' Badge' : 'Classic'}</small>
         <h2 class="kt-opponent">${portrait(r,i)}${r.name}</h2><div class="kt-fan">${featured.map(id=>art(id)).join('')}</div>
         <p>${r.text}</p><b>${winCoins(r, repeat)} coins${repeat ? '' : ' + ' + (r.badge ? esc(DECKS[r.deck].name) : rewardSet(i).name + ' booster')}</b>
-        ${Object.values(promos).filter(c=>c.index===i).map(c=>`<div class="kt-goal"><b>★ #${c.number} ${esc(c.name)}</b> · ${p.promos.includes(c.id)?'✓ Collected':objective(c)}</div>`).join('')}
+        ${Object.values(promos).filter(c=>c.index===i).map(c=>`<div class="kt-goal"><b>★ #${c.number} ${esc(c.name)}</b> · ${(p.promos.includes(c.id)?'✓ Repeat · ':'')+objective(c)}</div>`).join('')}
         <div class="kt-controls"><label>Battle deck <select>${options()}</select></label>
         <button class="primary">${repeat ? 'Rematch' : 'Battle'}</button></div>`;
       el('select').onchange = e => selected = e.target.value;
@@ -491,9 +494,9 @@ export function openStory(explainCard, start) {
       ${editing ? '' : `<label><input id="kt-hide-basic" type="checkbox" ${hideBasic ? 'checked' : ''}> Hide basic Energy</label>`}
       <input type="search" placeholder="Search name or type" aria-label="Search collection">
       <select aria-label="Filter collection" id="kt-kind"><option value="">All cards</option>${editing ? '<option value="list" selected>In deck</option>' : ''}<option value="pokemon">Pokémon</option><option value="energy">Energy</option><option value="trainer">Trainer</option></select>
-      <select id="kt-set" aria-label="Filter set"><option value="">All sets</option>${stock.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</select>
+      <select id="kt-set" aria-label="Filter set"><option value="">All sets</option><option value="basep">Black Star Promos</option>${stock.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</select>
       ${editing?'':`<select id="kt-ownership" aria-label="Ownership"><option value="owned">Owned</option><option value="all">All printings</option><option value="missing">Missing</option><option value="copies">Duplicates</option><option value="free">Available to sell</option><option value="favorites">Favorites</option><option value="trading">For trade</option><option value="wishlist">Wishlist</option></select>`}
-      <select id="kt-rarity" aria-label="Rarity"><option value="">All rarities</option>${['Common','Basic Energy','Uncommon','Rare','Holo rare','Secret rare'].map(r=>`<option>${r}</option>`).join('')}</select>
+      <select id="kt-rarity" aria-label="Rarity"><option value="">All rarities</option>${['Common','Basic Energy','Uncommon','Rare','Holo rare','Secret rare','Promo'].map(r=>`<option>${r}</option>`).join('')}</select>
       <select id="kt-sort"  aria-label="Sort cards">
         <option value="name">Name · A–Z</option><option value="reverse">Name · Z–A</option>
         <option value="set">Set &amp; number</option><option value="owned">Most owned</option>
@@ -532,7 +535,7 @@ export function openStory(explainCard, start) {
       const free = available(p);
       const ids = (mode==='owned'?Object.keys(p.owned):numbers).filter(id => {
         if (mode==='missing' && p.owned[id] || mode==='copies' && !(p.owned[id]>1)) return false;
-        if (mode==='free' && !free[id]) return false;
+        if (mode==='free' && (!free[id] || CARDS[id].set==='basep')) return false;
         if (['favorites','trading','wishlist'].includes(mode) && !p[mode].includes(id)) return false;
         if (tier && finish(CARDS[id])!==tier) return false;
         const c = CARDS[id];
@@ -555,7 +558,7 @@ export function openStory(explainCard, start) {
         ${p.owned[id] ? `<details data-rules="${id}"><summary>Card details</summary><article></article></details>` : ''}
         ${editing?'':`<div class="kt-manage">${[['favorites','★ Favorite'],['trading','For trade'],['wishlist','Wishlist']].map(([flag,label])=>
           flag!=='wishlist' && !p.owned[id] ? '' : `<button data-flag="${flag}" value="${id}" aria-pressed="${p[flag].includes(id)}" ${flag==='trading'&&!free[id]?'disabled':''}>${label}</button>`).join('')}
-          ${free[id]?`<small>${free[id]} spare · ${price(id)} coins each</small>
+          ${CARDS[id].set==='basep' && p.owned[id] ? `<small>${free[id]} spare · Not for sale</small>` : free[id]?`<small>${free[id]} spare · ${price(id)} coins each</small>
           <input type="number" min="1" max="${free[id]}" value="1" aria-label="Sell quantity for ${esc(CARDS[id].name)}">
           <button data-sell="${id}">Sell</button>`:p.owned[id]?'<small>0 spare · Protected</small>':''}</div>`}
         ${editing ? `<div><button aria-label="Remove ${esc(CARDS[id].name)}" ${!list[id] ? 'disabled' : ''}>−</button>
@@ -584,6 +587,9 @@ export function openStory(explainCard, start) {
       el('#kt-ownership').value='all';
       el('#kt-sort').value='set';
       grid();
+    });
+    if (editing) el('#kt-set').addEventListener('input', () => {
+      if (el('#kt-set').value && el('#kt-kind').value==='list') el('#kt-kind').value='';
     });
     all('#kt-rarity,#kt-ownership,#kt-kind,#kt-set,#kt-sort,input[type=search]').forEach(e => e.oninput = grid);
     grid();

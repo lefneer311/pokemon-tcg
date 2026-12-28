@@ -1,5 +1,5 @@
 import { challenges, promoFace } from './promos.js';
-import { printing } from './classic.js';
+import { printing, promoPrinting } from './classic.js';
 // Decks and cards. Each deck lives in data/decks/<deck>/cards.json: its cards with their counts, stats and images,
 // plus how each attack (`effect`), Pokémon Power (`power.kind`) and Trainer (`trainer`) works.
 // data/decks/index.json lists the decks in the order they appear in the deck chooser.
@@ -58,7 +58,7 @@ function prepare(c) {
   const card = { ...c };
   delete card.count;
   if (c.kind === 'pokemon') {
-    card.attacks = c.attacks.map((a) => ({ ...a, base: parseInt(a.damage, 10) || 0, fx: a.effect || {} }));
+    card.attacks = c.attacks.map((a) => ({ ...a, base: a.base ?? (parseInt(a.damage, 10) || 0), fx: a.effect || {} }));
     if (c.power?.kind) card.powerKind = c.power.kind;
   }
   if (c.kind === 'trainer') {
@@ -81,6 +81,7 @@ deckKeys.forEach((key, i) => {
   DECKS[key] = { name: d.name, group: d.group, format: d.format || 'classic', types: d.types, featured: d.featured, list: Object.fromEntries(d.cards.map((c) => [c.id, c.count])) };
 });
 for (const row of await loadJSON("./data/classic-prints.json")) CARDS[row.id] = prepare(printing(row, CARDS));
+for (const row of await loadJSON('./data/black-star.json')) CARDS[row.id] = prepare(promoPrinting(row));
 export const storyImages = {};
 export const promos = Object.fromEntries(challenges.map(c => [c.id, {...c, img:promoFace(c)}]));
 if (typeof window !== 'undefined' && /^https?:$/.test(location.protocol)) {

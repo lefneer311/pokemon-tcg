@@ -60,10 +60,10 @@ export const challenges = goals.map(([number,name,index,deck,limit]) => ({
   id:'basep-'+number, number, name, index, deck, limit
 }));
 
-export function earnedPromos(index, deck, taken, owned) {
+export function earnedPromos(index, deck, taken) {
   if (!Number.isInteger(taken) || taken < 0) return [];
   return challenges.filter(c => c.index === index && c.deck === deck &&
-    taken <= c.limit && !owned.includes(c.id)).map(c => c.id);
+    taken <= c.limit).map(c => c.id);
 }
 
 export function promoFace({name,number}) {
@@ -78,4 +78,9 @@ export function promoFace({name,number}) {
       <text x="125" y="307" font-size="14">PROMO · #${number}</text>
     </g></svg>`;
   return 'data:image/svg+xml,'+encodeURIComponent(svg);
+}
+
+// Eligibility follows challenge completion, even if the player no longer owns a copy.
+export function canReceiveTrade(profile, id) {
+  return !id.startsWith('basep-') || profile.promos.includes(id);
 }

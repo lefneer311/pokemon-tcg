@@ -442,6 +442,10 @@ export class Game {
       if (c.kind === 'pokemon') {
         if (c.stage === 0 && p.bench.length < benchLimit && once('bench' + c.id))
           add('bench', lbl('bench', { c: C(c) }), `Play the Basic Pokémon ${c.name} (${c.hp} HP) from your hand onto your Bench (${p.bench.length}/${MAX_BENCH} used).`, { card: c });
+        if (!this.modern && c.stage===0 && !prehistoric && this.turn>2) {
+          for (const m of mons) if (m.card.baby && m.card.babyEvolution===c.name && m.playedTurn<this.turn && once('evo'+c.id+m.id))
+            add('evolve',lbl('evolve',{from:m.name,s:this.slot(p,m),to:c.name}),`Evolve ${m.name} into ${c.name}`,{card:c,target:m});
+        }
         if (c.stage > 0 && !prehistoric)
           for (const m of mons) {
             // Giovanni lets one of his Pokémon evolve on the turn it was played (even on your first turn).
@@ -477,7 +481,8 @@ export class Game {
     const a = p.active;
     const cost = a ? this.retreatCost(p, a) : 0;
     const stuck = a && (a.status.asleep || a.status.paralyzed) && !(this.modern && this.canRetreatStuck(a)); // Escape Board
-    if (a && !a.card.decoy && !p.flags.retreat && p.bench.length && !stuck && !a.effects.noRetreat && a.energyTypes.length >= cost)
+    const guarded = o.active?.card.powerKind==='Guard' && this.powerOn(o.active);
+    if (!guarded && a && !a.card.decoy && !p.flags.retreat && p.bench.length && !stuck && !a.effects.noRetreat && a.energyTypes.length >= cost)
       for (const b of p.bench)
         add('retreat', lbl('retreat', { from: a.name, to: b.name }),
           `Retreat: discard ${cost} Energy from ${a.name} to move it to the Bench; ${monEn(b)} becomes Active. Once per turn.`, { target: b });
@@ -515,6 +520,7 @@ export class Game {
         if (a.effects.cooldown?.atk === atk.name || a.effects.amnesia?.atk === atk.name || a.effects.usedActive?.atk === atk.name) return;
         if (fx.needsType && !a.energyTypes.includes(fx.needsType)) return;
         if (fx.needsCounters && a.counters < fx.needsCounters) return;
+        if (fx.findBaby && p.bench.length>=benchLimit) return;
         if (fx.needsEqualEnergy && a.energy.length !== d.energy.length) return;
         if ((fx.callFamily || fx.callFriend) && p.bench.length >= benchLimit) return;
         if ((fx.shuffleSelf || fx.fadeOut || fx.selfToHandAll) && !p.bench.length) return;
@@ -565,6 +571,9 @@ export class Game {
     const S = (key, params, detail, extra = {}) => add('stadium', lbl('s.' + key, { c: C(s), ...params }), `Stadium ${s.name}: ${detail}`, { stadium: key, ...extra });
     const mons = this.allMons(p);
     switch (s.stadium) {
+      case 'basep-41':
+        if (!p.flags.stadiumUsed && p.deck.length) add('stadium',{key:'Lucky Stadium'},s.text,{stadium:s.stadium});
+        break;
       case 'celadon':
         if (!p.flags.stadiumUsed)
           for (const m of mons) if (m.name.includes('Erika') && m.energy.length && m.conditions().length)
@@ -875,6 +884,8 @@ export class Game {
     const misty = (x) => (x > 0 && owner?.flags.misty && a.name.includes('Misty') ? x + 20 : x);
     if (this.modern && base > 0) base = Math.max(0, base + this.modernAttackBonus(a)); // Double Turbo Energy can take some off
     // Daunt: the Defending Pokémon's attacks do less damage (before Weakness and Resistance).
+    const growl=d.effects.growl?.source===a.id ? d.effects.growl.n : 0;
+    if (growl===20) base=Math.max(0,base-20);
     if (this.modern && base > 0 && a.effects.weaken) base = Math.max(0, base - a.effects.weaken.n);
     if (noWR) return { dmg: misty(base + (base > 0 ? 10 * a.toolCount('plusPower') : 0)), notes: ['noWR'] };
     let { d: dmg, notes } = noWROnly ? { d: base, notes: ['noWR'] } : this.damageCalc(a, d, base, { noRes, noWeakness, ignoreDef });
@@ -884,6 +895,7 @@ export class Game {
     if (ignoreDef) return { dmg, notes };
     if (this.modern && dmg > 0) dmg = this.modernDefense(a, d, dmg, notes);
     if (dmg > 0 && d.toolCount('defender')) { dmg = Math.max(0, dmg - 20 * d.toolCount('defender')); notes.push('defender'); }
+    if (growl===10) dmg=Math.max(0,dmg-10);
     if (dmg > 0 && d.effects.reduce) { dmg = Math.max(0, dmg - d.effects.reduce.n); notes.push('reduce'); }
     if (!this.modern) {
       if (d.card.powerKind==='Invisible Wall' && dmg>=30 && this.powerOn(d)) dmg=0;
@@ -962,6 +974,7 @@ export class Game {
         if (act.target.card.powerKind==='Healing Fire' && isType(act.card.energyType,'Fire') && this.powerOn(act.target)) await this.heal(act.target,10);
         this.learn('energy');
         const c = act.card, m = act.target;
+        if (m.card.powerKind==='Pure Body' && c.energyType==='Water' && this.powerOn(m)) await this.discardEnergyOfType(p,m,'Colorless',1);
         if (this.modern) await this.swshAttached(p, c, m);
         if (c.special === 'potion') await this.heal(m, 10);
         if (c.special === 'fullHeal' && m.conditions().length) { m.status = {}; this.log('log.cured', { m: m.name }, 'heal'); }
@@ -1102,6 +1115,7 @@ export class Game {
         const id = await this.ask(p, { kind: 'discard', title: 'prompt.discard1.title', text: 'prompt.discard1.text', options: p.hand.map((x) => ({ id: String(x.uid), card: x })) });
         const d = p.hand.find((x) => String(x.uid) === id) || p.hand[0];
         p.discard.push(this.takeFromHand(p, d));
+        if (this.stadiumIs('basep-42')) break;
         const got = [];
         for (let k = 0; k < 2; k++) {
           const i = p.discard.findLastIndex((x) => x.kind === 'energy');
@@ -1411,6 +1425,9 @@ export class Game {
     const m = act.target, s = this.stadium.card;
     p.flags.stadiumUsed = true;
     switch (act.stadium) {
+      case 'basep-41':
+        if (await this.flip('attack',{atk:s.name})) this.draw(p,1);
+        break;
       case 'celadon':
         p.discard.push(m.energy.pop());
         m.status = {};
@@ -1522,7 +1539,7 @@ export class Game {
     await this.hooks.onAttack?.({ p: p.idx, from: a.id, to: d.id, atk: atk.name, type: a.card.type });
     this.attacking = a; // spread() knows this damage comes from an attack (shields, "takes less damage from attacks")
     try {
-      await this.resolveAttack(p, atk);
+      if (!d.card.baby || await this.flip('attack',{atk:'Baby Pokémon'})) await this.resolveAttack(p, atk);
     } finally {
       this.attacking = null;
       await this.hooks.onAttackEnd?.();
@@ -1549,6 +1566,8 @@ export class Game {
       // a Benched Pokémon still gets its "takes less damage from attacks" (the Active already got it through finalDamage).
       if (!counters && q && q.until.walls>=this.turn && q.bench.includes(m)) continue;
       const fromAttack = !!src && this.attacking === src && !!q && this.ownerOf(src) !== q;
+      if (fromAttack && q.bench.includes(m) && (q.until.protectBench>=this.turn ||
+          (!counters && q.active?.card.powerKind==='Aurora Veil' && this.powerOn(q.active)))) continue;
       if (fromAttack && (m.effects.shield?.kind === 'all' || (this.modern && this.smBarrier(src, m)))) { this.log('log.barrier', { m: m.name }, 'status'); continue; }
       if (fromAttack && this.modern && !counters && n > 0 && q.bench.includes(m)) n = this.modernDefense(src, m, n, []);
       if (this.modern && !counters && m.card.tera && q?.bench.includes(m)) { this.log('log.tera', { m: m.name }, 'status'); continue; }
@@ -1573,6 +1592,12 @@ export class Game {
   async onDamaged(q, m, attacker) {
     const O = (key, params = {}) => ({ key: 'coin.o.' + key, params });
     if (q.active !== m || m.damage >= m.maxHp) return false;
+    if (m.card.powerKind==='Bolt' && this.powerOn(m) && await this.flip('power',{pw:'Bolt'})) {
+      q.deck.push(...this.removeFromPlay(q,m));
+      shuffle(q.deck);
+      await this.refillActive();
+      return true;
+    }
     if (m.card.powerKind === 'pollenDefense' && this.powerOn(m, { always: true }) && attacker && this.ownerOf(attacker)?.active === attacker) {
       this.log('log.power.auto', { m: m.name, pw: m.card.power.name }, 'status');
       if (await this.flip('power', { pw: m.card.power.name }, [O('status', { s: ST('confused') }), O('nothing')])) this.applyStatus(attacker, 'confused');
@@ -1695,7 +1720,7 @@ export class Game {
     // Agility / Detect / Luminous Barrier: no damage or effects. Damage that "isn't affected by any effects on your
     // opponent's Active Pokémon" (G-Max One Blow, Max Miracle, modern Swift) still goes through, the effects don't.
     const ignoreDef = fx.ignoreDefEffects || (this.modern && fx.noWR);
-    const shielded = d.effects.shield?.kind === 'all' || (this.modern && this.smBarrier(a, d));
+    const shielded = (d.card.powerKind==='Neutral Shield' && a.card.stage>0 && this.powerOn(d)) || d.effects.shield?.kind === 'all' || (this.modern && this.smBarrier(a, d));
     const barrier = (shielded || (d.card.powerKind==='Transparency' && this.powerOn(d) && await flip())) && !ignoreDef;
     if (barrier) {
       await this.hit(a, d, 0, ['barrier']);
@@ -1936,7 +1961,7 @@ export class Game {
       const i = p.discard.findLastIndex((x) => x.kind === 'energy' && x.energyType === fx.attachFromDiscard && !x.special);
       if (i >= 0) { const en = p.discard.splice(i, 1)[0]; await this.hooks.onAttach?.({ p: p.idx, mon: a.id, card: en }); a.energy.push(en); this.plog(p, 'log.energy', { c: C(en), m: a.name }); }
     }
-    if (fx.flipRecoverEnergy) {
+    if (fx.flipRecoverEnergy && !this.stadiumIs('basep-42')) {
       let heads = 0;
       for (let k = 0; k < fx.flipRecoverEnergy.n; k++) if (await this.flip('multi', { atk: atk.name, i: k + 1, n: fx.flipRecoverEnergy.n, so: heads }, [O('recover'), O('zero')])) heads++;
       let got = 0;
@@ -2018,7 +2043,7 @@ export class Game {
         if (m.card.prizes > 1) this.learn('multiPrize', { n: m.card.prizes });
       }
       p.discard.push(...m.allCards());
-      if (m.card.powerKind==='Rebirth' && this.powerOn(m) && await this.yesNo(p,'Recover '+m.name+'?',{},'Rebirth')) p.hand.push(this.pullFromDiscard(p,m.card));
+      if (!this.stadiumIs('basep-42') && m.card.powerKind==='Rebirth' && this.powerOn(m) && await this.yesNo(p,'Recover '+m.name+'?',{},'Rebirth')) p.hand.push(this.pullFromDiscard(p,m.card));
       if (p.active === m) p.active = null;
       else p.bench.splice(p.bench.indexOf(m), 1);
       this.learn('ko', { n: PRIZES });

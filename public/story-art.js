@@ -75,3 +75,15 @@ export function product(key, pack = false) {
     <small>11 CARDS</small>
   </span>`;
 }
+
+const insignia = {
+  Boulder: '<path fill="#889ba7" d="M10 2h12l8 8v12l-8 8H10l-8-8V10Z"/><path fill="#c8d5de" d="M11 8h10l4 4v8l-4 4H11l-4-4v-8Z"/>',
+  Cascade: '<path fill="#26aefa" d="M16 1Q5 14 5 20a11 11 0 0 0 22 0Q27 14 16 1Z"/><path stroke="white" fill="none" d="M10 18q-2 6 4 8"/>',
+  Thunder: '<path fill="#ffab28" d="m16 1 4 7 7-3-3 8 7 3-7 4 3 7-8-3-3 7-4-7-7 3 3-8-7-3 7-4-3-7 8 3Z"/><circle fill="#fff46e" cx="16" cy="16" r="7"/>',
+  Rainbow: ['#fc615c','#ff9840','#ffdf46','#74d65c','#47cecf','#478be0','#a265da','#f678ae'].map((color,i)=>`<ellipse transform="rotate(${i*45} 16 16)" cx="16" cy="8" rx="4" ry="7" fill="${color}"/>`).join('')+'<circle cx="16" cy="16" r="5" fill="white"/>',
+  Soul: '<path fill="#fd679b" d="M16 29Q1 18 2 11C3 2 13 2 16 9 20 2 29 2 30 11Q31 18 16 29Z"/><path stroke="white" d="M6 12q0-4 4-4" fill="none"/>',
+  Marsh: '<circle cx="16" cy="16" r="14" fill="#e29a28"/><circle cx="16" cy="16" r="10" fill="#ffdf67"/>',
+  Volcano: '<path fill="#ef5033" d="M17 1Q20 10 13 14L8 7Q-5 28 16 31Q35 28 26 10L23 15Z"/><path fill="#ffda44" d="M16 16Q4 29 16 30Q27 29 16 16Z"/>',
+  Earth: '<path fill="#41c287" d="M4 28Q0 9 29 2Q28 31 4 28Z"/><path fill="none" d="M2 31 25 7M9 24v-9m6 3h9m-8-2V9"/>',
+};
+export const badgeIcon = name => `<svg width="27" height="27" viewBox="0 0 32 32" stroke="#253858" stroke-width="1.3" aria-hidden="true">${insignia[name]}</svg>`;

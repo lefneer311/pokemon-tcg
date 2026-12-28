@@ -1658,7 +1658,7 @@ button.pile[data-pile="discard"]:is(:hover,:focus-visible) { outline: 2px solid 
 
 /* Optional Kanto encounters */
 .kt-switch { flex-wrap:wrap; align-items:center; }
-.kt-key { color:white; text-align:center; }
+.kt-switch .kt-key { color:white; text-align:center; }
 .kanto .kt-side-pin {
   position:absolute; transform:translate(-50%,-50%); width:34px; height:34px;
   padding:0; border-radius:12px; border:2px solid white; color:white;
@@ -1675,3 +1675,6 @@ button.pile[data-pile="discard"]:is(:hover,:focus-visible) { outline: 2px solid 
 .kt-side select { min-width:0; max-width:100%; }
 .kt-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; font-size:14px; }
 .kt-pair small { display:block; }
+.kt-badges span { display:inline-flex; align-items:center; gap:5px; }
+.kt-badges span:not(.earned) svg { filter:grayscale(1); opacity:.55; }
+.kt-badges .earned svg { filter:drop-shadow(0 2px 1px #12244b44); }

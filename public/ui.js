@@ -2748,7 +2748,14 @@ $('#story-start').onclick = () => openStory(explainCard, (deck, campaign, resume
       $('#over-new').textContent = prize ? 'Collect rewards' : 'Return to Kanto';
     },
   }, campaign);
-});
+}, (story, dialog, resume) => findMatch(story.profile.decks.includes(story.selected) ? story.selected : 'ash', 'classic', {
+  ...networkTable,
+  enter(...args) {
+    dialog.close();
+    returnToStory = resume;
+    return networkTable.enter(...args);
+  },
+}, undefined, story));
 $('#find-match').onclick = () => findMatch(selectedDeck, deckFormat, networkTable);
 $('#btn-start').onclick = () => startGame(selectedDeck);
 $('#opt-opp').onchange = (e) => { oppChoice = e.target.value; renderStartBar(); };

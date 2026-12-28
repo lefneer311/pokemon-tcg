@@ -1,4 +1,4 @@
-import { CARDS } from './cards.js';
+import { CARDS, DECKS } from './cards.js';
 import { Game } from './engine.js';
 import { stickerChat } from './stickers.js';
 import { t, getLang } from './i18n.js';
@@ -69,7 +69,7 @@ async function choose(human, game, prompt) {
 
 import { storyRequest } from './story.js';
 
-export function findMatch(deck, format, table, campaign) {
+export function findMatch(deck, format, table, campaign, story) {
   const dialog = document.createElement('dialog');
   dialog.className = 'mp';
   dialog.innerHTML = `<header><b></b><button class="mp-close"></button></header>
@@ -94,14 +94,28 @@ export function findMatch(deck, format, table, campaign) {
   let token, closed = false, seq = 0, player, revision, myId;
   const rules = el('.mp-rules'), allow = el('input'), picker = el('select');
   if (!campaign && format === 'classic') {
-    storyRequest('profile').then(profile => {
-      for (const d of profile.custom || []) picker.add(new Option(d.name, d.id));
-      el('.mp-rules small').hidden = picker.length > 1 || !allow.checked;
+    let preferred = '';
+    const hint = () => el('.mp-rules small').hidden = !allow.checked || !!picker.querySelector('[data-custom]');
+    (story ? Promise.resolve(story.profile) : storyRequest('profile')).then(profile => {
+      if (story) {
+        el('.mp-me span').textContent += ' · '+DECKS[deck].name;
+        picker.options[0].textContent = DECKS[deck].name;
+        for (const id of profile.decks) if (id !== deck) picker.add(new Option(DECKS[id].name,id));
+      }
+      for (const d of profile.custom || []) {
+        const option = new Option(d.name+' · Custom',d.id);
+        option.dataset.custom = '';
+        picker.add(option);
+        if (story?.selected===d.id) preferred=d.id;
+      }
+      hint();
     }).catch(() => {});
-    allow.onchange = picker.onchange = async () => {
+    allow.onchange = picker.onchange = async event => {
+      if (allow.checked && event.target===allow) picker.value=preferred;
+      if (story) el('.mp-me span').textContent = t('format.'+format)+' · '+(allow.checked ? picker.selectedOptions[0].textContent : DECKS[deck].name);
       if (!allow.checked) picker.value = '';
       picker.hidden = !allow.checked;
-      el('.mp-rules small').hidden = picker.length > 1 || !allow.checked;
+      hint();
       allow.disabled = picker.disabled = true;
       try { await request({ op: 'preferences', token, allow: allow.checked, deck: picker.value }); }
       catch (err) { if (dialog.isConnected) fail(err); }

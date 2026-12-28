@@ -4,7 +4,7 @@ import { createHash, randomBytes, randomInt, randomUUID, scrypt, timingSafeEqual
 import { promisify } from 'node:util';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { earnedPromos } from './public/promos.js';
+import { canReceiveTrade, earnedPromos } from './public/promos.js';
 import { DECKS, CARDS } from './public/cards.js';
 import { slotsFor, finish } from './public/boosters.js';
 import { route, rewardSet, winCoins, stock, prices, bundles, deckError } from './public/kanto.js';
@@ -45,6 +45,10 @@ function read(name) {
     p.routeVersion = 2;
   }
   p.promos ??= [];
+  if (!p.promoInventory) {
+    for (const id of p.promos) p.owned[id] ??= 1;
+    p.promoInventory = true;
+  }
   for (const key of ['favorites','trading','wishlist','trades','legends']) p[key] ??= [];
   p.reserve ??= defaultReserve;
   p.keepEnergy ??= 24;
@@ -144,9 +148,12 @@ export function victory({ name, id, index, deck }, prizesTaken) {
   const coins = winCoins(r, !first);
   p.coins += coins;
   const reward = { coins };
-  const earned = earnedPromos(index, deck, prizesTaken, p.promos);
+  const earned = earnedPromos(index, deck, prizesTaken);
   if (earned.length) {
-    p.promos.push(...earned);
+    for (const key of earned) {
+      if (!p.promos.includes(key)) p.promos.push(key);
+      p.owned[key] = (p.owned[key] || 0) + 1;
+    }
     reward.promos = earned;
   }
   if (first && r.badge) {
@@ -183,6 +190,7 @@ function exchange(p,data) {
     const key = data.card;
     check(trade && p.progress >= trade.unlock && !p.trades.includes(id),'Trade unavailable.');
     check(typeof key==='string' && free[key]>0 && CARDS[key].name===trade.want,'Select an available copy.');
+    check(canReceiveTrade(p,trade.give),'Complete the promo challenge before receiving this card.');
     removeCopies(p,key,1);
     p.trades.push(id);
     p.owned[trade.give] = (p.owned[trade.give] || 0)+1;
@@ -190,7 +198,7 @@ function exchange(p,data) {
   }
   let list;
   if (op === 'sell') {
-    check(typeof id==='string' && Number.isSafeInteger(data.count) && data.count>0 && data.count<=free[id],'Copies unavailable or reserved.');
+    check(typeof id==='string' && Number.isSafeInteger(data.count) && data.count>0 && data.count<=free[id] && CARDS[id].set!=='basep','Copies unavailable or reserved.');
     list = {[id]:data.count};
   } else {
     check(op==='bulk' && typeof data.energy==='boolean');

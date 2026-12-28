@@ -22,7 +22,7 @@ export function available(p) {
 export function surplus(p, energy, keep) {
   const free = available(p), list = {};
   for (const [id,n] of Object.entries(p.owned)) {
-    if ((finish(CARDS[id]) === 'Basic Energy') !== energy || p.trading.includes(id)) continue;
+    if (CARDS[id].set==='basep' || (finish(CARDS[id]) === 'Basic Energy') !== energy || p.trading.includes(id)) continue;
     const count = energy ? Math.min(free[id], n - keep) : free[id];
     if (count > 0) list[id] = count;
   }

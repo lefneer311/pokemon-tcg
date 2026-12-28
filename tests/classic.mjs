@@ -5,7 +5,7 @@ import { AIController, cpuRank } from '../public/ai.js';
 import { rarity, setSizes, slotsFor, finish } from '../public/boosters.js';
 
 const cards=Object.values(CARDS);
-assert.equal(cards.length,705);
+assert.equal(cards.length,758);
 for (const [set,total] of Object.entries(setSizes)) {
   for (let n=1;n<=total;n++) {
     const c=CARDS[set+'-'+n];
@@ -62,7 +62,7 @@ for (const c of cards.filter(c=>c.kind==='pokemon')) {
     }
   }
 }
-console.log('Verified 705 printings and',moves,'attack resolutions');
+console.log('Verified 758 printings and',moves,'attack resolutions');
 for (const c of cards.filter(c=>c.extra)) {
   for (const heads of [false,true]) {
     const g=table(c.id==='gym2-115'?'gym2-83':'base1-44',heads),p=g.current;
@@ -113,4 +113,28 @@ for (const key of ['Damage Swap','Buzzap','Scram','Rain Dance']) {
     }
   }
   assert.deepEqual(inventory(g),before);
+}
+
+// Black Star cards use the same engine in campaign and custom matches.
+for (const id of ['basep-8','basep-9']) {
+  const g=table(id,true), p=g.current, d=g.opp(p).active;
+  assert.equal(g.baseRange(p.active,d,p.active.card.attacks[0])[0],10*d.energy.length);
+}
+for (const id of ['basep-3','basep-14']) {
+  const g=table(id,true), p=g.current;
+  const n=p.active.energy.length;
+  await g.attack(p,0);
+  assert.equal(p.active.energy.length,n+2);
+}
+{
+  const g=table('basep-31',true), p=g.current;
+  const n=p.hand.length;
+  await g.attack(p,0);
+  assert.equal(p.hand.length,n+2);
+}
+{
+  const g=table('basep-7',true), p=g.current;
+  p.active.damage=20;
+  await g.attack(p,0);
+  assert.equal(p.active.damage,10);
 }

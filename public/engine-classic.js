@@ -22,6 +22,7 @@ const inPlay = (g,k) => both(g).some(m => m.card.powerKind === k && g.powerOn(m)
 const canBreed = (g,m,c) => c.stage === 2 && m.card.stage === 0 && m.playedTurn < g.turn && g.turn > 2 &&
   Object.values(CARDS).some(mid => mid.name === c.evolvesFrom && mid.evolvesFrom === m.name);
 async function move(g,p,from,to,n,filter,label,optional=false) {
+  if (from===p.discard && to===p.hand && g.stadiumIs('basep-42')) return;
   for (let i=0;i<n;i++) {
     const c = await card(g,p,from.filter(filter),label,optional);
     if (!c) break;
@@ -49,7 +50,7 @@ export function extraTrainer(g,p,c) {
   switch (c.tkind) {
     case 'base1-70': case 'base3-62': return source(g,p);
     case 'base1-72': return own.some(m=>m.stack.length>1);
-    case 'base1-74': return rest.length>=2 && p.discard.some(trainer);
+    case 'base1-74': return !g.stadiumIs('basep-42') && rest.length>=2 && p.discard.some(trainer);
     case 'base1-76': return !inPlay(g,'Prehistoric Power') && own.some(m=>rest.some(x=>canBreed(g,m,x)));
     case 'base1-78': return own.length>1;
     case 'base1-83': case 'gym1-109': return rest.length>=2;
@@ -90,6 +91,9 @@ export async function playExtra(g,p,c) {
     return;
   }
   switch (key) {
+    case 'basep-16':
+      for (const q of [p,o]) g.draw(q,await g.pickNumber(q,'drawN',Math.min(5,q.deck.length),'Computer Error · Draw up to five cards'));
+      return true;
     case 'base1-70': case 'base3-62': await bench(g,p,p.discard,c); break;
     case 'base1-72': {
       const m=await pick(own.filter(x=>x.stack.length>1),'Choose a Pokémon to devolve');
@@ -232,6 +236,9 @@ export function extraPower(g,p,m) {
   const k=m.card.powerKind;
   if (!k || !g.powerOn(m) || (!repeatable.has(k) && p.flags.powers[m.id])) return false;
   switch (k) {
+    case '[Join]': return p.deck.some(pokemon) && [...'JOIN'].every(letter=>p.bench.some(x=>x.name==='Unown ['+letter+']'));
+    case 'Special Delivery': return p.deck.length>0;
+    case 'Solar Power': return [p.active,o.active].some(x=>x.conditions().length);
     case 'Damage Swap': return own.some(x=>x.damage && own.some(y=>x!==y && y.hpLeft>10));
     case 'Energy Trans': return own.length>1 && own.some(x=>x.energy.some(hasType('Grass')));
     case 'Buzzap': return own.length>1;
@@ -254,6 +261,22 @@ export async function activate(g,p,m,k) {
   const o=g.opp(p), own=g.allMons(p);
   const pick=(list,title)=>mon(g,p,list,title);
   switch (k) {
+    case '[Join]': {
+      const found=await card(g,p,p.deck.filter(pokemon),'Choose a Pokémon',true);
+      if (found) {
+        await g.pickCard(o,'show',[found],'Unown found '+found.name,{},'Revealed Pokémon',{none:true});
+        p.hand.push(take(p.deck,found));
+      }
+      shuffle(p.deck);
+      break;
+    }
+    case 'Special Delivery':
+      g.draw(p,1);
+      await move(g,p,p.hand,p.deck,1,()=>true,'Return a card to the top of your deck');
+      break;
+    case 'Solar Power':
+      for (const x of [p.active,o.active]) for (const status of ['asleep','confused','paralyzed','poisoned']) delete x.status[status];
+      break;
     case 'Damage Swap': case 'Strange Behavior': case 'Curse': {
       const group=k==='Curse'?g.allMons(o):own;
       const valid=x=>k==='Curse'||(x.hpLeft>10&&(k!=='Strange Behavior'||x===m));
@@ -314,6 +337,12 @@ async function pickPrize(g,p) {
     p.prizes.map((c,i)=>({id:String(i),label:{key:'Prize '+(i+1)},ai:0}))));
 }
 export async function evolved(g,p,m) {
+  for (const q of [p,g.opp(p)]) for (const x of g.allMons(q)) {
+    if (x.card.powerKind!=='Chain Reaction' || !g.powerOn(x) || !await yes(g,q,'Use Chain Reaction?')) continue;
+    const next=await card(g,q,q.deck.filter(c=>c.evolvesFrom===x.name),'Evolve Eevee',true);
+    if (next) { x.stack.push(take(q.deck,next)); x.effects={}; x.status={}; x.playedTurn=g.turn; }
+    shuffle(q.deck);
+  }
   if (!g.powerOn(m)) return;
   const o=g.opp(p);
   switch (m.card.powerKind) {
@@ -352,6 +381,37 @@ export async function classicRoll(g,p,a,d,atk,base) {
     for (let i=0;i<n;i++) if (await flip()) h++;
     return h;
   };
+  if (fx.catPunch) {
+    if (await flip()) base=20;
+    else if (o.bench.length) await g.spread(a,[[await mon(g,o,o.bench,'Choose who takes 20 damage'),20]]);
+  }
+  if (fx.comeback) {
+    const total=both(g).length, hits=await heads(total);
+    base=10*hits;
+    a.damage+=10*(total-hits);
+  }
+  if (fx.hyperFlame) {
+    if (await flip()) {
+      if (!a.energy.some(hasType('Fire'))) return null;
+      await move(g,p,a.energy,p.discard,1,hasType('Fire'),'Discard Fire Energy');
+    } else if (a.energy.length) p.discard.push(...a.energy.splice(0));
+    else return null;
+  }
+  if (fx.birthday && await yes(g,p,'Is today your birthday?') && await flip()) base+=50;
+  if (fx.marill) base+=10*Math.min(2,Math.max(0,a.energyTypes.length-atk.cost.length));
+  if (fx.metalPincer) for (let i=0;i<20 && await flip();i++) base+=10;
+  if (fx.seething) base+=10*await heads(a.damage/10);
+  if (fx.burningFire) {
+    const pool=g.allMons(p).flatMap(x=>x.energy.filter(hasType('Fire')));
+    while (pool.length) {
+      const en=await card(g,p,pool,'Discard Fire Energy for 10 more damage',true);
+      if (!en) break;
+      take(pool,en);
+      p.discard.push(take(g.allMons(p).find(x=>x.energy.includes(en)).energy,en));
+      base+=10;
+    }
+  }
+  if (fx.bolt && d.used.rod) base+=20;
   if (fx.pulled && d.damage) base=10;
   if (fx.emptyEnergy) p.discard.push(...a.energy.splice(0));
   if (fx.hydro) base+=Math.min(40,20*Math.max(0,g.extraWater(a,atk)));
@@ -411,6 +471,51 @@ export async function classicAfter(g,p,a,d,atk,fx,heads,blocked) {
     await move(g,p,p.deck,p.hand,n,filter,'Find a card',true);
     shuffle(p.deck);
   };
+  if (fx.growl && !blocked) a.effects.growl={expires,source:d.id,n:fx.growl};
+  if (fx.absorb) await move(g,p,p.discard,a.energy,2,c=>c.kind==='energy','Attach Energy from discard',true);
+  if (fx.devolve) {
+    const targets=both(g).filter(x=>x.stack.length>1 && !(blocked && x===d));
+    if (targets.length) {
+      const m=await pick(targets,'Choose a Pokémon to devolve');
+      g.ownerOf(m).hand.push(m.stack.pop());
+      m.status={}; m.effects={}; m.playedTurn=g.turn;
+    }
+  }
+  if (fx.energyControl && o.bench.length && await flip()) {
+    const foes=g.allMons(o).filter(x=>!blocked || x!==d);
+    const from=foes.filter(x=>x.energy.some(basicEnergy));
+    if (from.length && foes.length>1) {
+      const src=await pick(from,'Move basic Energy from');
+      const dst=await pick(foes.filter(x=>x!==src),'Move Energy to');
+      await move(g,p,src.energy,dst.energy,1,basicEnergy,'Choose basic Energy');
+    }
+  }
+  if (fx.texture) {
+    if (await yes(g,p,'Change resistance?')) a.effects.resist={type:await choose(g,p,'Choose resistance',types)};
+    if (!blocked && d.card.weakness && await yes(g,p,'Change weakness?')) d.effects.weak={type:await choose(g,p,'Choose weakness',types)};
+  }
+  if (fx.diamondDust && await flip()) {
+    if (!blocked) g.applyStatus(d,'paralyzed');
+    await spread(o.bench,10);
+  }
+  if (fx.lightningBurn) {
+    if (!await flip()) a.damage+=30;
+    else if (o.bench.length) await spread([await pick(o.bench,'Choose who takes 30 damage')],30);
+  }
+  if (fx.paint && !blocked && await flip()) d.used.shift=await choose(g,p,'Choose type',types);
+  if (fx.protectBench) p.until.protectBench=expires;
+  if (fx.findBaby && source(g,p)) {
+    const baby=await card(g,p,p.deck.filter(c=>c.baby),'Bench a Baby Pokémon',true);
+    if (baby) await bench(g,p,p.deck,baby);
+    shuffle(p.deck);
+  }
+  if (fx.spin && p.bench.length && a===p.active) g.swapActive(p,await pick(p.bench,'Choose your new Active'));
+  if (fx.painSplit && !blocked) d.damage+=a.damage;
+  if (fx.rod) {
+    const pool=g.allMons(o).filter(x=>!x.used.rod && (!blocked || x!==d));
+    if (pool.length) (await pick(pool,'Place a Lightning Rod marker')).used.rod=true;
+  }
+  if (fx.bolt) for (const x of both(g)) if (x!==d && x.used.rod) await spread([x],g.damageCalc(a,x,20).d);
   if (fx.convertRes || fx.convertWeak && d.card.weakness && !blocked) {
     const type=await choose(g,p,fx.convertRes?'Choose resistance':'Choose weakness',types);
     if (fx.convertRes) a.effects.resist={type}; else d.effects.weak={type};
