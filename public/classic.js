@@ -92,7 +92,7 @@ const attacks = {
 };
 
 // Text-first catalog faces for printings without user-supplied art.
-function face(c) {
+export function face(c) {
   const hue = { Grass:142, Water:201, Psychic:270, Lightning:44, Fighting:23, Fire:4, Colorless:213 }[c.type || c.energyType] ?? 222;
   const label = (y, text, size=16, bold=false) => {
     const safe = text.replaceAll('&','&amp;').replaceAll('<','&lt;');

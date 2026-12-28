@@ -2,6 +2,7 @@ import { randomBytes, randomInt, randomUUID, scrypt, timingSafeEqual } from 'nod
 import { promisify } from 'node:util';
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { earnedPromos } from './public/promos.js';
 import { DECKS, CARDS } from './public/cards.js';
 import { slotsFor, finish } from './public/boosters.js';
 import { route, rewardSet, winCoins, stock, prices, bundles, deckError } from './public/kanto.js';
@@ -38,6 +39,7 @@ function read(name) {
     }
     p.routeVersion = 2;
   }
+  p.promos ??= [];
   return p;
 }
 function save(name, p) {
@@ -100,7 +102,7 @@ export async function battle(req, key, index) {
 }
 
 // Only called from a completed server worker. A newer battle supersedes an old one.
-export function victory({ name, id, index }) {
+export function victory({ name, id, index, deck }, prizesTaken) {
   const p = read(name);
   if (!id || p.active !== id) return null;
   delete p.active;
@@ -110,6 +112,11 @@ export function victory({ name, id, index }) {
   const coins = winCoins(r, !first);
   p.coins += coins;
   const reward = { coins };
+  const earned = earnedPromos(index, deck, prizesTaken, p.promos);
+  if (earned.length) {
+    p.promos.push(...earned);
+    reward.promos = earned;
+  }
   if (first && r.badge) {
     grant(p, r.deck);
     reward.deck = r.deck;

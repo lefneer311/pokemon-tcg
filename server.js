@@ -258,22 +258,31 @@ async function setEngine(req, res) {
   send(res, 200, await engineState());
 }
 
-// Index only numbered card files in known set folders. Never serve arbitrary mount paths.
+// Index numbered cards and optional story illustrations. Never serve arbitrary mount paths.
 const artwork = {}, files = new Map();
 const root = process.env.CARD_ASSETS || '/assets';
 for (const folder of await readdir(root, { withFileTypes: true }).catch(() => [])) {
-  if (!folder.isDirectory() || !/^(base[1-5p]|gym[12])$/i.test(folder.name)) continue;
+  if (!folder.isDirectory() || !/^(base[1-5p]|gym[12]|trainers|decks|packs)$/i.test(folder.name)) continue;
   const dir = join(root, folder.name);
   for (const file of await readdir(dir, { withFileTypes: true }).catch(() => [])) {
+    const folderKey = folder.name.toLowerCase();
+    const path = '/card-art/' + folder.name + '/' + file.name;
+    if (['trainers','decks','packs'].includes(folderKey)) {
+      const image = /^([a-z0-9-]+)\.(png|jpeg|jpg|webp)$/i.exec(file.name);
+      if (image && file.isFile()) {
+        artwork[folderKey+'-'+image[1].toLowerCase()] = {small:path};
+        files.set(path, join(dir, file.name));
+      }
+      continue;
+    }
     const match = /^(\d{1,3})(_hires|_high_res|_highres)?\.(png|jpg|jpeg|webp)$/i.exec(file.name);
     if (!file.isFile() || !match) continue;
-    const id = folder.name.toLowerCase() + '-' + Number(match[1]);
-    const path = '/card-art/' + folder.name + '/' + file.name;
+    const id = folderKey + '-' + Number(match[1]);
     (artwork[id] ??= {})[match[2] ? 'large' : 'small'] = path;
     files.set(path, join(dir, file.name));
   }
 }
-console.log('Mounted artwork for', Object.keys(artwork).length, 'cards');
+console.log('Mounted artwork for', Object.keys(artwork).length, 'items');
 
 const standalone = process.env.TCG_STANDALONE === '1';
 const server = createServer(async (req, res) => {

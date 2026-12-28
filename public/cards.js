@@ -1,3 +1,4 @@
+import { challenges, promoFace } from './promos.js';
 import { printing } from './classic.js';
 // Decks and cards. Each deck lives in data/decks/<deck>/cards.json: its cards with their counts, stats and images,
 // plus how each attack (`effect`), Pokémon Power (`power.kind`) and Trainer (`trainer`) works.
@@ -80,15 +81,18 @@ deckKeys.forEach((key, i) => {
   DECKS[key] = { name: d.name, group: d.group, format: d.format || 'classic', types: d.types, featured: d.featured, list: Object.fromEntries(d.cards.map((c) => [c.id, c.count])) };
 });
 for (const row of await loadJSON("./data/classic-prints.json")) CARDS[row.id] = prepare(printing(row, CARDS));
-export const promos = {};
+export const storyImages = {};
+export const promos = Object.fromEntries(challenges.map(c => [c.id, {...c, img:promoFace(c)}]));
 if (typeof window !== 'undefined' && /^https?:$/.test(location.protocol)) {
   const art = await fetch('/api/card-art').then(r => r.ok ? r.json() : {}).catch(() => ({}));
   for (const [id, {small, large}] of Object.entries(art)) {
-    const card = CARDS[id] || (id.startsWith('basep-') && (promos[id] = {
-      id, name: 'Black Star Promo #' + id.split('-')[1]
-    }));
+    if (/^(trainers|decks|packs)-/.test(id)) {
+      storyImages[id] = small;
+      continue;
+    }
+    const card = CARDS[id] || promos[id];
     if (!card) continue;
-    card.img = small || card.img || large;
+    card.img = small || large || card.img;
     card.imgLarge = large || card.img;
   }
 }

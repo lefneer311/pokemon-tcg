@@ -52,7 +52,7 @@ function mon(m) {
 function side(p, mine) {
   const hidden = !mine && game.phase === 'setup';
   return {
-    deck: p.deck.length, prizes: p.prizes.length,
+    deck: p.deck.length, prizes: p.prizes.length, taken: prizeCounts[p.idx],
     discard: p.discard.map(card), lost: (p.lost || []).map(card),
     count: hidden ? 0 : p.hand.length, hand: mine ? p.hand.map(card) : undefined,
     active: hidden ? null : mon(p.active), bench: hidden ? [] : p.bench.map(mon),
@@ -116,6 +116,7 @@ class CampaignCPU extends AIController {
     return action;
   }
 }
+const prizeCounts = [0, 0];
 const game = new Game({ decks, controllers: [controller, workerData.cpu ? new CampaignCPU() : controller], hooks: {
   onAttack: record('onAttack'), onHit: record('onHit'), onAttackEnd: record('onAttackEnd'),
   onCoin: record('onCoin'), onRps: record('onRps'),
@@ -123,7 +124,7 @@ const game = new Game({ decks, controllers: [controller, workerData.cpu ? new Ca
   onBench: ({ p, card: c }) => record('onBench')({ p, card: card(c) }),
   onTrainer: ({ p, card: c, label }) => record('onTrainer')({ p, card: card(c), label }),
   onEvolve: ({ p, mon, from, to }) => record('onEvolve')({ p, mon, from: card(from), to: card(to) }),
-  onPrize: (p, c) => { events.push({ type: 'onPrize', only: p.idx, data: card(c) }); },
+  onPrize: (p, c) => { prizeCounts[p.idx]++; events.push({ type: 'onPrize', only: p.idx, data: card(c) }); },
   onLog: entry => { if (publicLogs.has(entry.key)) record('onLog')(entry); },
 }});
 await game.run();

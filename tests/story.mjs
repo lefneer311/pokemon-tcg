@@ -6,7 +6,7 @@ import { story, battle, victory } from '../story.mjs';
 import { matchmaking } from '../matchmaking.mjs';
 import { DECKS, CARDS, MODERN_GROUPS } from '../public/cards.js';
 import { existsSync } from 'node:fs';
-import { portraits, illustration, product } from '../public/story-art.js';
+import { portrait, product } from '../public/story-art.js';
 import { rarity } from '../public/boosters.js';
 import { regionMap } from '../public/kanto-map.js';
 import { route, catalog, stock, deckError } from '../public/kanto.js';
@@ -59,7 +59,7 @@ try {
   assert.deepEqual([...classic, ...modern].sort(), Object.keys(DECKS).sort());
   const map = regionMap(2);
   const images = [
-    map, ...route.map(r => illustration(portraits[r.name])),
+    map, ...route.map(portrait),
     ...stock.map(s => product(s.id, true)), ...classic.map(key => product(key)),
   ];
   for (const markup of images) {
@@ -163,6 +163,20 @@ try {
   assert.ok(profile.decks.includes('lockdown'));
   assert.equal(profile.decks.length, 10);
   await account('deck', { id: 'lockdown' }, 400);
+  const { challenges } = await import('../public/promos.js');
+  assert.equal(new Set(challenges.map(c=>c.id)).size,53);
+  assert.equal(victory(await challenge(2),2).promos,undefined);
+  const wrong = await battle({headers:{cookie}},'gym-brock',2);
+  assert.equal(victory(wrong,1).promos,undefined);
+  assert.deepEqual(victory(await challenge(2),1).promos,['basep-3']);
+  assert.equal(victory(await challenge(2),1).promos,undefined);
+  for (const c of challenges) {
+    const attempt = await battle({headers:{cookie}},c.deck,c.index);
+    victory(attempt,c.limit);
+  }
+  const album = (await account('profile')).promos;
+  assert.equal(album.length,53);
+  assert.deepEqual(new Set(album),new Set(challenges.map(c=>c.id)));
   const a = await match('join', { deck: 'ash' });
   const b = await match('join', { deck: 'zap' });
   await match('preferences', { token: a.token, allow: false, deck }, 400);

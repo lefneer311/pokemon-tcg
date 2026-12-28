@@ -82,8 +82,13 @@ Use an HTTPS reverse proxy for passwords and set `STORY_SECURE: "1"` under
    PNG, JPEG and WebP files are indexed on startup. Restart after adding files.
    The startup log shows the count and `/api/card-art` lists available sizes.
    Select a card image in Collection, Decks, pack results or Promos to enlarge it.
-   The Promos gallery displays mounted Black Star promos separately from playable
-   cards. Local development can set `CARD_ASSETS` to the image library path.
+   The Black Star album tracks all 53 challenge rewards even without a mount.
+   Optional artwork overrides use the same mount. For example, place
+   `trainers/bug-catcher-sam.png`, `trainers/brock.png`, `trainers/lt-surge.png`,
+   `decks/gym-brock.png` or `packs/base1.png` under the assets directory.
+   Trainer names are lowercase with periods removed and spaces replaced by
+   hyphens. Deck and pack filenames use their deck key or set ID.
+   Local development can set `CARD_ASSETS` to the image library path.
    Keep the same port and hostname for browser-local arcade saves.
 4. Save and open `http://NAS-IP:30878/play` after startup. The container
    fetches the game, prepares the browser files and runs story tests on
@@ -163,6 +168,13 @@ another story battle on the same account supersedes the previous battle.
   historical manufacturing odds.
   Five boosters cost 400 coins, ten cost 800 and 24 cost 1,600 (the price of 20).
   Each purchasable deck costs 400 coins and adds every copy to your collection.
+* **Promos** lists 53 Black Star challenges. Select **View challenge**
+  to jump to an unlocked battle with the required original deck selected.
+  The opponent must take no more than the stated number of Prizes.
+  For example, defeat Brock with Ash while conceding at most one Prize for
+  Mewtwo #3. Challenges work on first wins and rematches. The server awards
+  each promo once per account in addition to ordinary rewards. These are
+  album collectibles, separate from playable decks and expansion completion.
 * **Collection** tracks 705 printings across Base Set (102), Jungle (64),
   Fossil (62), Base Set 2 (130), Team Rocket (83 including number 83/82),
   Gym Heroes (132) and Gym Challenge (132). Reprints count separately.

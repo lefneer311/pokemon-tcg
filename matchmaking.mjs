@@ -81,7 +81,7 @@ function pair(a, b, campaign) {
   worker.on('message', ({ views, player }) => {
     if (!room.worker) return;
     if (campaign && views[0].result === 'win') {
-      try { views[0].reward = victory(campaign); }
+      try { views[0].reward = victory(campaign, views[0].other.taken); }
       catch (err) { console.error(err); return stop(room, 'error'); }
     }
     // Keep intermediate moves until each browser has fetched them. A slow

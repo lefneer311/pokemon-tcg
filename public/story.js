@@ -1,4 +1,6 @@
-import { illustration, portraits, product } from './story-art.js';
+import { promoFace } from './promos.js';
+import { face } from './classic.js';
+import { illustration, portrait, product } from './story-art.js';
 import { CARDS, DECKS, promos } from './cards.js';
 import { regionMap } from './kanto-map.js';
 import { finish, setSizes, slotsFor } from './boosters.js';
@@ -36,14 +38,36 @@ export function openStory(explainCard, start) {
   const options = () => choices().map(d => `<option value="${d.id}" ${d.id === selected ? 'selected' : ''}>${esc(d.name)}${d.format ? '' : ' · Custom'}</option>`).join('');
   dialog.onclose = () => dialog.remove();
 
+  let targetBattle;
+  function objective(c) {
+    return `Beat ${route[c.index].name} with ${esc(DECKS[c.deck].name)}. Opponent may take ${c.limit === 0 ? 'no Prizes' : 'at most '+c.limit+' Prize'+(c.limit===1?'':'s')}.`;
+  }
   function promoGallery() {
-    const ids = Object.keys(promos).sort((a,b) => a.localeCompare(b, 'en', { numeric:true }));
-    el('section').innerHTML = `<h2>Black Star Promos · ${ids.length}</h2>
-      <p>Gallery only. These cards are separate from booster packs and playable decks.</p>
-      <div class="kt-cards">${ids.map(id => `<div>${art(id,true)}<b>${artwork(id).name}</b></div>`).join('') ||
-      'No promo images found. Mount the assets folder containing basep and restart the app.'}</div>`;
+    el('section').innerHTML = `<h2>Black Star Promos · ${p.promos.length} / 53</h2>
+      <p>Earn each collectible once on a first win or rematch. Use the original deck. Promos are stored in this album and cannot enter battle decks.</p>
+      <div class="kt-cards kt-album">${Object.values(promos).map(c => {
+        const won = p.promos.includes(c.id), ready = c.index <= p.progress && p.decks.includes(c.deck);
+        return `<div>${art(c.id,true)}<b>★ ${c.number} · ${esc(c.name)}</b>
+          <small>${objective(c)}</small>
+          ${won ? '<strong>✓ Collected</strong>' : `<button data-goal="${c.id}" ${ready?'':'disabled'}>${ready?'View challenge':'Locked'}</button>`}</div>`;
+      }).join('')}</div>`;
+    all('[data-goal]').forEach(b => b.onclick = () => {
+      const c = promos[b.dataset.goal];
+      targetBattle = c.index;
+      selected = c.deck;
+      page = 0;
+      render();
+      el('.kt-encounter').scrollIntoView({block:'nearest'});
+    });
   }
 
+  dialog.addEventListener('error', e => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement)) return;
+    if (img.matches('.kt-cover img:not(.kt-icon)')) img.remove();
+    const card = artwork(img.dataset.art);
+    if (card && !img.src.startsWith('data:')) img.src = card.id.startsWith('basep-') ? promoFace(card) : face(card);
+  }, true);
   function inspectImage(event) {
     const image = event.target.closest('.kt-cards img[data-art], .kt-pulls img[data-art]');
     if (!image) return;
@@ -53,7 +77,7 @@ export function openStory(explainCard, start) {
     viewer.className = 'kt-viewer';
     viewer.innerHTML = `<button>Close</button><strong>${esc(card.name)}</strong><img alt="${esc(card.name)}">`;
     const full = viewer.querySelector('img');
-    full.onerror = () => { full.onerror = null; full.src = card.img; };
+    full.onerror = () => { full.onerror = null; full.src = image.src; };
     full.src = card.imgLarge || card.img;
     viewer.onclick = () => viewer.close();
     viewer.onclose = () => viewer.remove();
@@ -98,7 +122,7 @@ export function openStory(explainCard, start) {
       el('section').innerHTML = `<div class="kt-login"><div>
         <small>Classic • Story Mode</small><h2>From Pallet Town to the League</h2>
         <p>Start with Ash’s deck. Earn eight badges, open boosters and build a team to challenge Gary.</p>
-        <div class="kt-fan">${DECKS.ash.featured.map(art).join('')}</div></div>
+        <div class="kt-fan">${DECKS.ash.featured.map(id=>art(id)).join('')}</div></div>
         <form><h3>Trainer account</h3>
         <label>Trainer name<input name="name" required pattern="[A-Za-z0-9_\\-]{3,24}" autocomplete="username" placeholder="3–24 letters, digits, _ or -"></label>
         <label>Password<input type="password" name="password" required minlength="8" maxlength="128" autocomplete="current-password" placeholder="At least 8 characters"></label>
@@ -116,6 +140,7 @@ export function openStory(explainCard, start) {
     if (reward) {
       el('section').insertAdjacentHTML('afterbegin', `<div class="kt-prize">
         <button>Continue</button><h3>${reward.coins ? 'Victory! +' + reward.coins + ' coins' : reward.count ? reward.cards.length + ' cards added' : 'Added to collection'}</h3>
+        ${reward.promos ? `<h3>Black Star reward</h3><div class="kt-pulls">${reward.promos.map(id=>`<div>${art(id,true)}<b>★ ${promos[id].number} · ${esc(promos[id].name)}</b></div>`).join('')}</div>` : ''}
         ${reward.deck ? `Deck unlocked · ${esc(DECKS[reward.deck].name)}` : ''}
         ${reward.cards ? '<div class="kt-open-pack"></div>' : ''}</div>`);
       if (reward.cards) {
@@ -151,12 +176,13 @@ export function openStory(explainCard, start) {
         <button id="kt-list-view">${illustration('1F9ED')}Battle List</button>
       </div>`);
     const badges = route.slice(0, p.progress).filter(r => r.badge);
-    let index = Math.min(p.progress, route.length - 1);
+    let index = targetBattle ?? Math.min(p.progress, route.length - 1);
+    targetBattle = undefined;
     el('section').innerHTML = `<div class="kt-badges"><b>${badges.length}/8 badges</b>
       ${route.filter(r => r.badge).map(r => `<span class="${badges.includes(r) ? 'earned' : ''}">${r.badge}</span>`).join('')}</div>
       <p class="kt-key">Choose a trainer or gym. ✓ Cleared · Gold next · Gray locked</p>
       <div class="kt-road">${regionMap(p.progress)}<div class="kt-stops">${route.map((r, i) =>
-        `<button ${i > p.progress ? 'disabled' : ''}>${illustration(portraits[r.name])}${i < p.progress ? '✓' : i + 1} · ${r.place}${r.badge ? ' ◆' : ''}<small>${r.name}</small></button>`).join('')}</div>
+        `<button ${i > p.progress ? 'disabled' : ''}>${portrait(r,i)}${i < p.progress ? '✓' : i + 1} · ${r.place}${r.badge ? ' ◆' : ''}<small>${r.name}</small></button>`).join('')}</div>
       <div class="kt-encounter"></div></div>`;
     function focus(i) {
       index = i;
@@ -167,8 +193,9 @@ export function openStory(explainCard, start) {
       const featured = DECKS[r.deck]?.featured || (i === 0 ? ['base1-45','base2-33','base1-69'] : ['base1-57','base1-27','base1-48']);
       el('.kt-encounter').innerHTML = `
         <small>${p.progress === route.length ? 'Kanto Champion • ' : ''}${r.place} • ${r.badge ? r.badge + ' Badge' : 'Classic'}</small>
-        <h2 class="kt-opponent">${illustration(portraits[r.name])}${r.name}</h2><div class="kt-fan">${featured.map(art).join('')}</div>
+        <h2 class="kt-opponent">${portrait(r,i)}${r.name}</h2><div class="kt-fan">${featured.map(id=>art(id)).join('')}</div>
         <p>${r.text}</p><b>${winCoins(r, repeat)} coins${repeat ? '' : ' + ' + (r.badge ? esc(DECKS[r.deck].name) : rewardSet(i).name + ' booster')}</b>
+        ${Object.values(promos).filter(c=>c.index===i).map(c=>`<div class="kt-goal"><b>★ #${c.number} ${esc(c.name)}</b> · ${p.promos.includes(c.id)?'✓ Collected':objective(c)}</div>`).join('')}
         <div class="kt-controls"><label>Battle deck <select>${options()}</select></label>
         <button class="primary">${repeat ? 'Rematch' : 'Battle'}</button></div>`;
       el('select').onchange = e => selected = e.target.value;
@@ -203,6 +230,11 @@ export function openStory(explainCard, start) {
     focus(index);
     switchView(mapMode);
   }
+  function deckBox(key, list) {
+    const id = DECKS[key]?.featured?.[0] || Object.keys(list || {}).find(id => CARDS[id].kind === 'pokemon');
+    const src = CARDS[id]?.img;
+    return product(key, false, src && !src.startsWith('data:') ? esc(src) : null);
+  }
   function shop() {
     function booster(set) {
       const locked = set.unlock > p.progress;
@@ -224,7 +256,7 @@ export function openStory(explainCard, start) {
         : available ? 'Preconstructed deck' : 'Defeat ' + gate.after;
       const action = owned ? 'Owned' : leader ? 'Earn in Journey' : available ? 'Buy · ' + prices.deck + ' coins' : 'Locked';
       return `<div class="kt-product">
-        ${product(key)}<b>${esc(DECKS[key].name)}</b><small>${esc(source)}</small>
+        ${deckBox(key)}<b>${esc(DECKS[key].name)}</b><small>${esc(source)}</small>
         <button data-deck="${key}" ${owned || !available || p.coins < prices.deck ? 'disabled' : ''}>${action}</button>
       </div>`;
     }
@@ -253,7 +285,7 @@ export function openStory(explainCard, start) {
     el('section').innerHTML = `<h2>Choose a deck</h2>
       <p>View the card list or edit a copy. Your original decks stay intact.</p>
       <div class="kt-decks">${decks.map(d => `<button>
-        ${product(d.id)}<b>${esc(d.name)}</b>
+        ${deckBox(d.id,d.list)}<b>${esc(d.name)}</b>
         <small>${d.format ? 'Preconstructed' : 'Custom'} · ${sum(d.list)} cards</small>
         </button>`).join('')}</div>`;
     all('.kt-decks button').forEach((button, i) => button.onclick = () => {
@@ -273,6 +305,7 @@ export function openStory(explainCard, start) {
       <button id="kt-clear">Clear list</button></div>
       <div class="kt-controls"><strong></strong><span id="kt-hint"></span></div>`;
     el('section').innerHTML = `${editing ? editor : `<h2>Collection · ${Object.keys(p.owned).length} / ${numbers.length}</h2>
+        <button id="kt-album">★ Black Star Promos · ${p.promos.length} / 53</button>
         <div class="kt-progress">${stock.map(s=>{
           const total=setSizes[s.id], have=Object.keys(p.owned).filter(id=>CARDS[id].set===s.id).length;
           return `<button value="${s.id}">${s.name}<br>${have} / ${total}<progress max="${total}" value="${have}"></progress></button>`;
@@ -291,6 +324,7 @@ export function openStory(explainCard, start) {
         <option value="hp">Highest HP</option>
       </select></div>
       <div class="kt-cards"></div>`;
+    if (!editing) el('#kt-album').onclick = () => { page=4; render(); };
     if (editing) {
       el('#kt-load').onclick = () => { editingDeck = false; render(); };
       const save = id => refresh('save', { id, name: el('#kt-name').value, list });
