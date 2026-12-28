@@ -1293,12 +1293,14 @@ body.arena-on #modal .dialog.sheet .choice-grid.small .pick-card img { width: 76
 @media (forced-colors: active) { .deck.sel { outline: 3px solid Highlight; outline-offset: 3px; } .ftab.on { outline: 2px solid Highlight; } }
 
 /* Language on the home page (the header is under the start screen there): the same switch, drawn for the dark page. */
-.start-lang { position: absolute; top: 16px; right: 16px; z-index: 3; border: 1px solid rgba(255,255,255,.18); background: rgba(9,18,44,.85); }
+.start-tools { position: absolute; top: 16px; right: 16px; z-index: 3; display: flex; gap: 10px; }
+#start-audio { padding: 5px 12px; color: white; }
+.start-lang, #start-audio { border: 1px solid rgba(255,255,255,.18); background: rgba(9,18,44,.85); }
 .start-lang button { background: transparent; color: rgba(255,255,255,.7); padding: 6px 12px; }
 .start-lang button:hover { color: #fff; }
 .start-lang button.on { background: var(--yellow); color: #1d2a5a; }
 .start-lang button:focus-visible { outline: 2px solid var(--yellow); outline-offset: -2px; }
-@media (max-width: 640px) { .start-lang { top: 10px; right: 10px; } .start-lang button { padding: 5px 10px; font-size: 13px; } }
+@media (max-width: 640px) { .start-tools { top: 10px; right: 10px; } .start-lang button { padding: 5px 10px; font-size: 13px; } }
 
 /* The coach's line is signed by the Professor (Gary is only the opponent). */
 #coach-msg .coach-who { margin-right: 4px; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
@@ -1308,7 +1310,7 @@ body.arena-on #modal .dialog.sheet .choice-grid.small .pick-card img { width: 76
 .app-drag { display: none; }
 html.in-app .app-drag { display: block; position: absolute; top: 0; left: 0; right: 0; height: 46px; z-index: 2; }
 html.in-app header:not(.start-hero) { padding-left: 92px; -webkit-user-select: none; user-select: none; }
-html.in-app .start-lang { top: 12px; }
+html.in-app .start-tools { top: 12px; }
 html.in-app body { -webkit-user-select: none; user-select: none; } /* an app, not a document: no text selection while dragging cards */
 html.in-app input, html.in-app textarea { -webkit-user-select: text; user-select: text; }
 
@@ -1416,7 +1418,7 @@ div.set-row { cursor: default; }
 #settings .dialog.settings:focus { outline: none; }
 
 .eng-tabs:has(> :only-child) { grid-template-columns:1fr; }
-.home-actions { display:flex; gap:10px; justify-content:center; align-items:center; }
+@media (max-width: 900px) { .start-wrap { padding-top: 60px; } }
 .audio-panel { margin:auto; width:min(360px,92vw); padding:22px; border:1px solid #ffffff33; border-radius:18px; color:white; background:var(--navy); }
 .audio-panel::backdrop { background:#061331cc; }
 .audio-panel h2 { margin:0 0 12px; color:var(--yellow); }

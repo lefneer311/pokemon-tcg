@@ -117,8 +117,11 @@
 
   <div id="start" class="overlay start-screen">
     <div class="app-drag" data-tauri-drag-region></div>
-    <div class="lang start-lang" role="group" aria-label="Language" data-i18n-aria="ui.language">
-      <button data-lang="en" lang="en" title="English">EN</button><button data-lang="tr" lang="tr" title="Türkçe">TR</button><button data-lang="ja" lang="ja" title="日本語">JA</button><button data-lang="es" lang="es" title="Español">ES</button>
+    <div class="start-tools">
+      <button id="start-audio" data-i18n="ui.audio">Audio</button>
+      <div class="lang start-lang" role="group" aria-label="Language" data-i18n-aria="ui.language">
+        <button data-lang="en" lang="en" title="English">EN</button><button data-lang="tr" lang="tr" title="Türkçe">TR</button><button data-lang="ja" lang="ja" title="日本語">JA</button><button data-lang="es" lang="es" title="Español">ES</button>
+      </div>
     </div>
     <div class="start-wrap">
       <header class="start-hero">
@@ -127,10 +130,7 @@
           <h2 data-i18n="ui.welcome"></h2>
           <p data-i18n-html="ui.welcomeText"></p>
         </div>
-      <div class="home-actions">
         <button class="primary" id="story-start" hidden>Story Mode</button>
-        <button id="start-audio" data-i18n="ui.audio">Audio</button>
-      </div>
       </header>
       <div id="deck-choices"></div>
       <p class="legal" data-i18n="ui.footer"></p>
