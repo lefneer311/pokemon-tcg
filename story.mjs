@@ -1,3 +1,4 @@
+import { available, surplus, price, trades, expeditions } from './public/exchanges.js';
 import { covers } from './public/deck-covers.js';
 import { createHash, randomBytes, randomInt, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
@@ -17,6 +18,8 @@ async function connect() {
   mkdirSync(dirname(file), { recursive: true });
   const conn = new DatabaseSync(file);
   conn.exec(`CREATE TABLE IF NOT EXISTS users(name TEXT PRIMARY KEY, salt TEXT, hash BLOB, profile TEXT);
+    CREATE TABLE IF NOT EXISTS ledger(id INTEGER PRIMARY KEY, name TEXT, stamp INTEGER, event TEXT, delta INTEGER, balance INTEGER, cards TEXT);
+    CREATE INDEX IF NOT EXISTS ledger_player ON ledger(name,id);
     CREATE TABLE IF NOT EXISTS administrator(id INTEGER PRIMARY KEY CHECK(id=1), verifier TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, name TEXT, expires INTEGER);`);
   db = conn;
@@ -42,10 +45,24 @@ function read(name) {
     p.routeVersion = 2;
   }
   p.promos ??= [];
+  for (const key of ['favorites','trading','wishlist','trades','legends']) p[key] ??= [];
+  p.keepEnergy ??= 24;
   return p;
 }
 function save(name, p) {
   db.prepare('UPDATE users SET profile=? WHERE name=?').run(JSON.stringify(p), name);
+}
+function record(name,event,delta,balance,cards) {
+  db.prepare('INSERT INTO ledger(name,stamp,event,delta,balance,cards) VALUES(?,?,?,?,?,?)')
+    .run(name,Date.now(),event,delta,balance,JSON.stringify(cards));
+}
+function settle(name,p,event,delta,cards) {
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    save(name,p);
+    record(name,event,delta,p.coins,cards);
+    db.exec('COMMIT');
+  } catch (err) { db.exec('ROLLBACK'); throw err; }
 }
 function grant(p, key) {
   if (!p.decks.includes(key)) p.decks.push(key);
@@ -96,10 +113,13 @@ export async function battle(req, key, index) {
   const deck = p.decks.includes(key) ? key : p.custom.find(d => d.id === key);
   check(deck);
   if (index === undefined) return { deck };
-  check(Number.isInteger(index) && index >= 0 && index <= p.progress && route[index]);
+  const quest = expeditions.find(q=>q.index===index);
+  if (quest) check(p.progress >= quest.unlock && !p.legends.includes(quest.id));
+  else check(Number.isInteger(index) && index >= 0 && index <= p.progress && route[index]);
   const id = randomUUID();
   p.active = id;
   save(name, p);
+  if (quest) return {deck,enemy:quest.enemy,label:CARDS[quest.id].name,name,id,index};
   return { deck, enemy: opponent(route[index].deck), label: route[index].name, name, id, index };
 }
 
@@ -109,6 +129,14 @@ export function victory({ name, id, index, deck }, prizesTaken) {
   const p = read(name);
   if (!id || p.active !== id) return null;
   delete p.active;
+  const quest = expeditions.find(q=>q.index===index);
+  if (quest) {
+    if (p.progress < quest.unlock || p.legends.includes(quest.id)) return null;
+    p.legends.push(quest.id);
+    p.owned[quest.id] = (p.owned[quest.id] || 0)+1;
+    settle(name,p,quest.place,0,{[quest.id]:1});
+    return {received:quest.id};
+  }
   const r = route[index];
   const first = index === p.progress;
   if (first) p.progress++;
@@ -127,10 +155,61 @@ export function victory({ name, id, index, deck }, prizesTaken) {
     reward.set = rewardSet(index).id;
     reward.cards = pack(p, reward.set);
   }
-  save(name, p);
+  const cards = reward.deck ? {...DECKS[reward.deck].list} : {};
+  for (const key of [...(reward.cards || []), ...earned]) cards[key] = (cards[key] || 0)+1;
+  settle(name,p,'Victory · '+r.name,coins,cards);
   return reward;
 }
 
+function removeCopies(p,id,n) {
+  p.owned[id] -= n;
+  if (!p.owned[id]) delete p.owned[id];
+}
+function exchange(p,data) {
+  const {id,op} = data;
+  const free = available(p);
+  if (op === 'mark') {
+    const {flag,on} = data;
+    check(['favorites','trading','wishlist'].includes(flag) && typeof on === 'boolean');
+    check(typeof id === 'string' && Object.hasOwn(CARDS,id) && CARDS[id].set && (flag==='wishlist' || p.owned[id]));
+    if (flag==='trading' && on) check(free[id]>0,'No unreserved copies.');
+    p[flag] = p[flag].filter(key=>key!==id);
+    if (on) p[flag].push(id);
+    return;
+  }
+  if (op === 'trade') {
+    const trade = trades.find(t=>t.id===id);
+    const key = data.card;
+    check(trade && p.progress >= trade.unlock && !p.trades.includes(id),'Trade unavailable.');
+    check(typeof key==='string' && free[key]>0 && CARDS[key].name===trade.want,'Select an available copy.');
+    removeCopies(p,key,1);
+    p.trades.push(id);
+    p.owned[trade.give] = (p.owned[trade.give] || 0)+1;
+    return {received:trade.give, event:'Trade · '+trade.trainer, changes:{[key]:-1,[trade.give]:1}};
+  }
+  let list;
+  if (op === 'sell') {
+    check(typeof id==='string' && Number.isSafeInteger(data.count) && data.count>0 && data.count<=free[id],'Copies unavailable or reserved.');
+    list = {[id]:data.count};
+  } else {
+    check(op==='bulk' && typeof data.energy==='boolean');
+    check(Number.isSafeInteger(data.keep) && data.keep>=0 && data.keep<=9999);
+    list = surplus(p,data.energy,data.keep);
+    const keys = Object.keys(list);
+    check(keys.length && data.list && keys.length === Object.keys(data.list).length &&
+      keys.every(key=>data.list[key]===list[key]),'Collection changed. Review the sale again.');
+    if (data.energy) p.keepEnergy = data.keep;
+  }
+  let proceeds = 0;
+  const changes = {};
+  for (const [key,n] of Object.entries(list)) {
+    removeCopies(p,key,n);
+    proceeds += price(key)*n;
+    changes[key] = -n;
+  }
+  p.coins += proceeds;
+  return {proceeds,event:'Shop buyback',changes};
+}
 function edit(p, data) {
   const { op, id, list, name } = data;
   if (op === 'pack' || op === 'deck') {
@@ -150,6 +229,7 @@ function edit(p, data) {
     grant(p, id);
     return { deck: id, repeat };
   }
+  if (['mark','trade','sell','bulk'].includes(op)) return exchange(p,data);
   const i = p.custom.findIndex(d => d.id === id);
   if (op === 'delete') {
     check(i >= 0);
@@ -214,8 +294,17 @@ export async function story(req, res) {
     } else if (data.op !== 'profile') {
       check(name, 'Sign in again.');
       const p = read(name);
+      const before = p.coins;
       reward = edit(p, data);
-      save(name, p);
+      const free = available(p);
+      p.trading = p.trading.filter(key=>free[key]>0);
+      if (reward) {
+        const {event,changes,...receipt} = reward;
+        const cards = changes || (reward.deck ? {...DECKS[reward.deck].list} : {});
+        for (const key of reward.cards || []) cards[key] = (cards[key] || 0)+1;
+        settle(name,p,event || (reward.deck ? DECKS[reward.deck].name+' deck' : reward.count+' boosters · '+reward.set),p.coins-before,cards);
+        reward = receipt;
+      } else save(name,p);
     }
     if (!name) return res.end('{}');
     const { active, ...profile } = read(name);
@@ -331,6 +420,11 @@ export async function admin(req,res) {
       operator = null;
       adminCookie(res,'',0);
       return res.end('{}');
+    } else if (data.op === 'history') {
+      check(typeof data.name==='string' && Number.isSafeInteger(data.offset) && data.offset>=0);
+      const rows = db.prepare('SELECT stamp,event,delta,balance,cards FROM ledger WHERE name=? ORDER BY id DESC LIMIT 21 OFFSET ?').all(data.name,data.offset);
+      return res.end(JSON.stringify({history:rows.slice(0,20).map(row=>({...row,cards:Object.entries(JSON.parse(row.cards))
+        .map(([key,n])=>(n>0?'+':'')+n+' '+(CARDS[key]?.name || 'Promo')+' ('+key+')').join(', ')})),more:rows.length>20}));
     } else if (data.op === 'update') {
       const {name, username, coins, suspended, password, original} = data;
       check(typeof name === 'string' && typeof username === 'string' && /^[a-z0-9_-]{3,24}$/.test(username),'Use 3–24 lowercase letters, digits, underscores or hyphens.');
@@ -350,6 +444,8 @@ export async function admin(req,res) {
           db.prepare('DELETE FROM sessions WHERE name=?').run(name);
           delete p.active;
         }
+        if (username !== name) db.prepare('UPDATE ledger SET name=? WHERE name=?').run(username,name);
+        if (p.coins !== coins) record(username,'Admin balance adjustment',coins-p.coins,coins,{});
         p.coins = coins;
         p.suspended = suspended;
         db.prepare('UPDATE users SET name=?,salt=?,hash=?,profile=? WHERE name=?')

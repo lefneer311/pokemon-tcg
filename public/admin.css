@@ -23,3 +23,6 @@ p {color:#415678}
 #status.error {color:#a31d39}
 #title {overflow-wrap:anywhere}
 @media(max-width:680px){section{grid-template-columns:100%}#players{max-height:180px}header{font-size:14px}}
+#entries details {padding:12px 0;border-bottom:1px solid #dae3ef;overflow-wrap:anywhere}
+#entries summary {cursor:pointer;color:#21487a}
+#entries p {max-height:14rem;overflow:auto}

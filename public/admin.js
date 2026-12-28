@@ -15,6 +15,8 @@ function signOut() {
   $('players').replaceChildren();
   $('title').textContent = $('progress').textContent = $('search').value = '';
   $('count').textContent = 'Players';
+  $('entries').replaceChildren();
+  $('older').hidden = true;
   editor.reset();
   login.reset();
   editor.hidden = $('panel').hidden = $('logout').hidden = true;
@@ -22,6 +24,8 @@ function signOut() {
 }
 function choose(player) {
   selected = player;
+  $('entries').replaceChildren();
+  $('older').hidden = true;
   editor.reset();
   editor.hidden = !player;
   if (player) {
@@ -71,6 +75,22 @@ async function request(op, fields={}) {
       return;
     }
     if (!res.ok) return message(data.error,true);
+    if (op === 'history') {
+      const entries = $('entries');
+      if (!fields.offset) entries.replaceChildren();
+      for (const row of data.history) {
+        const entry = document.createElement('details');
+        const title = document.createElement('summary');
+        title.textContent = new Date(row.stamp).toLocaleString()+' · '+row.event+' · '+(row.delta>0?'+':'')+row.delta+' coins';
+        const body = document.createElement('p');
+        body.textContent = 'Balance '+row.balance+' · '+(row.cards || 'No cards changed');
+        entry.append(title,body);
+        entries.append(entry);
+      }
+      if (!entries.childElementCount) entries.textContent = 'No transactions recorded.';
+      $('older').hidden = !data.more;
+      return;
+    }
     login.reset();
     login.hidden = true;
     $('panel').hidden = $('logout').hidden = false;
@@ -105,6 +125,8 @@ editor.onsubmit = e => {
   request('update',{name:selected.name, original:selected, username:fields.username.value,
     password:fields.password.value, coins:fields.coins.valueAsNumber, suspended:fields.suspended.checked});
 };
+$('history').onclick = () => request('history',{name:selected.name,offset:0});
+$('older').onclick = () => request('history',{name:selected.name,offset:$('entries').childElementCount});
 $('logout').onclick = () => request('logout');
 $('reload').onclick = () => request('list');
 $('search').oninput = drawList;

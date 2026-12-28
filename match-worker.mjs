@@ -108,7 +108,16 @@ const controller = {
 // the first player's draws and search results, so forwarding the whole log leaks cards.
 const publicLogs = new Set(['log.first', 'log.turn', 'log.damage', 'log.ko', 'log.coin', 'log.prizesSet', 'log.win', 'log.draw']);
 const record = type => data => { events.push({ type, data }); };
+const questLead = workerData.cpu && workerData.decks[1].lead;
 class CampaignCPU extends AIController {
+  async choose(g,p,prompt) {
+    if (questLead && prompt.kind==='setup-active') {
+      const lead = prompt.options.find(o=>o.card.id===questLead);
+      if (lead) return lead.id;
+    }
+    return super.choose(g,p,prompt);
+  }
+
   async chooseAction(g, p, actions) {
     publish(null, null);
     const action = await super.chooseAction(g, p, actions);
@@ -127,5 +136,11 @@ const game = new Game({ decks, controllers: [controller, workerData.cpu ? new Ca
   onPrize: (p, c) => { prizeCounts[p.idx]++; events.push({ type: 'onPrize', only: p.idx, data: card(c) }); },
   onLog: entry => { if (publicLogs.has(entry.key)) record('onLog')(entry); },
 }});
+// A special encounter always starts with its namesake in the Active Spot.
+if (questLead) {
+  const deck = game.players[1].deck;
+  const index = deck.findIndex(c=>c.id===questLead);
+  if (index>=0) deck.push(...deck.splice(index,1));
+}
 await game.run();
 publish(null, null);

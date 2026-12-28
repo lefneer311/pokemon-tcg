@@ -48,6 +48,7 @@ const match = (...args) => post('match', ...args);
 const login = { name: 'Trainer', password: 'example password' };
 const challenge = index => battle({ headers: { cookie } }, 'ash', index);
 const list = DECKS.ash.list;
+const { available, expeditions, trades, surplus } = await import('../public/exchanges.js');
 try {
   await match('story', { deck: 'ash', index: 0 }, 400);
   const classic = catalog.flatMap(group => group.decks);
@@ -76,6 +77,11 @@ try {
   assert.deepEqual(starter.owned, list);
   assert.deepEqual(starter.decks, ['ash']);
   await account('register', login, 400);
+  await account('sell',{id:'base1-44',count:1},400);
+  await account('sell',{id:'basep-1',count:1},400);
+  await account('trade',{id:'route2',card:'base1-43'},400);
+  for (const q of expeditions) await assert.rejects(challenge(q.index));
+  assert.equal(available({...starter,custom:[{list:{'base1-44':4}}],owned:{'base1-44':5}})['base1-44'],1);
   await account('pack', { id: 'base1' }, 400);
   await account('victory', { index: 0 }, 400);
   await account('save', { name: 'Bad', list: { ...list, 'base1-45': 3 } }, 400);
@@ -172,6 +178,69 @@ try {
   const expected = { ...profile.owned };
   for (const [id, count] of Object.entries(DECKS.lockdown.list)) expected[id] += count;
   assert.deepEqual((await account('profile')).owned, expected);
+  const spare = 'base3-49';
+  const mark = (flag,on)=>account('mark',{flag,on,id:spare});
+  await mark('trading',true);
+  const tagged = await mark('favorites',true);
+  assert.ok(!tagged.trading.includes(spare));
+  await account('sell',{id:spare,count:1},400);
+  await mark('favorites',false);
+  await account('sell',{id:spare,count:-1},400);
+  const sold = await account('sell',{id:spare,count:2,price:10000});
+  assert.equal(sold.coins,again.coins+4);
+  assert.equal(sold.owned[spare],again.owned[spare]-2);
+  const marked = await mark('trading',true);
+  assert.equal(surplus(marked,false,4)[spare],undefined);
+  await mark('trading',false);
+  for (const energy of [false,true]) {
+    const current=await account('profile');
+    const extras=surplus(current,energy,1);
+    assert.ok(Object.keys(extras).length);
+    const fields={energy,keep:1,list:extras};
+    const result=await account('bulk',fields);
+    for (const [id,n] of Object.entries(extras)) {
+      assert.equal(result.owned[id],current.owned[id]-n);
+      assert.ok(result.owned[id]>=(energy?1:4));
+    }
+    await account('bulk',fields,400);
+  }
+  for (const q of expeditions) {
+    const previous=await account('profile');
+    const {token:ticket}=await match('story',{deck:'ash',index:q.index});
+    let cursor=0, lead;
+    for (let n=0;n<40 && !lead;n++) {
+      const frame=await match('poll',{token:ticket,seq:cursor,wait:true});
+      cursor=frame.seq;
+      lead=frame.other.active?.stack[0].id;
+      if (!lead && frame.prompt) await match('move',{token:ticket,seq:cursor,index:frame.prompt.kind==='setup-bench'?[]:0});
+    }
+    assert.equal(lead,q.id);
+    await match('leave',{token:ticket});
+    const attempt=await challenge(q.index);
+    assert.equal(Object.values(attempt.enemy.list).reduce((a,b)=>a+b),60);
+    assert.equal(victory(attempt).received,q.id);
+    assert.equal(victory(attempt),null);
+    await assert.rejects(challenge(q.index));
+    const next=await account('profile');
+    assert.equal(next.owned[q.id],(previous.owned[q.id]||0)+1);
+    assert.equal(next.progress,previous.progress);
+  }
+  // Buy two copies to guarantee spare printings regardless of pack rolls.
+  for (let i=0;i<10;i++) victory(await challenge(2));
+  for (const id of ['zap','thunderstorm','water-blast']) {
+    await account('deck',{id});
+    await account('deck',{id});
+  }
+  for (const t of trades) {
+    const before=await account('profile');
+    const card=Object.keys(before.owned).find(key=>CARDS[key].name===t.want && available(before)[key]>0);
+    assert.ok(card);
+    const fields={id:t.id,card};
+    const after=await account('trade',fields);
+    assert.equal(after.owned[card]||0,before.owned[card]-1);
+    assert.equal(after.owned[t.give],(before.owned[t.give]||0)+1);
+    await account('trade',fields,400);
+  }
   const { challenges } = await import('../public/promos.js');
   assert.equal(new Set(challenges.map(c=>c.id)).size,53);
   assert.equal(victory(await challenge(2),2).promos,undefined);

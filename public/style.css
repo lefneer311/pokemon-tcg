@@ -1621,3 +1621,14 @@ button.pile[data-pile="discard"]:is(:hover,:focus-visible) { outline: 2px solid 
 .kt-confirm::backdrop { background: #081633ad; }
 .kt-confirm h2 { margin: 0; }
 .kt-confirm form { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+.kt-manage { display:flex; gap:5px; flex-wrap:wrap; justify-content:center; align-items:center; }
+.kt-manage button { padding:5px 7px; font-size:13px; }
+.kt-manage button[aria-pressed=true] { background:#ffdb67; color:#162e60; }
+.kt-manage input, #kt-keep { width:72px; }
+.kt-manage small { width:100%; }
+.kt-sale { max-height:42dvh; overflow:auto; padding-left:20px; }
+.kt-sale li { margin-bottom:9px; }
+.kt-quests { margin-top:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr)); }
+.kt-quests img { max-width:180px; justify-self:center; }
+.kt-quests select { min-width:0; font-size:13px; }
+.kt-quests > div { min-width:0; padding:16px; }

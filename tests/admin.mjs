@@ -53,6 +53,10 @@ try {
   await call('admin',{...edit,coins:-1},cookie,400);
   await call('admin',edit,cookie);
   assert.deepEqual((await call('story',{op:'profile'},existing.cookie)).data,{});
+  const history = {op:'history',name:'trainer',offset:0};
+  await call('admin',history,existing.cookie,401);
+  const logPage = await call('admin',history,cookie);
+  assert.equal(logPage.data.history[0].delta,500);
   const login = {op:'login',name:'trainer',password:edit.password};
   await call('story',{...login,password:player.password},'',400);
   const updated = await call('story',login);

@@ -170,7 +170,9 @@ To skip interactive setup, supply a precomputed hash instead.
    rename accounts, reset passwords, change coin balances and suspend or
    restore login. Blank passwords preserve the existing password. Changes
    to access invalidate player sessions and pending story rewards.
-   A rename frees the previous trainer name.
+   A rename frees the previous trainer name. Choose **View transactions**
+   to inspect purchases, sales, trades, victory rewards and balance adjustments
+   recorded since this update. History follows the account through renames.
 
 For migration, remove any old `TCG_ADMIN_PASSWORD` environment setting.
 After verifying the new login, remove the old `admin-password` file beside
@@ -220,6 +222,23 @@ another story battle on the same account supersedes the previous battle.
   Five boosters cost 400 coins, ten cost 800, 24 cost 1,600 and 36 cost 2,100.
   Review the item, price and remaining balance before confirming each purchase.
   Each shop deck costs 400 coins. **Buy again** adds all 60 cards to your collection each time while keeping one deck entry.
+* **Side quests** includes four one-time trainer trades. Give a spare Abra on
+  Route 2, Poliwhirl in Cerulean, Spearow in Vermilion or Raichu on Cinnabar.
+  Choose which printing to give before confirming. Win a special battle to
+  receive one guaranteed holo. Zapdos opens at the Power Plant after Koga,
+  Articuno in Seafoam after Explorer Sol, Moltres on Victory Road after
+  Giovanni and Mewtwo in Cerulean Cave after Champion Gary. Each opponent
+  starts with the featured card Active. Losses can be retried freely.
+  Claiming a reward leaves the main route and pack odds unchanged.
+* **Shop → Card buyback** supports individual sales from Collection and
+  bulk sales above four per printing. Basic Energy has a separate threshold
+  per printing, initially 24. Bulk sales apply across the whole collection.
+  Preview the quantities and total before accepting. Basic Energy sells for
+  1 coin, commons for 2, uncommons for 5, rares for 15, holo rares for 30
+  and secret rares for 75. Promos cannot be sold or traded.
+  Favorites and the largest quantity needed by any unlocked or saved deck
+  are protected from sales and trades. **For trade** excludes a printing
+  from bulk sales. Trade tags and wishlists are private collection filters.
 * **Promos** lists 53 Black Star challenges. Select **View challenge**
   to jump to an unlocked battle with the required original deck selected.
   The opponent must take no more than the stated number of Prizes.
