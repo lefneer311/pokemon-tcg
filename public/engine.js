@@ -2,6 +2,7 @@
 // Log lines and action labels are {key, params} so the UI can show them in any language.
 // Action `detail` strings are English descriptions for the decision model.
 import { CARDS, DECKS, PRIZES, HAND_SIZE, MAX_BENCH } from './cards.js';
+import { activate, classicAfter, classicRoll, evolved, extraPower, extraTrainer, playExtra, reaction, inPlay, revealSecret } from './engine-classic.js';
 import { installModern } from './engine-modern.js';
 import { installMega } from './engine-mega.js';
 import { installSwsh } from './engine-swsh.js';
@@ -72,10 +73,20 @@ export class Mon {
     this.used = {};      // once-per-play attacks (Leek Slap)
     this.playedTurn = turn;
   }
-  get card() { return this.stack[this.stack.length - 1]; }
+  get card() {
+    const top = this.stack.at(-1);
+    if (this.effects.secret) return CARDS.hidden;
+    if (top.powerKind === 'Transform' && liveGame && !this.status.asleep && !this.status.paralyzed && !this.status.confused) {
+      const p = liveGame.players.find(x => x.active === this);
+      const other = p && liveGame.opp(p).active?.stack.at(-1);
+      if (other && other.powerKind !== 'Transform' && !this.effects.noPower) return other;
+    }
+    return top;
+  }
   get name() { return this.card.name; }
   get maxHp() {
-    let hp = this.card.hp;
+    let hp = this.effects.giant ? 80 : this.card.hp;
+    if (this.card.powerKind === 'Gaseous Form') hp += 10 * this.energy.filter(x=>isType(x.energyType,'Psychic')).length;
     if (this.card.stage === 0 && this.tools.some((t) => t.card.tool === 'braveryCharm')) hp += 50;
     if (this.card.powerKind === 'nutritionalIron' && this.energyTypes.filter((t) => t === 'Metal').length >= 3) hp += 100;
     if (this.card.tags?.includes('Ancient') && this.tools.some((t) => t.card.tool === 'ancientBooster')) hp += 60;
@@ -89,6 +100,9 @@ export class Mon {
   get energyTypes() { return this.energy.flatMap((e) => Array(e.provides || 1).fill(e.energyType)); }
   // Energy as it pays for attacks (Pokémon Powers like Energy Burn can change it).
   get payTypes() {
+    if (this.stack.at(-1).powerKind === 'Transform' && this.card !== this.stack.at(-1))
+      return this.energyTypes.map(() => 'Fire|Water|Lightning|Psychic|Grass|Fighting');
+    if (this.card.powerKind === 'Photosynthesis') return this.energyTypes.map(() => 'Grass');
     const blocked = this.status.asleep || this.status.confused || this.status.paralyzed;
     if (this.card.powerKind === 'energyBurn' && !blocked && !this.effects.noPower) return this.energyTypes.map(() => 'Fire');
     return this.energyTypes;
@@ -128,7 +142,7 @@ export class Game {
   // a Stare stops them for a turn, and Muk's Toxic Gas switches off every other Power.
   powerOn(m, { always = false } = {}) {
     const k = m?.card.powerKind;
-    if (!k || m.effects.noPower) return false;
+    if (!k || m.effects.noPower || (!this.modern && this.players.some(p=>p.until?.gas >= this.turn))) return false;
     if (this.modern) return !(m.card.ruleBox && this.stadiumIs('pathToThePeak'));
     if (!always && (m.status.asleep || m.status.confused || m.status.paralyzed)) return false;
     if (k !== 'toxicGas' && this.players.some((q) => this.allMons(q).some((x) => x.card.powerKind === 'toxicGas' && this.powerOn(x)))) return false;
@@ -138,6 +152,8 @@ export class Game {
   // Attacks this Pokémon can use: its own, plus (Psylink) copies of its owner's other Psychic Pokémon's attacks.
   attacksOf(m) {
     let own = m.card.attacks;
+    if (!this.modern && m.stack.length>1 && this.ownerOf(m)?.flags.recall)
+      own = m.stack.flatMap(x=>x.attacks || []);
     const tm = m.tools.filter((t) => !t.card.attackNeedsTag || m.card.tags?.includes(t.card.attackNeedsTag)).flatMap((t) => t.card.attacks || []);
     if (tm.length) own = [...own, ...tm.map((a) => ({ ...a, base: parseInt(a.damage, 10) || 0, fx: a.effect || a.fx || {}, tm: true }))];
     if (this.modern && m.card.powerKind === 'seasonedSkill') {
@@ -159,6 +175,9 @@ export class Game {
 
   retreatCost(p, m) {
     let c = m.card.retreat;
+    if (this.stadiumIs('gym1-104')) c++;
+    const other = this.opp(p).active;
+    if (other?.card.powerKind === 'Sticky Goo' && this.powerOn(other)) c+=2;
     c -= p.bench.filter((b) => b.card.powerKind === 'retreatAid' && this.powerOn(b)).length;
     if (this.stadiumIs('cerulean') && m.name.includes('Misty')) c--;
     if (this.modern) c = this.modernRetreat(p, m, c);
@@ -232,7 +251,15 @@ export class Game {
     this.learned.add(key);
     this.log('rule.' + key, params, 'rule');
   }
-  update() { this.hooks.onUpdate?.(this); }
+  update() {
+    if (!this.modern) for (const p of this.players) for (const zone of [p.discard,p.hand,p.deck]) {
+      for (const c of zone) if (c.buzz) {
+        delete c.buzz; delete c.energyType; delete c.special; delete c.provides;
+        Object.assign(c,CARDS[c.id]);
+      }
+    }
+    this.hooks.onUpdate?.(this);
+  }
   async pause(ms) { if (this.hooks.pause) await this.hooks.pause(ms); }
   ask(p, prompt) { return this.controllers[p.idx].choose(this, p, prompt); }
 
@@ -357,7 +384,7 @@ export class Game {
 
   // ---------------- Save / restore ----------------
   serialize() {
-    const card = (c) => ({ uid: c.uid, id: c.id });
+    const card = (c) => ({ uid: c.uid, id: c.id, buzz:c.buzz });
     const mon = (m) => m && {
       id: m.id, stack: m.stack.map(card), energy: m.energy.map(card), tools: m.tools.map((x) => ({ card: card(x.card), expires: x.expires })),
       damage: m.damage, status: m.status, effects: m.effects, used: m.used, playedTurn: m.playedTurn,
@@ -376,7 +403,7 @@ export class Game {
     // Restored zones replace the initial deal. Network snapshots omit deck identities.
     const g = new Game({ decks: data.players.map((p) => p.deckKey), controllers, hooks, restoring: true });
     if (data.modern != null) g.modern = data.modern;
-    const card = (c) => { nextUid = Math.max(nextUid, c.uid + 1); return { uid: c.uid, ...CARDS[c.id] }; };
+    const card = (c) => { nextUid = Math.max(nextUid, c.uid + 1); return { uid: c.uid, ...CARDS[c.id], ...(c.buzz ? {buzz:c.buzz,kind:"energy",energyType:c.buzz,provides:2,special:"buzz"} : {}) }; };
     const mon = (d) => {
       if (!d) return null;
       const m = new Mon(card(d.stack[0]), d.playedTurn);
@@ -407,26 +434,32 @@ export class Game {
     const lbl = (key, params = {}) => ({ key: 'act.' + key, params });
     const monEn = (m) => `${m.name} (${m.hpLeft}/${m.maxHp} HP, Energy: ${m.energyTypes.join(', ') || 'none'})`;
 
+    const benchLimit = this.stadiumIs('gym1-124') ? 4 : MAX_BENCH;
+    const locked = !this.modern && inPlay(this, 'Hay Fever');
+    const prehistoric = !this.modern && inPlay(this, 'Prehistoric Power');
+    const rain = !this.modern && mons.some(m=>m.card.powerKind==='Rain Dance' && this.powerOn(m));
     for (const c of p.hand) {
       if (c.kind === 'pokemon') {
-        if (c.stage === 0 && p.bench.length < MAX_BENCH && once('bench' + c.name))
+        if (c.stage === 0 && p.bench.length < benchLimit && once('bench' + c.id))
           add('bench', lbl('bench', { c: C(c) }), `Play the Basic Pokémon ${c.name} (${c.hp} HP) from your hand onto your Bench (${p.bench.length}/${MAX_BENCH} used).`, { card: c });
-        if (c.stage > 0)
+        if (c.stage > 0 && !prehistoric)
           for (const m of mons) {
             // Giovanni lets one of his Pokémon evolve on the turn it was played (even on your first turn).
             const gio = p.flags.giovanni === m.id;
-            if (m.name === c.evolvesFrom && (gio || (this.turn > 2 && m.playedTurn < this.turn)) && once('evo' + c.name + m.id))
+            if (m.name === c.evolvesFrom && (gio || (this.turn > 2 && m.playedTurn < this.turn)) && once('evo' + c.id + m.id))
               add('evolve', lbl('evolve', { from: m.name, s: this.slot(p, m), to: c.name }),
                 `Evolve ${m.name} (${this.slotEn(p, m)}) into ${c.name}: max HP ${m.maxHp} → ${c.hp}, keeps damage and Energy, removes Special Conditions. New attacks: ${attacksEn(c)}.`, { card: c, target: m });
           }
       } else if (c.kind === 'energy') {
-        if (!p.flags.energy)
+        if (!p.flags.energy || rain)
           for (const m of mons)
-            if (!m.effects.noEnergy && !(c.special === 'teamRocket' && !m.name.startsWith("Team Rocket's")) && !(c.needsTag && !m.card.tags?.includes(c.needsTag)) &&
+            if ((!p.flags.energy || (rain && c.energyType==='Water' && m.card.type==='Water')) && !m.effects.noEnergy && !(c.special === 'teamRocket' && !m.name.startsWith("Team Rocket's")) && !(c.needsTag && !m.card.tags?.includes(c.needsTag)) &&
               !(c.special === 'aurora' && p.hand.length < 2) && !(c.special && p.until.noSpecialStadium === this.turn) && once('en' + c.name + m.id))
               add('energy', lbl('energy', { c: C(c), m: m.name, s: this.slot(p, m) }),
                 `Attach ${c.name} to ${m.name} (${this.slotEn(p, m)}). ${energyNote(m, c.energyType, c.provides)}${c.special ? ' ' + SPECIAL_EN[c.special] : ''}`, { card: c, target: m });
       } else if (c.kind === 'trainer') {
+        if (locked || p.until.noTrainersUntil>=this.turn) continue;
+        if (this.stadiumIs('gym1-103') && ['energyRemoval','superEnergyRemoval'].includes(c.tkind) && p.hand.length<3) continue;
         if (p.until.noTrainers === this.turn) continue; // Headache
         if (this.modern) {
           const T = (key, params, detail, extra = {}) => add('trainer', lbl('t.' + key, { c: C(c), ...params }), `${TTYPE_EN[c.ttype] || 'Trainer'} ${c.name}: ${detail}`, { card: c, tkind: c.tkind, ...extra });
@@ -444,7 +477,7 @@ export class Game {
     const a = p.active;
     const cost = a ? this.retreatCost(p, a) : 0;
     const stuck = a && (a.status.asleep || a.status.paralyzed) && !(this.modern && this.canRetreatStuck(a)); // Escape Board
-    if (a && !p.flags.retreat && p.bench.length && !stuck && !a.effects.noRetreat && a.energyTypes.length >= cost)
+    if (a && !a.card.decoy && !p.flags.retreat && p.bench.length && !stuck && !a.effects.noRetreat && a.energyTypes.length >= cost)
       for (const b of p.bench)
         add('retreat', lbl('retreat', { from: a.name, to: b.name }),
           `Retreat: discard ${cost} Energy from ${a.name} to move it to the Bench; ${monEn(b)} becomes Active. Once per turn.`, { target: b });
@@ -453,6 +486,16 @@ export class Game {
       this.abilityActions(p, o, add, lbl, monEn);
       this.modernStadiumActions(p, add, lbl);
     } else {
+      for (const m of mons) {
+        const action = (pkind, key) => add('power', {key}, key, {target:m,pkind});
+        if (m.effects.secret) action('reveal','Reveal face-down card');
+        if (m.card.decoy && !m.effects.secret) action('decoy','Discard '+m.name);
+        if (m.used.shape) action('unshape','End Shapeshift');
+        if (extraPower(this,p,m)) action(m.card.powerKind,m.name+' · '+m.card.powerKind);
+      }
+      if (p.until.faceUp) add('power',{key:'View Prizes'},'View Prizes',{target:p.active,pkind:'faceUp'});
+      if (mons.some(m=>m.card.powerKind==='Clairvoyance' && this.powerOn(m)) && o.hand.length)
+        add('power',{key:'View opponent hand'},'View opponent hand',{target:p.active,pkind:'clairvoyance'});
       this.powerActions(p, o, add, lbl, monEn);
       this.stadiumActions(p, add, lbl, monEn);
     }
@@ -465,13 +508,15 @@ export class Game {
       this.attacksOf(a).forEach((atk, i) => {
         const fx = atk.fx;
         if (!canPay(a.payTypes, atk.cost)) return;
+        if (fx.earthdrill && a.effects.lastAtk?.atk !== 'Lie Low') return;
+        if (fx.needsBench && !o.bench.length) return;
         if (fx.needsDefAsleep && !d.status.asleep) return;
         if (fx.oncePerPlay && a.used[atk.name]) return;
         if (a.effects.cooldown?.atk === atk.name || a.effects.amnesia?.atk === atk.name || a.effects.usedActive?.atk === atk.name) return;
         if (fx.needsType && !a.energyTypes.includes(fx.needsType)) return;
         if (fx.needsCounters && a.counters < fx.needsCounters) return;
         if (fx.needsEqualEnergy && a.energy.length !== d.energy.length) return;
-        if ((fx.callFamily || fx.callFriend) && p.bench.length >= MAX_BENCH) return;
+        if ((fx.callFamily || fx.callFriend) && p.bench.length >= benchLimit) return;
         if ((fx.shuffleSelf || fx.fadeOut || fx.selfToHandAll) && !p.bench.length) return;
         if (fx.needsDefTera && !d.card.tera) return;
         if (fx.gx && p.gxUsed) return; // only 1 GX attack per game
@@ -542,6 +587,10 @@ export class Game {
     const others = p.hand.length - 1;
     const tk = c.tkind;
     const T = (key, params, detail, extra = {}) => add('trainer', lbl('t.' + key, { c: C(c), ...params }), `Trainer ${c.name}: ${detail}`, { card: c, tkind: tk, ...extra });
+    if (c.extra) {
+      if (once(tk) && extraTrainer(this,p,c)) add('trainer',{key:c.name},c.text,{card:c,tkind:tk});
+      return;
+    }
     switch (tk) {
       case 'potion':
         for (const m of mons) if (m.damage > 0 && once('potion' + m.id))
@@ -560,12 +609,12 @@ export class Game {
           T('gust', { m: b.name }, `force the opponent's Benched ${monEn(b)} into their Active Spot (their Active ${o.active.name} goes to the Bench).`, { target: b });
         break;
       case 'energyRemoval':
-        for (const m of oppMons) for (const t of new Set(m.energyTypes)) if (once('er' + m.id + t))
+        for (const m of oppMons) for (const t of new Set(m.energyTypes)) if (!m.toolCount('gym2-101') && once('er' + m.id + t))
           T('energyRemoval', { m: m.name, t: { $type: t } }, `discard 1 ${t} Energy from the opponent's ${monEn(m)}.`, { target: m, etype: t });
         break;
       case 'superEnergyRemoval':
         if (mons.some((m) => m.energy.length))
-          for (const m of oppMons) if (m.energy.length && once('ser' + m.id))
+          for (const m of oppMons) if (!m.toolCount('gym2-101') && m.energy.length && once('ser' + m.id))
             T('superEnergyRemoval', { m: m.name }, `discard 1 Energy from one of your Pokémon to discard up to 2 Energy from the opponent's ${monEn(m)}.`, { target: m });
         break;
       case 'plusPower':
@@ -628,7 +677,7 @@ export class Game {
         if (p.deck.length && once('erika')) T('erika', {}, 'you may draw up to 3 cards, then the opponent may draw up to 3 cards.');
         break;
       case 'ltSurge':
-        if (p.bench.length < MAX_BENCH && p.hand.some(isBasic) && once('surge'))
+        if (p.bench.length < (this.stadiumIs("gym1-124") ? 4 : MAX_BENCH) && p.hand.some(isBasic) && once('surge'))
           T('ltSurge', {}, `put a Basic Pokémon from your hand into play as your new Active Pokémon; your Active ${p.active.name} moves to the Bench.`);
         break;
       case 'misty':
@@ -639,7 +688,7 @@ export class Game {
         if (mons.some((m) => m.damage) && once('brock')) T('brock', {}, 'remove 1 damage counter (10 damage) from each of your damaged Pokémon.');
         break;
       case 'erikasPerfume':
-        if (o.bench.length < MAX_BENCH && once('perf')) T('erikasPerfume', {}, `look at the opponent's hand (${o.hand.length} cards) and put any of its Basic Pokémon onto their Bench.`);
+        if (o.bench.length < (this.stadiumIs("gym1-124") ? 4 : MAX_BENCH) && once('perf')) T('erikasPerfume', {}, `look at the opponent's hand (${o.hand.length} cards) and put any of its Basic Pokémon onto their Bench.`);
         break;
       case 'mistysWrath':
         if (p.deck.length && once('wrath')) T('mistysWrath', {}, 'look at the top 7 cards of your deck, put 2 of them into your hand and discard the rest.');
@@ -671,7 +720,7 @@ export class Game {
         break;
       }
       case 'maxRevive':
-        if (p.bench.length < MAX_BENCH && p.discard.some(isBasic) && p.hand.filter((x) => x.kind === 'energy').length >= 2 && once('rev'))
+        if (p.bench.length < (this.stadiumIs("gym1-124") ? 4 : MAX_BENCH) && p.discard.some(isBasic) && p.hand.filter((x) => x.kind === 'energy').length >= 2 && once('rev'))
           T('maxRevive', {}, `discard 2 Energy cards from your hand to put a Basic Pokémon from your discard pile onto your Bench (${uniqueByName(p.discard.filter(isBasic)).map((x) => x.name).join(', ')}).`);
         break;
       case 'psychicControl':
@@ -694,10 +743,11 @@ export class Game {
     const notes = [];
     // Cinnabar City Gym: Water Pokémon ignore the Weakness of Blaine's Pokémon. Pewter City Gym: Brock's Pokémon ignore Resistance.
     const noWeak = this.stadiumIs('cinnabar') && attacker.card.type === 'Water' && defender.name.includes('Blaine');
-    const weak = this.modern && !ignoreDef ? this.weaknessOf(defender) : defender.card.weakness;
-    if (d > 0 && weak === attacker.card.type && !noWeak && !noWeakness) { d *= 2; notes.push('weakness'); }
+    const attackingType=attacker.used.shift || attacker.card.type;
+    const weak = this.modern && !ignoreDef ? this.weaknessOf(defender) : defender.effects.weak?.type || defender.card.weakness;
+    if (d > 0 && weak === attackingType && !noWeak && !noWeakness) { d *= 2; notes.push('weakness'); }
     const resOff = noRes || (this.stadiumIs('pewter') && attacker.name.includes('Brock'));
-    if (d > 0 && defender.card.resistance === attacker.card.type && !resOff) { d = Math.max(0, d - 30); notes.push('resistance'); }
+    if (d > 0 && (defender.effects.resist?.type || defender.card.resistance) === attackingType && !resOff) { d = Math.max(0, d - (this.stadiumIs('gym2-109') ? 10 : 30)); notes.push('resistance'); }
     return { d, notes };
   }
 
@@ -835,6 +885,13 @@ export class Game {
     if (this.modern && dmg > 0) dmg = this.modernDefense(a, d, dmg, notes);
     if (dmg > 0 && d.toolCount('defender')) { dmg = Math.max(0, dmg - 20 * d.toolCount('defender')); notes.push('defender'); }
     if (dmg > 0 && d.effects.reduce) { dmg = Math.max(0, dmg - d.effects.reduce.n); notes.push('reduce'); }
+    if (!this.modern) {
+      if (d.card.powerKind==='Invisible Wall' && dmg>=30 && this.powerOn(d)) dmg=0;
+      if (d.card.powerKind==='Shell Armor' && this.powerOn(d)) dmg=Math.max(0,dmg-10);
+      if (d.card.powerKind==='Kabuto Armor' && this.powerOn(d)) dmg=Math.floor(dmg/20)*10;
+      if (d.effects.deflect) dmg=Math.floor(dmg/20)*10;
+      if (this.players.some(q=>q.active?.card.powerKind==='Relaxing Scent' && this.powerOn(q.active))) dmg=Math.ceil(dmg/20)*10;
+    }
     const sh = d.effects.shield;
     if (sh && sh.kind === 'damage') { dmg = 0; notes.push('shield'); }
     if (sh && sh.kind === 'harden' && dmg <= 30) { dmg = 0; notes.push('harden'); }
@@ -868,6 +925,7 @@ export class Game {
         this.hooks.onBench?.({ p: p.idx, card: act.card });
         const nm = new Mon(this.takeFromHand(p, act.card), this.turn);
         p.bench.push(nm);
+        if (this.stadiumIs('gym2-119') && !(await this.flip('attack',{atk:this.stadium.card.name}))) nm.damage+=20;
         this.plog(p, 'log.bench', { c: C(act.card) });
         this.learn('bench');
         if (this.modern) { this.update(); await this.onBenchAbility(p, nm); await this.modernBenched(p, nm, { fromHand: true }); }
@@ -884,6 +942,7 @@ export class Game {
         this.plog(p, 'log.evolve', { from, to: m.name });
         this.learn('evolve');
         if (this.stadiumIs('viridian') && m.name.includes('Giovanni')) await this.heal(m, 20);
+        await evolved(this,p,m);
         // Call the Boss: playing Giovanni's Persian fetches the Giovanni Trainer card.
         if (m.card.powerKind === 'callTheBoss' && this.powerOn(m)) {
           const g = p.deck.find((x) => x.name === 'Giovanni');
@@ -897,7 +956,10 @@ export class Game {
           act.target.energy.push(this.takeFromHand(p, card));
           this.plog(p, 'log.energy', { c: C(card), m: act.target.name });
         }
-        p.flags.energy = true;
+        if (act.card.energyType!=='Water' || act.target.card.type!=='Water' ||
+            !this.allMons(p).some(x=>x.card.powerKind==='Rain Dance' && this.powerOn(x))) p.flags.energy=true;
+        if (act.card.special==='rainbow') act.target.damage+=10;
+        if (act.target.card.powerKind==='Healing Fire' && isType(act.card.energyType,'Fire') && this.powerOn(act.target)) await this.heal(act.target,10);
         this.learn('energy');
         const c = act.card, m = act.target;
         if (this.modern) await this.swshAttached(p, c, m);
@@ -912,7 +974,19 @@ export class Game {
         p.discard.push(this.takeFromHand(p, act.card));
         this.learn(this.modern ? 'trainerModern' : 'trainer'); // the Base Set note would teach the wrong limits here
         (p.flags.played ||= []).push(act.card.name); // e.g. Vise Wave: "if you played Nessa from your hand during this turn"
-        await this.playTrainer(p, act);
+        if (this.stadiumIs('gym1-103') && ['energyRemoval','superEnergyRemoval'].includes(act.tkind)) {
+          for (let i=0;i<2;i++) p.discard.push(this.takeFromHand(p,await this.pickCard(p,'discard',p.hand,'Discard for No Removal Gym')));
+        }
+        if (this.stadiumIs('gym2-102') && !act.card.stadium && !(await this.flip('attack',{atk:'Chaos Gym'}))) {
+          const q=this.opp(p);
+          if (await this.yesNo(q,'Use the opposing Trainer?',{},'Use Trainer')) {
+            const acts=[];
+            q.hand.push(act.card);
+            this.trainerActions(q,p,act.card,()=>true,(kind,label,detail,extra)=>acts.push({kind,label,detail,...extra}),(key,params)=>({key:'act.t.'+key,params}),x=>x.name);
+            q.hand.pop();
+            if (acts.length && !act.card.decoy && !['plusPower','defender','gym1-99','gym1-117','gym2-101','gym2-115'].includes(act.tkind)) await this.playTrainer(q,acts[0]);
+          }
+        } else if (await this.playTrainer(p, act) === true) return true;
         break;
       case 'retreat': {
         const a = p.active;
@@ -924,6 +998,7 @@ export class Game {
           units += en.provides || 1;
         }
         p.discard.push(...paid);
+        for (const x of this.allMons(this.opp(p))) if (x.card.powerKind==='Sinkhole' && this.powerOn(x) && !(await this.flip('attack',{atk:'Sinkhole'}))) a.damage+=20;
         this.swapActive(p, act.target);
         p.flags.retreat = true;
         this.plog(p, 'log.retreat', { from: a.name, n: paid.length, to: p.active.name });
@@ -953,6 +1028,7 @@ export class Game {
   async playTrainer(p, act) {
     const o = this.opp(p), c = act.card, m = act.target;
     const L = (key, params = {}) => this.plog(p, 'log.t.' + key, { c: C(c), ...params });
+    if (c.extra) return playExtra(this,p,c);
     if (this.modern) return this.playModernTrainer(p, o, c, act, L);
     switch (act.tkind) {
       case 'potion': {
@@ -1059,7 +1135,7 @@ export class Game {
   async playTrainer2(p, o, c, m, act, L) {
     const hide = (x) => (p.idx === 0 ? C(x) : { $hidden: true }); // what the opponent searched stays hidden from you
     const isPoke = (x) => x.kind === 'pokemon';
-    const pokeAi = (x) => (x.stage > 0 && this.allMons(p).some((y) => y.name === x.evolvesFrom) ? 10 : 0) + (x.stage === 0 && p.bench.length < MAX_BENCH ? 4 : 0);
+    const pokeAi = (x) => (x.stage > 0 && this.allMons(p).some((y) => y.name === x.evolvesFrom) ? 10 : 0) + (x.stage === 0 && p.bench.length < (this.stadiumIs("gym1-124") ? 4 : MAX_BENCH) ? 4 : 0);
     const discardLoop = async (kind, text) => {
       const out = [];
       for (let k = 0; k < 60 && p.hand.length; k++) {
@@ -1168,7 +1244,7 @@ export class Game {
         break;
       case 'erikasPerfume': {
         this.plog(p, 'log.t.sawHand', { list: o.hand.map((x) => x.name).join(', ') || '—', c: C(c) });
-        for (let k = 0; k < MAX_BENCH && o.bench.length < MAX_BENCH; k++) {
+        for (let k = 0; k < MAX_BENCH && o.bench.length < (this.stadiumIs("gym1-124") ? 4 : MAX_BENCH); k++) {
           const b = await this.pickCard(p, 'perfume', o.hand.filter(isBasic), 'prompt.q.perfume', { c: C(c) }, "Choose a Basic Pokémon from the opponent's hand to put onto their Bench, or nothing to stop.", { none: true, unique: false, ai: (x) => 60 - x.hp });
           if (!b) break;
           o.bench.push(new Mon(this.takeFromHand(o, b), this.turn));
@@ -1283,7 +1359,14 @@ export class Game {
   // ---------------- Pokémon Powers and Stadium actions ----------------
   async usePower(p, act) {
     const o = this.opp(p), m = act.target;
+    if (act.pkind==='decoy') { p.discard.push(...this.removeFromPlay(p,m)); await this.refillActive(); return; }
+    if (act.pkind==='reveal') { revealSecret(this,p,m); await this.refillActive(); return; }
+    if (act.pkind==='unshape') { p.discard.push(m.stack.pop()); delete m.used.shape; return; }
+    if (act.pkind==='faceUp' || act.pkind==='clairvoyance') {
+      await this.pickCard(p,'show',act.pkind==='faceUp'?this.players.flatMap(x=>x.prizes):o.hand,'Inspect cards',{},{},{unique:false}); return;
+    }
     p.flags.powers[m.id] = true;
+    if (!ACTIVE_POWERS.has(act.pkind)) return activate(this,p,m,act.pkind);
     this.plog(p, 'log.power', { m: m.name, pw: m.card.power.name });
     this.learn('power');
     const O = (key, params = {}) => ({ key: 'coin.o.' + key, params });
@@ -1357,7 +1440,15 @@ export class Game {
   }
 
   swapActive(p, benched) {
+    if (benched.effects.secret) {
+      revealSecret(this,p,benched);
+      if (!p.bench.includes(benched)) return;
+    }
     const old = p.active;
+    for (const t of old.tools.filter(t=>t.card.tkind==='gym2-115')) {
+      old.tools.splice(old.tools.indexOf(t),1);
+      p.discard.push(t.card);
+    }
     old.status = {};
     old.effects = keptEffects(old.effects); // effects of attacks end; an Ability's (Stance) stays
     p.bench[p.bench.indexOf(benched)] = old;
@@ -1365,6 +1456,7 @@ export class Game {
   }
 
   applyStatus(m, s) {
+    if (m.card.decoy || m.card.powerKind==='Thick Skinned' && this.powerOn(m)) return;
     if (this.modern && this.statusImmune(m)) { this.log('log.immune', { m: m.name }, 'status'); return; }
     if (s === 'asleep' || s === 'paralyzed' || s === 'confused') { delete m.status.asleep; delete m.status.paralyzed; delete m.status.confused; }
     m.status[s] = s === 'poisoned' && typeof m.status.poisoned === 'number' ? m.status.poisoned : true; // Toxic / Severe Poison keep their counters
@@ -1403,6 +1495,11 @@ export class Game {
     await this.hooks.onCoin?.({ h, why, params, heads: outcomes[0], tails: outcomes[1] });
     this.log('log.coin', { h: COIN(h) }, 'coin');
     this.learn('coin');
+    if (this.attacking && this.espAvailable && why==='attack' &&
+        await this.yesNo(this.ownerOf(this.attacking),'Use ESP to flip again?',{},'ESP')) {
+      this.espAvailable=false;
+      return this.flip(why,params,outcomes);
+    }
     return h;
   }
 
@@ -1412,6 +1509,12 @@ export class Game {
   }
 
   async attack(p, i) {
+    const defender = this.opp(p);
+    if (defender.active.toolCount('gym2-115') && defender.bench.length &&
+        await this.yesNo(defender,'Switch before the attack?',{},'Ninja Trick')) {
+      this.swapActive(defender,await this.pickMon(defender,'target',defender.bench,'Choose your next Active',{},'Switch'));
+    }
+    this.espAvailable = !!p.active.toolCount('gym1-117');
     const a = p.active, d = this.opp(p).active, atk = this.attacksOf(a)[i];
     this.plog(p, 'log.attack', { m: a.name, atk: atk.name });
     p.until.lastAtk = { turn: this.turn, id: a.card.id, name: atk.name, gx: !!atk.fx.gx, atk: { ...atk } }; // Copycat (the attack itself: a TM's isn't on the card)
@@ -1440,9 +1543,11 @@ export class Game {
     const plan = new Map();
     const add = (m, n) => plan.set(m, (plan.get(m) || 0) + n);
     for (let [m, n] of list) {
+      if (!m) continue;
       const q = this.ownerOf(m);
       // From the opponent's attack: Agility / Detect / Stance (and Luminous Barrier) stop its damage and damage counters;
       // a Benched Pokémon still gets its "takes less damage from attacks" (the Active already got it through finalDamage).
+      if (!counters && q && q.until.walls>=this.turn && q.bench.includes(m)) continue;
       const fromAttack = !!src && this.attacking === src && !!q && this.ownerOf(src) !== q;
       if (fromAttack && (m.effects.shield?.kind === 'all' || (this.modern && this.smBarrier(src, m)))) { this.log('log.barrier', { m: m.name }, 'status'); continue; }
       if (fromAttack && this.modern && !counters && n > 0 && q.bench.includes(m)) n = this.modernDefense(src, m, n, []);
@@ -1488,11 +1593,14 @@ export class Game {
     const flip = (heads, tails) => this.flip('attack', { atk: atk.name }, [heads, tails]);
     const fail = async () => { await this.hit(a, o.active, 0, ['miss']); this.log('log.failed', { atk: atk.name }); };
 
+    if (!this.modern && a.card.powerKind==='Rebellion' && this.powerOn(a) && !(await flip()) && !(await flip())) {
+      p.deck.push(...this.removeFromPlay(p,a)); shuffle(p.deck); return;
+    }
     if (a.status.confused) {
       this.learn('status.confused');
       if (!(await this.flip('confused', { m: a.name }, [O('attackGoes'), O('confusedHit')]))) {
         await this.hit(null, a, 30);
-        a.damage += 30;
+        a.damage += a.card.powerKind==='Frenzy'?60:30;
         this.log('log.confusedHit', { m: a.name }, 'dmg');
         return;
       }
@@ -1536,6 +1644,10 @@ export class Game {
 
     const d = o.active;
     let base = this.baseRange(a, d, atk)[0];
+    if (!this.modern) {
+      base=await classicRoll(this,p,a,d,atk,base);
+      if (base===null) return;
+    }
     if (fx.mirrorMove && !a.effects.lastHit) return fail();
     if (fx.flipAll) {
       for (let k = 0; k < fx.flipAll; k++)
@@ -1584,7 +1696,7 @@ export class Game {
     // opponent's Active Pokémon" (G-Max One Blow, Max Miracle, modern Swift) still goes through, the effects don't.
     const ignoreDef = fx.ignoreDefEffects || (this.modern && fx.noWR);
     const shielded = d.effects.shield?.kind === 'all' || (this.modern && this.smBarrier(a, d));
-    const barrier = shielded && !ignoreDef;
+    const barrier = (shielded || (d.card.powerKind==='Transparency' && this.powerOn(d) && await flip())) && !ignoreDef;
     if (barrier) {
       await this.hit(a, d, 0, ['barrier']);
       this.log('log.barrier', { m: d.name }, 'status');
@@ -1593,9 +1705,17 @@ export class Game {
         let { dmg, notes } = fx.mirrorMove ? { dmg: base, notes: [] } : this.finalDamage(a, d, base, { noWR: fx.noWR, noWROnly: fx.noWROnly, noRes: fx.noRes, ignoreDef: fx.ignoreDefEffects, noWeakness: fx.noWeakness });
         if (surge > 0 && dmg > 0) dmg += 10;
         if (this.modern && dmg > 0 && !ignoreDef) dmg = await this.swshBeforeDamage(a, d, dmg, notes); // Infiltrator
+        if (d.effects.images && !(await flip())) dmg=0;
+        if (a.toolCount('gym1-99') && dmg) dmg=10*await this.pickNumber(p,'damage',dmg/10,'Choose damage in tens');
         await this.hit(a, d, dmg, notes);
         d.damage += dmg;
         dealt = dmg;
+        if (dmg && !this.modern) {
+          delete d.effects.images;
+          if (d.effects.counter && await flip()) a.damage+=this.damageCalc(d,a,2*dmg).d;
+          if (d.effects.wall) a.damage+=this.damageCalc(d,a,10).d;
+          await reaction(this,o,d,a);
+        }
         if (dmg > 0) { d.effects.lastHit = { expires: this.turn + 1, dmg, statuses: [] }; d.hitTurn = this.turn; }
         this.log('log.damage', { m: d.name, n: dmg, notes: notes.map((n) => ({ $note: n })) }, 'dmg');
         if (dmg > 0) this.learn('dice');
@@ -1636,6 +1756,7 @@ export class Game {
       a.damage = Math.max(a.damage, a.maxHp);
       this.log('log.destinyBondHit', { m: a.name }, 'ko');
     }
+    if (!this.modern) await classicAfter(this,p,a,d,atk,fx,heads1,barrier || fled);
     await this.leaveEffects(p, a, fx);
     this.update();
   }
@@ -1797,8 +1918,8 @@ export class Game {
     if (fx.flipDraw && (await flip(O('draw', { n: fx.flipDraw }), O('nothing')))) this.plog(p, 'log.t.drewN', { n: this.draw(p, fx.flipDraw) });
     if (fx.handReset) { this.shuffleHandIn(p); this.plog(p, 'log.t.newHand', { n: this.draw(p, fx.handReset) }); }
     const family = fx.callFamily || fx.callFriend;
-    if (family && p.bench.length < MAX_BENCH && (!family.flip || (await flip(O('search'), O('nothing'))))) {
-      const ok = fx.callFamily ? (x) => isBasic(x) && family.names.includes(x.name) : (x) => isBasic(x) && x.name.includes(family.who);
+    if (family && p.bench.length < (this.stadiumIs("gym1-124") ? 4 : MAX_BENCH) && (!family.flip || (await flip(O('search'), O('nothing'))))) {
+      const ok = fx.callFamily ? (x) => isBasic(x) && (family.type ? x.type===family.type : family.names.includes(x.name)) : (x) => isBasic(x) && x.name.includes(family.who);
       const got = await this.pickCard(p, 'search', p.deck.filter(ok), 'prompt.q.callFamily', { c: atk.name }, 'Choose a Basic Pokémon from your deck to put onto your Bench.', { ai: (x) => x.hp, none: !!fx.callFriend });
       if (got) { p.bench.push(new Mon(this.searchDeck(p, got), this.turn)); this.plog(p, 'log.bench', { c: C(got) }); }
       else shuffle(p.deck);
@@ -1878,18 +1999,26 @@ export class Game {
 
   // `attacker` is the player whose turn it is (they pick Prize cards first if both sides KO).
   async handleKOs(attacker = this.current) {
+    if (!this.modern) for (const p of this.players) for (const m of this.allMons(p)) {
+      if (m.effects.secret && m.damage) revealSecret(this,p,m);
+      if (m.card.powerKind==='Scram' && m.hpLeft===10 && this.powerOn(m)) {
+        p.deck.push(...this.removeFromPlay(p,m));
+        shuffle(p.deck);
+      }
+    }
     const kos = [];
     for (const p of this.players) for (const m of this.allMons(p)) if (m.damage >= m.maxHp) kos.push([p, m]);
     if (!kos.length) return;
     for (const [p, m] of kos) {
       this.log('log.ko', { m: m.name, P: PL(p) }, 'ko', p.idx);
       if (this.current !== p) p.koTurn = this.turn; // "during your opponent's last turn" (Bruno, Gym Trainer): not overwritten by KOs on p's own turn
-      m.prizeValue = this.modern ? this.prizeValue(p, m) : 1;
+      m.prizeValue = this.modern ? this.prizeValue(p, m) : m.card.decoy ? 0 : 1;
       if (this.modern) {
         await this.modernOnKO(p, m);
         if (m.card.prizes > 1) this.learn('multiPrize', { n: m.card.prizes });
       }
       p.discard.push(...m.allCards());
+      if (m.card.powerKind==='Rebirth' && this.powerOn(m) && await this.yesNo(p,'Recover '+m.name+'?',{},'Rebirth')) p.hand.push(this.pullFromDiscard(p,m.card));
       if (p.active === m) p.active = null;
       else p.bench.splice(p.bench.indexOf(m), 1);
       this.learn('ko', { n: PRIZES });
@@ -1917,8 +2046,8 @@ export class Game {
 
   async takePrize(p) {
     const id = await this.ask(p, {
-      kind: 'prize', title: 'prompt.prize.title', text: 'prompt.prize.text',
-      options: p.prizes.map((c, i) => ({ id: String(i), back: true })),
+      kind: p.until.faceUp ? 'choice' : 'prize', title: 'prompt.prize.title', text: 'prompt.prize.text',
+      options: p.prizes.map((c, i) => ({ id: String(i), ...(p.until.faceUp?{card:c,ai:0}:{back:true}) })),
     });
     const i = Math.min(Number(id) || 0, p.prizes.length - 1);
     const [card] = p.prizes.splice(i, 1);
@@ -1934,6 +2063,10 @@ export class Game {
       options: p.bench.map((m) => ({ id: String(m.id), mon: m })),
     });
     const m = p.bench.find((x) => String(x.id) === id) || p.bench[0];
+    if (m.effects.secret) {
+      revealSecret(this,p,m);
+      if (!p.bench.includes(m)) return this.refillActive();
+    }
     p.bench.splice(p.bench.indexOf(m), 1);
     p.active = m;
     this.plog(p, 'log.promote', { m: m.name });
@@ -1944,6 +2077,7 @@ export class Game {
   // Pokémon Checkup between turns. `p` is the player whose turn just ended.
   async checkup(p) {
     this.phase = 'checkup';
+    if (p.until.hiddenHand) { p.hand.push(...p.until.hiddenHand); delete p.until.hiddenHand; }
     let any = false;
     for (const q of this.players) {
       for (const m of this.allMons(q)) {
@@ -1951,7 +2085,7 @@ export class Game {
         const expired = m.tools.filter((t) => t.expires <= this.turn);
         if (expired.length) {
           m.tools = m.tools.filter((t) => t.expires > this.turn);
-          q.discard.push(...expired.map((t) => t.card));
+          for (const t of expired) (t.card.tkind==='gym1-99'?q.hand:q.discard).push(t.card);
           for (const t of expired) this.log('log.toolOff', { c: C(t.card), m: m.name });
         }
       }
@@ -1982,7 +2116,7 @@ export class Game {
 
 function uniqueByName(cards) {
   const seen = new Set();
-  return cards.filter((c) => (seen.has(c.name) ? false : (seen.add(c.name), true)));
+  return cards.filter((c) => (seen.has(c.id) ? false : (seen.add(c.id), true)));
 }
 
 const attacksEn = (c) => c.attacks.map((a) => `${a.name} [${a.cost.join('+')}] ${a.damage || '-'}${a.text ? ` (${a.text})` : ''}`).join('; ');

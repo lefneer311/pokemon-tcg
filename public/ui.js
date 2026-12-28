@@ -1477,7 +1477,7 @@ function attackEffects(atk, owner) {
     'shuffleSelf', 'flipShuffleSelf', 'fadeOut', 'flipStatusChoice', 'halfHp', 'bonfire', 'falseCharity', 'helpingHand', 'lifeDrain', 'switchSelf',
     'needsEqualEnergy', 'peekHand', 'flipNoAttack', 'noRetreat', 'flipNoRetreat', 'flipNoEnergy', 'cooldown', 'plusSelfCounters']) if (fx[k]) T(k);
   if (fx.reduce) T('reduce', { n: fx.reduce });
-  if (fx.callFamily) T('callFamily', { names: fx.callFamily.names.join(' / ') });
+  if (fx.callFamily) T('callFamily', { names: fx.callFamily.names?.join(' / ') || fx.callFamily.type });
   if (fx.callFriend) T('callFriend', { who: fx.callFriend.who });
   if (fx.draw) T('draw', { n: fx.draw });
   if (fx.flipDraw) T('flipDraw', { n: fx.flipDraw });
@@ -1681,6 +1681,9 @@ function attackEffects(atk, owner) {
 
 function explainCard(card, mon = null) {
   const L = (k, p) => esc(t(k, p));
+  if (card.extra) return '<p>'+esc(card.text)+'</p>';
+  if (card.special==='rainbow') return '<p>Provides one Energy of any type. Attaching from hand adds 10 damage.</p>';
+  if (card.special==='buzz') return '<p>Provides two '+esc(card.energyType)+' Energy.</p>';
   if (card.kind === 'energy') {
     if (card.special) return `<h4>${icon('info')} ${L('ex.what')}</h4><p>${t('ex.special.' + card.special)}</p>`;
     return `<h4>${icon('info')} ${L('ex.what')}</h4><p>${t('ex.energy', { t: '\u0000' }).replace(/\u0000/g, `${energyIcon(card.energyType)} <b>${esc(t('type.' + card.energyType))}</b>`)}</p>`;
@@ -1705,6 +1708,7 @@ function explainCard(card, mon = null) {
   const attacks = card.attacks.map((a) => {
     const dmg = a.fx.timesSelfCounters || a.fx.flipMulti ? '' : a.base ? L('ex.dmg', { n: a.base }) : L('ex.noDmg');
     const fx = attackEffects(a);
+    if (card.img?.startsWith("data:") && a.text) fx.push(esc(a.text));
     let ready = '';
     if (mon) {
       const miss = missingEnergy(mon.payTypes, a.cost);
@@ -1730,7 +1734,7 @@ function explainCard(card, mon = null) {
       <div>${L('now.hp', { a: mon.hpLeft, b: mon.maxHp })}</div><div>${energy}</div>${conds ? `<div>${L('now.status')} ${conds}</div>` : ''}</div>`;
   }
   const power = card.power
-    ? `<h4>${icon('sparkles')} ${L(card.power.vstarPower ? 'ex.vstar' : card.power.ability ? 'ex.ability' : 'ex.power')}: ${esc(card.power.name)}</h4><p>${card.powerKind ? L('pw.' + card.powerKind) : esc(card.power.text)}</p>`
+    ? `<h4>${icon('sparkles')} ${L(card.power.vstarPower ? 'ex.vstar' : card.power.ability ? 'ex.ability' : 'ex.power')}: ${esc(card.power.name)}</h4><p>${card.powerKind && !/^[A-Z]/.test(card.powerKind) ? L('pw.' + card.powerKind) : esc(card.power.text)}</p>`
     : '';
   return `${now}<h4>${icon('info')} ${L('ex.what')}</h4><ul class="facts">${facts.map((f) => `<li>${f}</li>`).join('')}</ul>${power}
     <h4>${icon('swords')} ${L('ex.attacks')}</h4>${attacks}`;
@@ -2668,7 +2672,7 @@ const networkTable = {
 };
 import { openStory } from './story.js';
 let returnToStory;
-$('#story-start').onclick = () => openStory((deck, campaign, resume) => {
+$('#story-start').onclick = () => openStory(explainCard, (deck, campaign, resume) => {
   let reward;
   findMatch(deck, 'classic', {
     ...networkTable,

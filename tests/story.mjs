@@ -163,6 +163,20 @@ try {
   assert.ok(profile.decks.includes('lockdown'));
   assert.equal(profile.decks.length, 10);
   await account('deck', { id: 'lockdown' }, 400);
+  await account('packFormat',{vintage:'true'},400);
+  await account('packFormat',{vintage:true});
+  assert.equal((await account('profile')).vintage,true);
+  for (const {id} of stock) {
+    const {reward:{cards}} = await account('pack',{id});
+    assert.equal(new Set(cards).size,11);
+    assert.equal(cards.length,11);
+    assert.ok(cards.every(c=>CARDS[c].set===id));
+    const levels=cards.map(c=>rarity(CARDS[c]));
+    assert.equal(levels.filter(l=>l==='Basic Energy').length,({base1:2,base4:2,gym1:1,gym2:1})[id]||0);
+    assert.equal(levels.filter(l=>l==='Rare').length,1);
+    assert.equal(levels.filter(l=>l==='Uncommon').length,3);
+  }
+  await account('packFormat',{vintage:false});
   const a = await match('join', { deck: 'ash' });
   const b = await match('join', { deck: 'zap' });
   await match('preferences', { token: a.token, allow: false, deck }, 400);

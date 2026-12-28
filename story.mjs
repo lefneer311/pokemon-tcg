@@ -3,7 +3,7 @@ import { promisify } from 'node:util';
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { DECKS, CARDS } from './public/cards.js';
-import { rarity, packSlots } from './public/boosters.js';
+import { slotsFor, finish } from './public/boosters.js';
 import { route, rewardSet, winCoins, stock, prices, bundles, deckError } from './public/kanto.js';
 
 let db;
@@ -49,14 +49,19 @@ function grant(p, key) {
 }
 const pools = new Map(stock.map(({ id }) => {
   const cards = Object.values(CARDS).filter(c => c.set === id);
-  return [id, Object.groupBy(cards, rarity)];
+  return [id, Object.groupBy(cards, finish)];
 }));
 
 function pack(p, set) {
   const cards = [];
-  for (const [level, count] of Object.entries(packSlots)) {
+  for (const [level, count] of Object.entries(slotsFor(set, p.vintage))) {
     // Jungle, Fossil and Team Rocket have no printed basic Energy.
-    const pool = pools.get(set)[level] ?? (level === 'Basic Energy' ? pools.get('base1')[level] : []);
+    if (!count) continue;
+    // Game odds per rare slot. Rocket's secret replaces a holo one time in 24.
+    let tier = level;
+    if (level === 'Rare' && randomInt(3) === 0)
+      tier = set === 'base5' && randomInt(24) === 0 ? 'Secret rare' : 'Holo rare';
+    const pool = pools.get(set)[tier] ?? (level === 'Basic Energy' ? pools.get('base1')[level] : []);
     if (pool.length < count) throw Error(`Insufficient ${level} cards in ${set}`);
     const choices = pool.slice();
     for (let i = 0; i < count; i++) {
@@ -134,6 +139,11 @@ function edit(p, data) {
     check(!p.decks.includes(id), 'Already owned.');
     grant(p, id);
     return { deck: id };
+  }
+  if (op === 'packFormat') {
+    check(typeof data.vintage === 'boolean');
+    p.vintage = data.vintage;
+    return;
   }
   const i = p.custom.findIndex(d => d.id === id);
   if (op === 'delete') {

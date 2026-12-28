@@ -1563,3 +1563,13 @@ dialog.kanto { width: 100%; height: 100dvh; max-width: none; max-height: none; m
   .mapped .kt-encounter { min-height: 0; padding: 12px; }
   .mapped .kt-fan { display: none; }
 }
+
+.kt-progress { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; margin:16px 0; }
+.kt-progress progress { display:block; width:100%; height:10px; accent-color:#187563; }
+.kt-missing > span { display:grid; place-items:center; aspect-ratio:5/7; border-radius:6%; color:#a6bcdb; font-size:48px;
+  background:radial-gradient(circle at 50% 44%,#2e4672 24%,transparent 25%),radial-gradient(ellipse at 50% 87%,#2e4672 34%,transparent 35%),#d6e0f1; }
+.kt-cards details { font-size: .85rem; text-align: left; overflow-wrap: anywhere; }
+.kt-cards summary { cursor: pointer; text-align: center; color: #184a95; font-weight: bold; }
+.kt-cards article ul { padding-left: 1em; }
+.kt-cards article svg { width: 1em; height: 1em; }
+.kt-cards > div { align-content: start; }

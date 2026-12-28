@@ -139,13 +139,32 @@ another story battle on the same account supersedes the previous battle.
   Sets unlock as you advance, including Fossil after the Cinnabar
   Lab scientist. Trainer first wins award the latest set unlocked by that
   battle, including Team Rocket from Biker Rex through the Silph Co. grunt.
-  Shop boosters cost 80 coins. Every booster contains ten distinct cards
+  Shop boosters cost 80 coins. Standard boosters contain ten distinct cards
   (five commons, one basic Energy, three uncommons and one rare). Jungle,
   Fossil and Team Rocket draw their basic Energy from Base Set. Cards can
   repeat across packs. All purchased cards are credited immediately.
+  The optional **Vintage** setting applies to both purchases and trainer
+  wins on your account. Each pack has three uncommons and one rare. Base
+  Set and Base Set 2 add five commons and two basic Energy, the two Gym
+  sets add six commons and one basic Energy, and the other sets add seven commons.
+  Both formats roll independently per pack. The game assigns one in three
+  rare slots to the holo pool. In Team Rocket, one in 24 of those rolls gives
+  the secret rare instead (one in 72 overall). Each printing within the
+  selected pool has an equal chance. These are game settings, not verified
+  historical manufacturing odds.
   Five boosters cost 400 coins, ten cost 800 and 24 cost 1,600 (the price of 20).
   Each purchasable deck costs 400 coins and adds every copy to your collection.
-* **Collection** lets you search and filter your cards and sort by name,
+* **Collection** tracks 705 printings across Base Set (102), Jungle (64),
+  Fossil (62), Base Set 2 (130), Team Rocket (83 including number 83/82),
+  Gym Heroes (132) and Gym Challenge (132). Reprints count separately.
+  Select a set to check progress, filter by ownership or rarity and open
+  **Card details** on owned cards. Added printings use local text-based
+  faces. Set metadata comes from [Pokémon TCG Data](https://github.com/PokemonTCG/pokemon-tcg-data/tree/master/cards/en).
+  Run `node tests/classic.mjs` to check numbering, attack execution and
+  inventory conservation. These smoke tests do not verify every interaction
+  against tournament rulings. For example, Sabrina’s ESP rerolls a single
+  flip in this implementation.
+* The collection lets you search and filter your cards and sort by name,
   set and number, quantity, type or HP. **Hide basic Energy** keeps Special
   Energy visible and has no effect on the deck editor.
 * **Decks** shows your unlocked and custom decks. Choose one to view its

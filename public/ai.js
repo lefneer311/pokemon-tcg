@@ -317,6 +317,7 @@ export function cpuScore(game, p, a) {
     case 'end': return 3;
     // Pokémon Powers / Abilities and Stadium actions are almost always worth using before attacking.
     case 'power':
+      if (['decoy','unshape','faceUp','clairvoyance','Damage Swap','Energy Trans','Strange Behavior','Buzzap','Cowardice'].includes(a.pkind)) return -1;
       if (['rumblingEngine', 'concealedCards', 'refinement', 'restart', 'industriousIncisors', 'flipTheScript', 'lunarCycle', 'reconDirective', 'flaringMagic', 'makeDo', 'fusionStrikeSystem', 'shiningArcana', 'intrepidSword'].includes(a.pkind) && p.deck.length <= 8) return 1;
       // Intrepid Sword ends the turn: only when there is no attack, and after everything else.
       if (a.pkind === 'intrepidSword') return bestAttack(game, p) && game.turn !== 1 ? 0 : 4;

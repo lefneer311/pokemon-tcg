@@ -17,7 +17,7 @@ const refs = new Map();
 function card(c) {
   if (!c) return;
   if (!refs.has(c.uid)) refs.set(c.uid, refs.size + 1);
-  return { id: c.id, uid: refs.get(c.uid) };
+  return { id: c.id, uid: refs.get(c.uid), buzz:c.buzz };
 }
 
 // Each client receives definitions only when a card becomes visible to it.
@@ -43,7 +43,7 @@ let seq = 0;
 // in a message. The browser fills these counts with anonymous card backs.
 function mon(m) {
   return m && {
-    id: m.id, stack: m.stack.map(card), energy: m.energy.map(card),
+    id: m.id, stack: m.effects.secret ? [card({uid:m.stack[0].uid,id:'hidden'})] : m.stack.map(card), energy: m.energy.map(card),
     tools: m.tools.map(t => ({ card: card(t.card) })),
     playedTurn: m.playedTurn, damage: m.damage, status: m.status,
     effects: Object.fromEntries(Object.keys(m.effects).map(key => [key, true])),

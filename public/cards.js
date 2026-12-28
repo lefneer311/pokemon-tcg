@@ -1,3 +1,4 @@
+import { printing } from './classic.js';
 // Decks and cards. Each deck lives in data/decks/<deck>/cards.json: its cards with their counts, stats and images,
 // plus how each attack (`effect`), Pokémon Power (`power.kind`) and Trainer (`trainer`) works.
 // data/decks/index.json lists the decks in the order they appear in the deck chooser.
@@ -69,12 +70,16 @@ function prepare(c) {
 
 // Every card used by any deck, by id (shared cards like Energy appear in several deck files).
 export const CARDS = {};
+// A face-down Secret Plan token is never a collectible printing.
+Object.defineProperty(CARDS,'hidden',{value:{id:'hidden',name:'Face down',img:CARD_BACK,imgLarge:CARD_BACK,
+  kind:'pokemon',stage:0,decoy:true,hp:10,type:'Colorless',attacks:[],retreat:0}});
 export const DECKS = {};
 deckKeys.forEach((key, i) => {
   const d = deckFiles[i];
   for (const c of d.cards) CARDS[c.id] ??= prepare(c);
   DECKS[key] = { name: d.name, group: d.group, format: d.format || 'classic', types: d.types, featured: d.featured, list: Object.fromEntries(d.cards.map((c) => [c.id, c.count])) };
 });
+for (const row of await loadJSON("./data/classic-prints.json")) CARDS[row.id] = prepare(printing(row, CARDS));
 for (const s of index.modern || [])
   DECKS[s.key] = { name: s.name, group: s.group, format: 'modern', types: s.types, featured: s.featured.map((f) => f.id), featuredImgs: s.featured.map((f) => f.img), counts: s.counts, lazy: true };
 

@@ -50,10 +50,10 @@ const symbols = {
   giovanni: '1F30D', ash: '1F31F',
 };
 
-export function product(key, pack = false) {
+export function product(key, pack = false, size = 10) {
   const symbol = Object.hasOwn(symbols, key) ? symbols[key] : '1F48E';
   const hue = parseInt(symbol.slice(-3), 16) * 47 % 360;
   return `<span class="kt-package ${pack ? 'foil' : 'box'}" style="--hue:${hue}">
-    <small>KANTO</small>${illustration(symbol)}<small>${pack ? '10 CARDS' : '60 CARDS'}</small>
+    <small>KANTO</small>${illustration(symbol)}<small>${pack ? size + ' CARDS' : '60 CARDS'}</small>
   </span>`;
 }
