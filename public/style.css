@@ -1617,3 +1617,7 @@ button.pile[data-pile="discard"]:is(:hover,:focus-visible) { outline: 2px solid 
 .discard-grid img { width: 100%; aspect-ratio: 5/7; border-radius: 6%; object-fit: contain; }
 .discard-grid [aria-expanded=true] { grid-column: 1/-1; cursor: zoom-out; }
 .discard-grid [aria-expanded=true] img { width: min(100%, 39dvh); }
+.kt-confirm { margin: auto; border: 0; border-radius: 18px; width: min(400px, 92vw); padding: 22px; color: var(--navy); }
+.kt-confirm::backdrop { background: #081633ad; }
+.kt-confirm h2 { margin: 0; }
+.kt-confirm form { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }

@@ -155,7 +155,7 @@ try {
   for (const count of [0, -1, 2, 25, 1.5, '5', null]) {
     await account('pack', { id: 'base1', count }, 400);
   }
-  for (const [count, cost] of [[1,80], [5,400], [10,800], [24,1600]]) {
+  for (const [count, cost] of [[1,80], [5,400], [10,800], [24,1600], [36,2100]]) {
     const purchase = await account('pack', { id: 'base3', count, cost: 1 });
     assert.equal(purchase.coins, balance -= cost);
     checkBoosters(purchase.reward, 'base3', count);

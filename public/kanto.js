@@ -72,9 +72,11 @@ export const catalog = DECK_GROUPS.map(group => ({
 
 const single = 80;
 export const prices = { pack: single, deck: 5 * single };
-export const bundles = [1, 5, 10, 24].map(count => ({
-  count, cost: (count === 24 ? 20 : count) * single,
-}));
+export const bundles = [
+  ...[1, 5, 10].map(count => ({ count, cost: count * single })),
+  { count: 24, cost: 20 * single },
+  { count: 36, cost: 2100 },
+];
 
 export function deckError(list, owned, cards) {
   if (!list || typeof list !== 'object' || Array.isArray(list)) return 'Invalid deck.';

@@ -259,11 +259,31 @@ export function openStory(explainCard, start) {
     el('section').innerHTML = `<h2>Poké Mart</h2>
       <p>Each deck purchase adds all 60 cards to your collection, including duplicates.</p>
       <p>Each 11-card pack includes 3 uncommons and 1 rare. Common and basic Energy counts vary by set.</p>
-      <p>Game odds per pack · 1 in 3 for a holo, including a 1 in 72 chance of a secret rare in Team Rocket. Buy 24 packs for the price of 20.</p>
+      <p>Game odds per pack · 1 in 3 for a holo, including a 1 in 72 chance of a secret rare in Team Rocket. Buy 24 packs for the price of 20 or a 36-pack box for 2,100 coins.</p>
       ${catalog.map(({ group, set, decks }) => `<div class="kt-stock" data-group="${group}">
         <h3>${set?.name || 'Anime trainers'} · ${decks.filter(k => p.decks.includes(k)).length}/${decks.length} decks owned</h3>
         <div class="kt-products">${set ? booster(set) : ''}${decks.map(precon).join('')}</div>
       </div>`).join('')}`;
+
+    function confirmPurchase(op, fields, item, cost) {
+      if (busy || cost > p.coins || el('.kt-confirm')) return;
+      const modal = document.createElement('dialog');
+      modal.className = 'kt-confirm';
+      modal.setAttribute('aria-labelledby', 'kt-confirm-title');
+      modal.innerHTML = `<h2 id="kt-confirm-title">Confirm purchase</h2>
+        <p>${esc(item)}</p>
+        <p>Balance after purchase · <b>${(p.coins - cost).toLocaleString('en-US')} coins</b></p>
+        <form method="dialog">
+          <button value="cancel" autofocus>Cancel</button>
+          <button value="buy" class="primary">Buy for ${cost.toLocaleString('en-US')} coins</button>
+        </form>`;
+      modal.onclose = () => {
+        modal.remove();
+        if (modal.returnValue === 'buy') refresh(op, fields);
+      };
+      dialog.append(modal);
+      modal.showModal();
+    }
 
     all('[data-pack]').forEach(b => {
       const select = b.previousElementSibling;
@@ -273,9 +293,19 @@ export function openStory(explainCard, start) {
         b.textContent = bundle.count === 1 ? 'Buy booster' : 'Buy ' + bundle.count + ' boosters';
       };
       select.onchange();
-      b.onclick = () => refresh('pack', { id: b.dataset.pack, count: Number(select.value) });
+      b.onclick = () => {
+        const id = b.dataset.pack;
+        const { count, cost } = bundles[select.selectedIndex];
+        const set = stock.find(s => s.id === id);
+        confirmPurchase('pack', { id, count },
+          `${set.name} · ${count} booster${count === 1 ? '' : 's'} · ${count * 11} cards`, cost);
+      };
     });
-    all('[data-deck]').forEach(b => b.onclick = () => refresh('deck', { id: b.dataset.deck }));
+    all('[data-deck]').forEach(b => b.onclick = () => {
+      const id = b.dataset.deck;
+      confirmPurchase('deck', { id },
+        `${DECKS[id].name} · ${p.decks.includes(id) ? 'Additional copy' : 'Preconstructed deck'} · 60 cards`, prices.deck);
+    });
   }
   function deckPicker() {
     const decks = choices();
