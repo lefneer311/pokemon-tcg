@@ -17,6 +17,7 @@ async function connect() {
   mkdirSync(dirname(file), { recursive: true });
   const conn = new DatabaseSync(file);
   conn.exec(`CREATE TABLE IF NOT EXISTS users(name TEXT PRIMARY KEY, salt TEXT, hash BLOB, profile TEXT);
+    CREATE TABLE IF NOT EXISTS administrator(id INTEGER PRIMARY KEY CHECK(id=1), verifier TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, name TEXT, expires INTEGER);`);
   db = conn;
 }
@@ -233,27 +234,57 @@ let attempts = [];
 const digest = value => createHash('sha256').update(value).digest();
 // v1 fixes the work factor so a malformed configuration cannot dictate memory use.
 const hashFormat = /^scrypt-v1:([a-f0-9]{32}):([a-f0-9]{128})$/;
-let verifying = false;
+let verifying = false, setupCode;
+const derive = (password,salt) => promisify(scrypt)(password, salt, 64,
+  { N: 131072, r: 8, p: 1, maxmem: 256 * 1024 * 1024 });
+
 async function verifyOperator(password, secret) {
-  if (process.env.TCG_ADMIN_PASSWORD_HASH === undefined)
-    return timingSafeEqual(digest(password),digest(secret)); // legacy deployments
-  const [,salt,key] = hashFormat.exec(secret);
+  const match = hashFormat.exec(secret);
+  if (!match) return timingSafeEqual(digest(password),digest(secret)); // legacy deployments
   verifying = true;
   try {
-    const candidate = await promisify(scrypt)(password, Buffer.from(salt,'hex'), 64,
-      { N: 131072, r: 8, p: 1, maxmem: 256 * 1024 * 1024 });
-    return timingSafeEqual(candidate,Buffer.from(key,'hex'));
+    const candidate = await derive(password, Buffer.from(match[1],'hex'));
+    return timingSafeEqual(candidate,Buffer.from(match[2],'hex'));
   } finally { verifying = false; }
 }
+
+// Only null permits setup. Broken settings and inaccessible files fail closed.
 function operatorSecret() {
   const encoded = process.env.TCG_ADMIN_PASSWORD_HASH;
-  // A configured hash always wins, including when empty or malformed.
   if (encoded !== undefined) return hashFormat.test(encoded) ? encoded : '';
-  if (process.env.TCG_ADMIN_PASSWORD) return process.env.TCG_ADMIN_PASSWORD;
-  if (!process.env.STORY_DB || process.env.STORY_DB === ':memory:') return '';
+  const row = db.prepare('SELECT verifier FROM administrator WHERE id=1').get();
+  if (row) return hashFormat.test(row.verifier) ? row.verifier : '';
+  if (process.env.TCG_ADMIN_PASSWORD !== undefined) return process.env.TCG_ADMIN_PASSWORD;
+  if (!process.env.STORY_DB || process.env.STORY_DB === ':memory:') return null;
   try { return readFileSync(resolve(dirname(process.env.STORY_DB), 'admin-password'), 'utf8').trimEnd(); }
-  catch { return ''; }
+  catch (error) { return error.code === 'ENOENT' ? null : ''; }
 }
+
+async function setupAdmin(data,res,fail) {
+  if (!setupCode || setupCode.until <= Date.now()) {
+    setupCode = {value:randomBytes(8).toString('hex'), until:Date.now()+900000};
+    console.log('Admin setup code (15 minutes):',setupCode.value);
+  }
+  if (data.op === 'list') return res.end(JSON.stringify({setup:true}));
+  if (data.op !== 'setup') return fail(403,'Complete administrator setup first.');
+  check(typeof data.code === 'string' && timingSafeEqual(digest(data.code.trim()),digest(setupCode.value)),
+    'Invalid or expired setup code. Check the latest app logs.');
+  check(typeof data.password === 'string' && data.password.trim().length >= 16 &&
+    Buffer.byteLength(data.password) <= 512, 'Use at least 16 characters and at most 512 bytes.');
+  check(data.password === data.confirmation,'Passwords do not match.');
+  if (verifying) return fail(409,'Setup in progress. Refresh to sign in.');
+  verifying = true;
+  try {
+    const salt = randomBytes(16);
+    const key = await derive(data.password,salt);
+    const verifier = 'scrypt-v1:' + salt.toString('hex') + ':' + key.toString('hex');
+    if (operatorSecret() !== null || !db.prepare('INSERT OR IGNORE INTO administrator VALUES(1,?)').run(verifier).changes)
+      return fail(409,'Administrator already configured. Sign in.');
+    setupCode = null;
+    return res.end(JSON.stringify({created:true}));
+  } finally { verifying = false; }
+}
+
 function adminCookie(res, value, age) {
   res.setHeader('Set-Cookie', 'tcg_admin=' + value + '; HttpOnly; SameSite=Strict; Path=/api/admin; Max-Age=' + age +
     (process.env.STORY_SECURE === '1' ? '; Secure' : ''));
@@ -271,14 +302,16 @@ export async function admin(req,res) {
     if (req.method !== 'POST' || req.headers['content-type'] !== 'application/json' ||
         req.headers['x-tcg-admin'] !== '1' || !['same-origin','none',undefined].includes(req.headers['sec-fetch-site']))
       return fail(403,'Invalid admin request.');
-    const secret = operatorSecret();
-    if (secret.length < 16) return fail(503,'Administration is disabled. Configure a valid TCG_ADMIN_PASSWORD_HASH on the server.');
     let body = '';
     req.setEncoding('utf8');
     for await (const chunk of req) { body += chunk; check(body.length <= 4096); }
     const data = JSON.parse(body);
     check(data && typeof data.op === 'string');
     await connect();
+    const secret = operatorSecret();
+    if (secret === null) return await setupAdmin(data,res,fail);
+    if (secret.length < 16) return fail(503,'Administration is disabled. Check the server credential configuration.');
+    if (data.op === 'setup') return fail(409,'Administrator already configured. Sign in.');
     const token = req.headers.cookie?.match(/(?:^|; *)tcg_admin=([a-f0-9]{64})(?:;|$)/)?.[1];
     const authorized = () => operator && operator.token === token && operator.until > Date.now() &&
       timingSafeEqual(operator.secret,digest(secret));

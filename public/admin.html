@@ -12,6 +12,16 @@
 <main>
 <h1>Account administration</h1>
 <p role="status" id="status"></p>
+<form id="setup" hidden>
+<h2>Create administrator password</h2>
+<p>Find the latest <b>Admin setup code</b> in the TrueNAS app logs. It expires after 15 minutes. Refresh this page after expiry for a new code.</p>
+<label>Setup code<input name="code" autocomplete="one-time-code" required></label>
+<label>Username<input name="username" value="admin" autocomplete="username" readonly></label>
+<label>New password<input name="password" type="password" autocomplete="new-password" minlength="16" required></label>
+<label>Confirm password<input name="confirmation" type="password" autocomplete="new-password" minlength="16" required></label>
+<p>Use at least 16 characters. Save this password in your password manager.</p>
+<button>Create password</button>
+</form>
 <form id="login" hidden>
 <h2>Administrator sign in</h2>
 <label>Username<input name="username" autocomplete="username" required></label>

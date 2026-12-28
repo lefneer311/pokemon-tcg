@@ -1,4 +1,5 @@
 const $ = id => document.getElementById(id);
+const setup = $('setup');
 const editor = $('editor'), login = $('login');
 let players = [], selected, timer;
 function message(text, error=false) {
@@ -6,6 +7,8 @@ function message(text, error=false) {
   $('status').classList.toggle('error',error);
 }
 function signOut() {
+  setup.reset();
+  setup.hidden = true;
   clearTimeout(timer); timer = null;
   players = [];
   selected = null;
@@ -50,6 +53,18 @@ async function request(op, fields={}) {
     const res = await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json','X-TCG-Admin':'1'},
       body:JSON.stringify({op,...fields})});
     const data = await res.json();
+    if (data.setup) {
+      signOut();
+      login.hidden = true;
+      setup.hidden = false;
+      return;
+    }
+    if (data.created || res.status === 409) {
+      signOut();
+      login.elements.username.value = 'admin';
+      message(data.created ? 'Password saved. Sign in as admin.' : data.error, !data.created);
+      return;
+    }
     if (res.status === 401 || res.status === 503 || op === 'logout') {
       signOut();
       if (op !== 'logout' && !(res.status === 401 && op === 'list' && !timer)) message(data.error,true);
@@ -73,6 +88,12 @@ async function request(op, fields={}) {
     message('Unable to reach the account service. Refresh and try again.',true);
   } finally { document.body.inert = false; }
 }
+setup.onsubmit = e => {
+  e.preventDefault();
+  const fields = Object.fromEntries(new FormData(setup));
+  if (fields.password !== fields.confirmation) return message('Passwords do not match.',true);
+  request('setup',fields);
+};
 login.onsubmit = e => {
   e.preventDefault();
   request('login',Object.fromEntries(new FormData(login)));

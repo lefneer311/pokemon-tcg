@@ -24,7 +24,14 @@ try {
   const existing = await call('story',{...player,op:'register'});
   const credentials = {op:'login',username:'admin',password:randomUUID()};
   const list = {op:'list'};
-  await call('admin',credentials,'',503);
+  const log = console.log;
+  let code;
+  try {
+    console.log = (label,value) => { if (label.startsWith('Admin setup code')) code = value; };
+    assert.deepEqual((await call('admin',list)).data,{setup:true});
+  } finally { console.log = log; }
+  assert.match(code,/^[a-f0-9]{16}$/);
+  await call('admin',credentials,'',403);
   process.env.TCG_ADMIN_PASSWORD = credentials.password;
   await call('admin',credentials);
   process.env.TCG_ADMIN_PASSWORD_HASH = 'broken';
@@ -59,5 +66,18 @@ try {
   await call('story',login);
   await call('admin',{op:'logout'},cookie);
   await call('admin',list,cookie,401);
+  await call('admin',{op:'setup'},'',409);
+  delete process.env.TCG_ADMIN_PASSWORD_HASH;
+  delete process.env.TCG_ADMIN_PASSWORD;
+  const setup = {op:'setup',code,password:randomUUID()};
+  setup.confirmation = setup.password;
+  await call('admin',{...setup,code:'wrong'},'',400);
+  await call('admin',{...setup,password:'short',confirmation:'short'},'',400);
+  await call('admin',{...setup,confirmation:'wrong'},'',400);
+  assert.deepEqual((await call('admin',setup)).data,{created:true});
+  await call('admin',setup,'',409);
+  await call('admin',list,'',401);
+  await call('admin',credentials,'',401);
+  await call('admin',{...credentials,password:setup.password});
   console.log('Admin authentication, account updates, access revocation and logout passed');
 } finally { server.close(); }

@@ -137,7 +137,22 @@ docker compose -f compose.local.yaml down
 
 Open `/admin` on the game server. The single administrator username is
 `admin`. Registering a trainer with this name grants no administration rights.
-Administration stays disabled until you configure a password.
+On a new installation, open `/admin` over HTTPS. Read the latest **Admin setup
+code** in the TrueNAS app logs and enter it along with a new password of at
+least 16 characters, twice. Sign in as `admin`. Only people who can read the
+server logs should have access to the setup code. It expires after 15 minutes
+or a restart. Reload the page after expiry to generate another.
+
+The server stores a random salt and scrypt verifier in the administrator table
+in `/data/story.sqlite`. Keep the same data volume across deployments and
+back it up securely. No YAML credential is needed. Existing credentials
+skip setup. An explicit `TCG_ADMIN_PASSWORD_HASH` overrides the saved login
+while configured. The saved login takes precedence over legacy plaintext
+sources. To disable administration set `TCG_ADMIN_PASSWORD_HASH: ""`.
+
+#### Optional preconfigured administrator
+
+To skip interactive setup, supply a precomputed hash instead.
 
 1. Run this command in a trusted terminal with Python 3 (the TrueNAS host
    shell works). It prompts privately for a new random password. Store the
@@ -160,8 +175,8 @@ Administration stays disabled until you configure a password.
 For migration, remove any old `TCG_ADMIN_PASSWORD` environment setting.
 After verifying the new login, remove the old `admin-password` file beside
 `story.sqlite`. Rotate passwords previously stored in plaintext, especially
-if backups contain the old file. Existing installs without the hash setting
-still support the legacy password sources. A configured hash overrides both.
+if backups contain the old file. Without a saved login or a configured hash, removing the last legacy
+credential enables first-time setup.
 An empty or malformed hash disables administration. To rotate the password,
 generate a new line, replace the setting and redeploy.
 
