@@ -8,12 +8,18 @@ track.loop = true;
 track.volume = 0.28;
 const clips = new Map();
 let playing = false;
+let previewing = false;
 
 function syncMusic() {
-  if (!playing || !music.checked || document.hidden) {
+  if ((!playing && !previewing) || !music.checked || document.hidden) {
     track.pause();
   } else if (track.paused) {
-    track.play().catch(() => {}); // A restored match may need a user gesture.
+    // An interrupted preload can leave the element unusable until it is reloaded.
+    if (track.error) track.load();
+    track.play().catch(error => {
+      // A restored match may need the next user gesture. Pausing cancels pending play.
+      if (!['NotAllowedError', 'AbortError'].includes(error.name)) console.warn('Match music unavailable', error);
+    });
   }
 }
 
@@ -46,6 +52,8 @@ for (const toggle of [music, effects]) {
 document.addEventListener('visibilitychange', syncMusic);
 document.addEventListener('click', syncMusic);
 document.addEventListener('keydown', syncMusic);
+document.addEventListener('pointerup', syncMusic);
+window.addEventListener('online', syncMusic);
 
 // Mirror the match switches so storage, effects previews and playback have one owner.
 export function openAudio() {
@@ -61,12 +69,17 @@ export function openAudio() {
     toggle.removeAttribute('id');
     toggle.checked = original.checked;
     toggle.onchange = () => {
+      if (original === music) previewing = toggle.checked;
       original.checked = toggle.checked;
       original.dispatchEvent(new Event('change'));
     };
     panel.querySelector('form').before(row);
   }
-  panel.onclose = () => panel.remove();
+  panel.onclose = () => {
+    previewing = false;
+    syncMusic();
+    panel.remove();
+  };
   document.body.append(panel);
   panel.showModal();
 }

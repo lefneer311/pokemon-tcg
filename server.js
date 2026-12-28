@@ -319,6 +319,25 @@ const server = createServer(async (req, res) => {
   try {
     const ext = extname(path);
     const body = await readFile(path); // bytes as they are on disk: fonts and images are binary
+    // Media players probe and seek with single byte ranges, including on loop restart.
+    if (ext === '.mp3') {
+      res.setHeader('Accept-Ranges', 'bytes');
+      const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+      if (range && (range[1] || range[2])) {
+        const start = range[1] ? Number(range[1]) : Math.max(0, body.length - Number(range[2]));
+        const end = range[1] && range[2] ? Math.min(Number(range[2]), body.length - 1) : body.length - 1;
+        if (start > end) {
+          res.writeHead(416, { 'Content-Range': 'bytes */' + body.length });
+          return res.end();
+        }
+        res.writeHead(206, {
+          'Content-Type': MIME[ext], 'Content-Length': end - start + 1,
+          'Content-Range': `bytes ${start}-${end}/${body.length}`,
+        });
+        return res.end(body.subarray(start, end + 1));
+      }
+      res.setHeader('Content-Length', body.length);
+    }
     res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', ...(CACHED.has(ext) && { 'Cache-Control': 'public, max-age=604800' }) });
     res.end(body);
   } catch {

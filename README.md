@@ -309,7 +309,9 @@ only to your opponent, with a three-second cooldown and no chat history.
 Select **Mute opponent stickers** in the picker to hide them for this match.
 
 Select **Audio** on the Arcade or Story Mode screen to toggle match music and
-sound effects before playing. These settings are saved in the current browser.
+sound effects before playing. Music defaults to on. Turning it on in the Audio
+panel previews the track until the panel closes. Saved browser preferences,
+including mute, take precedence.
 Creating a trainer account opens a short introduction to the starter deck,
 first battle and badges. Select **Replay introduction** in Story Mode to
 view it again without changing progress.

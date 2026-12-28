@@ -15,6 +15,17 @@ assert.match(page, /src="ui.js"/);
 for (const path of ['ui.js', 'api.js', 'cards.js', 'engine.js', 'style.css', 'vendor/fonts.css']) {
   assert.ok((await get(path)).length);
 }
+const music = new URL('/play/audio/table.mp3', base);
+const full = await fetch(music);
+assert.equal(full.headers.get('content-type'), 'audio/mpeg');
+const bytes = Buffer.from(await full.arrayBuffer());
+assert.ok(bytes.length > 0);
+for (const [range,expected] of [['0-1',bytes.subarray(0,2)],['-32',bytes.subarray(-32)],['64-',bytes.subarray(64)]]) {
+  const response = await fetch(music, {headers:{Range:'bytes='+range}});
+  assert.equal(response.status,206);
+  assert.deepEqual(Buffer.from(await response.arrayBuffer()),expected);
+}
+assert.equal((await fetch(music,{headers:{Range:'bytes='+bytes.length+'-'}})).status,416);
 const decks = async file => JSON.parse(await get('data/decks/' + file));
 const index = await decks('index.json');
 const classic = await decks(index.classicBundle);
