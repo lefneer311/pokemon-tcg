@@ -1,0 +1,91 @@
+const $ = id => document.getElementById(id);
+const editor = $('editor'), login = $('login');
+let players = [], selected, timer;
+function message(text, error=false) {
+  $('status').textContent = text;
+  $('status').classList.toggle('error',error);
+}
+function signOut() {
+  clearTimeout(timer); timer = null;
+  players = [];
+  selected = null;
+  $('players').replaceChildren();
+  $('title').textContent = $('progress').textContent = $('search').value = '';
+  $('count').textContent = 'Players';
+  editor.reset();
+  login.reset();
+  editor.hidden = $('panel').hidden = $('logout').hidden = true;
+  login.hidden = false;
+}
+function choose(player) {
+  selected = player;
+  editor.reset();
+  editor.hidden = !player;
+  if (player) {
+    $('title').textContent = player.name;
+    $('progress').textContent = player.progress + ' Kanto battles cleared';
+    editor.elements.username.value = player.name;
+    editor.elements.coins.value = player.coins;
+    editor.elements.suspended.checked = player.suspended;
+  }
+  drawList();
+}
+function drawList() {
+  const list = $('players');
+  list.replaceChildren();
+  for (const player of players.filter(p=>p.name.includes($('search').value.toLowerCase()))) {
+    const button = document.createElement('button');
+    button.textContent = player.name + (player.suspended ? ' · Suspended' : '');
+    button.setAttribute('aria-pressed',String(player === selected));
+    button.onclick = () => { message(''); choose(player); };
+    list.append(button);
+  }
+  if (!list.childElementCount) list.textContent = 'No matching accounts.';
+}
+async function request(op, fields={}) {
+  if (document.body.inert) return;
+  document.body.inert = true;
+  message('');
+  try {
+    const res = await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json','X-TCG-Admin':'1'},
+      body:JSON.stringify({op,...fields})});
+    const data = await res.json();
+    if (res.status === 401 || res.status === 503 || op === 'logout') {
+      signOut();
+      if (op !== 'logout' && !(res.status === 401 && op === 'list' && !timer)) message(data.error,true);
+      return;
+    }
+    if (!res.ok) return message(data.error,true);
+    login.reset();
+    login.hidden = true;
+    $('panel').hidden = $('logout').hidden = false;
+    players = data.users;
+    $('count').textContent = 'Players · ' + players.length;
+    if (op === 'update') {
+      $('search').value = '';
+      message('Saved changes for ' + fields.username + '.');
+    }
+    choose(players.find(p=>p.name===(fields.username || selected?.name)) || players[0]);
+    clearTimeout(timer);
+    timer = setTimeout(() => { signOut(); message('Session expired. Sign in again.'); },data.remaining);
+  } catch {
+    signOut();
+    message('Unable to reach the account service. Refresh and try again.',true);
+  } finally { document.body.inert = false; }
+}
+login.onsubmit = e => {
+  e.preventDefault();
+  request('login',Object.fromEntries(new FormData(login)));
+};
+editor.onsubmit = e => {
+  e.preventDefault();
+  const fields = editor.elements;
+  if (!confirm('Save changes to ' + selected.name + '?')) return;
+  request('update',{name:selected.name, original:selected, username:fields.username.value,
+    password:fields.password.value, coins:fields.coins.valueAsNumber, suspended:fields.suspended.checked});
+};
+$('logout').onclick = () => request('logout');
+$('reload').onclick = () => request('list');
+$('search').oninput = drawList;
+window.addEventListener('pageshow',e=>{if (e.persisted) { signOut(); request('list'); }});
+request('list');

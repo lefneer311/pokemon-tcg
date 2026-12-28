@@ -1,0 +1,25 @@
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0;background:#eef3fa;color:#162c54;font:16px/1.5 system-ui,sans-serif}
+header {display:flex;align-items:center;gap:16px;background:#112c59;color:white;padding:16px 5%}
+header b {margin-right:auto;color:#ffda55}
+a {color:inherit}
+main {max-width:940px;margin:5vh auto;padding:0 18px}
+h1 {font-size:clamp(24px,4vw,34px)}
+h2 {margin:0;font-size:21px}
+form,aside {background:white;padding:24px;border-radius:16px;box-shadow:0 6px 24px #12346a0c}
+#login {max-width:420px;margin:6vh auto}
+label {display:block;margin:18px 0;font-weight:600}
+input,button {font:inherit;padding:10px 14px;border-radius:9px;border:1px solid #bccbe0}
+input:not([type=checkbox]) {display:block;width:100%;margin-top:5px}
+button {cursor:pointer;background:#2456ad;color:white;border:none;font-weight:600}
+button:disabled {opacity:.55}
+section {display:grid;grid-template-columns: minmax(0,2fr) minmax(0,3fr);gap:18px;align-items:start}
+#players {max-height:46vh;overflow:auto;margin-top:16px}
+#players button {display:block;text-align:left;width:100%;margin-bottom:4px;overflow-wrap:anywhere;background:#edf3fc;color:#183361}
+#players button[aria-pressed=true] {background:#ffe286}
+p {color:#415678}
+#status {font-weight:600;color:#136449}
+#status.error {color:#a31d39}
+#title {overflow-wrap:anywhere}
+@media(max-width:680px){section{grid-template-columns:100%}#players{max-height:180px}header{font-size:14px}}

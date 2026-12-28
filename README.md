@@ -56,7 +56,7 @@ Custom App. The NAS needs access to Docker Hub for Node 24 and to
 `codeload.github.com` for the public game archive. Players need internet
 access for artwork that still uses remote URLs. Keep the app on a trusted LAN. Registration is open.
 Use an HTTPS reverse proxy for passwords and set `STORY_SECURE: "1"` under
-`environment` when using HTTPS. Use a unique password. There is no password recovery.
+`environment` when using HTTPS. Use a unique password. An administrator can reset player passwords.
 
 1. Create two directories or datasets. Give the Apps user and group (UID/GID
    568) read, write and traversal access. Only trusted admins and the app
@@ -132,6 +132,31 @@ node tests/standalone.mjs
 node tests/multiplayer.mjs
 docker compose -f compose.local.yaml down
 ```
+
+### Account administration
+
+Open `/admin` on the game server. The single administrator username is
+`admin`. Registering a trainer with this name grants no administration rights.
+Administration stays disabled until you configure a password.
+
+1. On TrueNAS create `/mnt/vApps/ptcg-academy/data/admin-password` beside
+   `story.sqlite`. Use a plain text file containing one unique random password
+   of at least 16 characters. Restrict access to trusted admins and the app
+   (UID 568). Keep this file and data backups private.
+2. Start the updated app and visit `/admin` through HTTPS. Set
+   `STORY_SECURE: "1"` behind an HTTPS proxy. Avoid sending credentials over
+   an untrusted network. No additional mount is required.
+3. Sign in and select a trainer. You can rename accounts, reset passwords,
+   change coin balances and suspend or restore login. Blank passwords preserve
+   the existing password. Changes to access invalidate player sessions and
+   pending story rewards. A rename frees the previous trainer name.
+
+The app reads the password file on each admin request. Replace the file to
+rotate credentials or remove it to disable administration. Alternatively
+set `TCG_ADMIN_PASSWORD` in the server environment, which overrides the file.
+Administrator sessions expire after 30 minutes, on server restart or when
+another administrator login succeeds. Run `node tests/admin.mjs` for the
+isolated authentication and account tests.
 
 ### Kanto Story Mode
 

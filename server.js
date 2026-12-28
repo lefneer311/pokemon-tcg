@@ -5,7 +5,7 @@
 //   jev   – TypeSafe's hosted Jev API; the key is kept in .env and never sent to the browser.
 //   local – an open decision model from Hugging Face, run by this server as a child process
 //           (Kev via its own repo, Laya via uvx). Weights download on first start.
-import { story } from './story.mjs';
+import { story, admin } from './story.mjs';
 import { matchmaking } from './matchmaking.mjs';
 import { createServer } from 'node:http';
 import { spawn, execFile } from 'node:child_process';
@@ -297,6 +297,12 @@ const server = createServer(async (req, res) => {
       return res.end(data);
     } catch { /* removed since startup */ }
     return send(res, 404, 'Missing artwork', 'text/plain');
+  }
+  if (url.pathname === '/api/admin') return admin(req, res);
+  if (['/admin','/admin/','/admin.html','/play/admin.html'].includes(url.pathname)) {
+    res.setHeader('Cache-Control','no-store');
+    res.setHeader('Content-Security-Policy', "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+    url.pathname = '/admin.html';
   }
   if (url.pathname === '/api/story') return story(req, res);
   if (url.pathname === '/play') { res.writeHead(302, { Location: '/play/' }); return res.end(); }

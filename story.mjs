@@ -1,8 +1,8 @@
 import { covers } from './public/deck-covers.js';
-import { randomBytes, randomInt, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
+import { createHash, randomBytes, randomInt, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
-import { mkdirSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { mkdirSync, readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { earnedPromos } from './public/promos.js';
 import { DECKS, CARDS } from './public/cards.js';
 import { slotsFor, finish } from './public/boosters.js';
@@ -104,6 +104,7 @@ export async function battle(req, key, index) {
 
 // Only called from a completed server worker. A newer battle supersedes an old one.
 export function victory({ name, id, index, deck }, prizesTaken) {
+  if (!db.prepare('SELECT 1 FROM users WHERE name=?').get(name)) return null;
   const p = read(name);
   if (!id || p.active !== id) return null;
   delete p.active;
@@ -180,7 +181,11 @@ async function authenticate(data, res) {
     const p = { routeVersion: 2, coins: 0, progress: 0, owned: {}, decks: [], custom: [] };
     grant(p, 'ash');
     check(db.prepare('INSERT OR IGNORE INTO users VALUES(?,?,?,?)').run(name, salt, hash, JSON.stringify(p)).changes, 'Trainer name taken.');
-  } else check(row && timingSafeEqual(row.hash, hash), 'Incorrect name or password.');
+  } else {
+    // Recheck after scrypt in case an administrator revoked access mid-login.
+    const latest = db.prepare('SELECT hash FROM users WHERE name=?').get(name);
+    check(latest && timingSafeEqual(latest.hash, hash) && !read(name).suspended, 'Incorrect name or password, or account suspended.');
+  }
   const token = randomBytes(32).toString('hex');
   db.prepare('DELETE FROM sessions WHERE expires<=?').run(Date.now());
   db.prepare('INSERT INTO sessions VALUES(?,?,?)').run(token, name, Date.now() + 2592000000);
@@ -219,5 +224,93 @@ export async function story(req, res) {
     if (!userError) console.error(err);
     res.statusCode = userError ? 400 : 500;
     res.end(JSON.stringify({ error: userError ? err.message : 'Save storage unavailable. Check server logs.' }));
+  }
+}
+
+// One operator, independent of self-registered players. Restart revokes access.
+let operator;
+let attempts = [];
+const digest = value => createHash('sha256').update(value).digest();
+function operatorSecret() {
+  if (process.env.TCG_ADMIN_PASSWORD) return process.env.TCG_ADMIN_PASSWORD;
+  if (!process.env.STORY_DB || process.env.STORY_DB === ':memory:') return '';
+  try { return readFileSync(resolve(dirname(process.env.STORY_DB), 'admin-password'), 'utf8').trimEnd(); }
+  catch { return ''; }
+}
+function adminCookie(res, value, age) {
+  res.setHeader('Set-Cookie', 'tcg_admin=' + value + '; HttpOnly; SameSite=Strict; Path=/api/admin; Max-Age=' + age +
+    (process.env.STORY_SECURE === '1' ? '; Secure' : ''));
+}
+function summary(name) {
+  const p = read(name);
+  return { name, coins:p.coins, progress:p.progress, suspended:!!p.suspended };
+}
+
+export async function admin(req,res) {
+  res.setHeader('Cache-Control','no-store');
+  res.setHeader('Content-Type','application/json');
+  const fail = (code,error) => { res.statusCode=code; res.end(JSON.stringify({error})); };
+  try {
+    if (req.method !== 'POST' || req.headers['content-type'] !== 'application/json' ||
+        req.headers['x-tcg-admin'] !== '1' || !['same-origin','none',undefined].includes(req.headers['sec-fetch-site']))
+      return fail(403,'Invalid admin request.');
+    const secret = operatorSecret();
+    if (secret.length < 16) return fail(503,'Administration is disabled. Configure an admin password of at least 16 characters on the server.');
+    let body = '';
+    req.setEncoding('utf8');
+    for await (const chunk of req) { body += chunk; check(body.length <= 4096); }
+    const data = JSON.parse(body);
+    check(data && typeof data.op === 'string');
+    await connect();
+    const token = req.headers.cookie?.match(/(?:^|; *)tcg_admin=([a-f0-9]{64})(?:;|$)/)?.[1];
+    const authorized = () => operator && operator.token === token && operator.until > Date.now() &&
+      timingSafeEqual(operator.secret,digest(secret));
+    if (data.op === 'login') {
+      attempts = attempts.filter(t => t > Date.now()-60000);
+      if (attempts.length >= 8) return fail(429,'Too many attempts. Try again in one minute.');
+      if (data.username !== 'admin' || typeof data.password !== 'string' || !timingSafeEqual(digest(data.password),digest(secret))) {
+        attempts.push(Date.now());
+        return fail(401,'Incorrect administrator credentials.');
+      }
+      attempts = [];
+      operator = {token:randomBytes(32).toString('hex'), until:Date.now()+1800000, secret:digest(secret)};
+      adminCookie(res,operator.token,1800);
+    } else if (!authorized()) return fail(401,'Sign in as administrator.');
+    else if (data.op === 'logout') {
+      operator = null;
+      adminCookie(res,'',0);
+      return res.end('{}');
+    } else if (data.op === 'update') {
+      const {name, username, coins, suspended, password, original} = data;
+      check(typeof name === 'string' && typeof username === 'string' && /^[a-z0-9_-]{3,24}$/.test(username),'Use 3–24 lowercase letters, digits, underscores or hyphens.');
+      check(Number.isSafeInteger(coins) && coins >= 0 && coins <= 999999999,'Invalid balance.');
+      check(typeof suspended === 'boolean' && typeof password === 'string' && (!password || (password.length >= 8 && password.length <= 128)), 'Use 8–128 characters for a new password.');
+      const salt = randomBytes(16).toString('hex');
+      const hash = password ? await promisify(scrypt)(password,salt,64) : null;
+      if (!authorized()) return fail(401,'Sign in again.');
+      db.exec('BEGIN IMMEDIATE');
+      try {
+        const row = db.prepare('SELECT salt,hash FROM users WHERE name=?').get(name);
+        check(row,'Account no longer exists. Refresh the list.');
+        const p = read(name);
+        check(original?.coins === p.coins && original.suspended === !!p.suspended,'Account changed. Refresh before saving.');
+        check(username === name || !db.prepare('SELECT 1 FROM users WHERE name=?').get(username),'Trainer name taken.');
+        if (password || username !== name || suspended) {
+          db.prepare('DELETE FROM sessions WHERE name=?').run(name);
+          delete p.active;
+        }
+        p.coins = coins;
+        p.suspended = suspended;
+        db.prepare('UPDATE users SET name=?,salt=?,hash=?,profile=? WHERE name=?')
+          .run(username,hash ? salt : row.salt,hash || row.hash,JSON.stringify(p),name);
+        db.exec('COMMIT');
+      } catch (err) { db.exec('ROLLBACK'); throw err; }
+    } else check(data.op === 'list');
+    const users = db.prepare('SELECT name FROM users ORDER BY name').all().map(row=>summary(row.name));
+    res.end(JSON.stringify({users,remaining:operator.until-Date.now()}));
+  } catch (err) {
+    if (err instanceof RangeError || err instanceof SyntaxError) return fail(400,err instanceof RangeError ? err.message : 'Invalid JSON.');
+    console.error(err);
+    fail(500,'Account storage unavailable.');
   }
 }

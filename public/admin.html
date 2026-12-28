@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Account administration · TCG Academy</title>
+<link rel="stylesheet" href="/admin.css">
+<script src="/admin.js" defer></script>
+</head>
+<body>
+<header><b>TCG Academy</b><a href="/play/">Back to game</a><button id="logout" hidden>Sign out</button></header>
+<main>
+<h1>Account administration</h1>
+<p role="status" id="status"></p>
+<form id="login" hidden>
+<h2>Administrator sign in</h2>
+<label>Username<input name="username" autocomplete="username" required></label>
+<label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<button>Sign in</button>
+</form>
+<section hidden id="panel">
+<aside>
+<h2 id="count">Players</h2>
+<label>Find a trainer<input id="search" type="search"></label>
+<button id="reload">Refresh list</button>
+<div id="players"></div>
+</aside>
+<form id="editor" hidden>
+<h2 id="title"></h2>
+<p id="progress"></p>
+<label>Trainer name<input name="username" autocomplete="off" required pattern="[a-z0-9_\-]{3,24}" maxlength="24"></label>
+<label>Coins<input name="coins" type="number" min="0" max="999999999" required></label>
+<label>Reset password<input name="password" type="password" autocomplete="new-password" placeholder="Leave blank to keep current password" minlength="8" maxlength="128"></label>
+<label><input type="checkbox" name="suspended"> Suspend login</label>
+<p>Renaming, resetting a password or suspending access signs the trainer out and invalidates any pending battle reward.</p>
+<button>Save changes</button>
+</form>
+</section>
+</main>
+</body>
+</html>
