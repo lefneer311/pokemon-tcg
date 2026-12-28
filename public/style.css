@@ -1655,3 +1655,23 @@ button.pile[data-pile="discard"]:is(:hover,:focus-visible) { outline: 2px solid 
   .sticker-pop { animation: sticker-in .24s ease-out; }
   @keyframes sticker-in { from { transform:scale(.65) rotate(-6deg); opacity:0; } 75% { transform:scale(1.05); } }
 }
+
+/* Optional Kanto encounters */
+.kt-switch { flex-wrap:wrap; align-items:center; }
+.kt-key { color:white; text-align:center; }
+.kanto .kt-side-pin {
+  position:absolute; transform:translate(-50%,-50%); width:34px; height:34px;
+  padding:0; border-radius:12px; border:2px solid white; color:white;
+  background:#a32960; font-size:21px; line-height:1; box-shadow:0 2px 5px #15345c66;
+}
+.kanto .kt-side-pin.Locked { background:#586579; }
+.kanto .kt-side-pin.Complete { background:#116857; }
+.kt-side-pin.Complete::after { content:'✓'; position:absolute; right:-7px; top:-7px; background:white; color:#116857; border-radius:50%; font-size:15px; }
+.kanto .kt-side-pin:is(:hover,:focus-visible,[aria-pressed=true]) { transform:translate(-50%,-50%) scale(1.1); outline:3px solid #192f60; }
+.kt-trades { grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+.kt-side { display:grid; gap:10px; align-content:start; width:100%; min-width:0; }
+.kt-encounter .kt-side { margin-top:12px; }
+.kt-side img { display:block; width:100%; max-width:165px; aspect-ratio:5/7; border-radius:6%; margin:5px auto; cursor:zoom-in; }
+.kt-side select { min-width:0; max-width:100%; }
+.kt-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; font-size:14px; }
+.kt-pair small { display:block; }

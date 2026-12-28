@@ -70,7 +70,7 @@ export function openStory(explainCard, start) {
     if (card && !img.src.startsWith('data:')) img.src = card.id.startsWith('basep-') ? promoFace(card) : face(card);
   }, true);
   function inspectImage(event) {
-    const image = event.target.closest('.kt-cards img[data-art], .kt-pulls img[data-art]');
+    const image = event.target.closest('.kt-cards img[data-art], .kt-pulls img[data-art], .kt-side img[data-art]');
     if (!image) return;
     event.preventDefault();
     const card = artwork(image.dataset.art);
@@ -187,10 +187,13 @@ export function openStory(explainCard, start) {
     el('section').innerHTML = `<div class="kt-badges"><b>${badges.length}/8 badges</b>
       ${route.filter(r => r.badge).map(r => `<span class="${badges.includes(r) ? 'earned' : ''}">${r.badge}</span>`).join('')}</div>
       <p class="kt-key">Choose a trainer or gym. ✓ Cleared · Gold next · Gray locked</p>
-      <div class="kt-road">${regionMap(p.progress)}<div class="kt-stops">${route.map((r, i) =>
+      <div class="kt-road">${regionMap(p.progress,p.trades,p.legends)}<div class="kt-stops">${route.map((r, i) =>
         `<button ${i > p.progress ? 'disabled' : ''}>${portrait(r,i)}${i < p.progress ? '✓' : i + 1} · ${r.place}${r.badge ? ' ◆' : ''}<small>${r.name}</small></button>`).join('')}</div>
       <div class="kt-encounter"></div></div>`;
+    el('.kt-switch').insertAdjacentHTML('beforeend',
+      '<small class="kt-key">Optional · ⇄ Trainer trade · ★ Legendary battle · Gray = locked</small>');
     function focus(i) {
+      all('.kt-side-pin').forEach(b=>b.setAttribute('aria-pressed',false));
       index = i;
       const r = route[i], repeat = i < p.progress;
       for (const selector of ['.kt-stops button', '.kt-pin']) {
@@ -216,6 +219,8 @@ export function openStory(explainCard, start) {
       };
     }
     function switchView(map) {
+      if (!map && el('.kt-side-pin[aria-pressed=true]')) focus(index);
+      el('.kt-key').hidden = !map;
       mapMode = map;
       el('#kt-map-view').setAttribute('aria-pressed', map);
       el('#kt-list-view').setAttribute('aria-pressed', !map);
@@ -233,6 +238,15 @@ export function openStory(explainCard, start) {
     for (const selector of ['.kt-stops button', '.kt-pin']) {
       all(selector).forEach((b, i) => b.onclick = () => focus(i));
     }
+    all('.kt-side-pin').forEach(pin=>pin.onclick=()=>{
+      const q = [...trades,...expeditions].find(item=>item.id===pin.dataset.side);
+      all('.kt-side-pin, .kt-pin, .kt-stops button').forEach(b=>b.setAttribute('aria-pressed',b===pin));
+      const panel = el('.kt-encounter');
+      panel.innerHTML = `<small>Optional · ${q.place}</small>
+        ${q.want ? tradePanel(q,available(p)) : `<label>Battle deck <select id="kt-expedition">${options()}</select></label>${legendPanel(q)}`}`;
+      bindQuests();
+      panel.scrollIntoView({block:'nearest'});
+    });
     focus(index);
     switchView(mapMode);
   }
@@ -291,27 +305,51 @@ export function openStory(explainCard, start) {
     offer(true); offer(false);
   }
 
+  function legendPanel(q) {
+    const done = p.legends.includes(q.id), locked = p.progress < q.unlock;
+    return `<div class="kt-side">${art(q.id,true)}
+      <b>${CARDS[q.id].name} · ${q.place}</b><small>${q.story}</small>
+      <small>Win one holo · Retry losses freely</small>
+      <button data-quest="${q.index}" ${locked||done?'disabled':''}>
+        ${done?'✓ Claimed':locked?'Defeat '+q.gate:'Battle'}</button></div>`;
+  }
+  function tradePanel(t, free) {
+    const lines = {
+      route2: 'I looked away for a second and Abra teleported out of my binder! Got a spare?',
+      cerulean: 'I’ve been practicing my turns. Think Poliwhirl could teach me that spiral?',
+      vermilion: 'Every morning I hear a Spearow above the docks. I’d love one for my deck.',
+      cinnabar: 'The lab needs a steady charge. Electrode gets a little too excited around the equipment…'
+    };
+    const printings = numbers.filter(id=>CARDS[id].name===t.want);
+    const eligible = printings.filter(id=>free[id]>0);
+    const locked = p.progress<t.unlock, done = p.trades.includes(t.id);
+    const preview = eligible[0] || printings.find(id=>p.owned[id]) || printings[0];
+    return `<div class="kt-side"><b>${t.trainer} · ${t.place}</b>
+      <small>“${done?'Thanks for the trade!':lines[t.id]}”</small>
+      <div class="kt-pair">
+        <div>You give${art(preview,true)}<b>${t.want}</b></div>
+        <div>You get${art(t.give,true)}<b>${esc(CARDS[t.give].name)}</b><small>${numberLabel(t.give)}</small></div>
+      </div>
+      ${!locked && !done && eligible.length ? `<select aria-label="Choose ${t.want}">${eligible.map(id=>`<option value="${id}">${numberLabel(id)} · ${free[id]} spare</option>`).join('')}</select>`:'<small>Any spare printing accepted</small>'}
+      <button data-trade="${t.id}" ${locked||done||!eligible.length?'disabled':''}>
+      ${done?'✓ Traded':locked?'Defeat '+t.gate:eligible.length?'Review trade':'Need spare '+t.want}</button></div>`;
+  }
   function sideQuests() {
     const free = available(p);
     el('section').innerHTML = `<h2>Legendary encounters · ${p.legends.length}/4</h2>
-      <p>Win a special Classic battle for one guaranteed holo. Retry losses freely. Each encounter awards its card once.</p>
       <label>Battle deck <select id="kt-expedition">${options()}</select></label>
-      <div class="kt-cards kt-quests">${expeditions.map(q=>`<div>${art(q.id,true)}
-        <b>${CARDS[q.id].name} · ${q.place}</b><small>${q.story}</small>
-        <button data-quest="${q.index}" ${p.progress<q.unlock||p.legends.includes(q.id)?'disabled':''}>
-          ${p.legends.includes(q.id)?'✓ Claimed':p.progress<q.unlock?'Defeat '+q.gate:'Battle'}</button></div>`).join('')}</div>
+      <div class="kt-cards kt-quests">${expeditions.map(legendPanel).join('')}</div>
       <h2>Trainer trades · ${p.trades.length}/4</h2>
       <p>Each trainer trades once. Choose any spare printing of the requested card.</p>
-      <div class="kt-cards kt-quests">${trades.map(t=>{
-        const eligible=Object.keys(free).filter(id=>free[id]>0 && CARDS[id].name===t.want);
-        const locked=p.progress<t.unlock, done=p.trades.includes(t.id);
-        return `<div>${art(t.give,true)}<b>${t.trainer} · ${t.place}</b>
-          <small>Give ${t.want} for ${esc(CARDS[t.give].name)} · ${numberLabel(t.give)}</small>
-          ${!locked && !done && eligible.length ? `<select aria-label="Choose ${t.want}">${eligible.map(id=>`<option value="${id}">${numberLabel(id)} · ${free[id]} spare</option>`).join('')}</select>`:''}
-          <button data-trade="${t.id}" ${locked||done||!eligible.length?'disabled':''}>
-          ${done?'✓ Traded':locked?'Defeat '+t.gate:eligible.length?'Review trade':'Need spare '+t.want}</button></div>`;
-      }).join('')}</div>`;
-    el('#kt-expedition').onchange = e => selected=e.target.value;
+      <div class="kt-cards kt-quests kt-trades">${trades.map(t=>tradePanel(t,free)).join('')}</div>`;
+    bindQuests();
+  }
+  function bindQuests() {
+    const deck = el('#kt-expedition');
+    if (deck) deck.onchange = e => selected=e.target.value;
+    all('.kt-side select').forEach(select=>select.onchange=()=>{
+      select.closest('.kt-side').querySelector('.kt-pair img').outerHTML = art(select.value,true);
+    });
     all('[data-quest]').forEach(b=>b.onclick=()=>{
       if (busy) return;
       dialog.close();

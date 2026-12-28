@@ -72,6 +72,11 @@ try {
   assert.equal(map.match(/class="kt-pin /g).length, route.length);
   assert.equal(map.match(/ disabled/g).length, route.length - 3);
   assert.match(map, /kt-pin gym Next/);
+  for (const q of [...trades,...expeditions]) {
+    assert.ok(map.includes(`data-side="${q.id}"`));
+    assert.ok(regionMap(q.unlock).includes(`kt-side-pin Open" data-side="${q.id}"`));
+    assert.ok(regionMap(q.unlock,[q.id],[q.id]).includes(`kt-side-pin Complete" data-side="${q.id}"`));
+  }
   for (const r of route) assert.ok(map.includes(r.place + ' · ' + r.name));
   const starter = await account('register', login);
   assert.deepEqual(starter.owned, list);

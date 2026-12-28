@@ -1,5 +1,14 @@
 import { route } from './kanto.js';
 
+import { trades, expeditions } from './exchanges.js';
+
+const optionalPlaces = {
+  'Route 2': [142, 254], 'Cerulean City': [600, 117],
+  'Vermilion City': [480, 371], 'Cinnabar Island': [200, 501],
+  'Power Plant': [760, 195], 'Seafoam Islands': [398, 516],
+  'Victory Road': [120, 166], 'Cerulean Cave': [476, 40],
+};
+
 // Locations use the same 800 × 600 grid as the coast and roads below.
 // Optional label offsets keep adjacent stops legible in the city centers.
 const places = {
@@ -42,7 +51,7 @@ const icons = {
   league: '<path d="M6 3h12v3h5q0 9-7 9l-3 2v3h5v2H6v-2h5v-3l-3-2Q1 15 1 6h5Zm0 5H3q0 4 4 5Zm12 0-1 5q4-1 4-5Z" fill-rule="evenodd"/>',
 };
 
-export function regionMap(progress) {
+export function regionMap(progress, completedTrades = [], legends = []) {
   const locations = route.map(r => places[r.place]);
   const labels = locations.map(([x,y,label,dx=0,dy=39]) =>
     `<text x="${x+dx}" y="${y+dy}">${label}</text>`).join('');
@@ -54,6 +63,14 @@ export function regionMap(progress) {
     return `<button class="kt-pin ${kind} ${state}" style="left:${x/8}%;top:${y/6}%"
       title="${title}" aria-label="${title}" ${i > progress ? 'disabled' : ''}>
       <svg viewBox="0 0 24 24" aria-hidden="true">${icons[kind]}</svg></button>`;
+  }).join('');
+  const optional = [...trades, ...expeditions].map(q => {
+    const [x,y] = optionalPlaces[q.place];
+    const done = (q.want ? completedTrades : legends).includes(q.id);
+    const state = done ? 'Complete' : progress < q.unlock ? 'Locked' : 'Open';
+    const title = `Optional · ${q.place} · ${q.trainer || 'Legendary battle'} · ${state}`;
+    return `<button class="kt-side-pin ${state}" data-side="${q.id}" style="left:${x/8}%;top:${y/6}%"
+      title="${title}" aria-label="${title}" aria-pressed="false">${q.want ? '⇄' : '★'}</button>`;
   }).join('');
   return `<div class="kt-atlas" role="group" aria-label="Kanto battle map">
     <div class="kt-terrain">
@@ -91,5 +108,5 @@ export function regionMap(progress) {
     <img class="kt-landmark" style="left:46%;top:6%" src="vendor/openmoji/1F3D4.svg" alt="">
     <img class="kt-landmark" style="left:19%;top:34%" src="vendor/openmoji/1F332.svg" alt="">
     <img class="kt-landmark" style="left:43%;top:83%" src="vendor/openmoji/1F3DD.svg" alt="">
-    ${pins}</div></div>`;
+    ${pins}${optional}</div></div>`;
 }
