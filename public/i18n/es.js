@@ -179,6 +179,7 @@ export const STRINGS = {
   'mp.error': "Conexión perdida o partida no disponible. Inténtalo de nuevo.",
   'mp.loss': "Gana tu rival",
   'ui.quit': 'Salir', 'ui.quitHelp': 'Cierra esta ventana para salir. En Windows, pulsa Alt+F4.',
+  'ui.tuneDefault': 'Predeterminada', 'ui.tuneShuffle': 'Aleatorio', 'ui.tuneSongs': 'Canciones',
   'ui.audio': 'Audio', 'ui.menuMusic': 'Música de menú', 'ui.music': 'Música de partida', 'ui.effects': 'Efectos de sonido',
   "ui.diceStyle": "Dados de daño:",
   "ui.dicePips": "Puntos",

@@ -1,3 +1,4 @@
+import { tunes, playlist, advance } from './soundtrack.js';
 import { t } from './i18n.js';
 
 // Keep playback independent of animation speed and game state transitions.
@@ -5,11 +6,30 @@ const music = document.querySelector('#opt-music');
 const menu = document.querySelector('#opt-menu-music');
 const effects = document.querySelector('#opt-effects');
 const tracks = new Map();
-let current;
+function loadList(key) {
+  try { return playlist(JSON.parse(localStorage.getItem(key))); }
+  catch { return playlist(); }
+}
+const lists = { match: loadList('match-playlist'), menu: loadList('menu-playlist') };
+let current, activeList;
+
+function choose(list, fallback) {
+  const id = list.mode === 'default' ? fallback :
+    list.mode === 'shuffle' ? list.last || advance(list) : list.mode;
+  const audio = loop(id);
+  audio.loop = list.mode !== 'shuffle' || list.songs.length === 1;
+  activeList = list;
+  return audio;
+}
+
 function loop(name) {
   if (!tracks.has(name)) {
     const audio = new Audio('audio/' + name + '.mp3');
-    audio.loop = true;
+    audio.onended = () => {
+      if (current !== audio || !audio.ended || activeList.mode !== 'shuffle') return;
+      advance(activeList);
+      syncMusic();
+    };
     audio.volume = name === 'table' ? 0.28 : 0.22;
     tracks.set(name, audio);
   }
@@ -23,9 +43,9 @@ function syncMusic() {
   let track;
   if (!document.hidden) {
     if (playing || previewing) {
-      if (music.checked) track = loop('table');
+      if (music.checked) track = choose(lists.match, 'table');
     } else if (menu.checked && !document.querySelector('#start').hidden) {
-      track = loop(document.querySelector('dialog.kanto[open], dialog[data-campaign][open]') ? 'story' : 'arcade');
+      track = choose(lists.menu, document.querySelector('dialog.kanto[open], dialog[data-campaign][open]') ? 'story' : 'arcade');
     }
   }
   if (current !== track) {
@@ -43,6 +63,7 @@ function syncMusic() {
 }
 
 export function matchAudio(active) {
+  if (active && !playing && lists.match.mode === 'shuffle') advance(lists.match);
   playing = active;
   syncMusic();
 }
@@ -81,6 +102,63 @@ document.addEventListener('keydown', syncMusic);
 document.addEventListener('pointerup', syncMusic);
 window.addEventListener('online', syncMusic);
 
+function picker(row, kind, preview) {
+  const list = lists[kind];
+  const box = document.createElement('div');
+  box.className = 'tune-picker';
+  const title = t(kind === 'match' ? 'ui.music' : 'ui.menuMusic');
+  box.innerHTML = `<select aria-label="${title}"></select>
+    <details><summary></summary><div></div></details>`;
+  const select = box.querySelector('select');
+  const details = box.querySelector('details');
+  const summary = box.querySelector('summary');
+  const choices = box.querySelector('div');
+  select.add(new Option(t('ui.tuneDefault'), 'default'));
+  select.add(new Option(t('ui.tuneShuffle'), 'shuffle'));
+  for (const [id, name] of Object.entries(tunes)) {
+    select.add(new Option(name, id));
+    const label = document.createElement('label');
+    const check = document.createElement('input');
+    check.type = 'checkbox';
+    check.value = id;
+    check.checked = list.songs.includes(id);
+    label.append(check, name);
+    choices.append(label);
+  }
+  select.value = list.mode;
+  const boxes = [...choices.querySelectorAll('input')];
+  function render() {
+    details.hidden = list.mode !== 'shuffle';
+    summary.textContent = t('ui.tuneSongs') + ' · ' + list.songs.length + '/' + boxes.length;
+    for (const check of boxes) check.disabled = check.checked && list.songs.length === 1;
+  }
+  function update() {
+    const songs = boxes.filter(check => check.checked).map(check => check.value);
+    list.mode = select.value;
+    list.songs = songs;
+    if (!songs.includes(list.last)) list.last = null;
+    list.remaining = songs.filter(id => id !== list.last);
+    try { localStorage.setItem(kind + '-playlist', JSON.stringify({ mode: list.mode, songs })); }
+    catch { /* Session only. */ }
+    if (preview) previewing = kind === 'match' && music.checked;
+    render();
+    syncMusic();
+  }
+  select.onchange = () => {
+    details.open = select.value === 'shuffle';
+    update();
+  };
+  choices.onchange = update;
+  render();
+  row.after(box);
+}
+
+export function refreshMusicSettings() {
+  document.querySelectorAll('#settings .tune-picker').forEach(box => box.remove());
+  picker(music.closest('label'), 'match', false);
+  picker(menu.closest('label'), 'menu', false);
+}
+
 // Mirror the match switches so storage, effects previews and playback have one owner.
 export function openAudio() {
   const panel = document.createElement('dialog');
@@ -100,6 +178,7 @@ export function openAudio() {
       original.dispatchEvent(new Event('change'));
     };
     panel.querySelector('form').before(row);
+    if (original !== effects) picker(row, original === music ? 'match' : 'menu', true);
   }
   panel.onclose = () => {
     previewing = false;

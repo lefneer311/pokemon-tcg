@@ -1,3 +1,4 @@
+import { tunes } from '../public/soundtrack.js';
 // Run against a started deployment or docker compose -f compose.local.yaml up --build -d --wait
 import assert from 'node:assert/strict';
 
@@ -16,7 +17,7 @@ for (const path of ['ui.js', 'api.js', 'cards.js', 'engine.js', 'style.css', 've
   assert.ok((await get(path)).length);
 }
 const themes = new Set();
-for (const name of ['arcade','story','table']) {
+for (const name of Object.keys(tunes)) {
   const response = await fetch(new URL('/play/audio/' + name + '.mp3', base));
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('content-type'), 'audio/mpeg');
@@ -24,7 +25,7 @@ for (const name of ['arcade','story','table']) {
   assert.ok(data.length > 0);
   themes.add(data.toString('base64'));
 }
-assert.equal(themes.size, 3);
+assert.equal(themes.size, 13);
 const music = new URL('/play/audio/table.mp3', base);
 const full = await fetch(music);
 assert.equal(full.headers.get('content-type'), 'audio/mpeg');

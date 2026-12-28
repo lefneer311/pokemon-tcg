@@ -1,7 +1,8 @@
-Arcade (32-second loop), Story (36-second loop), Table (32-second match loop), Card, Coin, Evolve, Hit, Prize, Victory and Finish
+Arcade (32-second loop), Story (36-second loop), Table (32-second match loop), Rooftop Rally, Cloud Drift, Neon Circuit, Paper Lanterns, Summit Trail, Midnight Crossing,
+Rocket Relay, Hidden Grove, Turning Tide, Final Round, Card, Coin, Evolve, Hit, Prize, Victory and Finish
 are original synthesized audio files created for this project. No samples or
 third-party recordings were used.
 
-All ten MP3 files in this directory are dedicated to the public domain under
+All twenty MP3 files in this directory are dedicated to the public domain under
 CC0 1.0 Universal. You may copy, modify and redistribute them without credit.
 https://creativecommons.org/publicdomain/zero/1.0/

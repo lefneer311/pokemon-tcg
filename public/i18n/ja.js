@@ -179,6 +179,7 @@ export const STRINGS = {
   'mp.error': "接続が切れたか、対戦できません。もう一度お試しください。",
   'mp.loss': "相手の勝ち",
   'ui.quit': '終了', 'ui.quitHelp': 'ウィンドウを閉じて終了してください。Windows では Alt+F4 を押してください。',
+  'ui.tuneDefault': 'デフォルト', 'ui.tuneShuffle': 'シャッフル', 'ui.tuneSongs': '曲を選択',
   'ui.audio': 'サウンド', 'ui.menuMusic': 'メニュー音楽', 'ui.music': '対戦中の音楽', 'ui.effects': '効果音',
   "ui.diceStyle": "ダメージダイス：",
   "ui.dicePips": "点の目",

@@ -2,7 +2,7 @@ import { equipment, trainerKit } from './playmat.js';
 import { backArt } from './league.js';
 import { deckBox } from './story-art.js';
 import { findMatch } from './multiplayer.js';
-import { matchAudio, cue, openAudio } from './audio.js';
+import { matchAudio, cue, openAudio, refreshMusicSettings } from './audio.js';
 import { DECKS, CARDS, CARD_BACK, PRIZES, DECK_GROUPS, MODERN_GROUPS, loadDeck } from './cards.js';
 import { Game, isType } from './engine.js';
 import { AIController, rankActions, aiConfig } from './ai.js';
@@ -896,6 +896,7 @@ function renderEngineBox() {
 for (const ev of ['online', 'offline']) window.addEventListener(ev, () => { if (engine) applyEngine(engine); });
 
 function openSettings() {
+  refreshMusicSettings();
   if ($('#settings').hidden) settingsFrom = document.activeElement;
   $('#settings').hidden = false;
   $('#settings .dialog').focus();

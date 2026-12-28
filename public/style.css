@@ -1419,7 +1419,7 @@ div.set-row { cursor: default; }
 
 .eng-tabs:has(> :only-child) { grid-template-columns:1fr; }
 @media (max-width: 900px) { .start-wrap { padding-top: 60px; } }
-.audio-panel { margin:auto; width:min(360px,92vw); padding:22px; border:1px solid #ffffff33; border-radius:18px; color:white; background:var(--navy); }
+.audio-panel { margin:auto; width:min(420px,94vw); max-height:90dvh; overflow:auto; padding:22px; border:1px solid #ffffff33; border-radius:18px; color:white; background:var(--navy); }
 .audio-panel::backdrop { background:#061331cc; }
 .audio-panel h2 { margin:0 0 12px; color:var(--yellow); }
 .audio-panel form { margin-top:14px; text-align:right; }
@@ -1787,3 +1787,10 @@ dialog.kt-dark { color-scheme:dark; --ink:#e0ebfd; --line:#496081; background:#0
 .kt-scene > img,.kt-scene > svg,.kt-scene > span { max-height:144px; max-width:29%; object-fit:contain; }
 .kt-scene > svg:only-child { width:130px; height:140px; }
 .kt-scene > svg:not(:only-child) { width:10%; height:auto; }
+
+.tune-picker { margin-bottom:12px; color:white; font-size:14px; }
+.tune-picker select { width:100%; padding:8px 10px; border-radius:8px; background:#18294d; color:white; border:1px solid #7383a2; font:inherit; }
+.tune-picker summary { color:var(--yellow); padding:8px 0; cursor:pointer; }
+.tune-picker details div { display:grid; grid-template-columns:repeat(auto-fit,minmax(148px,1fr)); gap:4px; }
+.tune-picker label { display:flex; align-items:center; gap:6px; padding:6px 2px; cursor:pointer; }
+.tune-picker input { accent-color:var(--yellow); width:16px; height:16px; }

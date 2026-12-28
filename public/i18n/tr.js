@@ -106,6 +106,7 @@ export const STRINGS = {
   'mp.error': "Bağlantı kesildi veya maç kullanılamıyor. Tekrar dene.",
   'mp.loss': "Rakibin kazandı",
   'ui.quit': 'Çıkış', 'ui.quitHelp': 'Çıkmak için pencereyi kapatın. Windows’ta Alt+F4 tuşlarına basın.',
+  'ui.tuneDefault': 'Varsayılan', 'ui.tuneShuffle': 'Karışık', 'ui.tuneSongs': 'Şarkılar',
   'ui.audio': 'Ses', 'ui.menuMusic': 'Menü müziği', 'ui.music': 'Maç müziği', 'ui.effects': 'Ses efektleri',
   'ui.diceStyle': 'Hasar zarı:', 'ui.dicePips': 'Noktalı', 'ui.diceNumbers': 'Numaralı',
   'ui.diceChart': 'Her zar yüzü hasar sayacını gösterir. Noktalı zar ile numaralı zar aynı anlama gelir: 1 = 10 hasar … 6 = 60 hasar. 60\'ı geçince ikinci bir zar eklenir.',

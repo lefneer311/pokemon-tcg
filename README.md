@@ -314,6 +314,13 @@ separate looping themes. Browsers may require a click or keypress before
 playing audio. Menu music initially follows your saved match music preference. Turning match music on in the Audio
 panel previews the track until the panel closes. Saved browser preferences,
 including mute, take precedence.
+
+Each music selector offers **Default**, **Shuffle** or any of 13 tracks.
+Default uses the Arcade and Story themes in their respective menus and
+Battle Table during matches. Choose Shuffle to open a separate checklist
+for each selector. Keep at least one song selected. Each list plays through
+its selections before repeating. You can also change these choices in
+match settings.
 Creating a trainer account opens a short introduction to the starter deck,
 first battle and badges. Select **Replay introduction** in Story Mode to
 view it again without changing progress.
