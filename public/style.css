@@ -1632,3 +1632,26 @@ button.pile[data-pile="discard"]:is(:hover,:focus-visible) { outline: 2px solid 
 .kt-quests img { max-width:180px; justify-self:center; }
 .kt-quests select { min-width:0; font-size:13px; }
 .kt-quests > div { min-width:0; padding:16px; }
+
+/* Match-only sticker chat. Reactions never cover a click target. */
+.sticker-trigger { position: relative; z-index: 80; display: inline-flex; align-items: center; gap: 5px; color: #142a55; background: #ffdb61; padding: 4px 9px; font-weight: 800; }
+.sticker-trigger svg { width: 27px; height: 27px; }
+.sticker-tray, .sticker-pop { position: fixed; z-index: 110; color: #172c59; background: #fffdf6; border: 3px solid white; box-shadow: 0 7px 28px #06163360; }
+.sticker-tray { right: 12px; top: calc(var(--header-h) + 6px); width: min(360px, 94vw); border-radius: 18px; padding: 12px; max-height: 76dvh; overflow: auto; }
+.sticker-tabs, .sticker-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+.sticker-grid { margin: 9px 0; }
+.sticker-tray button { padding: 7px 3px; font-size: 13px; color: inherit; font-weight: 800; overflow-wrap: anywhere; }
+.sticker-tray button[aria-pressed=true] { background: var(--navy); color:white; }
+.sticker-tray button:hover { outline: 2px solid #ffbe23; }
+.sticker-grid svg { width: min(68px, 15dvh); display: block; margin: auto; filter: drop-shadow(0 2px 1px #1c336945); }
+.sticker-tray label { font-size: 14px; cursor:pointer; }
+.sticker-pop { pointer-events:none; display:flex; align-items:center; gap:6px; padding:5px 16px 5px 6px; border-radius:22px; left: 2vw; }
+.sticker-pop svg { width: clamp(44px,6vw,78px); }
+.sticker-pop small, .sticker-pop b { display:block; }
+.sticker-pop small { color:#476295; font-size:12px; }
+.sticker-pop.sent { bottom: 18%; background:#d9f3ff; }
+.sticker-pop.received { top: 16%; background:#ffebbc; }
+@media (prefers-reduced-motion:no-preference) {
+  .sticker-pop { animation: sticker-in .24s ease-out; }
+  @keyframes sticker-in { from { transform:scale(.65) rotate(-6deg); opacity:0; } 75% { transform:scale(1.05); } }
+}

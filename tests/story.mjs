@@ -100,6 +100,7 @@ try {
   await match('story', { deck, index: 1 }, 400);
   await match('story', { deck: 'misty', index: 0 }, 400);
   const { token } = await match('story', { deck, index: 0 });
+  await match('sticker', { token, id: 'hello' }, 409);
   let seq = 0, finished = false;
   for (let i = 0; i < 500; i++) {
     const v = await match('poll', { token, seq, wait: true });

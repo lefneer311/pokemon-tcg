@@ -1,3 +1,4 @@
+import { validSticker, stickerDelay } from './public/stickers.js';
 import { randomInt, randomUUID } from 'node:crypto';
 import { Worker } from 'node:worker_threads';
 import { DECKS } from './public/cards.js';
@@ -146,6 +147,17 @@ export async function matchmaking(req, res) {
   if (!seat) return reply(404);
   seat.seen = Date.now();
   if (op === 'leave') { leave(seat); return reply(200); }
+  if (op === 'sticker') {
+    if (!validSticker(data.id)) return reply(400);
+    if (seat.room?.seats.length !== 2 || !seat.view?.seq) return reply(409);
+    const now = Date.now();
+    if (now < seat.nextSticker) return reply(429);
+    seat.nextSticker = now + stickerDelay;
+    const recipient = seat.room.seats.find(other => other !== seat);
+    recipient.sticker = { id: data.id, expires: now + 5000 };
+    recipient.wake?.();
+    return reply(200);
+  }
   if (op === 'preferences') {
     if (seat.format !== 'classic' || typeof data.allow !== 'boolean' || (!data.allow && deck)) return reply(400);
     let selected = seat.original;
@@ -178,12 +190,17 @@ export async function matchmaking(req, res) {
     const ack = seq ?? 0;
     if (!Number.isSafeInteger(ack) || ack < 0 || ack > (seat.view?.seq ?? 0)) return reply(400);
     while (seat.frames.length && seat.frames[0].seq <= ack) seat.frames.shift();
-    if (data.wait && !seat.frames.length && !seat.view?.result &&
+    if (data.wait && !seat.sticker && !seat.frames.length && !seat.view?.result &&
         (seat.room || data.revision === revision)) await waitForChange(seat, res);
     if (res.destroyed) return;
     if (!sessions.has(token)) return reply(404);
     if (waiting(seat)) return reply(200, { lobby: lobby(seat) });
-    return reply(200, seat.view?.seq ? seat.frames[0] : seat.view);
+    const frame = seat.view?.seq ? seat.frames[0] : seat.view;
+    // Stickers wake the existing poll without consuming a turn or replaying a prompt.
+    const pending = seat.sticker;
+    delete seat.sticker;
+    if (seat.room && pending?.expires > Date.now()) return reply(200, { ...frame, sticker: pending.id });
+    return reply(200, frame);
   }
   if (op !== 'move') return reply(400);
   if (seat.room?.actor !== seat || seq !== seat.view.seq) return reply(409);

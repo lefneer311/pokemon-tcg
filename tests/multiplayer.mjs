@@ -107,10 +107,22 @@ try {
   await post('join', { deck: '__proto__' }, 400);
   // One client plays through the toss before the other has polled even once.
   const caller = await join('ash'), slow = await join('brock');
+  await post('sticker',{...caller,id:'hello'},409);
   await select(caller, '*');
   await select(slow, '*');
   const first = await next(caller, 0);
   assert.equal(first.prompt.kind, 'call');
+  await post('sticker',{...slow,id:'arbitrary text'},400);
+  const waiting = post('poll',{...caller,seq:first.seq,wait:true});
+  await post('sticker',{...slow,id:'hello'});
+  assert.deepEqual(await waiting,{sticker:'hello'});
+  await post('sticker',{...slow,id:'wow'},429);
+  assert.deepEqual(await post('poll',{...caller,seq:first.seq}),{});
+  await post('sticker',{...caller,id:'luck'});
+  const initial = await next(slow,0);
+  assert.equal(initial.sticker,'luck');
+  assert.equal(initial.seq,first.seq);
+  assert.equal((await next(slow,0)).sticker,undefined);
   await post('move', { ...caller, seq: first.seq, index: 1 });
   const setup = await next(caller, first.seq);
   assert.equal(setup.prompt.kind, 'setup-active');

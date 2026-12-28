@@ -1,6 +1,7 @@
 import { CARDS } from './cards.js';
 import { Game } from './engine.js';
-import { t } from './i18n.js';
+import { stickerChat } from './stickers.js';
+import { t, getLang } from './i18n.js';
 
 async function request(data) {
   const response = await fetch('/api/match', {
@@ -136,10 +137,11 @@ export function findMatch(deck, format, table, campaign) {
   function select(target) {
     request({ op: 'select', token, target }).catch(fail);
   }
-  let playback = Promise.resolve();
+  let playback = Promise.resolve(), chat;
   function close() {
     if (closed) return;
     closed = true;
+    chat?.close();
     window.removeEventListener('pagehide', close);
     dialog.remove();
     if (token) request({ token, op: 'leave' }).catch(() => {});
@@ -163,6 +165,8 @@ export function findMatch(deck, format, table, campaign) {
     if (!player) {
       dialog.remove();
       player = table.enter(close, myId, view.opponent);
+      if (!campaign) chat = stickerChat(id=>request({op:'sticker',token,id}),getLang,myId,view.opponent);
+      if (view.sticker) chat?.receive(view.sticker);
     }
     for (const card of view.cards) CARDS[card.id] ??= card;
     const state = localize(view);
@@ -198,6 +202,7 @@ export function findMatch(deck, format, table, campaign) {
       if (closed) return;
       if (view.result === 'left' || view.result === 'error') return fail(view.result);
       if (view.lobby) roster(view.lobby);
+      if (view.sticker) chat?.receive(view.sticker);
       if (view.seq) {
         seq = view.seq;
         playback = playback.then(() => play(view)).catch(fail);

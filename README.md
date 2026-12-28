@@ -284,6 +284,12 @@ Static hosting and the desktop build omit Story Mode.
 The Node container
 serves the game and matchmaking on the existing port. Guests can still play.
 
+During a multiplayer battle, open **Stickers** in the match header to choose
+from three packs of six illustrated expressions. Each player sees captions in
+their selected language. Stickers disappear after a few seconds and are sent
+only to your opponent, with a three-second cooldown and no chat history.
+Select **Mute opponent stickers** in the picker to hide them for this match.
+
 In the Classic lobby, **Allow custom decks** puts you in a separate queue
 with others who selected that option. Use the original arcade deck or choose
 one of your saved Story Mode decks when signed in. Changing these settings
