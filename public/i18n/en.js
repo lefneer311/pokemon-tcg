@@ -112,7 +112,7 @@ export const STRINGS = {
   'mp.error': "Connection lost or match unavailable. Please try again.",
   'mp.loss': "Your opponent wins",
   'ui.quit': 'Quit', 'ui.quitHelp': 'Close this window to quit. On Windows, press Alt+F4.',
-  'ui.audio': 'Audio', 'ui.music': 'Match music', 'ui.effects': 'Sound effects',
+  'ui.audio': 'Audio', 'ui.menuMusic': 'Menu music', 'ui.music': 'Match music', 'ui.effects': 'Sound effects',
   'ui.diceStyle': 'Damage dice:', 'ui.dicePips': 'Pips', 'ui.diceNumbers': 'Numbered',
   'ui.diceChart': 'Each die face shows damage counters. The pip die and the numbered die mean the same thing: face 1 = 10 damage … face 6 = 60 damage. Past 60, add a second die.',
   'ex.what': 'What this card does', 'ex.when': 'When to use it', 'ex.attacks': 'Attacks', 'ex.any': 'any type', 'ex.cost': 'Needs:',

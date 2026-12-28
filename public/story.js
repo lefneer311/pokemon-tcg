@@ -1,4 +1,4 @@
-import { openAudio } from './audio.js';
+import { openAudio, watchStoryMenu } from './audio.js';
 import { t } from './i18n.js';
 import { accessories, premium, premiumCost, rematchLimit, rotation, tracks, tokens, label, monthlyPrize, skins, backArt, baseCoins, winnerCoins } from './league.js';
 import { available, price, values, surplus, trades, expeditions } from './exchanges.js';
@@ -35,6 +35,7 @@ const tabs = ['Journey', 'Shop', 'Collection', 'Decks', 'Promos', 'Side quests',
 export function openStory(explainCard, start, online) {
   const dialog = document.createElement('dialog');
   dialog.className = 'kanto';
+  watchStoryMenu(dialog);
   document.body.append(dialog);
   const el = s => dialog.querySelector(s);
   const all = s => dialog.querySelectorAll(s);

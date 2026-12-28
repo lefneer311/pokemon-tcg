@@ -2682,9 +2682,9 @@ function renderStartBar() {
 }
 
 function openStart() {
-  matchAudio(false);
   renderDeckChoices();
   $('#start').hidden = false;
+  matchAudio(false);
 }
 
 function switchLanguage(lang) {

@@ -308,8 +308,10 @@ their selected language. Stickers disappear after a few seconds and are sent
 only to your opponent, with a three-second cooldown and no chat history.
 Select **Mute opponent stickers** in the picker to hide them for this match.
 
-Select **Audio** on the Arcade or Story Mode screen to toggle match music and
-sound effects before playing. Music defaults to on. Turning it on in the Audio
+Select **Audio** on the Arcade or Story Mode screen to control menu music,
+match music and sound effects independently. Arcade and Story Mode have
+separate looping themes. Browsers may require a click or keypress before
+playing audio. Menu music initially follows your saved match music preference. Turning match music on in the Audio
 panel previews the track until the panel closes. Saved browser preferences,
 including mute, take precedence.
 Creating a trainer account opens a short introduction to the starter deck,

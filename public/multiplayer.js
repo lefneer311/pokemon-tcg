@@ -70,6 +70,7 @@ async function choose(human, game, prompt) {
 export function findMatch(deck, format, table, campaign, story) {
   const dialog = document.createElement('dialog');
   dialog.className = story?.profile.dark || campaign?.dark ? 'mp kt-dark' : 'mp';
+  if (campaign) dialog.dataset.campaign = "";
   dialog.innerHTML = `<header><b></b><button class="mp-close"></button></header>
     <div class="mp-content">
       <div class="mp-me"><div><small></small><strong></strong></div><span></span></div>

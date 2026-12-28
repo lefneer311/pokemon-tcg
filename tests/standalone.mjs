@@ -15,6 +15,16 @@ assert.match(page, /src="ui.js"/);
 for (const path of ['ui.js', 'api.js', 'cards.js', 'engine.js', 'style.css', 'vendor/fonts.css']) {
   assert.ok((await get(path)).length);
 }
+const themes = new Set();
+for (const name of ['arcade','story','table']) {
+  const response = await fetch(new URL('/play/audio/' + name + '.mp3', base));
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('content-type'), 'audio/mpeg');
+  const data = Buffer.from(await response.arrayBuffer());
+  assert.ok(data.length > 0);
+  themes.add(data.toString('base64'));
+}
+assert.equal(themes.size, 3);
 const music = new URL('/play/audio/table.mp3', base);
 const full = await fetch(music);
 assert.equal(full.headers.get('content-type'), 'audio/mpeg');
