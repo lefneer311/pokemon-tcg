@@ -1,3 +1,4 @@
+import { deckBox } from './story-art.js';
 import { findMatch } from './multiplayer.js';
 import { matchAudio, cue } from './audio.js';
 import { DECKS, CARDS, CARD_BACK, PRIZES, DECK_GROUPS, MODERN_GROUPS, loadDeck } from './cards.js';
@@ -2506,7 +2507,7 @@ function deckTile(k, d) {
   const [c1, c2 = c1] = d.types;
   const chips = d.types.map((x) => `<span class="chip">${energyIcon(x)}${esc(t('type.' + x))}</span>`).join('');
   return `<button class="deck ${k === selectedDeck ? 'sel' : ''}" data-deck="${k}" aria-pressed="${k === selectedDeck}" style="--c1:var(--${c1});--c2:var(--${c2})">
-    <div class="deck-art"><div class="fan">${d.featured.map((n, i) => `<img src="${d.featuredImgs?.[i] || CARDS[n].img}" alt="" loading="lazy">`).join('')}</div></div>
+    <div class="deck-art"><div class="deck-display">${deckBox(k)}</div><div class="fan">${d.featured.map((n, i) => `<img src="${d.featuredImgs?.[i] || CARDS[n].img}" alt="" loading="lazy">`).join('')}</div></div>
     <div class="deck-body">
       <div class="d-name">${esc(d.name)}</div>
       <div class="d-sub">${esc(t('deck.' + k))}</div>

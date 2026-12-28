@@ -1,3 +1,4 @@
+import { covers } from './public/deck-covers.js';
 import { randomBytes, randomInt, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 import { mkdirSync } from 'node:fs';
@@ -158,7 +159,9 @@ function edit(p, data) {
   const error = deckError(list, p.owned, CARDS);
   check(!error, error);
   check(i >= 0 || p.custom.length < 20, 'Limit of 20 custom decks.');
-  p.custom[i < 0 ? p.custom.length : i] = { id: id || randomUUID(), name: name.trim(), list };
+  const cover = data.cover ?? p.custom[i]?.cover ?? 'halo';
+  check(typeof cover === 'string' && Object.hasOwn(covers,cover), 'Unknown deck cover.');
+  p.custom[i < 0 ? p.custom.length : i] = { id: id || randomUUID(), name: name.trim(), list, cover };
 }
 
 let hashing = 0;

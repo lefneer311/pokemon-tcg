@@ -1585,9 +1585,18 @@ dialog.kanto { width: 100%; height: 100dvh; max-width: none; max-height: none; m
 .kt-album div:has(button) img { filter: grayscale(.85); opacity: .76; }
 .kt-package { position: relative; isolation: isolate; }
 .kt-package .kt-rays { position: absolute; width: 100%; height: 100%; inset: 0; fill: #fff; opacity: .16; z-index: -1; }
-.kt-cover { display: block; width: 84px; height: 77px; overflow: hidden; border: 3px solid #ffd773; border-radius: 40% 10%; background: #182649; }
-.kt-cover img { width: 130%; max-width: none; transform: translate(-12%,-16%); }
 .kt-retail { width: 108px; height: 144px; object-fit: contain; justify-self: center; }
-.kt-cover { position: relative; }
-.kt-cover .kt-icon { position: absolute; inset: 12%; width: 76%; transform: none; }
-.kt-cover img:not(.kt-icon) { position: relative; }
+.deck-case { display: inline-block; position: relative; width: 106px; aspect-ratio: 240/324; justify-self: center; transform: perspective(530px) rotateY(-14deg); border-radius: 4px; box-shadow: 7px 3px #202338, 9px 5px #101324, 6px 12px 15px #08142d52; }
+.deck-case img { display: block; width: 100%; height: 100%; border-radius: inherit; }
+.deck-case::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg,#fff3,transparent 25%,#fff2 32%,transparent 44%); box-shadow: inset 2px 0 #fff6,inset -2px 0 #0004; }
+.deck-display { position: absolute; z-index: 3; top: 6%; left: 12%; height: 84%; }
+.deck-display .deck-case, .deck-display .kt-retail { width: auto; height: 100%; max-width: 110px; }
+.deck .deck-art .fan { left: 34%; scale: .76; }
+.kt-design { background: white; border-radius: 14px; margin: 10px 0; padding: 12px; }
+.kt-design summary { font-weight: 800; cursor: pointer; }
+.kt-design > div { display: grid; grid-template-columns: repeat(auto-fill,minmax(105px,1fr)); gap: 10px; margin-top: 14px; }
+.kt-design label { position: relative; display: grid; justify-items: center; align-content: start; font-size: 13px; font-weight: bold; padding: 8px; border-radius: 10px; cursor: pointer; text-align: center; gap: 6px; }
+.kt-design label:has(:checked) { background: #fff2ba; outline: 3px solid #ffbb32; }
+.kt-design label:focus-within { outline: 3px solid #245db9; }
+.kt-design img { width: 90px; border-radius: 4px; }
+.kt-design input[type=radio] { position: absolute; top: 8px; left: 8px; width: 18px; height: 18px; accent-color: #184fa7; }

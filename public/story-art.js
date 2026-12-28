@@ -1,4 +1,5 @@
-import { storyImages } from './cards.js';
+import { theme, coverImage } from './deck-covers.js';
+import { storyImages, DECKS } from './cards.js';
 // Unmodified OpenMoji SVGs. See vendor/openmoji for attribution and license.
 export function illustration(code) {
   return `<img class="kt-icon" src="vendor/openmoji/${code}.svg" alt="">`;
@@ -50,26 +51,27 @@ export function portrait(r,i) {
 const symbols = {
   base1: '2B50', base2: '1F334', base3: '1F9B4', base4: '1F48E',
   base5: '1F680', gym1: '1F3C5', gym2: '1F3C6',
-  brushfire: '1F30B', overgrowth: '1F33F', zap: '26A1', blackout: '1F94A',
-  'water-blast': '1F30A', 'power-reserve': '1F33A', lockdown: '1F980',
-  bodyguard: '1F6E1', 'grass-chopper': '1F33E', 'hot-water': '2668',
-  'lightning-bug': '1F41D', 'psych-out': '1F52E', thunderstorm: '26C8',
-  devastation: '1F300', trouble: '1F40D', brock: '26F0', misty: '1F4A7',
-  'gym-brock': '26F0', 'gym-misty': '1F4A7', 'lt-surge': '26A1',
-  erika: '1F343', koga: '1F9EA', sabrina: '1F52E', blaine: '1F525',
-  giovanni: '1F30D', ash: '1F31F',
 };
 
-export function product(key, pack = false, cover = null) {
-  const mounted = storyImages[(pack?'packs-':'decks-')+key];
+export function deckBox(key, cover, name) {
+  const d = DECKS[key];
+  const image = storyImages['decks-'+key];
+  if (image) return `<img class="kt-retail" src="${image}" loading="lazy" alt="">`;
+  const src = coverImage(cover || theme(key,d?.types?.[0]), name || d?.name, d ? key : cover || 'halo');
+  return `<span class="deck-case"><img src="${src}" alt="" loading="lazy"></span>`;
+}
+
+export function product(key, pack = false) {
+  if (!pack) return deckBox(key);
+  const mounted = storyImages['packs-'+key];
   if (mounted) return `<img class="kt-retail" src="${mounted}" loading="lazy" alt="">`;
   const symbol = Object.hasOwn(symbols, key) ? symbols[key] : '1F48E';
   const hue = [...key].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,0);
   const rays = Array.from({length:16},(_,i)=>`<path transform="rotate(${i*22.5} 50 50)" d="M50 50L42 -25H58Z"/>`).join('');
-  return `<span class="kt-package ${pack ? 'foil' : 'box'}" style="--hue:${hue}">
+  return `<span class="kt-package foil" style="--hue:${hue}">
     <svg class="kt-rays" viewBox="0 0 100 100" aria-hidden="true" preserveAspectRatio="none">${rays}</svg>
     <small>KANTO</small>
-    ${cover ? `<span class="kt-cover">${illustration(symbol)}<img loading="lazy" src="${cover}" alt=""></span>` : illustration(symbol)}
-    <small>${pack ? '11 CARDS' : '60 CARDS'}</small>
+    ${illustration(symbol)}
+    <small>11 CARDS</small>
   </span>`;
 }

@@ -188,7 +188,12 @@ another story battle on the same account supersedes the previous battle.
 * The collection lets you search and filter your cards and sort by name,
   set and number, quantity, type or HP. **Hide basic Energy** keeps Special
   Energy visible and has no effect on the deck editor.
-* **Decks** shows your unlocked and custom decks. Choose one to view its
+* **Decks** shows your unlocked and custom decks. Open **Deck cover** in
+  the editor to choose from 16 locally rendered designs. Save a copy of a
+  preconstructed deck or save changes to a custom deck. The selected cover
+  follows your account across devices. Mounted deck images take priority
+  over the built-in covers for preconstructed decks.
+  Choose a deck to view its
   cards or use **All decks** to go back. Switch from **In deck** to **All cards**
   to add other cards you own. Edit a copy of any unlocked deck or clear
   its list and build from scratch. Each of up to 20 custom decks can reuse

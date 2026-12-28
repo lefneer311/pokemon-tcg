@@ -1,6 +1,7 @@
 import { promoFace } from './promos.js';
+import { covers, theme, coverImage } from './deck-covers.js';
 import { face } from './classic.js';
-import { illustration, portrait, product } from './story-art.js';
+import { illustration, portrait, product, deckBox } from './story-art.js';
 import { CARDS, DECKS, promos } from './cards.js';
 import { regionMap } from './kanto-map.js';
 import { finish, setSizes, slotsFor } from './boosters.js';
@@ -64,7 +65,6 @@ export function openStory(explainCard, start) {
   dialog.addEventListener('error', e => {
     const img = e.target;
     if (!(img instanceof HTMLImageElement)) return;
-    if (img.matches('.kt-cover img:not(.kt-icon)')) img.remove();
     const card = artwork(img.dataset.art);
     if (card && !img.src.startsWith('data:')) img.src = card.id.startsWith('basep-') ? promoFace(card) : face(card);
   }, true);
@@ -230,11 +230,6 @@ export function openStory(explainCard, start) {
     focus(index);
     switchView(mapMode);
   }
-  function deckBox(key, list) {
-    const id = DECKS[key]?.featured?.[0] || Object.keys(list || {}).find(id => CARDS[id].kind === 'pokemon');
-    const src = CARDS[id]?.img;
-    return product(key, false, src && !src.startsWith('data:') ? esc(src) : null);
-  }
   function shop() {
     function booster(set) {
       const locked = set.unlock > p.progress;
@@ -285,7 +280,7 @@ export function openStory(explainCard, start) {
     el('section').innerHTML = `<h2>Choose a deck</h2>
       <p>View the card list or edit a copy. Your original decks stay intact.</p>
       <div class="kt-decks">${decks.map(d => `<button>
-        ${deckBox(d.id,d.list)}<b>${esc(d.name)}</b>
+        ${deckBox(d.id,d.cover,d.name)}<b>${esc(d.name)}</b>
         <small>${d.format ? 'Preconstructed' : 'Custom'} · ${sum(d.list)} cards</small>
         </button>`).join('')}</div>`;
     all('.kt-decks button').forEach((button, i) => button.onclick = () => {
@@ -297,12 +292,18 @@ export function openStory(explainCard, start) {
   function library(editing) {
     const base = choices().find(d => d.id === selected);
     const list = { ...base.list };
+    const chosen = base.cover || theme(base.id,base.types?.[0]);
     const editor = `<div class="kt-controls">
       <button id="kt-load">← All decks</button><b>${esc(base.name)}</b>
       <input maxlength="32" id="kt-name" aria-label="Deck name" value="${esc(base.format ? base.name + ' remix' : base.name)}">
       <button class="primary" id="kt-save">Save ${base.format ? 'copy' : 'changes'}</button>
       ${base.format ? '' : '<button id="kt-copy">Save copy</button><button id="kt-delete">Delete</button>'}
       <button id="kt-clear">Clear list</button></div>
+      <details class="kt-design"><summary>Deck cover · <span>${covers[chosen][0]}</span></summary>
+        <div>${Object.entries(covers).map(([key,[label]])=>`<label>
+          <input type="radio" name="design" value="${key}" ${key===chosen?'checked':''}>
+          <img src="${coverImage(key)}" alt="" loading="lazy">${label}</label>`).join('')}</div>
+      </details>
       <div class="kt-controls"><strong></strong><span id="kt-hint"></span></div>`;
     el('section').innerHTML = `${editing ? editor : `<h2>Collection · ${Object.keys(p.owned).length} / ${numbers.length}</h2>
         <button id="kt-album">★ Black Star Promos · ${p.promos.length} / 53</button>
@@ -327,7 +328,9 @@ export function openStory(explainCard, start) {
     if (!editing) el('#kt-album').onclick = () => { page=4; render(); };
     if (editing) {
       el('#kt-load').onclick = () => { editingDeck = false; render(); };
-      const save = id => refresh('save', { id, name: el('#kt-name').value, list });
+      const design = () => el('.kt-design input:checked').value;
+      el('.kt-design').onchange = () => el('.kt-design span').textContent = covers[design()][0];
+      const save = id => refresh('save', { id, name: el('#kt-name').value, list, cover: design() });
       el('#kt-save').onclick = () => save(base.format ? null : selected);
       if (!base.format) {
         el('#kt-copy').onclick = () => save(null);

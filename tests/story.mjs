@@ -64,6 +64,7 @@ try {
   ];
   for (const markup of images) {
     for (const [, src] of markup.matchAll(/src="([^"]+)"/g)) {
+      if (src.startsWith("data:image/svg+xml,")) { assert.match(decodeURIComponent(src), /<svg .*<\/svg>/s); continue; }
       assert.ok(existsSync(new URL('../public/' + src, import.meta.url)), src);
     }
   }
@@ -81,7 +82,9 @@ try {
   await account('save', { name: 'Bad', list: { ...list, 'base1-45': 1 } }, 400);
   assert.match(deckError({ 'base1-45': 5 }, { 'base1-45': 5 }, CARDS), /four/);
   assert.match(deckError({ 'base1-98': 60 }, { 'base1-98': 60 }, CARDS), /Basic/);
-  const saved = await account('save', { name: 'My deck', list });
+  await account('save', { name:'Invalid', list, cover:'__proto__' }, 400);
+  const saved = await account('save', { name: 'My deck', list, cover:'jade' });
+  assert.equal(saved.custom[0].cover,'jade');
   const deck = saved.custom[0].id;
   const firstCookie = cookie;
   cookie = '';
