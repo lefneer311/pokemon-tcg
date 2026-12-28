@@ -1,0 +1,117 @@
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { once } from 'node:events';
+import { story, entrant, settleMatch } from '../story.mjs';
+import { matchmaking } from '../matchmaking.mjs';
+import { award, season, tracks } from '../public/league.js';
+
+process.env.STORY_DB=':memory:';
+const server=createServer((req,res)=>(req.url==='/story'?story:matchmaking)(req,res));
+server.listen(0,'127.0.0.1');
+await once(server,'listening');
+const player = name => {
+  const headers={'Content-Type':'application/json'};
+  async function post(path,op,fields={},status=200) {
+    const res=await fetch('http://127.0.0.1:'+server.address().port+'/'+path,{
+      method:'POST',headers,body:JSON.stringify({op,...fields})});
+    if (res.headers.has('set-cookie')) headers.cookie=res.headers.get('set-cookie').split(';')[0];
+    const body=await res.json();
+    assert.equal(res.status,status,op+' '+JSON.stringify(body).slice(0,120));
+    return body;
+  }
+  const account=(...args)=>post('story',...args);
+  const match=(...args)=>post('match',...args);
+  return {account,match,headers,register:()=>account('register',{name,password:'testing123'}),profile:()=>account('profile')};
+};
+const players=[player('Red'),player('Blue')];
+const join={story:true,deck:'ash'};
+async function pair() {
+  const seats=[];
+  for (const p of players) {
+    const {token}=await p.match('join',join);
+    const send=(op,fields)=>p.match(op,{token,...fields});
+    seats.push(send);
+    await send('select',{target:'*'});
+  }
+  return seats;
+}
+try {
+  const [red,blue]=players;
+  await red.match('join',join,400);
+  for (const p of players) await p.register();
+  await red.account('style',{kind:'coin',style:'mint'},400);
+  await red.account('award',{wins:20},400);
+  const left=await pair();
+  await left[0]('poll',{wait:true});
+  await left[0]('leave');
+  assert.equal((await left[1]('poll')).result,'left');
+  for (const p of players) {
+    const profile=await p.profile();
+    assert.equal(profile.coins,0);
+    assert.equal(profile.monthly.played,0);
+  }
+  // Play through a real deck-out, then poll the final frames twice.
+  const seats=await pair();
+  let final;
+  for (let seq=0;seq<250;seq++) {
+    const views=await Promise.all(seats.map(send=>send('poll',{seq,wait:true})));
+    if (views[0].result) {
+      final=views;
+      for (const send of seats) await send('poll',{seq});
+      break;
+    }
+    const actor=views.findIndex(v=>v.prompt);
+    const {kind,options}=views[actor].prompt;
+    const index=kind==='setup-bench'?[]:Math.max(0,options.findIndex(x=>x.label?.key==='act.end'));
+    await seats[actor]('move',{seq:views[actor].seq,index});
+  }
+  assert.ok(final);
+  const winner=final.findIndex(v=>v.result==='win');
+  const champ=players[winner], loser=players[1-winner];
+  assert.equal(final[winner].reward.coins,245+20);
+  assert.equal((await loser.profile()).coins,120+20);
+  assert.equal((await loser.profile()).monthly.wins,0);
+  assert.deepEqual((await champ.profile()).tickets,{single:1});
+  const a=await entrant(champ,true,'ash'), b=await entrant(loser,true,'ash');
+  const result=()=>['win','loss'].map(result=>({phase:'over',result,reason:{key:'reason.prizes'}}));
+  settleMatch([a,a],result());
+  settleMatch([a,b],[{result:'left'},{result:'win'}]);
+  assert.equal((await champ.profile()).monthly.played,1);
+  for (let i=2;i<=20;i++) settleMatch([a,b],result());
+  const profile=await champ.profile();
+  assert.deepEqual(profile.tickets,{single:2,five:3,deck:2,ten:1});
+  assert.equal(profile.monthly.wins,20);
+  assert.equal((await loser.profile()).monthly.played,20);
+  const redeem={ticket:'ten',id:'base1',count:10};
+  await champ.account('pack',{...redeem,id:'base3'},400);
+  await champ.account('pack',{...redeem,count:36},400);
+  await champ.account('deck',{id:'zap',ticket:'ten'},400);
+  const opened=await champ.account('pack',redeem);
+  assert.equal(opened.reward.cards.length,110);
+  assert.equal(opened.coins,profile.coins);
+  await champ.account('pack',redeem,400);
+  const deck=await champ.account('deck',{id:'zap',ticket:'deck'});
+  assert.ok(deck.decks.includes('zap'));
+  assert.equal(deck.coins,profile.coins);
+  assert.equal(deck.tickets.deck,1);
+  assert.equal((await champ.account('style',{kind:'coin',style:'mint'})).styles.coin,'mint');
+  const mixed=result();
+  settleMatch([a,{...b,story:false}],mixed);
+  assert.equal(mixed[0].reward.coins,245);
+  assert.equal(mixed[1].reward,undefined);
+  assert.equal((await loser.profile()).monthly.played,20);
+  const sample={coins:0};
+  for (let i=1;i<=41;i++) {
+    const receipt=award(sample,'draw','2026-12');
+    assert.equal(receipt.bonuses.length,tracks.played.some(([n])=>n===i)?1:0);
+  }
+  assert.equal(sample.styles.unlocked.length,4);
+  award(sample,'win','2026-12');
+  season(sample,'2027-01');
+  assert.deepEqual(sample.monthly,{month:'2027-01',played:0,wins:0,priorStyles:sample.styles.unlocked});
+  for (let i=0;i<4;i++) award(sample,'loss','2027-01');
+  assert.deepEqual(award(sample,'loss','2027-01').bonuses,['60 coins']);
+  assert.equal(sample.tickets.single,1);
+  assert.equal(sample.styles.unlocked.length,4);
+  console.log('PvP settlement, disconnects, milestones, rollover and token redemption passed');
+} finally { server.close(); }

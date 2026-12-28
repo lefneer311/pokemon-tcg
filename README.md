@@ -303,7 +303,32 @@ Select **Mute opponent stickers** in the picker to hide them for this match.
 From Story Mode, choose **Multiplayer** in the top bar. Check **Allow custom
 decks** to use a saved deck. The lobby preselects your current custom deck
 when you opt in. With custom decks off, it uses your selected preconstructed
-deck or Ash. Multiplayer games return to Kanto without campaign rewards.
+deck or Ash. Multiplayer games return to Kanto without advancing the campaign.
+
+**PvP rewards** shows monthly progress and lets you equip card backs and
+coin designs locally for story battles and matches started from Story Mode.
+A completed match pays 120 shop coins plus 125 more for a win. Draws count
+as played. Only Story Mode entrants earn rewards, including when matched
+against an Arcade guest. Self-matches, abandoned games, timeouts and errors
+award neither player coins or progress. The server credits both accounts
+at game end. No claim button is required.
+
+| Matches played | Bonus | Wins | Shop token |
+| ---: | --- | ---: | --- |
+| 1 | 20 coins | 1 | 1 booster |
+| 2 | 30 coins | 2 | 1 booster |
+| 5 | Midnight Current back | 5 | 5 boosters |
+| 10 | 50 coins | 7 | Preconstructed deck |
+| 12 | Jade coin design | 8 | 5 boosters |
+| 15 | 60 coins | 10 | Preconstructed deck |
+| 25 | Supernova back | 12 | 5 boosters |
+| 40 | Amethyst coin design | 20 | 10 boosters |
+
+The tracks reset on the first of each month at 00:00 UTC. Previously earned
+designs pay 60 coins on repeat. Unused tokens and designs stay on the account.
+Select **Redeem** on an unlocked product in **Shop** and confirm to use a
+token instead of coins. Pack tokens apply to one set of your choice and
+deck tokens include all 60 cards, even for a deck you already own.
 
 In the Classic lobby, **Allow custom decks** puts you in a separate queue
 with others who selected that option. Use the original arcade deck or choose

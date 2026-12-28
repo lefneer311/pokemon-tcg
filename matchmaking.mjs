@@ -3,7 +3,7 @@ import { randomInt, randomUUID } from 'node:crypto';
 import { Worker } from 'node:worker_threads';
 import { DECKS } from './public/cards.js';
 
-import { battle, victory } from './story.mjs';
+import { battle, victory, entrant, settleMatch } from './story.mjs';
 
 const compatible = (a, b) => a.format === b.format && a.allow === b.allow;
 const sessions = new Map();
@@ -81,6 +81,12 @@ function pair(a, b, campaign) {
   changed();
   worker.on('message', ({ views, player }) => {
     if (!room.worker) return;
+    if (seats.some(s=>s.frames.length>=96)) return stop(room,'error');
+    if (!campaign && views[0].result) {
+      if (seats.some(s=>Date.now()-s.seen>=ttl)) return stop(room,'left');
+      try { settleMatch(seats.map(s=>s.entry),views); }
+      catch (err) { console.error(err); return stop(room,'error'); }
+    }
     if (campaign && views[0].result === 'win') {
       try { views[0].reward = victory(campaign, views[0].other.taken); }
       catch (err) { console.error(err); return stop(room, 'error'); }
@@ -88,7 +94,6 @@ function pair(a, b, campaign) {
     // Keep intermediate moves until each browser has fetched them. A slow
     // animation or a background tab must not swallow the next attack.
     for (const [i, seat] of seats.entries()) {
-      if (seat.frames.length >= 96) return stop(room, 'error');
       views[i].opponent = seat.opponent;
       seat.view = views[i];
       seat.frames.push(views[i]);
@@ -138,7 +143,10 @@ export async function matchmaking(req, res) {
     if (typeof deck !== 'string' || !Object.hasOwn(DECKS, deck)) return reply(400);
     if (sessions.size >= 32) return reply(503);
     const format = DECKS[deck].format || 'classic';
-    const seat = { id: publicId(), token: randomUUID(), frames: [], deck, original: deck, allow: false, format, choice: null, seen: Date.now() };
+    let entry;
+    try { entry=await entrant(req,data.story===true,deck); }
+    catch { return reply(400); }
+    const seat = { entry, id: publicId(), token: randomUUID(), frames: [], deck, original: deck, allow: false, format, choice: null, seen: Date.now() };
     sessions.set(seat.token, seat);
     changed();
     return reply(200, { token: seat.token, lobby: lobby(seat) });
@@ -162,7 +170,11 @@ export async function matchmaking(req, res) {
     if (seat.format !== 'classic' || typeof data.allow !== 'boolean' || (!data.allow && deck)) return reply(400);
     let selected = seat.original;
     if (deck) {
-      try { selected = (await battle(req, deck)).deck; }
+      try {
+        const owner=await entrant(req,false);
+        if (owner?.name!==seat.entry?.name) return reply(400);
+        selected = (await battle(req, deck)).deck;
+      }
       catch { return reply(400); }
     }
     if (!waiting(seat) || !sessions.has(token)) return reply(409);

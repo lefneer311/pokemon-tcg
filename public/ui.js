@@ -1,3 +1,4 @@
+import { backArt, skins } from './league.js';
 import { deckBox } from './story-art.js';
 import { findMatch } from './multiplayer.js';
 import { matchAudio, cue } from './audio.js';
@@ -34,7 +35,15 @@ const lastDamage = new Map(); // mon id → damage at last render, to roll the d
 const icon = (name) => `<i class="ic ic-${name}"></i>`;
 const energyIcon = (type) => (type?.includes('|') ? type.split('|').map((x) => energyIcon(x)).join('')
   : `<span class="ei ei-${type}" style="--c:var(--${type})" title="${esc(t('type.' + type))}"><i></i></span>`);
-const backImg = () => `<img src="${CARD_BACK}" alt="" draggable="false">`;
+let battleBack = CARD_BACK;
+function battleStyle(styles) {
+  battleBack = backArt(styles?.back) || CARD_BACK;
+  const colors=skins[styles?.coin]?.colors;
+  document.body.classList.toggle('league-coin',!!colors);
+  if (colors) document.body.style.setProperty('--league-coin',`radial-gradient(circle at 35% 30%,white,#${colors[1]} 35%,#${colors[0]})`);
+  else document.body.style.removeProperty('--league-coin');
+}
+const backImg = () => `<img src="${battleBack}" alt="" draggable="false">`;
 
 // ---------------- Static text ----------------
 // Per-turn markers kept in a Pokémon's effects for card rules, not shown as tags.
@@ -1233,7 +1242,7 @@ function pilesHtml(p) {
   const jitter = (i, k) => (Math.sin((p.idx + 1) * 12.9898 + i * 78.233 + k * 37.719) * 43758.5453) % 1;
   const deck = p.deck.length
     ? `<div class="stack deck" style="--sh:${(2 + p.deck.length / 6).toFixed(1)}">${Array.from({ length: under }, (_, i) =>
-        `<img class="under" src="${CARD_BACK}" alt="" draggable="false" style="transform: translate(${(jitter(i, 1) * 2.2).toFixed(2)}px, ${(jitter(i, 2) * 2.2).toFixed(2)}px) rotate(${(jitter(i, 3) * 2.6).toFixed(2)}deg)">`).join('')}<img class="top" src="${CARD_BACK}" alt="" draggable="false"></div>`
+        `<img class="under" src="${battleBack}" alt="" draggable="false" style="transform: translate(${(jitter(i, 1) * 2.2).toFixed(2)}px, ${(jitter(i, 2) * 2.2).toFixed(2)}px) rotate(${(jitter(i, 3) * 2.6).toFixed(2)}deg)">`).join('')}<img class="top" src="${battleBack}" alt="" draggable="false"></div>`
     : '<div class="empty"></div>';
   const tilt = (c) => ((c.uid * 37) % 15) - 7;
   const discard = top
@@ -1309,7 +1318,7 @@ function fly(from, to, { front = null, delay = 0, rot = 0, offsetY = 0, faceUp =
   const el = document.createElement('div');
   el.className = 'fly';
   Object.assign(el.style, { left: '0px', top: '0px', width: `${w}px`, height: `${h}px`, transformOrigin: '50% 50%', visibility: 'hidden' });
-  el.innerHTML = `<div class="fly-inner ${front ? '' : 'back-only'}">${front ? `<img class="ff" src="${front}" alt="">` : ''}<img class="fb" src="${CARD_BACK}" alt=""></div>`;
+  el.innerHTML = `<div class="fly-inner ${front ? '' : 'back-only'}">${front ? `<img class="ff" src="${front}" alt="">` : ''}<img class="fb" src="${battleBack}" alt=""></div>`;
   document.body.append(el);
   const inner = el.firstChild;
   const D = 760, s0 = a.width / w;
@@ -2152,7 +2161,7 @@ function choosePrize(prompt) {
     <div class="cs-title">${icon('trophy')} <span>${esc(t('prompt.prize.title'))}</span></div>
     <div class="cs-sub">${esc(t('prompt.prize.text'))}</div>
     <div class="pz-row" style="--n:${n}">${prompt.options.map((o, i) => `<button class="pz-card" data-id="${o.id}" style="--i:${i};--o:${(i - (n - 1) / 2).toFixed(2)}">
-      <span class="pz-flip"><img class="pz-back" src="${CARD_BACK}" alt=""><img class="pz-front" alt=""></span></button>`).join('')}</div>
+      <span class="pz-flip"><img class="pz-back" src="${battleBack}" alt=""><img class="pz-front" alt=""></span></button>`).join('')}</div>
     <div class="pz-caption"><b class="pz-name"></b><span class="pz-note"></span></div>
     <div class="pz-left">${esc(t('ui.prizesLeft', { n }))}</div>
   </div>`;
@@ -2739,6 +2748,7 @@ $('#story-start').onclick = () => openStory(explainCard, (deck, campaign, resume
   findMatch(deck, 'classic', {
     ...networkTable,
     enter(...args) {
+      battleStyle(campaign.styles);
       returnToStory = () => resume(reward);
       return networkTable.enter(...args);
     },
@@ -2752,8 +2762,14 @@ $('#story-start').onclick = () => openStory(explainCard, (deck, campaign, resume
   ...networkTable,
   enter(...args) {
     dialog.close();
-    returnToStory = resume;
+    battleStyle(story.profile.styles);
+    returnToStory = () => resume();
     return networkTable.enter(...args);
+  },
+  finish(g, reward) {
+    returnToStory = () => resume(reward);
+    networkTable.finish(g);
+    $('#over-new').textContent = reward ? 'View rewards' : 'Return to Kanto';
   },
 }, undefined, story));
 $('#find-match').onclick = () => findMatch(selectedDeck, deckFormat, networkTable);
@@ -2776,6 +2792,7 @@ $('#btn-new').onclick = () => {
 
 // Cancel the current game: its async turn loop goes stale, overlays close and the saved state is deleted.
 function abandonGame() {
+  battleStyle();
   if (leaveMatch) {
     leaveMatch();
     leaveMatch = null;

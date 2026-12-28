@@ -231,7 +231,7 @@ export function findMatch(deck, format, table, campaign, story) {
     el('.mp-me').hidden = true;
     el('p').textContent = 'Preparing battle…';
   }
-  request(campaign ? { op: 'story', deck, index: campaign.index } : { op: 'join', deck }).then(data => {
+  request(campaign ? { op: 'story', deck, index: campaign.index } : { op: 'join', deck, story: !!story }).then(data => {
     token = data.token;
     if (!closed) { if (data.lobby) roster(data.lobby); poll(); }
     else request({ token, op: 'leave' }).catch(() => {});

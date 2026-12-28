@@ -1,3 +1,4 @@
+import { season, award, skins, tokens } from './public/league.js';
 import { defaultReserve, available, surplus, price, trades, expeditions } from './public/exchanges.js';
 import { covers } from './public/deck-covers.js';
 import { createHash, randomBytes, randomInt, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
@@ -44,6 +45,7 @@ function read(name) {
     }
     p.routeVersion = 2;
   }
+  season(p);
   p.promos ??= [];
   if (!p.promoInventory) {
     for (const id of p.promos) p.owned[id] ??= 1;
@@ -66,6 +68,37 @@ function settle(name,p,event,delta,cards) {
   try {
     save(name,p);
     record(name,event,delta,p.coins,cards);
+    db.exec('COMMIT');
+  } catch (err) { db.exec('ROLLBACK'); throw err; }
+}
+// Resolve the session once at join and verify that it is still valid at settlement.
+export async function entrant(req, story, deck) {
+  if (!story && !cookie(req)) return;
+  await connect();
+  const name=current(req);
+  if (story) check(name && read(name).decks.includes(deck),'Select an unlocked deck.');
+  if (name) return { name, token:cookie(req), story };
+}
+
+// Only called on a worker's terminal frame. Commit both accounts together.
+export function settleMatch(players, views) {
+  if (!players.some(x=>x?.story) || players[0]?.name===players[1]?.name) return;
+  if (!views.every(v=>v.phase==="over" && ["reason.prizes","reason.deckout","reason.noPokemon","reason.both"].includes(v.reason?.key))) return;
+  const results=views.map(v=>v.result).sort().join(',');
+  if (!['loss,win','draw,draw'].includes(results)) return;
+  const month=new Date().toISOString().slice(0,7);
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    players.forEach((entry,i)=>{
+      if (!entry?.story) return;
+      const {name,token}=entry;
+      if (!db.prepare('SELECT 1 FROM sessions WHERE name=? AND token=? AND expires>?').get(name,token,Date.now())) return;
+      const p=read(name);
+      const reward=award(p,views[i].result,month);
+      save(name,p);
+      record(name,['Multiplayer',reward.pvp,...reward.bonuses].join(' · '),reward.coins,p.coins,{});
+      views[i].reward=reward;
+    });
     db.exec('COMMIT');
   } catch (err) { db.exec('ROLLBACK'); throw err; }
 }
@@ -221,6 +254,12 @@ function exchange(p,data) {
 }
 function edit(p, data) {
   const { op, id, list, name } = data;
+  if (op==='style') {
+    const {kind,style}=data;
+    check(['coin','back'].includes(kind) && (style==='' || (p.styles.unlocked.includes(style) && skins[style]?.kind===kind)));
+    p.styles[kind]=style;
+    return;
+  }
   if (op === 'pack' || op === 'deck') {
     const set = stock.find(s => op === 'pack' ? s.id === id : s.decks.includes(id));
     check(set && p.progress >= set.unlock, 'Stock is locked.');
@@ -228,15 +267,23 @@ function edit(p, data) {
     const bundle = bundles.find(b => b.count === count);
     check(bundle && (op === 'pack' || count === 1), 'Invalid quantity.');
     const cost = op === 'pack' ? bundle.cost : prices.deck;
-    check(p.coins >= cost, 'Not enough coins.');
-    p.coins -= cost;
+    let event;
+    if (data.ticket !== undefined) {
+      const ticket=op==='deck' ? 'deck' : ({1:'single',5:'five',10:'ten'})[count];
+      check(ticket && ticket===data.ticket && p.tickets[ticket]>0,'No matching token available.');
+      p.tickets[ticket]--;
+      event='Redeemed '+tokens[ticket]+' · '+(op==='deck' ? DECKS[id].name : set.name);
+    } else {
+      check(p.coins >= cost, 'Not enough coins.');
+      p.coins -= cost;
+    }
     if (op === 'pack') {
       const cards = Array.from({ length: count }, () => pack(p, id)).flat();
-      return { cards, count, set: id };
+      return { cards, count, set: id, event };
     }
     const repeat = p.decks.includes(id);
     grant(p, id);
-    return { deck: id, repeat };
+    return { deck: id, repeat, event };
   }
   if (op === 'reserve') {
     check(Number.isInteger(data.reserve) && data.reserve >= 0 && data.reserve <= 9999);

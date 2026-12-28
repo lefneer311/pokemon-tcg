@@ -1678,3 +1678,13 @@ button.pile[data-pile="discard"]:is(:hover,:focus-visible) { outline: 2px solid 
 .kt-badges span { display:inline-flex; align-items:center; gap:5px; }
 .kt-badges span:not(.earned) svg { filter:grayscale(1); opacity:.55; }
 .kt-badges .earned svg { filter:drop-shadow(0 2px 1px #12244b44); }
+
+.kt-tracks { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:16px; }
+.kt-tracks progress { width:100%; accent-color:#168363; }
+.kt-step { display:grid; grid-template-columns:32px 1fr auto; align-items:center; padding:10px 6px; border-bottom:1px solid #d9e2ed; }
+.kt-step.earned { color:#11654b; background:#e1f9ef; }
+.kt-wallet { display:flex; flex-wrap:wrap; gap:14px; padding:16px; margin:14px 0; border-radius:14px; background:#192f60; color:white; }
+.kt-wallet strong { color:var(--yellow); }
+.kanto [data-style] { display:grid; place-items:center; gap:6px; }
+.kt-medal { display:grid; place-items:center; height:48px; width:48px; border-radius:50%; border:3px solid #192f60; }
+.league-coin :is(.coin,.coin3d) .face { background:var(--league-coin); box-shadow:inset 0 0 0 6px #14244455,inset 0 0 0 9px #ffffff55; }

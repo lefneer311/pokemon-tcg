@@ -1,3 +1,4 @@
+import { tracks, tokens, label, monthlyPrize, skins, backArt, baseCoins, winnerCoins } from './league.js';
 import { available, price, values, surplus, trades, expeditions } from './exchanges.js';
 import { promoFace } from './promos.js';
 import { covers, theme, coverImage } from './deck-covers.js';
@@ -27,7 +28,7 @@ const numberLabel = id => {
   if (set==='basep') return 'Black Star '+n+'/53';
   return stock.find(s=>s.id===set).name+' '+n+'/'+(set==='base5'?82:setSizes[set]);
 };
-const tabs = ['Journey', 'Shop', 'Collection', 'Decks', 'Promos', 'Side quests'];
+const tabs = ['Journey', 'Shop', 'Collection', 'Decks', 'Promos', 'Side quests', 'PvP rewards'];
 
 export function openStory(explainCard, start, online) {
   const dialog = document.createElement('dialog');
@@ -141,13 +142,18 @@ export function openStory(explainCard, start, online) {
       return;
     }
     el('#kt-online').onclick = () => online({profile:p, selected}, dialog,
-      () => { document.body.append(dialog); dialog.showModal(); refresh(); });
+      reward => {
+        if (reward?.pvp) page=tabs.indexOf('PvP rewards');
+        document.body.append(dialog); dialog.showModal(); refresh('profile',{},reward);
+      });
     el('#kt-out').onclick = () => refresh('logout');
-    all('nav button').forEach((b, i) => b.onclick = () => { page = i; editingDeck = false; render(); });
-    [journey, shop, () => library(false), editingDeck ? () => library(true) : deckPicker, promoGallery, sideQuests][page]();
+    all('nav button').forEach((b, i) => b.onclick = () => { page = i; editingDeck = false; if (tabs[i]==='PvP rewards') refresh(); else render(); });
+    [journey, shop, () => library(false), editingDeck ? () => library(true) : deckPicker, promoGallery, sideQuests, league][page]();
     if (reward) {
       el('section').insertAdjacentHTML('afterbegin', `<div class="kt-prize">
-        <button>Continue</button><h3>${reward.proceeds ? 'Sold · +'+reward.proceeds+' coins' : reward.coins ? 'Victory! +' + reward.coins + ' coins' : reward.count ? reward.cards.length + ' cards added' : 'Added to collection'}</h3>
+        <button>Continue</button><h3>${reward.pvp ? (reward.pvp==='win'?'Multiplayer victory':'Match complete')+' · +'+reward.coins+' coins' : reward.proceeds ? 'Sold · +'+reward.proceeds+' coins' : reward.coins ? 'Victory! +' + reward.coins + ' coins' : reward.count ? reward.cards.length + ' cards added' : 'Added to collection'}</h3>
+        ${reward.pvp ? `<p>${baseCoins} completion coins${reward.pvp==='win'?' + '+(winnerCoins-baseCoins)+' win bonus':''}</p>
+          ${reward.bonuses.length ? '<b>Monthly bonuses · '+reward.bonuses.join(' · ')+'</b>':''}` : ''}
         ${reward.received ? `<div class="kt-pulls"><div>${art(reward.received,true)}<b>${esc(CARDS[reward.received].name)}</b></div></div>` : ''}
         ${reward.promos ? `<h3>Black Star reward</h3><div class="kt-pulls">${reward.promos.map(id=>`<div>${art(id,true)}<b>★ ${promos[id].number} · ${esc(promos[id].name)}</b></div>`).join('')}</div>` : ''}
         ${reward.deck ? `${reward.repeat ? '60 more cards added' : 'Deck unlocked'} · ${esc(DECKS[reward.deck].name)}` : ''}
@@ -214,7 +220,7 @@ export function openStory(explainCard, start, online) {
       el('.kt-encounter button').onclick = () => {
         if (busy) return;
         dialog.close();
-        start(selected, { name: p.name, index }, reward => {
+        start(selected, { name: p.name, index, styles:p.styles }, reward => {
           document.body.append(dialog);
           dialog.showModal();
           refresh('profile', {}, reward);
@@ -356,7 +362,7 @@ export function openStory(explainCard, start, online) {
     all('[data-quest]').forEach(b=>b.onclick=()=>{
       if (busy) return;
       dialog.close();
-      start(selected,{name:p.name,index:Number(b.dataset.quest)},reward=>{
+      start(selected,{name:p.name,styles:p.styles,index:Number(b.dataset.quest)},reward=>{
         document.body.append(dialog);
         dialog.showModal();
         refresh('profile',{},reward);
@@ -370,6 +376,38 @@ export function openStory(explainCard, start, online) {
     });
   }
 
+  function wallet() {
+    return `<div class="kt-wallet"><b>Redemption tokens</b>${Object.entries(tokens).map(([id,name])=>
+      `<span>${name} <strong>× ${p.tickets[id]||0}</strong></span>`).join('')}</div>`;
+  }
+  function league() {
+    const {month}=p.monthly;
+    const end=new Date(month+'-01T00:00:00Z');
+    end.setUTCMonth(end.getUTCMonth()+1);
+    el('section').innerHTML=`<h2>Multiplayer rewards · ${month}</h2>
+      <p>Start with Multiplayer above. Finish a match for ${baseCoins} coins, plus ${winnerCoins-baseCoins} for a win.
+      Leaving ends the match without rewards for either player. Matches against your own account don’t count.</p>
+      <p>Bonuses arrive automatically. Both tracks reset ${end.toISOString().slice(0,10)} at 00:00 UTC. Tokens and designs carry over.</p>
+      <div class="kt-tracks">${Object.entries(tracks).map(([key,steps])=>{
+        const total=p.monthly[key], goal=steps.at(-1)[0];
+        return `<div class="kt-stock"><h3>${key==='wins'?'Wins':'Matches played'} · ${total} / ${goal}</h3>
+          <progress value="${Math.min(total,goal)}" max="${goal}"></progress>
+          ${steps.map(([n,prize])=>`<div class="kt-step ${total>=n?'earned':''}"><b>${n}</b>
+            <span>${label(monthlyPrize(p,prize))}</span><small>${total>=n?'✓ Earned':n-total+' to go'}</small></div>`).join('')}</div>`;
+      }).join('')}</div>
+      ${wallet()}<button id="kt-spend">Redeem in Shop</button>
+      <h3>Battle designs</h3><p>Choose your local look for Story Mode battles and multiplayer. Repeat designs award 60 coins.</p>
+      <div class="kt-controls">${['back','coin'].map(kind=>['',...Object.keys(skins).filter(id=>skins[id].kind===kind)].map(id=>{
+        const item=skins[id], locked=id && !p.styles.unlocked.includes(id);
+        const preview=!id?'':kind==='back'?`<img src="${backArt(id)}" width="40" alt="">`:
+          `<span class="kt-medal" style="background:radial-gradient(#${item.colors[1]},#${item.colors[0]})">★</span>`;
+        return `<button data-style="${id}" data-kind="${kind}" ${locked?'disabled':''} aria-pressed="${p.styles[kind]===id}">
+          ${preview}${item?.name || 'Default '+kind}${locked?' · Locked':p.styles[kind]===id?' ✓':''}</button>`;
+      }).join('')).join('')}</div>`;
+    el('#kt-spend').onclick=()=>{page=1;render();};
+    all('[data-style]').forEach(b=>b.onclick=()=>refresh('style',b.dataset));
+  }
+
   function shop() {
     function booster(set) {
       const locked = set.unlock > p.progress;
@@ -379,7 +417,8 @@ export function openStory(explainCard, start, online) {
         ${locked ? `<small>Defeat ${set.after}</small><button disabled>Locked</button>` : `
           <select aria-label="${set.name} booster quantity">${bundles.map(b =>
             `<option value="${b.count}">${b.count}× · ${b.cost} coins</option>`).join('')}</select>
-          <button class="primary" data-pack="${set.id}">Buy boosters</button>`}
+          <button class="primary" data-pack="${set.id}">Buy boosters</button>
+          ${[['single',1],['five',5],['ten',10]].map(([id,count])=>p.tickets[id]?`<button data-ticket="${id}" data-count="${count}" value="${set.id}">Redeem ${count}× token</button>`:'').join('')}`}
       </div>`;
     }
     function precon(key) {
@@ -394,9 +433,10 @@ export function openStory(explainCard, start, online) {
       return `<div class="kt-product">
         ${deckBox(key)}<b>${esc(DECKS[key].name)}</b><small>${esc(source)}</small>
         <button data-deck="${key}" ${!available || p.coins < prices.deck ? 'disabled' : ''}>${action}</button>
+        ${available && p.tickets.deck?`<button data-ticket="deck" value="${key}">Redeem deck token</button>`:''}
       </div>`;
     }
-    el('section').innerHTML = `<h2>Poké Mart</h2><div class="kt-stock" id="kt-buyback"></div>
+    el('section').innerHTML = `<h2>Poké Mart</h2>${wallet()}<div class="kt-stock" id="kt-buyback"></div>
       <p>Each deck purchase adds all 60 cards to your collection, including duplicates.</p>
       <p>Each 11-card pack includes 3 uncommons and 1 rare. Common and basic Energy counts vary by set.</p>
       <p>Game odds per pack · 1 in 3 for a holo, including a 1 in 72 chance of a secret rare in Team Rocket. Buy 24 packs for the price of 20 or a 36-pack box for 2,100 coins.</p>
@@ -406,6 +446,12 @@ export function openStory(explainCard, start, online) {
       </div>`).join('')}`;
 
     buyback();
+    all('[data-ticket]').forEach(b=>b.onclick=()=>{
+      const ticket=b.dataset.ticket, id=b.value, deck=ticket==='deck';
+      const item=deck ? DECKS[id].name : stock.find(x=>x.id===id).name;
+      confirmExchange('Redeem token',`<p>Use one ${tokens[ticket]} token for ${esc(item)}? No coins will be spent.</p>`,
+        'Redeem',()=>refresh(deck?'deck':'pack',{ticket,id,count:Number(b.dataset.count||1)}));
+    });
     function confirmPurchase(op, fields, item, cost) {
       if (busy || cost > p.coins || el('.kt-confirm')) return;
       const modal = document.createElement('dialog');
