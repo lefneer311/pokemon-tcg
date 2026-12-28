@@ -1,6 +1,10 @@
 // Turkish strings (Türkçe). Same keys as en.js; Energy names and game terms are translated, card names are not.
 
 export const STRINGS = {
+  'ui.myDiscard': "Iskarta yığın",
+  'ui.theirDiscard': "Rakibin ıskarta yığını",
+  'ui.newestFirst': "Önce en yeni",
+  'ui.emptyDiscard': "Bu yığın boş.",
   'ui.rules': 'Nasıl oynanır', 'ui.new': 'Yeni oyun', 'ui.poweredBy': 'yerel yapay zekâ · Kev',
   'ui.inspectorHint': 'Yakından görmek için bir kartın üzerine gel.',
   'ui.yourMove': 'Senin hamlen', 'ui.coach': 'Profesör', 'ui.rateMoves': 'Hamlelerimi değerlendir',

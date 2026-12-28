@@ -3,6 +3,10 @@
 // Spanish Pokémon TCG terms (Pokémon Activo, Banca, cartas de Premio, Fuera de Combate, Partidario, Objeto, Estadio…).
 
 export const STRINGS = {
+  'ui.myDiscard': "Tu pila de descartes",
+  'ui.theirDiscard': "Pila de descartes rival",
+  'ui.newestFirst': "Más recientes primero",
+  'ui.emptyDiscard': "Esta pila está vacía.",
   "ui.rules": "Cómo jugar",
   "ui.new": "Nueva partida",
   "ui.poweredBy": "IA local · Kev",

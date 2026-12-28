@@ -1167,6 +1167,63 @@ function prizesHtml(p) {
   return `${slots}<div class="cap">${esc(t('ui.prizes'))}: ${p.prizes.length}</div>`;
 }
 
+// Read only the public discard zones. Never reverse the engine's arrays in place.
+const pileTitle = side => t(side ? 'ui.theirDiscard' : 'ui.myDiscard');
+let discardViewer;
+$('#board').addEventListener('click', e => {
+  const pile = e.target.closest('[data-pile="discard"]');
+  if (!pile || !game || discardViewer?.open) return;
+  inspect(null);
+  let side = Number(pile.dataset.side);
+  const dialog = document.createElement('dialog');
+  dialog.className = 'discard-viewer';
+  dialog.setAttribute('aria-label', t('ui.discard'));
+  dialog.innerHTML = `<div class="discard-bar"><button></button><button></button>
+    <button autofocus>${esc(t('ui.close'))}</button></div>
+    <p aria-live="polite"></p><div class="discard-grid"></div>`;
+  const [mine, theirs, close] = dialog.querySelectorAll('button');
+  const grid = dialog.querySelector('.discard-grid');
+  let previous;
+  function refresh() {
+    const cards = game.players[side].discard;
+    [mine, theirs].forEach((button, i) => {
+      button.textContent = pileTitle(i) + ' (' + game.players[i].discard.length + ')';
+      button.setAttribute('aria-pressed', String(i === side));
+    });
+    const signature = side + ':' + cards.map(c => c.uid).join(',');
+    if (signature === previous) return;
+    previous = signature;
+    dialog.querySelector('p').textContent = t(cards.length ? 'ui.newestFirst' : 'ui.emptyDiscard');
+    grid.innerHTML = cards.slice().reverse().map(c => `<button aria-expanded="false">
+      <img loading="lazy" src="${esc(c.img)}" alt=""><span>${esc(cardName(c))}</span></button>`).join('');
+    grid.scrollTop = 0;
+    Array.from(grid.children).forEach((button, i) => {
+      const card = cards[cards.length - 1 - i];
+      button.onclick = () => {
+        const expand = button.getAttribute('aria-expanded') !== 'true';
+        grid.querySelector('[aria-expanded=true]')?.setAttribute('aria-expanded', 'false');
+        button.setAttribute('aria-expanded', String(expand));
+        const img = button.querySelector('img');
+        img.onerror = () => { img.onerror = null; img.src = card.img; };
+        img.src = expand ? card.imgLarge || card.img : card.img;
+        button.scrollIntoView({block:'nearest'});
+      };
+    });
+  }
+  [mine, theirs].forEach((button,i) => button.onclick = () => { side = i; refresh(); });
+  close.onclick = () => dialog.close();
+  dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+  dialog.onclose = () => {
+    if (discardViewer === dialog) discardViewer = null;
+    dialog.remove();
+  };
+  dialog.refresh = refresh;
+  discardViewer = dialog;
+  document.body.append(dialog);
+  refresh();
+  dialog.showModal();
+});
+
 function pilesHtml(p) {
   const top = p.discard.at(-1);
   if (top) inspectables.set('d' + p.idx, top);
@@ -1184,7 +1241,9 @@ function pilesHtml(p) {
         `<img src="${c.img}" alt="" style="transform: rotate(${tilt(c)}deg)">`).join('')}</div>`
     : '<div class="empty"></div>';
   return `<div class="pile" data-pile="deck">${deck}<span class="count">${p.deck.length}</span><div>${esc(t('ui.deck'))}</div></div>
-    <div class="pile" data-pile="discard">${discard}<span class="count">${p.discard.length}</span><div>${esc(t('ui.discard'))}</div></div>`;
+    <button class="pile" data-pile="discard" data-side="${p.idx}" aria-haspopup="dialog"
+      title="${esc(pileTitle(p.idx))}" aria-label="${esc(pileTitle(p.idx))} (${p.discard.length})">
+      ${discard}<span class="count">${p.discard.length}</span><span>${esc(t('ui.discard'))}</span></button>`;
 }
 
 // ---------------- Hand layout and draw animation ----------------
@@ -1348,6 +1407,7 @@ function put(el, html) {
 function render() {
   if (!game) return;
   inspectables = new Map();
+  if (discardViewer?.open) discardViewer.refresh();
   const [you, opp] = game.players;
   for (const [p, key] of [[you, 'you'], [opp, 'opp']]) {
     put($(`#${key}-prizes`), prizesHtml(p));
@@ -2477,6 +2537,7 @@ function undoButton() {
 }
 
 function gameOver(g) {
+  discardViewer?.close();
   decision = null;
   clearActions();
   $('#tips').innerHTML = '';
@@ -2721,6 +2782,7 @@ function abandonGame() {
     prizeStage = prizeFrom = null;
   }
   gameId++;
+  discardViewer?.close();
   game = null;
   decision = null;
   undoStack = [];

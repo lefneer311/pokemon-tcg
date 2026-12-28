@@ -3,6 +3,10 @@
 // Japanese Pokémon TCG terms (バトル場, ベンチ, サイド, きぜつ, トラッシュ, 特性, ワザ, サポート, グッズ, スタジアム…).
 
 export const STRINGS = {
+  'ui.myDiscard': "自分のトラッシュ",
+  'ui.theirDiscard': "相手のトラッシュ",
+  'ui.newestFirst': "新しい順",
+  'ui.emptyDiscard': "トラッシュにカードはありません。",
   "ui.rules": "遊び方",
   "ui.new": "新しいゲーム",
   "ui.poweredBy": "ローカルAI · Kev",

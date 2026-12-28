@@ -1600,3 +1600,20 @@ dialog.kanto { width: 100%; height: 100dvh; max-width: none; max-height: none; m
 .kt-design label:focus-within { outline: 3px solid #245db9; }
 .kt-design img { width: 90px; border-radius: 4px; }
 .kt-design input[type=radio] { position: absolute; top: 8px; left: 8px; width: 18px; height: 18px; accent-color: #184fa7; }
+
+/* Public piles remain readable without sending a move. */
+button.pile[data-pile="discard"] { padding: 0; color: inherit; background: none; border: 0; cursor: zoom-in; }
+button.pile[data-pile="discard"] > span:last-child { text-decoration: underline; text-underline-offset: 2px; }
+button.pile[data-pile="discard"]:is(:hover,:focus-visible) { outline: 2px solid var(--yellow); outline-offset: 3px; }
+.discard-viewer { width: min(880px,94vw); max-height: 92dvh; margin: auto; border: 0; border-radius: 18px; padding: 16px; background: var(--panel); color: var(--ink); }
+.discard-viewer::backdrop { background: #081633ba; }
+.discard-bar { display: flex; align-items: center; gap: 6px; }
+.discard-bar button { padding: 8px; font-weight: 800; }
+.discard-bar button:last-child { margin-left: auto; }
+.discard-bar [aria-pressed=true] { background: var(--navy); color: white; }
+.discard-viewer p { margin: 10px 4px; font-size: 14px; }
+.discard-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(112px,100%),1fr)); gap: 10px; padding: 4px; max-height: 64dvh; overflow: auto; overscroll-behavior: contain; }
+.discard-grid button { display: grid; justify-items: center; align-content: start; gap: 5px; padding: 5px; font-size: 13px; font-weight: bold; cursor: zoom-in; }
+.discard-grid img { width: 100%; aspect-ratio: 5/7; border-radius: 6%; object-fit: contain; }
+.discard-grid [aria-expanded=true] { grid-column: 1/-1; cursor: zoom-out; }
+.discard-grid [aria-expanded=true] img { width: min(100%, 39dvh); }

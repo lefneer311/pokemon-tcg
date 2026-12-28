@@ -2,6 +2,10 @@
 // Card names stay as printed on the (English) cards.
 
 export const STRINGS = {
+  'ui.myDiscard': "Your discard pile",
+  'ui.theirDiscard': "Opponent’s discard pile",
+  'ui.newestFirst': "Newest first",
+  'ui.emptyDiscard': "This pile is empty.",
   // ---- UI ----
   'ui.rules': 'How to play', 'ui.new': 'New game', 'ui.poweredBy': 'local AI · Kev',
   'ui.inspectorHint': 'Hover any card to see it up close.',
