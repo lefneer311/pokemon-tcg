@@ -231,8 +231,10 @@ another story battle on the same account supersedes the previous battle.
   starts with the featured card Active. Losses can be retried freely.
   Claiming a reward leaves the main route and pack odds unchanged.
 * **Shop → Card buyback** supports individual sales from Collection and
-  bulk sales above four per printing. Basic Energy has a separate threshold
-  per printing, initially 24. Bulk sales apply across the whole collection.
+  bulk sales. In **Collection → Keep copies per printing**, save an account-wide
+  reserve for sales and trainer trades (default 4). A reserve of 0 allows selling
+  the last copy. Favorites and deck requirements stay protected. Basic Energy
+  bulk sales also respect an additional threshold, initially 24. Bulk sales apply across the whole collection.
   Preview the quantities and total before accepting. Basic Energy sells for
   1 coin, commons for 2, uncommons for 5, rares for 15, holo rares for 30
   and secret rares for 75. Promos cannot be sold or traded.

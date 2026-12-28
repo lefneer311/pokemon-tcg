@@ -285,7 +285,7 @@ export function openStory(explainCard, start) {
       <p>${Object.entries(values).map(([tier,n])=>tier+' '+n).join(' · ')} coins per card</p>
       <div class="kt-controls"><button id="kt-single">Choose individual cards</button>
       <button id="kt-excess"></button></div>
-      <div class="kt-controls"><label>Keep basic Energy per printing
+      <div class="kt-controls"><label>Keep basic Energy per printing (minimum ${p.reserve})
       <input type="number" min="0" max="9999" value="${p.keepEnergy}" id="kt-keep"></label>
       <button id="kt-energy"></button></div>`;
     el('#kt-single').onclick = () => {
@@ -295,10 +295,10 @@ export function openStory(explainCard, start) {
     };
     function offer(energy) {
       const b = el(energy?'#kt-energy':'#kt-excess');
-      const keep = energy ? el('#kt-keep').valueAsNumber : 4;
+      const keep = energy ? el('#kt-keep').valueAsNumber : p.reserve;
       const list = Number.isInteger(keep) && keep>=0 && keep<=9999 ? surplus(p,energy,keep) : {};
       b.disabled = !sum(list);
-      b.textContent = (energy?'Review Energy sale':'Review extras over 4 per printing')+' · '+sum(list)+' cards';
+      b.textContent = (energy?'Review Energy sale':`Review extras over ${p.reserve} per printing`)+' · '+sum(list)+' cards';
       b.onclick = () => reviewSale('bulk',{energy,keep,list},list);
     }
     el('#kt-keep').oninput = () => offer(true);
@@ -477,6 +477,11 @@ export function openStory(explainCard, start) {
       <div class="kt-controls"><strong></strong><span id="kt-hint"></span></div>`;
     el('section').innerHTML = `${editing ? editor : `<h2>Collection · ${Object.keys(p.owned).length} / ${numbers.length}</h2>
         <p>Favorites protect every copy of a printing. Trade tags and wishlists are private. Sell spare copies here or use bulk buyback in the Shop.</p>
+        <form id="kt-reserve" class="kt-controls">
+          <label>Keep copies per printing <input type="number" required min="0" max="9999" value="${p.reserve}"></label>
+          <button>Save reserve</button>
+          <small>Only copies above this amount count as spares for sales and trades. Set to 0 to allow selling your last copy.</small>
+        </form>
         <button id="kt-album">★ Black Star Promos · ${p.promos.length} / 53</button>
         <div class="kt-progress">${stock.map(s=>{
           const total=setSizes[s.id], have=Object.keys(p.owned).filter(id=>CARDS[id].set===s.id).length;
@@ -496,6 +501,10 @@ export function openStory(explainCard, start) {
         <option value="hp">Highest HP</option>
       </select></div>
       <div class="kt-cards"></div>`;
+    if (!editing) el('#kt-reserve').onsubmit = e => {
+      e.preventDefault();
+      refresh('reserve', {reserve: el('#kt-reserve input').valueAsNumber});
+    };
     if (!editing) el('#kt-album').onclick = () => { page=4; render(); };
     if (editing) {
       el('#kt-load').onclick = () => { editingDeck = false; render(); };
@@ -548,7 +557,7 @@ export function openStory(explainCard, start) {
           flag!=='wishlist' && !p.owned[id] ? '' : `<button data-flag="${flag}" value="${id}" aria-pressed="${p[flag].includes(id)}" ${flag==='trading'&&!free[id]?'disabled':''}>${label}</button>`).join('')}
           ${free[id]?`<small>${free[id]} spare · ${price(id)} coins each</small>
           <input type="number" min="1" max="${free[id]}" value="1" aria-label="Sell quantity for ${esc(CARDS[id].name)}">
-          <button data-sell="${id}">Sell</button>`:p.owned[id]?'<small>Protected</small>':''}</div>`}
+          <button data-sell="${id}">Sell</button>`:p.owned[id]?'<small>0 spare · Protected</small>':''}</div>`}
         ${editing ? `<div><button aria-label="Remove ${esc(CARDS[id].name)}" ${!list[id] ? 'disabled' : ''}>−</button>
         <strong>${list[id] || 0}</strong><button aria-label="Add ${esc(CARDS[id].name)}" ${list[id] === p.owned[id] ? 'disabled' : ''}>+</button></div>` : ''}</div>`).join('') || 'No matching cards.';
       all('[data-rules]').forEach(d => d.ontoggle = () => {

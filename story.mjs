@@ -1,4 +1,4 @@
-import { available, surplus, price, trades, expeditions } from './public/exchanges.js';
+import { defaultReserve, available, surplus, price, trades, expeditions } from './public/exchanges.js';
 import { covers } from './public/deck-covers.js';
 import { createHash, randomBytes, randomInt, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
@@ -46,6 +46,7 @@ function read(name) {
   }
   p.promos ??= [];
   for (const key of ['favorites','trading','wishlist','trades','legends']) p[key] ??= [];
+  p.reserve ??= defaultReserve;
   p.keepEnergy ??= 24;
   return p;
 }
@@ -228,6 +229,11 @@ function edit(p, data) {
     const repeat = p.decks.includes(id);
     grant(p, id);
     return { deck: id, repeat };
+  }
+  if (op === 'reserve') {
+    check(Number.isInteger(data.reserve) && data.reserve >= 0 && data.reserve <= 9999);
+    p.reserve = data.reserve;
+    return;
   }
   if (['mark','trade','sell','bulk'].includes(op)) return exchange(p,data);
   const i = p.custom.findIndex(d => d.id === id);

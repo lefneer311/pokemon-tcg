@@ -5,9 +5,13 @@ import { route } from './kanto.js';
 export const values = { 'Basic Energy':1, Common:2, Uncommon:5, Rare:15, 'Holo rare':30, 'Secret rare':75 };
 export const price = id => values[finish(CARDS[id])];
 
+export const defaultReserve = 4;
+
 // Decks share copies. Reserve the largest requirement for each printing.
 export function available(p) {
-  const free = {...p.owned};
+  const free = {};
+  const reserve = p.reserve ?? defaultReserve;
+  for (const [id,n] of Object.entries(p.owned)) free[id] = Math.max(0,n-reserve);
   for (const deck of [...p.decks.map(key=>DECKS[key]), ...p.custom]) {
     for (const [id,n] of Object.entries(deck.list)) free[id] = Math.max(0,Math.min(free[id] || 0,(p.owned[id] || 0)-n));
   }
@@ -19,7 +23,7 @@ export function surplus(p, energy, keep) {
   const free = available(p), list = {};
   for (const [id,n] of Object.entries(p.owned)) {
     if ((finish(CARDS[id]) === 'Basic Energy') !== energy || p.trading.includes(id)) continue;
-    const count = Math.min(free[id], n - (energy ? keep : 4));
+    const count = energy ? Math.min(free[id], n - keep) : free[id];
     if (count > 0) list[id] = count;
   }
   return list;

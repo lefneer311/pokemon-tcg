@@ -86,7 +86,7 @@ try {
   await account('sell',{id:'basep-1',count:1},400);
   await account('trade',{id:'route2',card:'base1-43'},400);
   for (const q of expeditions) await assert.rejects(challenge(q.index));
-  assert.equal(available({...starter,custom:[{list:{'base1-44':4}}],owned:{'base1-44':5}})['base1-44'],1);
+  assert.equal(available({...starter,reserve:0,custom:[{list:{'base1-44':4}}],owned:{'base1-44':5}})['base1-44'],1);
   await account('pack', { id: 'base1' }, 400);
   await account('victory', { index: 0 }, 400);
   await account('save', { name: 'Bad', list: { ...list, 'base1-45': 3 } }, 400);
@@ -185,6 +185,15 @@ try {
   for (const [id, count] of Object.entries(DECKS.lockdown.list)) expected[id] += count;
   assert.deepEqual((await account('profile')).owned, expected);
   const spare = 'base3-49';
+  assert.equal(again.reserve,4);
+  for (const n of [1,4,5,9]) {
+    const sample = {...again,owned:{[spare]:n},decks:[],custom:[]};
+    assert.equal(available(sample)[spare],Math.max(0,n-4));
+  }
+  await account('sell',{id:spare,count:again.owned[spare]-3},400);
+  for (const reserve of [-1,1.5,'4',10000]) await account('reserve',{reserve},400);
+  await account('reserve',{reserve:0});
+  assert.equal((await account('profile')).reserve,0);
   const mark = (flag,on)=>account('mark',{flag,on,id:spare});
   await mark('trading',true);
   const tagged = await mark('favorites',true);
@@ -198,6 +207,7 @@ try {
   const marked = await mark('trading',true);
   assert.equal(surplus(marked,false,4)[spare],undefined);
   await mark('trading',false);
+  await account('reserve',{reserve:4});
   for (const energy of [false,true]) {
     const current=await account('profile');
     const extras=surplus(current,energy,1);
@@ -231,6 +241,7 @@ try {
     assert.equal(next.owned[q.id],(previous.owned[q.id]||0)+1);
     assert.equal(next.progress,previous.progress);
   }
+  await account('reserve',{reserve:0});
   // Buy two copies to guarantee spare printings regardless of pack rolls.
   for (let i=0;i<10;i++) victory(await challenge(2));
   for (const id of ['zap','thunderstorm','water-blast']) {
