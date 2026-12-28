@@ -1770,3 +1770,7 @@ dialog.kt-dark { color-scheme:dark; --ink:#e0ebfd; --line:#496081; background:#0
 .kt-medal svg { width:80%; height:80%; }
 .kt-gear .deck-case { width:46px; }
 .kt-goal img { vertical-align:middle; }
+#kt-deck-style { padding:12px; background:#718ab01f; border-radius:12px; }
+#kt-deck-style label { display:grid; gap:4px; max-width:100%; }
+#kt-deck-style select { max-width:100%; min-width:0; }
+#kt-deck-style img { vertical-align:middle; border-radius:4px; }

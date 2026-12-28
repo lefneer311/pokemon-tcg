@@ -314,8 +314,18 @@ your account. Choose **Multiplayer** and use **Match format** to select
 Your deck is visible only in your private picker. Limited starts with your
 selected preconstructed deck or Ash. Unlimited can use your saved decks. Multiplayer games return to Kanto without advancing the campaign.
 
-**PvP rewards** shows monthly progress and lets you equip card backs and
-coin designs locally for story battles and matches started from Story Mode.
+Arcade locks in the selected preconstructed deck even when signed in.
+Choose Unlimited to allow opponents with custom decks. Enter multiplayer
+from Story Mode to play your own saved decks.
+
+**Accessories** shows collected and missing deck boxes, card backs and
+coins, with unlock instructions and monthly promotions. **PvP rewards**
+sets account defaults. In **Decks**, open any preconstructed or custom deck,
+choose its card back and coin, then select **Save designs**. Each setting
+can follow the account default, use the standard design, or use a collected
+design. Choices follow the deck into Journey, side quests and Story Mode
+multiplayer. Saving designs leaves the card list untouched.
+
 A completed match pays 120 shop coins plus 125 more for a win. Draws count
 as played. Only Story Mode entrants earn rewards, including when matched
 against an Arcade guest. Self-matches, abandoned games, timeouts and errors

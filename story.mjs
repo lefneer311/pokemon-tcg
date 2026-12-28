@@ -71,6 +71,11 @@ function settle(name,p,event,delta,cards) {
     db.exec('COMMIT');
   } catch (err) { db.exec('ROLLBACK'); throw err; }
 }
+function deckStyle(p,key) {
+  const {box,coin,back}=p.styles;
+  return {box,coin,back,...p.deckStyles?.[key]};
+}
+
 // Resolve the session once at join and verify that it is still valid at settlement.
 export async function entrant(req, story, deck) {
   if (!story && !cookie(req)) return;
@@ -78,7 +83,7 @@ export async function entrant(req, story, deck) {
   const name=current(req);
   const profile=name && read(name);
   if (story) check(profile?.decks.includes(deck),'Select an unlocked deck.');
-  if (profile) return { name, token:cookie(req), story, box:profile.styles.box, coin:profile.styles.coin };
+  if (profile) return { name, token:cookie(req), story, ...(story ? deckStyle(profile,deck) : {box:profile.styles.box,coin:profile.styles.coin}) };
 }
 
 // Only called on a worker's terminal frame. Commit both accounts together.
@@ -151,15 +156,16 @@ export async function battle(req, key, index) {
   const p = read(name);
   const deck = p.decks.includes(key) ? key : p.custom.find(d => d.id === key);
   check(deck);
-  if (index === undefined) return { deck };
+  const style=deckStyle(p,key);
+  if (index === undefined) return { deck, style };
   const quest = expeditions.find(q=>q.index===index);
   if (quest) check(p.progress >= quest.unlock && !p.legends.includes(quest.id));
   else check(Number.isInteger(index) && index >= 0 && index <= p.progress && route[index]);
   const id = randomUUID();
   p.active = id;
   save(name, p);
-  if (quest) return { box:p.styles.box, coin:p.styles.coin,deck,enemy:quest.enemy,label:CARDS[quest.id].name,name,id,index};
-  return { box:p.styles.box, coin:p.styles.coin, deck, enemy: opponent(route[index].deck), label: route[index].name, name, id, index };
+  if (quest) return { ...style,deck,enemy:quest.enemy,label:CARDS[quest.id].name,name,id,index};
+  return { ...style, deck, enemy: opponent(route[index].deck), label: route[index].name, name, id, index };
 }
 
 // Only called from a completed server worker. A newer battle supersedes an old one.
@@ -284,6 +290,20 @@ function edit(p, data) {
     const design=item.name+' box and coin';
     return {design,event:design};
   }
+  if (op==='deckStyle') {
+    check(p.decks.includes(id) || p.custom.some(d=>d.id===id), 'Select an owned deck.');
+    const overrides={};
+    for (const kind of ['coin','back']) {
+      const value=data[kind];
+      if (value===null) continue; // Follow the account setting, including future changes.
+      check(value==='' || (p.styles.unlocked.includes(value) && skins[value]?.kind===kind), 'Select an unlocked design.');
+      overrides[kind]=value;
+    }
+    p.deckStyles ??= {};
+    if (Object.keys(overrides).length) p.deckStyles[id]=overrides;
+    else delete p.deckStyles[id];
+    return;
+  }
   if (op==='style') {
     const {kind,style}=data;
     check(['coin','back','box'].includes(kind) && (style==='' || (p.styles.unlocked.includes(style) && skins[style]?.kind===kind)));
@@ -325,6 +345,7 @@ function edit(p, data) {
   if (op === 'delete') {
     check(i >= 0);
     p.custom.splice(i, 1);
+    delete p.deckStyles?.[id];
     return;
   }
   check(op === 'save' && (i >= 0 || !id));

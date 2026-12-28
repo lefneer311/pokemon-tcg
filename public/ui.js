@@ -2729,6 +2729,7 @@ const networkTable = {
     if (other.index!==undefined) {
       other=trainerKit(other.index,opponent);
     }
+    battleStyle(own);
     equipTable([own,other]);
     const id = ++gameId;
     leaveMatch = close;
@@ -2771,7 +2772,6 @@ $('#story-start').onclick = () => openStory(explainCard, (deck, campaign, resume
   findMatch(deck, 'classic', {
     ...networkTable,
     enter(...args) {
-      battleStyle(campaign.styles);
       returnToStory = () => resume(reward);
       return networkTable.enter(...args);
     },
@@ -2785,7 +2785,6 @@ $('#story-start').onclick = () => openStory(explainCard, (deck, campaign, resume
   ...networkTable,
   enter(...args) {
     dialog.close();
-    battleStyle(story.profile.styles);
     returnToStory = () => resume();
     return networkTable.enter(...args);
   },

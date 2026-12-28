@@ -30,7 +30,8 @@ async function next(seat, seq) {
 
 async function play(pair, complete) {
   let seq = 0;
-  for (let step = 0; step < 150; step++) {
+  // A deck-out can take over 150 decisions including attachments and setup.
+  for (let step = 0; step < 300; step++) {
     const views = await Promise.all(pair.map(seat => next(seat, seq)));
     const [a, b] = views;
     assert.equal(a.seq, seq + 1);

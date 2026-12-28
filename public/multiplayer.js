@@ -67,8 +67,6 @@ async function choose(human, game, prompt) {
   return options.findIndex(o => o.id === id);
 }
 
-import { storyRequest } from './story.js';
-
 export function findMatch(deck, format, table, campaign, story) {
   const dialog = document.createElement('dialog');
   dialog.className = story?.profile.dark || campaign?.dark ? 'mp kt-dark' : 'mp';
@@ -106,16 +104,20 @@ export function findMatch(deck, format, table, campaign, story) {
       for (const option of custom) option.hidden=option.disabled=!unlimited;
       el('.mp-rules small').hidden=!unlimited || !!custom.length;
     };
-    (story ? Promise.resolve(story.profile) : storyRequest('profile')).then(profile => {
-      if (story) for (const id of profile.decks) if (id!==deck) picker.add(new Option(DECKS[id].name,id));
+    if (story) {
+      const profile=story.profile;
+      for (const id of profile.decks) if (id!==deck) picker.add(new Option(DECKS[id].name,id));
       for (const d of profile.custom || []) {
         const option=new Option(d.name+' · Custom',d.id);
         option.dataset.custom='';
         picker.add(option);
         if (story?.selected===d.id) preferred=d.id;
       }
-      syncPicker();
-    }).catch(() => {});
+    } else {
+      picker.disabled=true;
+      el('.mp-rules small').textContent='Your Arcade deck stays selected. Unlimited lets opponents use custom decks.';
+    }
+    syncPicker();
     mode.onchange = picker.onchange = async event => {
       const allow=mode.value==='unlimited';
       if (event.target===mode && allow && preferred) picker.value=preferred;
@@ -125,7 +127,7 @@ export function findMatch(deck, format, table, campaign, story) {
       mode.disabled=picker.disabled=true;
       try { await request({ op:'preferences', token, allow, deck:picker.value }); }
       catch (err) { if (dialog.isConnected) fail(err); }
-      finally { mode.disabled=picker.disabled=false; }
+      finally { mode.disabled=false; picker.disabled=!story; }
     };
   }
   function roster(lobby) {

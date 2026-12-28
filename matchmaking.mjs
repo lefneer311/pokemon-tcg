@@ -99,8 +99,8 @@ function pair(a, b, campaign) {
         const own=typeof seat.deck==='string' ? {key:seat.deck} : {cover:seat.deck.cover,title:seat.deck.name};
         const other=seats[1-i];
         views[i].equipment=[
-          {...own,box:campaign?.box ?? seat.entry?.box,coin:campaign?.coin ?? seat.entry?.coin},
-          campaign ? {index:campaign.index} : {cover:other.deck.cover || 'halo',box:other.entry?.box,coin:other.entry?.coin},
+          {...own,box:seat.style?.box,coin:seat.style?.coin,back:seat.style?.back},
+          campaign ? {index:campaign.index} : {cover:other.deck.cover || 'halo',box:other.style?.box,coin:other.style?.coin},
         ];
       }
       views[i].opponent = seat.opponent;
@@ -143,7 +143,7 @@ export async function matchmaking(req, res) {
     try { campaign = await battle(req, deck, data.index); }
     catch { return reply(400); }
     if (sessions.size >= 32) return reply(503);
-    const seat = { id: campaign.name, token: randomUUID(), frames: [], deck: campaign.deck, format: 'classic', seen: Date.now() };
+    const seat = { style:campaign, id: campaign.name, token: randomUUID(), frames: [], deck: campaign.deck, format: 'classic', seen: Date.now() };
     sessions.set(seat.token, seat);
     pair(seat, { id: campaign.label, deck: campaign.enemy, format: 'classic', seen: Date.now() }, campaign);
     return reply(200, { token: seat.token });
@@ -155,7 +155,7 @@ export async function matchmaking(req, res) {
     let entry;
     try { entry=await entrant(req,data.story===true,deck); }
     catch { return reply(400); }
-    const seat = { entry, id: publicId(), token: randomUUID(), frames: [], deck, original: deck, allow: false, format, choice: null, seen: Date.now() };
+    const seat = { entry, style:entry, id: publicId(), token: randomUUID(), frames: [], deck, original: deck, allow: false, format, choice: null, seen: Date.now() };
     sessions.set(seat.token, seat);
     changed();
     return reply(200, { token: seat.token, lobby: lobby(seat) });
@@ -178,11 +178,13 @@ export async function matchmaking(req, res) {
   if (op === 'preferences') {
     if (seat.format !== 'classic' || typeof data.allow !== 'boolean') return reply(400);
     let selected = seat.original;
+    let style=seat.entry;
     if (deck) {
+      if (!seat.entry?.story) return reply(400);
       try {
         const owner=await entrant(req,false);
         if (owner?.name!==seat.entry?.name) return reply(400);
-        selected = (await battle(req, deck)).deck;
+        ({deck:selected,style}=await battle(req,deck));
         // Only unlocked Classic precons resolve to a key. Custom decks are private snapshots.
         if (typeof selected==='string') {
           if (DECKS[selected]?.format!=='classic') return reply(400);
@@ -192,6 +194,7 @@ export async function matchmaking(req, res) {
     }
     if (!waiting(seat) || !sessions.has(token)) return reply(409);
     seat.deck = selected;
+    seat.style = style;
     seat.allow = data.allow;
     seat.choice = null;
     for (const s of sessions.values()) if (s.choice === seat.id) s.choice = null;

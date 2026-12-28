@@ -28,7 +28,7 @@ const numberLabel = id => {
   if (set==='basep') return 'Black Star '+n+'/53';
   return stock.find(s=>s.id===set).name+' '+n+'/'+(set==='base5'?82:setSizes[set]);
 };
-const tabs = ['Journey', 'Shop', 'Collection', 'Decks', 'Promos', 'Side quests', 'PvP rewards'];
+const tabs = ['Journey', 'Shop', 'Collection', 'Decks', 'Promos', 'Side quests', 'PvP rewards', 'Accessories'];
 
 export function openStory(explainCard, start, online) {
   const dialog = document.createElement('dialog');
@@ -101,7 +101,10 @@ export function openStory(explainCard, start, online) {
       if (op === 'delete' || op === 'logout') editingDeck = false;
       if (op === 'save') selected = fields.id || p.custom.at(-1).id;
       if (!p.name || !choices().some(d => d.id === selected)) selected = 'ash';
-      if (op==='theme') applyTheme();
+      if (op==='deckStyle') {
+        const status=el('#kt-style-status');
+        if (status) status.textContent='Saved for this deck';
+      } else if (op==='theme') applyTheme();
       else if (op==='mark' && page===2) {
         const scroll = dialog.scrollTop;
         el('#kt-ownership').dispatchEvent(new Event('input'));
@@ -155,8 +158,8 @@ export function openStory(explainCard, start, online) {
         document.body.append(dialog); dialog.showModal(); refresh('profile',{},reward);
       });
     el('#kt-out').onclick = () => refresh('logout');
-    all('nav button').forEach((b, i) => b.onclick = () => { page = i; editingDeck = false; if (tabs[i]==='PvP rewards') refresh(); else render(); });
-    [journey, shop, () => library(false), editingDeck ? () => library(true) : deckPicker, promoGallery, sideQuests, league][page]();
+    all('nav button').forEach((b, i) => b.onclick = () => { page = i; editingDeck = false; if (['PvP rewards','Accessories'].includes(tabs[i])) refresh(); else render(); });
+    [journey, shop, () => library(false), editingDeck ? () => library(true) : deckPicker, promoGallery, sideQuests, league, gallery][page]();
     if (reward) {
       el('section').insertAdjacentHTML('afterbegin', `<div class="kt-prize">
         <button>Continue</button><h3>${reward.pvp ? (reward.pvp==='win'?'Multiplayer victory':'Match complete')+' · +'+reward.coins+' coins' : reward.proceeds ? 'Sold · +'+reward.proceeds+' coins' : reward.coins ? 'Victory! +' + reward.coins + ' coins' : reward.count ? reward.cards.length + ' cards added' : 'Added to collection'}</h3>
@@ -230,7 +233,7 @@ export function openStory(explainCard, start, online) {
       el('.kt-encounter button').onclick = () => {
         if (busy) return;
         dialog.close();
-        start(selected, { name: p.name, index, styles:p.styles,dark:p.dark }, reward => {
+        start(selected, { name: p.name, index, dark:p.dark }, reward => {
           document.body.append(dialog);
           dialog.showModal();
           refresh('profile', {}, reward);
@@ -372,7 +375,7 @@ export function openStory(explainCard, start, online) {
     all('[data-quest]').forEach(b=>b.onclick=()=>{
       if (busy) return;
       dialog.close();
-      start(selected,{name:p.name,styles:p.styles,dark:p.dark,index:Number(b.dataset.quest)},reward=>{
+      start(selected,{name:p.name,dark:p.dark,index:Number(b.dataset.quest)},reward=>{
         document.body.append(dialog);
         dialog.showModal();
         refresh('profile',{},reward);
@@ -398,6 +401,59 @@ export function openStory(explainCard, start, online) {
     const [dark,light]=item.colors;
     return `<span class="kt-medal" style="color:#${dark};background:radial-gradient(#${light} 35%,#${dark})">
       ${item.face || (item.badge ? badgeIcon(item.badge) : item.mark || '★')}</span>`;
+  }
+
+  function gallery() {
+    const boxes=catalog.flatMap(group=>group.decks);
+    const owned=id=>boxes.includes(id) ? p.decks.includes(id) : p.styles.unlocked.includes(id);
+    const featured=rotation(p.monthly.month);
+    const groups={box:'Deck boxes',back:'Card backs',coin:'Coins'};
+    const ids=[...boxes,...Object.keys(skins)];
+    const items=kind=>ids.filter(id=>(skins[id]?.kind ?? "box")===kind);
+    function source(id) {
+      if (boxes.includes(id)) {
+        const leader=route.find(r=>r.badge && r.deck===id);
+        return id==='ash'?'Starter deck':leader?'Defeat '+leader.name:'Shop · Included with deck';
+      }
+      const item=skins[id];
+      const set=accessories.find(a=>a.coin===id || a.box===id);
+      if (set) return (set.index<p.progress?'Shop':'Defeat '+set.name+' to unlock')+' · '+set.cost+' coins per set';
+      if (item.badge && item.kind==='back') {
+        const leader=route.find(r=>r.badge===item.badge);
+        return `Beat ${leader.name} again with ${esc(DECKS[leader.deck].name)}. Allow at most ${rematchLimit} prizes.`;
+      }
+      if (item.badge) {
+        return Array.from({length:12},(_,i)=>{
+          const month=new Date(Date.UTC(Number(p.monthly.month.slice(0,4)),i,1));
+          const {mid,top}=rotation(month.toISOString().slice(0,7));
+          return mid===id || top===id ? month.toLocaleString('en',{month:'short',timeZone:'UTC'})+' · '+(mid===id?12:40)+' matches' : '';
+        }).filter(Boolean).join(' / ');
+      }
+      if (premium.some(pair=>pair[item.kind]===id)) {
+        const step=tracks.played.find(([,key])=>featured[key]===id);
+        return 'Shop · '+premiumCost.toLocaleString('en-US')+' coins'+(step?' or '+step[0]+' matches this month':'');
+      }
+      return 'Past PvP reward';
+    }
+    el('section').innerHTML=`<h2>Accessories · ${ids.filter(owned).length} / ${ids.length} collected</h2>
+      <p>Equip defaults under PvP rewards, or open a deck under Decks to choose its own coin and card back.</p>
+      <div class="kt-controls">${Object.entries(groups).map(([kind,title])=>{
+        const group=items(kind);
+        return `<button data-group-kind="${kind}">${title} · ${group.filter(owned).length} / ${group.length}</button>`;
+      }).join('')}
+      <select aria-label="Accessory ownership"><option value="all">All designs</option><option value="owned">Collected</option><option value="missing">Missing</option></select></div>
+      <div class="kt-products"></div>`;
+    const filter=el('section select');
+    function display(kind) {
+      all('[data-group-kind]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.groupKind===kind));
+      const list=items(kind).filter(id=>filter.value==='all' || owned(id)===(filter.value==='owned'));
+      el('.kt-products').innerHTML=list.map(id=>`<div class="kt-offer"><div>${boxes.includes(id)?deckBox(id):preview(id)}</div>
+        <b>${esc((skins[id] || DECKS[id]).name)}</b><strong>${owned(id)?'✓ Collected':'Missing'}</strong>
+        <small>${source(id)}</small></div>`).join('') || '<p>No designs match this filter.</p>';
+      filter.onchange=()=>display(kind);
+    }
+    all('[data-group-kind]').forEach(b=>b.onclick=()=>display(b.dataset.groupKind));
+    display('box');
   }
 
   function league() {
@@ -543,7 +599,7 @@ export function openStory(explainCard, start, online) {
   function deckPicker() {
     const decks = choices();
     el('section').innerHTML = `<h2>Choose a deck</h2>
-      <p>View the card list or edit a copy. Your original decks stay intact.</p>
+      <p>Choose a coin and card back, view the card list or edit a copy. Your original decks stay intact.</p>
       <div class="kt-decks">${decks.map(d => `<button>
         ${deckBox(d.id,d.cover,d.name)}<b>${esc(d.name)}</b>
         <small>${d.format ? 'Preconstructed' : 'Custom'} · ${sum(d.list)} cards</small>
@@ -554,6 +610,39 @@ export function openStory(explainCard, start, online) {
       render();
     });
   }
+  function deckSettings(id) {
+    const panel=el('#kt-deck-style');
+    const kinds=['back','coin'];
+    const value=kind=>panel.elements[kind].value;
+    function update() {
+      for (const kind of kinds) {
+        const style=value(kind)==='inherit'?p.styles[kind]:value(kind);
+        panel.querySelector('[data-preview="'+kind+'"]').innerHTML=preview(style);
+      }
+      el('#kt-style-status').textContent='';
+    }
+    panel.innerHTML=`<b>Battle designs</b>${kinds.map(kind=>{
+      const options=p.styles.unlocked.filter(key=>skins[key]?.kind===kind);
+      return `<label>${kind==='back'?'Card back':'Coin'} <select name="${kind}">
+        <option value="inherit">Account · ${skins[p.styles[kind]]?.name || 'Standard'}</option>
+        <option value="">Standard</option>
+        ${options.map(key=>`<option value="${key}">${esc(skins[key].name)}</option>`).join('')}
+        </select></label><span data-preview="${kind}"></span>`;
+    }).join('')}<button>Save designs</button><small role="status" id="kt-style-status"></small>`;
+    for (const kind of kinds) panel.elements[kind].value=p.deckStyles?.[id]?.[kind] ?? 'inherit';
+    update();
+    panel.onchange=update;
+    panel.onsubmit=async e=>{
+      e.preventDefault();
+      const fields={id};
+      for (const kind of kinds) fields[kind]=value(kind)==='inherit'?null:value(kind);
+      const controls=panel.querySelectorAll('button,select');
+      controls.forEach(c=>c.disabled=true);
+      try { await refresh('deckStyle',fields); }
+      finally { controls.forEach(c=>c.disabled=false); }
+    };
+  }
+
   function library(editing) {
     const base = choices().find(d => d.id === selected);
     const list = { ...base.list };
@@ -564,6 +653,7 @@ export function openStory(explainCard, start, online) {
       <button class="primary" id="kt-save">Save ${base.format ? 'copy' : 'changes'}</button>
       ${base.format ? '' : '<button id="kt-copy">Save copy</button><button id="kt-delete">Delete</button>'}
       <button id="kt-clear">Clear list</button></div>
+      <form id="kt-deck-style" class="kt-controls"></form>
       <details class="kt-design"><summary>Deck cover · <span>${covers[chosen][0]}</span></summary>
         <div>${Object.entries(covers).map(([key,[label]])=>`<label>
           <input type="radio" name="design" value="${key}" ${key===chosen?'checked':''}>
@@ -602,6 +692,7 @@ export function openStory(explainCard, start, online) {
     };
     if (!editing) el('#kt-album').onclick = () => { page=4; render(); };
     if (editing) {
+      deckSettings(base.id);
       el('#kt-load').onclick = () => { editingDeck = false; render(); };
       const design = () => el('.kt-design input:checked').value;
       el('.kt-design').onchange = () => el('.kt-design span').textContent = covers[design()][0];
