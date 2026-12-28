@@ -53,7 +53,7 @@ export function openStory(explainCard, start, online) {
       <p>Earn a playable copy on every qualifying win with the original deck. Filter by Black Star Promos in the deck builder.</p>
       <div class="kt-cards kt-album">${Object.values(promos).map(c => {
         const won = p.promos.includes(c.id), ready = c.index <= p.progress && p.decks.includes(c.deck);
-        return `<div>${art(c.id,true)}<b>★ ${c.number} · ${esc(c.name)}</b>
+        return `<div class="${won ? 'kt-earned' : ''}">${art(c.id,true)}<b>★ ${c.number} · ${esc(c.name)}</b>
           <small>${objective(c)}</small>
           ${won ? `<strong>✓ Completed · ${p.owned[c.id] || 0} owned</strong>` : ''}<button data-goal="${c.id}" ${ready?'':'disabled'}>${won?'Repeat challenge':ready?'View challenge':'Locked'}</button></div>`;
       }).join('')}</div>`;
@@ -101,7 +101,10 @@ export function openStory(explainCard, start, online) {
     try {
       p = await storyRequest(op, fields);
       if (op === 'delete' || op === 'logout') editingDeck = false;
-      if (op === 'save') selected = fields.id || p.custom.at(-1).id;
+      if (op === 'save') {
+        selected = fields.id || p.custom.at(-1).id;
+        editingDeck = true;
+      }
       if (!p.name || !choices().some(d => d.id === selected)) selected = 'ash';
       if (op==='deckStyle') {
         const status=el('#kt-style-status');
@@ -236,6 +239,16 @@ export function openStory(explainCard, start, online) {
           }
         }
         reveal(0);
+      }
+      const firstGym=route.find(r=>r.badge);
+      if (reward.coins && reward.deck===firstGym.deck) {
+        el('.kt-prize').insertAdjacentHTML('beforeend', `<aside class="kt-goal">
+          <b>Professor’s tip · ${firstGym.badge} Badge</b>
+          <p>Your first badge, ${esc(p.name)}! Which cards helped you beat ${firstGym.name}? Try building a deck around one of them.</p>
+          <p>Open <b>Decks → Create deck</b>, give it a name and use <b>+</b> to add 60 cards, including a Basic Pokémon. Choose <b>Save deck</b>, then pick it in the Journey battle menu.</p>
+          <p>Want a head start? Open ${firstGym.name}’s deck in Decks, change a few cards and choose <b>Save copy</b>.</p>
+          ${createButton()}</aside>`);
+        el('#kt-create').onclick=createDeck;
       }
       el('.kt-prize button').onclick = () => el('.kt-prize').remove();
     }
@@ -641,14 +654,26 @@ export function openStory(explainCard, start, online) {
         `${DECKS[id].name} · ${p.decks.includes(id) ? 'Additional copy' : 'Preconstructed deck'} · 60 cards`, prices.deck);
     });
   }
+  function createButton() {
+    return p.custom.length>=20
+      ? '<button id="kt-create" disabled>Create deck · 20/20 saved</button>'
+      : '<button id="kt-create" class="primary">＋ Create deck</button>';
+  }
+  function createDeck() {
+    page=tabs.indexOf('Decks');
+    editingDeck='new';
+    render();
+    el('#kt-name').focus();
+  }
   function deckPicker() {
     const decks = choices();
-    el('section').innerHTML = `<h2>Choose a deck</h2>
+    el('section').innerHTML = `<div class="kt-controls"><h2>Choose a deck</h2>${createButton()}</div>
       <p>Choose a coin and card back, view the card list or edit a copy. Your original decks stay intact.</p>
       <div class="kt-decks">${decks.map(d => `<button>
         ${deckBox(d.id,d.cover,d.name)}<b>${esc(d.name)}</b>
         <small>${d.format ? 'Preconstructed' : 'Custom'} · ${sum(d.list)} cards</small>
         </button>`).join('')}</div>`;
+    el('#kt-create').onclick=createDeck;
     all('.kt-decks button').forEach((button, i) => button.onclick = () => {
       selected = decks[i].id;
       editingDeck = true;
@@ -689,16 +714,17 @@ export function openStory(explainCard, start, online) {
   }
 
   function library(editing) {
-    const base = choices().find(d => d.id === selected);
+    const creating=editing && editingDeck==='new';
+    const base = creating ? {name:'New deck',list:{},cover:'halo'} : choices().find(d => d.id === selected);
     const list = { ...base.list };
     const chosen = base.cover || theme(base.id,base.types?.[0]);
     const editor = `<div class="kt-controls">
       <button id="kt-load">← All decks</button><b>${esc(base.name)}</b>
-      <input maxlength="32" id="kt-name" aria-label="Deck name" value="${esc(base.format ? base.name + ' remix' : base.name)}">
-      <button class="primary" id="kt-save">Save ${base.format ? 'copy' : 'changes'}</button>
-      ${base.format ? '' : '<button id="kt-copy">Save copy</button><button id="kt-delete">Delete</button>'}
+      <input maxlength="32" id="kt-name" aria-label="Deck name" placeholder="Name your deck" value="${creating ? '' : esc(base.format ? base.name + ' remix' : base.name)}">
+      <button class="primary" id="kt-save">Save ${creating ? 'deck' : base.format ? 'copy' : 'changes'}</button>
+      ${creating || base.format ? '' : '<button id="kt-copy">Save copy</button><button id="kt-delete">Delete</button>'}
       <button id="kt-clear">Clear list</button></div>
-      <form id="kt-deck-style" class="kt-controls"></form>
+      ${creating ? '<p>Use + and − to choose 60 cards from your collection. Include a Basic Pokémon. You can use up to four cards with the same name, except basic Energy. Select “In deck” to review your list.</p>' : '<form id="kt-deck-style" class="kt-controls"></form>'}
       <details class="kt-design"><summary>Deck cover · <span>${covers[chosen][0]}</span></summary>
         <div>${Object.entries(covers).map(([key,[label]])=>`<label>
           <input type="radio" name="design" value="${key}" ${key===chosen?'checked':''}>
@@ -737,25 +763,29 @@ export function openStory(explainCard, start, online) {
     };
     if (!editing) el('#kt-album').onclick = () => { page=4; render(); };
     if (editing) {
-      deckSettings(base.id);
+      if (creating) {
+        el('#kt-kind').value='';
+      } else deckSettings(base.id);
+      el('#kt-name').oninput=validate;
       el('#kt-load').onclick = () => { editingDeck = false; render(); };
       const design = () => el('.kt-design input:checked').value;
       el('.kt-design').onchange = () => el('.kt-design span').textContent = covers[design()][0];
       const save = id => refresh('save', { id, name: el('#kt-name').value, list, cover: design() });
-      el('#kt-save').onclick = () => save(base.format ? null : selected);
-      if (!base.format) {
+      el('#kt-save').onclick = () => save(creating || base.format ? null : selected);
+      if (!creating && !base.format) {
         el('#kt-copy').onclick = () => save(null);
         el('#kt-delete').onclick = () => { if (confirm('Delete this custom deck? Your cards will stay in your collection.')) refresh('delete', { id: selected }); };
       }
       el('#kt-clear').onclick = () => { for (const id in list) delete list[id]; el('#kt-kind').value = ''; grid(); };
     }
+    function validate() {
+      const error = deckError(list, p.owned, CARDS) || (!el('#kt-name').value.trim() && 'Name your deck.');
+      el('.kt-controls strong').textContent = sum(list) + ' / 60 cards';
+      el('#kt-hint').textContent = error || 'Ready to save';
+      all('#kt-save,#kt-copy').forEach(b => b.disabled = !!error);
+    }
     function grid() {
-      if (editing) {
-        const error = deckError(list, p.owned, CARDS);
-        el('.kt-controls strong').textContent = sum(list) + ' / 60 cards';
-        el('#kt-hint').textContent = error || 'Ready to save';
-        all('#kt-save,#kt-copy').forEach(b => b.disabled = !!error);
-      }
+      if (editing) validate();
       const kind = el('#kt-kind').value, set = el('#kt-set').value;
       const query = el('input[type=search]').value.trim().toLowerCase();
       const mode=editing?'owned':el('#kt-ownership').value;
