@@ -1687,7 +1687,6 @@ button.pile[data-pile="discard"]:is(:hover,:focus-visible) { outline: 2px solid 
 .kt-wallet strong { color:var(--yellow); }
 .kanto [data-style] { display:grid; place-items:center; gap:6px; }
 .kt-medal { display:grid; place-items:center; height:48px; width:48px; border-radius:50%; border:3px solid #192f60; }
-.league-coin :is(.coin,.coin3d) .face { background:var(--league-coin); box-shadow:inset 0 0 0 6px #14244455,inset 0 0 0 9px #ffffff55; }
 
 /* Story preferences, private deck selection and shop payment methods */
 .mp-rules:not([hidden]) { display:grid; gap:10px; }
@@ -1719,3 +1718,44 @@ dialog.kt-dark { color-scheme:dark; --ink:#e0ebfd; --line:#496081; background:#0
 .kt-dark .kt-atlas { border-color:#304968; }
 .kt-dark .kt-badges .earned { color:#1a2847; }
 .kt-dark [role=alert]:not(:empty) { background:#542338; color:#ffdce6; }
+
+/* A matching equipment rail sits just outside each pair of draw/discard piles. */
+:root { --active-h:max(90px,min(19.5vh,calc((100vw - var(--side-w) - 202px) / 4.6),240px)); }
+.mat-kit {
+  --gear-size:calc(var(--active-h) * .39);
+  flex:none; align-self:center; display:flex; flex-direction:column;
+  align-items:center; gap:calc(var(--gear-size)*.24); padding:6px;
+  border:1px solid #d6eaff33; border-radius:12px;
+  background:linear-gradient(155deg,#09172e55,#06112e80); box-shadow:inset 0 1px 5px #05142a99;
+}
+.opp .mat-kit { flex-direction:column-reverse; }
+.mat-box { width:var(--gear-size); aspect-ratio:240/324; display:grid; place-items:center; }
+.mat-box .deck-case,.mat-box .kt-retail { width:100%; height:100%; max-height:calc(var(--gear-size)*1.35); object-fit:contain; }
+.mat-box .deck-case { transform:perspective(350px) rotateY(-17deg) rotateZ(4deg); box-shadow:-3px 1px 0 #556587,-5px 2px 0 #132034,0 6px 8px #0008; }
+.mat-coin {
+  width:calc(var(--gear-size)*.82); aspect-ratio:1; display:grid; place-items:center; border-radius:50%;
+  --rim:calc(var(--gear-size)*.045);
+  background:radial-gradient(circle at 30% 26%,#fff8bf,#ffd54a 38%,#ca8700 86%);
+  box-shadow:inset 0 0 0 var(--rim) #ffd952, inset 0 0 0 calc(var(--rim)*1.5) #ad7100,0 3px #aa7002,0 6px 8px #02091b88;
+}
+.mat-coin .pokeball { width:62%; height:62%; border-width:2px; }
+.mat-coin .pokeball::after { width:24%; height:24%; border-width:2px; }
+.minted .mat-coin,.minted :is(.coin3d,.mini-face) .face {
+  color:var(--metal); background:radial-gradient(circle at 34% 29%,white,var(--shine) 42%,var(--metal));
+  box-shadow:inset 0 0 0 var(--rim,5px) var(--shine),inset 0 0 0 calc(var(--rim,5px)*1.5) var(--metal),0 3px var(--metal),0 5px 10px #0006;
+}
+.minted .face.tails .ic { color:var(--metal); }
+.mat-coin svg,.minted .face svg { width:68%; height:68%; filter:drop-shadow(0 1px 0 #fff6); }
+@media(max-width:900px) {
+  :root { --active-h:max(90px,min(19.5vh,calc((100vw - 190px) / 4.6),240px)); }
+  .mat { gap:9px; }
+}
+@media(max-width:610px) {
+  #table { grid-template-columns:minmax(0,1fr); }
+  #board { min-height:calc(615px + var(--hand-h)); }
+  .mat { display:grid; grid-template-columns:repeat(4,auto); grid-template-rows:auto auto; align-content:center; gap:6px 12px; }
+  .mat .bench { grid-column:1 / -1; justify-self:center; }
+  .mat.opp .bench { grid-row:1; }
+  .mat.you .bench { grid-row:2; }
+  .mat-kit { --gear-size:42px; }
+}

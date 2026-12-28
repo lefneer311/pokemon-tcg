@@ -76,8 +76,9 @@ export async function entrant(req, story, deck) {
   if (!story && !cookie(req)) return;
   await connect();
   const name=current(req);
-  if (story) check(name && read(name).decks.includes(deck),'Select an unlocked deck.');
-  if (name) return { name, token:cookie(req), story };
+  const profile=name && read(name);
+  if (story) check(profile?.decks.includes(deck),'Select an unlocked deck.');
+  if (profile) return { name, token:cookie(req), story, coin:profile.styles.coin };
 }
 
 // Only called on a worker's terminal frame. Commit both accounts together.
@@ -157,8 +158,8 @@ export async function battle(req, key, index) {
   const id = randomUUID();
   p.active = id;
   save(name, p);
-  if (quest) return {deck,enemy:quest.enemy,label:CARDS[quest.id].name,name,id,index};
-  return { deck, enemy: opponent(route[index].deck), label: route[index].name, name, id, index };
+  if (quest) return { coin:p.styles.coin,deck,enemy:quest.enemy,label:CARDS[quest.id].name,name,id,index};
+  return { coin:p.styles.coin, deck, enemy: opponent(route[index].deck), label: route[index].name, name, id, index };
 }
 
 // Only called from a completed server worker. A newer battle supersedes an old one.

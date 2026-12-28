@@ -11,6 +11,15 @@ import { rarity } from '../public/boosters.js';
 import { regionMap } from '../public/kanto-map.js';
 import { route, catalog, stock, deckError } from '../public/kanto.js';
 
+import { trainerKit, equipment } from '../public/playmat.js';
+
+for (const [index, trainer] of route.entries()) {
+  const kit = trainerKit(index, trainer.name);
+  assert.equal(kit.badge, trainer.badge);
+  assert.ok(kit.badge || (kit.mark && kit.mark !== '★'), trainer.name);
+  assert.ok(equipment(kit).box);
+}
+
 function checkBoosters(reward, set, count = 1) {
   assert.equal(reward.set, set);
   assert.equal(reward.cards.length, 11 * count);
@@ -309,7 +318,11 @@ try {
   assert.ok(!JSON.stringify(wait).includes(deck));
   await match('preferences', { token: b.token, allow: true });
   await match('select', { token: b.token, target: '*' });
-  assert.equal((await match('poll', { token: a.token, wait: true })).prompt.kind, 'call');
+  const opening = await match('poll', { token: a.token, wait: true });
+  assert.equal(opening.prompt.kind, 'call');
+  assert.equal(opening.equipment[0].title, 'Promo deck');
+  const remote = await match('poll', { token: b.token, wait: true });
+  assert.deepEqual(remote.equipment[1], { cover: opening.equipment[0].cover || 'halo', coin: '' });
   for (const seat of [a,b]) await match('leave', { token: seat.token });
   await account('delete', { id: deck });
   await account('logout');

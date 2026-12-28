@@ -1,4 +1,5 @@
-import { backArt, skins } from './league.js';
+import { equipment, trainerKit } from './playmat.js';
+import { backArt } from './league.js';
 import { deckBox } from './story-art.js';
 import { findMatch } from './multiplayer.js';
 import { matchAudio, cue } from './audio.js';
@@ -38,10 +39,23 @@ const energyIcon = (type) => (type?.includes('|') ? type.split('|').map((x) => e
 let battleBack = CARD_BACK;
 function battleStyle(styles) {
   battleBack = backArt(styles?.back) || CARD_BACK;
-  const colors=skins[styles?.coin]?.colors;
-  document.body.classList.toggle('league-coin',!!colors);
-  if (colors) document.body.style.setProperty('--league-coin',`radial-gradient(circle at 35% 30%,white,#${colors[1]} 35%,#${colors[0]})`);
-  else document.body.style.removeProperty('--league-coin');
+}
+let kits=[];
+function coinFinish(el,kit) {
+  el.classList.toggle("minted",!!kit.colors);
+  if (!kit.colors) return;
+  const [dark,light]=kit.colors;
+  el.style.setProperty('--metal', '#'+dark);
+  el.style.setProperty('--shine', '#'+light);
+}
+function equipTable(items) {
+  kits=items.map(equipment);
+  for (const [i,side] of ['you','opp'].entries()) {
+    const kit=kits[i], holder=$('#'+side+'-kit');
+    holder.innerHTML=`<div class="mat-box" role="img" title="${esc(kit.name)}" aria-label="Deck box · ${esc(kit.name)}">${kit.box}</div>
+      <div class="mat-coin" role="img" title="${esc(kit.label)}" aria-label="${esc(kit.label)}">${kit.face}</div>`;
+    coinFinish(holder,kit);
+  }
 }
 const backImg = () => `<img src="${battleBack}" alt="" draggable="false">`;
 
@@ -1062,9 +1076,10 @@ let callStage = null; // stage element kept open between the call and the first 
 
 const miniFace = (side) => `<span class="mini-face ${side}">${coinFace(side)}</span>`;
 
-function stageShell(title, sub) {
+function stageShell(title, sub, owner=0) {
   const el = document.createElement('div');
   el.className = 'overlay coin-ov stage';
+  coinFinish(el,kits[owner]);
   el.innerHTML = `<div class="coin-stage">
     <div class="cs-title">${icon('coins')} <span>${esc(title)}</span></div>
     <div class="cs-sub">${esc(sub)}</div>
@@ -1092,13 +1107,14 @@ function showCoin(ctx) {
       el.querySelector('.cs-title span').textContent = title;
       el.querySelector('.cs-sub').textContent = sub;
       el.classList.remove('calling');
-    } else el = stageShell(title, sub);
+    } else el = stageShell(title, sub,ctx.p);
     const side = (o, cls, label) => (o
       ? `${miniFace(cls)}<div class="cs-label">${esc(label)}</div><div class="cs-out">${esc(t(o.key, o.params))}</div>`
       : `${miniFace(cls)}<div class="cs-label">${esc(label)}</div>`);
     el.querySelector('.cs-side.h').innerHTML = side(ctx.heads, 'h', t('ui.heads'));
     el.querySelector('.cs-side.t').innerHTML = side(ctx.tails, 't', t('ui.tails'));
     el.querySelectorAll('.cs-side').forEach((s) => s.classList.remove('win', 'lose', 'pick'));
+    for (const face of el.querySelectorAll('.face.heads')) face.innerHTML=kits[ctx.p ?? 0].face;
     const btn = el.querySelector('.cs-continue');
     let done = false;
     const finish = () => { if (done) return; done = true; el.classList.add('closing'); setTimeout(() => el.remove(), 220); resolve(); };
@@ -2498,6 +2514,7 @@ async function startGame(deckKey) {
   resetTable();
   animateDraws = true;
 
+  equipTable([{key:deckKey},{key:oppDeck}]);
   game = new Game({ decks: [deckKey, oppDeck], controllers: [new HumanController(myGame), makeAIController(myGame)], hooks: gameHooks(myGame) });
   log({ key: 'log.decks', params: { a: DECKS[deckKey].name, b: DECKS[oppDeck].name }, kind: 'sys' });
   render();
@@ -2509,6 +2526,7 @@ async function resumeGame(save, { note = { key: 'ui.restored', params: {} } } = 
   await Promise.all(save.game.players.map((p) => loadDeck(p.deckKey)));
   logEntries = (save.log || []).filter((e) => e.key !== 'ui.restored');
   resetTable();
+  equipTable(save.game.players.map(p=>({key:p.deckKey})));
   game = Game.restore(save.game, { controllers: [new HumanController(myGame), makeAIController(myGame)], hooks: gameHooks(myGame) });
   log({ ...note, kind: 'sys' });
   renderLog();
@@ -2706,7 +2724,11 @@ if (!inApp) {
 // Both modes use the same table, controller, choice stages and animation hooks.
 // Multiplayer decisions return to the server instead of advancing a local game.
 const networkTable = {
-  enter(close, myId, opponent) {
+  enter(close, myId, opponent, [own,other]) {
+    if (other.index!==undefined) {
+      other=trainerKit(other.index,opponent);
+    }
+    equipTable([own,other]);
     const id = ++gameId;
     leaveMatch = close;
     $('#match-ids').textContent = myId + '  vs  ' + opponent;

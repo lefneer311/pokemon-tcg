@@ -1509,7 +1509,7 @@ export class Game {
   // Flip a coin. `outcomes` = [what heads means, what tails means], shown by the UI while the coin spins.
   async flip(why, params = {}, outcomes = []) {
     const h = coin();
-    await this.hooks.onCoin?.({ h, why, params, heads: outcomes[0], tails: outcomes[1] });
+    await this.hooks.onCoin?.({ p:this.current?.idx ?? 0, h, why, params, heads: outcomes[0], tails: outcomes[1] });
     this.log('log.coin', { h: COIN(h) }, 'coin');
     this.learn('coin');
     if (this.attacking && this.espAvailable && why==='attack' &&

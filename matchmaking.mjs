@@ -94,6 +94,15 @@ function pair(a, b, campaign) {
     // Keep intermediate moves until each browser has fetched them. A slow
     // animation or a background tab must not swallow the next attack.
     for (const [i, seat] of seats.entries()) {
+      // Only the owner receives the deck key or title. Shared covers carry no list or ID.
+      if (views[i].seq===1) {
+        const own=typeof seat.deck==='string' ? {key:seat.deck} : {cover:seat.deck.cover,title:seat.deck.name};
+        const other=seats[1-i];
+        views[i].equipment=[
+          {...own,coin:campaign?.coin ?? seat.entry?.coin},
+          campaign ? {index:campaign.index} : {cover:other.deck.cover || 'halo',coin:other.entry?.coin},
+        ];
+      }
       views[i].opponent = seat.opponent;
       seat.view = views[i];
       seat.frames.push(views[i]);

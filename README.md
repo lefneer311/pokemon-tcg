@@ -292,6 +292,11 @@ For local development use Node 24. The default SQLite file is
 Run `node tests/story.mjs` for an isolated test with an in-memory database.
 Static hosting and the desktop build omit Story Mode.
 
+Each side of the playmat displays a deck box and coin beside the draw and discard piles.
+Arcade Gary uses his deck’s standard box and the gold coin. Kanto trainers use themed
+boxes and coins, with gym badges on leaders’ coins. In multiplayer, opponents see
+your coin and a decorative box without your deck title or deck ID.
+
 ### Multiplayer on the same server
 
 The Node container
