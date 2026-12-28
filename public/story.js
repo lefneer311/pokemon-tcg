@@ -1,7 +1,7 @@
 import { illustration, portraits, product } from './story-art.js';
 import { CARDS, DECKS } from './cards.js';
 import { regionMap } from './kanto-map.js';
-import { route, winCoins, stock, prices, bundles, deckError } from './kanto.js';
+import { route, winCoins, catalog, stock, prices, bundles, deckError } from './kanto.js';
 
 export async function storyRequest(op, fields = {}) {
   const res = await fetch('/api/story', {
@@ -148,23 +148,35 @@ export function openStory(start) {
     switchView(mapMode);
   }
   function shop() {
+    function booster(set) {
+      const locked = set.unlock > p.progress;
+      return `<div class="kt-product">${product(set.id, true)}
+        <b>${set.name} boosters</b>
+        ${locked ? `<small>Defeat ${set.after}</small><button disabled>Locked</button>` : `
+          <select aria-label="${set.name} booster quantity">${bundles.map(b =>
+            `<option value="${b.count}">${b.count}× · ${b.cost} coins</option>`).join('')}</select>
+          <button class="primary" data-pack="${set.id}">Buy boosters</button>`}
+      </div>`;
+    }
+    function precon(key) {
+      const gate = stock.find(s => s.decks.includes(key));
+      const leader = route.find(r => r.badge && r.deck === key);
+      const owned = p.decks.includes(key);
+      const available = gate && gate.unlock <= p.progress;
+      const source = leader ? 'Gym reward · ' + leader.name : key === 'ash' ? 'Starter deck'
+        : available ? 'Preconstructed deck' : 'Defeat ' + gate.after;
+      const action = owned ? 'Owned' : leader ? 'Earn in Journey' : available ? 'Buy · ' + prices.deck + ' coins' : 'Locked';
+      return `<div class="kt-product">
+        ${product(key)}<b>${esc(DECKS[key].name)}</b><small>${esc(source)}</small>
+        <button data-deck="${key}" ${owned || !available || p.coins < prices.deck ? 'disabled' : ''}>${action}</button>
+      </div>`;
+    }
     el('section').innerHTML = `<h2>Poké Mart</h2>
       <p>10 cards per booster • 60 per deck • Choose 24 boosters and pay for 20.</p>
-      ${stock.map(s => `<div class="kt-stock"><h3>${s.name}</h3>
-        ${s.unlock > p.progress ? 'Unlock after defeating ' + s.after : `
-          <div class="kt-products">
-            <div class="kt-product">${product(s.id, true)}
-              <b>${s.name} boosters</b>
-              <select aria-label="${s.name} booster quantity">${bundles.map(b =>
-                `<option value="${b.count}">${b.count}× · ${b.cost} coins</option>`).join('')}</select>
-              <button class="primary" data-pack="${s.id}">Buy boosters</button>
-            </div>
-            ${s.decks.map(key => `<div class="kt-product">
-              ${product(key)}
-              <b>${esc(DECKS[key].name)}</b><small>Preconstructed deck</small>
-              <button data-deck="${key}" ${p.decks.includes(key) || p.coins < prices.deck ? 'disabled' : ''}>
-                ${p.decks.includes(key) ? 'Owned' : 'Buy · ' + prices.deck + ' coins'}</button></div>`).join('')}
-          </div>`}</div>`).join('')}`;
+      ${catalog.map(({ group, set, decks }) => `<div class="kt-stock" data-group="${group}">
+        <h3>${set?.name || 'Anime trainers'} · ${decks.filter(k => p.decks.includes(k)).length}/${decks.length} decks owned</h3>
+        <div class="kt-products">${set ? booster(set) : ''}${decks.map(precon).join('')}</div>
+      </div>`).join('')}`;
     all('[data-pack]').forEach(b => {
       const select = b.previousElementSibling;
       select.onchange = () => {

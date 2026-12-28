@@ -131,11 +131,16 @@ another story battle on the same account supersedes the previous battle.
   are available as rematches. First wins give 120 coins and a booster, or 350 coins,
   a badge and the leader’s deck at a gym. Rematches pay 85 coins for trainers or
   245 for gym leaders, without another pack or deck.
-* **Shop** unlocks sets as you advance, including Fossil after the Cinnabar
+* **Shop** lists all 26 Classic decks in the same groups as Arcade. Each
+  group shows how many you own. Ash is the starter and eight decks are gym
+  rewards. The other 17 are available for purchase as you progress. The anime
+  Brock and Misty decks unlock with Gym Challenge. Thunderstorm is listed in
+  Base Set 2 and unlocks with Fossil because it includes Fossil cards.
+  Sets unlock as you advance, including Fossil after the Cinnabar
   Lab scientist. Boosters cost 80 coins and contain ten random cards from
   the playable set, including at least one Pokémon. Duplicates are possible.
   Five boosters cost 400 coins, ten cost 800 and 24 cost 1,600 (the price of 20).
-  Each preconstructed deck costs 400 coins and adds every copy to your collection.
+  Each purchasable deck costs 400 coins and adds every copy to your collection.
 * **Collection** lets you search and filter your cards and sort by name,
   set and number, quantity, type or HP. **Hide basic Energy** keeps Special
   Energy visible and has no effect on the deck editor.

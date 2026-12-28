@@ -4,11 +4,11 @@ import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { story, battle, victory } from '../story.mjs';
 import { matchmaking } from '../matchmaking.mjs';
-import { DECKS, CARDS } from '../public/cards.js';
+import { DECKS, CARDS, MODERN_GROUPS } from '../public/cards.js';
 import { existsSync } from 'node:fs';
 import { portraits, illustration, product } from '../public/story-art.js';
 import { regionMap } from '../public/kanto-map.js';
-import { route, stock, deckError } from '../public/kanto.js';
+import { route, catalog, stock, deckError } from '../public/kanto.js';
 
 process.env.STORY_DB = ':memory:';
 const server = createServer((req, res) => (req.url === '/story' ? story : matchmaking)(req, res));
@@ -32,10 +32,17 @@ const challenge = index => battle({ headers: { cookie } }, 'ash', index);
 const list = DECKS.ash.list;
 try {
   await match('story', { deck: 'ash', index: 0 }, 400);
+  const classic = catalog.flatMap(group => group.decks);
+  assert.equal(classic.length, 26);
+  assert.deepEqual(classic.slice().sort(), ['ash', ...stock.flatMap(s => s.decks),
+    ...route.filter(r => r.badge).map(r => r.deck)].sort());
+  assert.deepEqual(catalog.flatMap(g => g.set ? [g.set.id] : []).sort(), stock.map(s => s.id).sort());
+  const modern = Object.keys(DECKS).filter(k => DECKS[k].format === 'modern' && MODERN_GROUPS.includes(DECKS[k].group));
+  assert.deepEqual([...classic, ...modern].sort(), Object.keys(DECKS).sort());
   const map = regionMap(2);
   const images = [
     map, ...route.map(r => illustration(portraits[r.name])),
-    ...stock.flatMap(s => [product(s.id, true), ...s.decks.map(key => product(key))]),
+    ...stock.map(s => product(s.id, true)), ...classic.map(key => product(key)),
   ];
   for (const markup of images) {
     for (const [, src] of markup.matchAll(/src="([^"]+)"/g)) {
@@ -98,7 +105,11 @@ try {
   }
   const lab = route.findIndex(r => r.name === 'Scientist Ada');
   for (let i = 1; i < route.length; i++) {
-    if (i <= lab) await account('pack', { id: 'base3' }, 400);
+    if (i <= lab) {
+      await account('pack', { id: 'base3' }, 400);
+      await account('deck', { id: 'thunderstorm' }, 400);
+    }
+    if (route[i].badge) await account('deck', { id: route[i].deck }, 400);
     const reward = victory(await challenge(i));
     if (route[i].badge) {
       assert.equal(reward.deck, route[i].deck);

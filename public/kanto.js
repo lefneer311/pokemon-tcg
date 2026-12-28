@@ -1,3 +1,5 @@
+import { DECKS, DECK_GROUPS } from './cards.js';
+
 export const route = [
   ['Viridian Forest', 'Bug Catcher Sam', 'bugs', 'A swarm blocks the trail north. Knock out the larvae before they evolve.'],
   ['Viridian Forest exit', 'Lass Ivy', 'brushfire', 'A campfire lights the last clearing. Keep Water in reserve for Ninetales.'],
@@ -37,7 +39,8 @@ export function winCoins(encounter, repeat) {
   return repeat ? 85 : 120;
 }
 
-// Stock opens after clearing the named encounter.
+// Purchase gates follow story progress, independently of expansion order.
+// Thunderstorm includes Fossil cards. The anime Brock and Misty decks use Gym Challenge cards.
 export const stock = [
   ['base1', 'Base Set', null, 'brushfire', 'overgrowth', 'zap', 'blackout'],
   ['base2', 'Jungle', 'Brock', 'water-blast', 'power-reserve'],
@@ -47,6 +50,18 @@ export const stock = [
   ['gym2', 'Gym Challenge', 'Sabrina', 'brock', 'misty'],
   ['base3', 'Fossil', 'Scientist Ada', 'lockdown', 'bodyguard', 'thunderstorm'],
 ].map(([id, name, after, ...decks]) => ({ id, name, after, decks, unlock: route.findIndex(r => r.name === after) + 1 }));
+
+// Use Arcade's Classic grouping for the catalog. Anime trainers have no booster.
+const setsByGroup = {
+  theme: 'base1', jungle: 'base2', fossil: 'base3', base2: 'base4',
+  rocket: 'base5', gym1: 'gym1', gym2: 'gym2',
+};
+export const catalog = DECK_GROUPS.map(group => ({
+  group,
+  set: stock.find(s => s.id === setsByGroup[group]),
+  decks: Object.keys(DECKS).filter(key => DECKS[key].format === 'classic' && DECKS[key].group === group),
+}));
+
 const single = 80;
 export const prices = { pack: single, deck: 5 * single };
 export const bundles = [1, 5, 10, 24].map(count => ({
