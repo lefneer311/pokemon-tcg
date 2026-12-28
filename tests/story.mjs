@@ -7,8 +7,26 @@ import { matchmaking } from '../matchmaking.mjs';
 import { DECKS, CARDS, MODERN_GROUPS } from '../public/cards.js';
 import { existsSync } from 'node:fs';
 import { portraits, illustration, product } from '../public/story-art.js';
+import { rarity } from '../public/boosters.js';
 import { regionMap } from '../public/kanto-map.js';
 import { route, catalog, stock, deckError } from '../public/kanto.js';
+
+function checkBoosters(reward, set, count = 1) {
+  assert.equal(reward.set, set);
+  assert.equal(reward.cards.length, 10 * count);
+  for (let i = 0; i < count; i++) {
+    const pack = reward.cards.slice(i * 10, (i + 1) * 10);
+    assert.equal(new Set(pack).size, 10);
+    const counts = {};
+    for (const id of pack) {
+      const level = rarity(CARDS[id]);
+      const fallback = level === 'Basic Energy' && ['base2','base3','base5'].includes(set);
+      assert.equal(CARDS[id].set, fallback ? 'base1' : set);
+      counts[level] = (counts[level] || 0) + 1;
+    }
+    assert.deepEqual(counts, { Common: 5, 'Basic Energy': 1, Uncommon: 3, Rare: 1 });
+  }
+}
 
 process.env.STORY_DB = ':memory:';
 const server = createServer((req, res) => (req.url === '/story' ? story : matchmaking)(req, res));
@@ -104,7 +122,13 @@ try {
     } else trainers++;
   }
   const lab = route.findIndex(r => r.name === 'Scientist Ada');
+  const milestones = new Map([
+    ['Brock','base2'], ['Misty','base4'], ['Lt. Surge','gym1'], ['Biker Rex','base5'],
+    ['Sabrina','gym2'], ['Scientist Ada','base3'],
+  ]);
+  let area = 'base1';
   for (let i = 1; i < route.length; i++) {
+    area = milestones.get(route[i].name) || area;
     if (i <= lab) {
       await account('pack', { id: 'base3' }, 400);
       await account('deck', { id: 'thunderstorm' }, 400);
@@ -115,11 +139,14 @@ try {
       assert.equal(reward.deck, route[i].deck);
       assert.equal(reward.coins, 350);
       assert.deepEqual(victory(await challenge(i)), { coins: 245 });
-    } else assert.equal(reward.cards.length, 10);
+    } else checkBoosters(reward, area);
   }
   for (const s of stock) {
-    const { reward } = await account('pack', { id: s.id });
-    assert.ok(reward.cards.every(id => CARDS[id].set === s.id));
+    const before = (await account('profile')).owned;
+    const { reward, owned } = await account('pack', { id: s.id });
+    checkBoosters(reward, s.id);
+    for (const id of reward.cards) before[id] = (before[id] || 0) + 1;
+    assert.deepEqual(owned, before);
   }
   let balance = (await account('profile')).coins;
   for (const count of [0, -1, 2, 25, 1.5, '5', null]) {
@@ -128,8 +155,7 @@ try {
   for (const [count, cost] of [[1,80], [5,400], [10,800], [24,1600]]) {
     const purchase = await account('pack', { id: 'base3', count, cost: 1 });
     assert.equal(purchase.coins, balance -= cost);
-    assert.equal(purchase.reward.cards.length, count * 10);
-    assert.ok(purchase.reward.cards.every(id => CARDS[id].set === 'base3'));
+    checkBoosters(purchase.reward, 'base3', count);
   }
   const profile = await account('deck', { id: 'lockdown' });
   assert.equal(profile.coins, balance - 400);

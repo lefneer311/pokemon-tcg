@@ -1519,7 +1519,9 @@ dialog.kanto { width: 100%; height: 100dvh; max-width: none; max-height: none; m
   .kt-encounter .kt-fan img { width: min(25%, 22dvh); }
 }
 .kt-prize { border: 3px solid var(--yellow); }
-.kt-prize button { float: right; }
+.kt-prize > button { float: right; }
+.kt-pulls small { display: block; color: #436096; }
+@media (min-width: 920px) { .kt-pulls { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .kt-pulls, .kt-cards { display: grid; grid-template-columns: repeat(auto-fill,minmax(145px,1fr)); gap: 10px; text-align: center; }
 .kt-cards > div { display: grid; gap: 6px; padding: 10px; }
 .kt-cards strong { display: inline-block; min-width: 32px; }

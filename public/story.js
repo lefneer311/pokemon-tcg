@@ -1,7 +1,8 @@
 import { illustration, portraits, product } from './story-art.js';
 import { CARDS, DECKS } from './cards.js';
 import { regionMap } from './kanto-map.js';
-import { route, winCoins, catalog, stock, prices, bundles, deckError } from './kanto.js';
+import { packSize, rarity } from './boosters.js';
+import { route, rewardSet, winCoins, catalog, stock, prices, bundles, deckError } from './kanto.js';
 
 export async function storyRequest(op, fields = {}) {
   const res = await fetch('/api/story', {
@@ -78,12 +79,31 @@ export function openStory(start) {
     all('nav button').forEach((b, i) => b.onclick = () => { page = i; editingDeck = false; render(); });
     [journey, shop, () => library(false), editingDeck ? () => library(true) : deckPicker][page]();
     if (reward) {
-      const pulls = new Map();
-      for (const id of reward.cards || []) pulls.set(id, (pulls.get(id) || 0) + 1);
       el('section').insertAdjacentHTML('afterbegin', `<div class="kt-prize">
         <button>Continue</button><h3>${reward.coins ? 'Victory! +' + reward.coins + ' coins' : reward.count ? reward.cards.length + ' cards added' : 'Added to collection'}</h3>
         ${reward.deck ? `Deck unlocked · ${esc(DECKS[reward.deck].name)}` : ''}
-        ${reward.cards ? `<div class="kt-pulls">${[...pulls].map(([id,n]) => `<div>${art(id)}${n}× ${esc(CARDS[id].name)}</div>`).join('')}</div>` : ''}</div>`);
+        ${reward.cards ? '<div class="kt-open-pack"></div>' : ''}</div>`);
+      if (reward.cards) {
+        const set = stock.find(s => s.id === reward.set);
+        const count = reward.count || 1;
+        function reveal(index) {
+          const cards = reward.cards.slice(index * packSize, (index + 1) * packSize);
+          el('.kt-open-pack').innerHTML = `
+            <div class="kt-controls">
+              <b>${set.name} booster · ${cards.length} cards</b>
+              ${count > 1 ? `<button id="kt-prev" ${!index ? 'disabled' : ''}>Previous</button>
+                <span>Pack ${index + 1} of ${count}</span>
+                <button id="kt-next" ${index + 1 === count ? 'disabled' : ''}>Next</button>` : ''}
+            </div>
+            <div class="kt-pulls">${cards.map(id => `<div>${art(id)}<b>${esc(CARDS[id].name)}</b>
+              <small>${rarity(CARDS[id])}</small></div>`).join('')}</div>`;
+          if (count > 1) {
+            el('#kt-prev').onclick = () => reveal(index - 1);
+            el('#kt-next').onclick = () => reveal(index + 1);
+          }
+        }
+        reveal(0);
+      }
       el('.kt-prize button').onclick = () => el('.kt-prize').remove();
     }
   }
@@ -112,7 +132,7 @@ export function openStory(start) {
       el('.kt-encounter').innerHTML = `
         <small>${p.progress === route.length ? 'Kanto Champion • ' : ''}${r.place} • ${r.badge ? r.badge + ' Badge' : 'Classic'}</small>
         <h2 class="kt-opponent">${illustration(portraits[r.name])}${r.name}</h2><div class="kt-fan">${featured.map(art).join('')}</div>
-        <p>${r.text}</p><b>${winCoins(r, repeat)} coins${repeat ? '' : ' + ' + (r.badge ? esc(DECKS[r.deck].name) : 'booster')}</b>
+        <p>${r.text}</p><b>${winCoins(r, repeat)} coins${repeat ? '' : ' + ' + (r.badge ? esc(DECKS[r.deck].name) : rewardSet(i).name + ' booster')}</b>
         <div class="kt-controls"><label>Battle deck <select>${options()}</select></label>
         <button class="primary">${repeat ? 'Rematch' : 'Battle'}</button></div>`;
       el('select').onchange = e => selected = e.target.value;
@@ -172,7 +192,7 @@ export function openStory(start) {
       </div>`;
     }
     el('section').innerHTML = `<h2>Poké Mart</h2>
-      <p>10 cards per booster • 60 per deck • Choose 24 boosters and pay for 20.</p>
+      <p>Each booster has 5 commons, 1 basic Energy, 3 uncommons and 1 rare. Jungle, Fossil and Team Rocket use Base Set Energy.</p><p>60 cards per deck • Choose 24 boosters and pay for 20.</p>
       ${catalog.map(({ group, set, decks }) => `<div class="kt-stock" data-group="${group}">
         <h3>${set?.name || 'Anime trainers'} · ${decks.filter(k => p.decks.includes(k)).length}/${decks.length} decks owned</h3>
         <div class="kt-products">${set ? booster(set) : ''}${decks.map(precon).join('')}</div>

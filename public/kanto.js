@@ -51,6 +51,14 @@ export const stock = [
   ['base3', 'Fossil', 'Scientist Ada', 'lockdown', 'bodyguard', 'thunderstorm'],
 ].map(([id, name, after, ...decks]) => ({ id, name, after, decks, unlock: route.findIndex(r => r.name === after) + 1 }));
 
+// A trainer who opens a new set awards its first pack. Use the encounter
+// position so rearranging the shop display cannot change area rewards.
+export function rewardSet(index) {
+  return stock.reduce((best, set) =>
+    set.unlock <= index + 1 && set.unlock > best.unlock ? set : best,
+    stock.find(set => set.unlock === 0));
+}
+
 // Use Arcade's Classic grouping for the catalog. Anime trainers have no booster.
 const setsByGroup = {
   theme: 'base1', jungle: 'base2', fossil: 'base3', base2: 'base4',

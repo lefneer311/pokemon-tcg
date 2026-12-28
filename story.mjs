@@ -3,7 +3,8 @@ import { promisify } from 'node:util';
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { DECKS, CARDS } from './public/cards.js';
-import { route, winCoins, stock, prices, bundles, deckError } from './public/kanto.js';
+import { rarity, packSlots } from './public/boosters.js';
+import { route, rewardSet, winCoins, stock, prices, bundles, deckError } from './public/kanto.js';
 
 let db;
 async function connect() {
@@ -46,14 +47,25 @@ function grant(p, key) {
   p.decks.push(key);
   for (const [id, n] of Object.entries(DECKS[key].list)) p.owned[id] = (p.owned[id] || 0) + n;
 }
+const pools = new Map(stock.map(({ id }) => {
+  const cards = Object.values(CARDS).filter(c => c.set === id);
+  return [id, Object.groupBy(cards, rarity)];
+}));
+
 function pack(p, set) {
-  const pool = Object.values(CARDS).filter(c => c.set === set);
-  return Array.from({ length: 10 }, (_, i) => {
-    const choices = i ? pool : pool.filter(c => c.kind === 'pokemon');
-    const id = choices[randomInt(choices.length)].id;
-    p.owned[id] = (p.owned[id] || 0) + 1;
-    return id;
-  });
+  const cards = [];
+  for (const [level, count] of Object.entries(packSlots)) {
+    // Jungle, Fossil and Team Rocket have no printed basic Energy.
+    const pool = pools.get(set)[level] ?? (level === 'Basic Energy' ? pools.get('base1')[level] : []);
+    if (pool.length < count) throw Error(`Insufficient ${level} cards in ${set}`);
+    const choices = pool.slice();
+    for (let i = 0; i < count; i++) {
+      const [card] = choices.splice(randomInt(choices.length), 1);
+      cards.push(card.id);
+      p.owned[card.id] = (p.owned[card.id] || 0) + 1;
+    }
+  }
+  return cards;
 }
 
 const trainers = {
@@ -97,7 +109,8 @@ export function victory({ name, id, index }) {
     grant(p, r.deck);
     reward.deck = r.deck;
   } else if (first) {
-    reward.cards = pack(p, stock.filter(s => s.unlock <= p.progress).at(-1).id);
+    reward.set = rewardSet(index).id;
+    reward.cards = pack(p, reward.set);
   }
   save(name, p);
   return reward;
@@ -116,7 +129,7 @@ function edit(p, data) {
     p.coins -= cost;
     if (op === 'pack') {
       const cards = Array.from({ length: count }, () => pack(p, id)).flat();
-      return { cards, count };
+      return { cards, count, set: id };
     }
     check(!p.decks.includes(id), 'Already owned.');
     grant(p, id);

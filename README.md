@@ -137,8 +137,12 @@ another story battle on the same account supersedes the previous battle.
   Brock and Misty decks unlock with Gym Challenge. Thunderstorm is listed in
   Base Set 2 and unlocks with Fossil because it includes Fossil cards.
   Sets unlock as you advance, including Fossil after the Cinnabar
-  Lab scientist. Boosters cost 80 coins and contain ten random cards from
-  the playable set, including at least one Pokémon. Duplicates are possible.
+  Lab scientist. Trainer first wins award the latest set unlocked by that
+  battle, including Team Rocket from Biker Rex through the Silph Co. grunt.
+  Shop boosters cost 80 coins. Every booster contains ten distinct cards
+  (five commons, one basic Energy, three uncommons and one rare). Jungle,
+  Fossil and Team Rocket draw their basic Energy from Base Set. Cards can
+  repeat across packs. All purchased cards are credited immediately.
   Five boosters cost 400 coins, ten cost 800 and 24 cost 1,600 (the price of 20).
   Each purchasable deck costs 400 coins and adds every copy to your collection.
 * **Collection** lets you search and filter your cards and sort by name,
