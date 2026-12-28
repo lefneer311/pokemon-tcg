@@ -139,21 +139,32 @@ Open `/admin` on the game server. The single administrator username is
 `admin`. Registering a trainer with this name grants no administration rights.
 Administration stays disabled until you configure a password.
 
-1. On TrueNAS create `/mnt/vApps/ptcg-academy/data/admin-password` beside
-   `story.sqlite`. Use a plain text file containing one unique random password
-   of at least 16 characters. Restrict access to trusted admins and the app
-   (UID 568). Keep this file and data backups private.
-2. Start the updated app and visit `/admin` through HTTPS. Set
-   `STORY_SECURE: "1"` behind an HTTPS proxy. Avoid sending credentials over
-   an untrusted network. No additional mount is required.
-3. Sign in and select a trainer. You can rename accounts, reset passwords,
-   change coin balances and suspend or restore login. Blank passwords preserve
-   the existing password. Changes to access invalidate player sessions and
-   pending story rewards. A rename frees the previous trainer name.
+1. Run this command in a trusted terminal with Python 3 (the TrueNAS host
+   shell works). It prompts privately for a new random password. Store the
+   password in a password manager. Only the salted scrypt verifier is printed.
 
-The app reads the password file on each admin request. Replace the file to
-rotate credentials or remove it to disable administration. Alternatively
-set `TCG_ADMIN_PASSWORD` in the server environment, which overrides the file.
+   ```sh
+   python3 -c 'import getpass,hashlib,secrets; p=getpass.getpass("Admin password: "); len(p)>=16 and len(p.encode())<=512 and p==getpass.getpass("Repeat password: ") or exit("Enter matching passwords of at least 16 characters and at most 512 bytes."); s=secrets.token_bytes(16); print("TCG_ADMIN_PASSWORD_HASH: scrypt-v1:"+s.hex()+":"+hashlib.scrypt(p.encode(),salt=s,n=131072,r=8,p=1,maxmem=268435456).hex())'
+   ```
+
+2. Paste the printed line under `environment` alongside `STORY_DB` in the
+   TrueNAS Custom App YAML. Keep your actual verifier out of Git and logs.
+   Anyone with a copy can try password guesses offline. Use HTTPS and set
+   `STORY_SECURE: "1"` behind an HTTPS proxy. Save and redeploy the app.
+3. Sign in at `/admin` as `admin` using the password you entered. You can
+   rename accounts, reset passwords, change coin balances and suspend or
+   restore login. Blank passwords preserve the existing password. Changes
+   to access invalidate player sessions and pending story rewards.
+   A rename frees the previous trainer name.
+
+For migration, remove any old `TCG_ADMIN_PASSWORD` environment setting.
+After verifying the new login, remove the old `admin-password` file beside
+`story.sqlite`. Rotate passwords previously stored in plaintext, especially
+if backups contain the old file. Existing installs without the hash setting
+still support the legacy password sources. A configured hash overrides both.
+An empty or malformed hash disables administration. To rotate the password,
+generate a new line, replace the setting and redeploy.
+
 Administrator sessions expire after 30 minutes, on server restart or when
 another administrator login succeeds. Run `node tests/admin.mjs` for the
 isolated authentication and account tests.

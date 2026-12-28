@@ -231,7 +231,24 @@ export async function story(req, res) {
 let operator;
 let attempts = [];
 const digest = value => createHash('sha256').update(value).digest();
+// v1 fixes the work factor so a malformed configuration cannot dictate memory use.
+const hashFormat = /^scrypt-v1:([a-f0-9]{32}):([a-f0-9]{128})$/;
+let verifying = false;
+async function verifyOperator(password, secret) {
+  if (process.env.TCG_ADMIN_PASSWORD_HASH === undefined)
+    return timingSafeEqual(digest(password),digest(secret)); // legacy deployments
+  const [,salt,key] = hashFormat.exec(secret);
+  verifying = true;
+  try {
+    const candidate = await promisify(scrypt)(password, Buffer.from(salt,'hex'), 64,
+      { N: 131072, r: 8, p: 1, maxmem: 256 * 1024 * 1024 });
+    return timingSafeEqual(candidate,Buffer.from(key,'hex'));
+  } finally { verifying = false; }
+}
 function operatorSecret() {
+  const encoded = process.env.TCG_ADMIN_PASSWORD_HASH;
+  // A configured hash always wins, including when empty or malformed.
+  if (encoded !== undefined) return hashFormat.test(encoded) ? encoded : '';
   if (process.env.TCG_ADMIN_PASSWORD) return process.env.TCG_ADMIN_PASSWORD;
   if (!process.env.STORY_DB || process.env.STORY_DB === ':memory:') return '';
   try { return readFileSync(resolve(dirname(process.env.STORY_DB), 'admin-password'), 'utf8').trimEnd(); }
@@ -255,7 +272,7 @@ export async function admin(req,res) {
         req.headers['x-tcg-admin'] !== '1' || !['same-origin','none',undefined].includes(req.headers['sec-fetch-site']))
       return fail(403,'Invalid admin request.');
     const secret = operatorSecret();
-    if (secret.length < 16) return fail(503,'Administration is disabled. Configure an admin password of at least 16 characters on the server.');
+    if (secret.length < 16) return fail(503,'Administration is disabled. Configure a valid TCG_ADMIN_PASSWORD_HASH on the server.');
     let body = '';
     req.setEncoding('utf8');
     for await (const chunk of req) { body += chunk; check(body.length <= 4096); }
@@ -268,7 +285,8 @@ export async function admin(req,res) {
     if (data.op === 'login') {
       attempts = attempts.filter(t => t > Date.now()-60000);
       if (attempts.length >= 8) return fail(429,'Too many attempts. Try again in one minute.');
-      if (data.username !== 'admin' || typeof data.password !== 'string' || !timingSafeEqual(digest(data.password),digest(secret))) {
+      if (verifying) return fail(429,'Another sign-in is being verified. Try again shortly.');
+      if (data.username !== 'admin' || typeof data.password !== 'string' || !(await verifyOperator(data.password,secret))) {
         attempts.push(Date.now());
         return fail(401,'Incorrect administrator credentials.');
       }

@@ -4,6 +4,8 @@ services:
     user: "568:568"
     environment:
       GAME_REF: feature/story-mode
+      # Generate locally using the README instructions. Never put a password here.
+      # TCG_ADMIN_PASSWORD_HASH: "scrypt-v1:YOUR_SALT:YOUR_HASH"
       STORY_DB: /data/story.sqlite
       TCG_STANDALONE: "1"
       PORT: "8080"

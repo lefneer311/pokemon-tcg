@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
-import { randomUUID } from 'node:crypto';
+import { randomUUID, randomBytes, scryptSync } from 'node:crypto';
 import { admin, story } from '../story.mjs';
 
 process.env.STORY_DB = ':memory:';
 delete process.env.TCG_ADMIN_PASSWORD;
+delete process.env.TCG_ADMIN_PASSWORD_HASH;
 const server = createServer((req,res)=>req.url==='/api/admin'?admin(req,res):story(req,res));
 server.listen(0,'127.0.0.1');
 await once(server,'listening');
@@ -25,6 +26,14 @@ try {
   const list = {op:'list'};
   await call('admin',credentials,'',503);
   process.env.TCG_ADMIN_PASSWORD = credentials.password;
+  await call('admin',credentials);
+  process.env.TCG_ADMIN_PASSWORD_HASH = 'broken';
+  await call('admin',credentials,'',503);
+  const salt = randomBytes(16);
+  credentials.password = randomUUID();
+  const key = scryptSync(credentials.password, salt, 64, {N:131072,r:8,p:1,maxmem:256*1024*1024});
+  process.env.TCG_ADMIN_PASSWORD_HASH = 'scrypt-v1:' + salt.toString('hex') + ':' + key.toString('hex');
+  await call('admin',{...credentials,password:process.env.TCG_ADMIN_PASSWORD},'',401);
   await call('admin',list,existing.cookie,401);
   await call('admin',{...credentials,password:player.password},'',401);
   const old = await call('admin',credentials);
