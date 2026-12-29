@@ -68,7 +68,7 @@ export function regionMap(progress, completedTrades = [], legends = []) {
     const [x,y] = optionalPlaces[q.place];
     const done = (q.want ? completedTrades : legends).includes(q.id);
     const state = done ? 'Complete' : progress < q.unlock ? 'Locked' : 'Open';
-    const title = `Optional · ${q.place} · ${q.trainer || 'Legendary battle'} · ${state}`;
+    const title = `Optional · ${q.place} · ${q.trainer || 'Legendary battle'} · ${done && !q.want?'Rematch':state}`;
     return `<button class="kt-side-pin ${state}" data-side="${q.id}" style="left:${x/8}%;top:${y/6}%"
       title="${title}" aria-label="${title}" aria-pressed="false">${q.want ? '⇄' : '★'}</button>`;
   }).join('');

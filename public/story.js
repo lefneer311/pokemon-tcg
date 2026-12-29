@@ -1,3 +1,4 @@
+import { tradeViews } from './trade-board.js';
 import { openAudio, watchStoryMenu } from './audio.js';
 import { t } from './i18n.js';
 import { accessories, premium, premiumCost, rematchLimit, rotation, tracks, tokens, label, monthlyPrize, skins, backArt, baseCoins, winnerCoins } from './league.js';
@@ -30,7 +31,9 @@ const numberLabel = id => {
   if (set==='basep') return 'Black Star '+n+'/53';
   return stock.find(s=>s.id===set).name+' '+n+'/'+(set==='base5'?82:setSizes[set]);
 };
-const tabs = ['Journey', 'Shop', 'Collection', 'Decks', 'Promos', 'Side quests', 'PvP rewards', 'Accessories'];
+const tabs = ['Journey', 'Shop', 'Collection', 'Decks', 'Promos', 'Side quests', 'PvP rewards', 'Accessories', 'Trades'];
+const collectionPages=[2,3,4,7];
+const playerTrades=tradeViews({art,esc,numberLabel,numbers});
 
 export function openStory(explainCard, start, online) {
   const dialog = document.createElement('dialog');
@@ -100,7 +103,7 @@ export function openStory(explainCard, start, online) {
     busy = true;
     dialog.setAttribute('aria-busy', 'true');
     try {
-      p = await storyRequest(op, fields);
+      p = await storyRequest(op, { ...fields, board:page===8, demand:page===2 });
       if (op === 'delete' || op === 'logout') editingDeck = false;
       if (op === 'save') {
         selected = fields.id || p.custom.at(-1).id;
@@ -117,10 +120,13 @@ export function openStory(explainCard, start, online) {
         dialog.scrollTop = scroll;
       } else {
         render(reward || p.reward);
+        const message={postOffer:'Listing posted. Your cards are set aside for 14 days.',cancelOffer:'Listing cancelled. Your cards are back in your collection.',acceptOffer:'Trade completed. Your new cards are in Collection → Cards.'}[op];
+        if (message) el('section').insertAdjacentHTML('afterbegin',`<p role="status" class="kt-goal">${message}</p>`);
         if (op==='register' && dialog.open) introduction();
       }
     } catch (e) {
       el('[role=alert]').textContent = e.message;
+      if (page===8) dialog.scrollTop=0;
     } finally {
       busy = false;
       dialog.removeAttribute('aria-busy');
@@ -168,16 +174,26 @@ export function openStory(explainCard, start, online) {
     el('#kt-theme')?.setAttribute('aria-pressed',String(dark));
   }
   function render(reward) {
+    const collection=collectionPages.includes(page);
+    const tab=(i,label,active)=>`<button data-page="${i}" aria-pressed="${active}">${label}</button>`;
     dialog.innerHTML = `
       <div class="kt-bar"><strong>Kanto League</strong>
-        ${p?.name ? `<span>${esc(p.name)}</span><b>● ${p.coins} coins</b><button id="kt-theme">☾ Dark mode</button><button id="kt-online">Multiplayer</button><button id="kt-out">Sign out</button>` : ''}
-        ${p?.name ? '<button id="kt-intro">Replay introduction</button>' : ''}
-        <button id="kt-audio">${esc(t('ui.audio'))}</button>
-        <button id="kt-back">Arcade</button></div>
-      ${p?.name ? `<nav>${tabs.map((t, i) => `<button aria-pressed="${page === i}">${t}</button>`).join('')}</nav>` : ''}
+        ${p?.name ? `<span>${esc(p.name)}</span><b>● ${p.coins} coins</b>
+          <button id="kt-notices" ${p.tradeNotices?.length?'':'hidden'}>Trade receipts · ${p.tradeNotices?.length||0}</button>` : ''}
+        <details class="kt-more"><summary aria-label="Story options">•••</summary><div>
+          <button id="kt-back">Arcade</button>
+          <button id="kt-audio">${esc(t('ui.audio'))}</button>
+          ${p?.name ? `<button id="kt-theme">Dark mode</button><button id="kt-online">Multiplayer</button>
+          <button id="kt-intro">Replay introduction</button><hr><button id="kt-out">Sign out</button>` : ''}
+        </div></details></div>
+      ${p?.name ? `<nav aria-label="Story Mode">${[0,1,2,8,5,6].map(i=>tab(i,tabs[i],i===2?collection:page===i)).join('')}
+        ${collection?`<div class="kt-subtabs" role="group" aria-label="Collection">${collectionPages.map(i=>tab(i,i===2?'Cards':tabs[i],page===i)).join('')}</div>`:''}</nav>` : ''}
       <div role="alert"></div><section></section>
       <footer class="kt-credit">Illustrations by <a href="https://openmoji.org/" target="_blank" rel="noopener">OpenMoji</a> · <a href="vendor/openmoji/LICENSE.txt" target="_blank" rel="noopener">CC BY-SA 4.0</a></footer>`;
     applyTheme();
+    const more=el('.kt-more');
+    dialog.onclick=e=>{if (!e.target.closest('.kt-more summary')) more.open=false;};
+    dialog.oncancel=e=>{if (e.target===dialog && more.open) {e.preventDefault();more.open=false;}};
     el('#kt-audio').onclick = openAudio;
     el('#kt-back').onclick = () => dialog.close();
     dialog.scrollTop = 0;
@@ -199,6 +215,15 @@ export function openStory(explainCard, start, online) {
       };
       return;
     }
+    const notices=el('#kt-notices');
+    notices.onclick=()=>playerTrades.notice(dialog,p.tradeNotices[0],async id=>{
+      try {
+        const updated=await storyRequest('readTrade',{id});
+        p.tradeNotices=updated.tradeNotices;
+        notices.hidden=!p.tradeNotices.length;
+        notices.textContent='Trade receipts · '+p.tradeNotices.length;
+      } catch (err) { el('[role=alert]').textContent=err.message; }
+    });
     el('#kt-intro').onclick = introduction;
     el('#kt-theme').onclick=()=>refresh('theme',{dark:!p.dark});
     el('#kt-online').onclick = () => online({profile:p, selected}, dialog,
@@ -207,8 +232,15 @@ export function openStory(explainCard, start, online) {
         document.body.append(dialog); dialog.showModal(); refresh('profile',{},reward);
       });
     el('#kt-out').onclick = () => refresh('logout');
-    all('nav button').forEach((b, i) => b.onclick = () => { page = i; editingDeck = false; if (['PvP rewards','Accessories'].includes(tabs[i])) refresh(); else render(); });
-    [journey, shop, () => library(false), editingDeck ? () => library(true) : deckPicker, promoGallery, sideQuests, league, gallery][page]();
+    all('nav button').forEach(b=>b.onclick=()=>{
+      if (busy) return;
+      page=Number(b.dataset.page);
+      editingDeck=false;
+      if ([2,6,7,8].includes(page)) refresh();
+      else render();
+    });
+    [journey, shop, () => library(false), editingDeck ? () => library(true) : deckPicker, promoGallery, sideQuests, league, gallery,
+      ()=>playerTrades.board(el('section'),p,refresh,confirmExchange)][page]();
     if (reward) {
       el('section').insertAdjacentHTML('afterbegin', `<div class="kt-prize">
         <button>Continue</button><h3>${reward.pvp ? (reward.pvp==='win'?'Multiplayer victory':'Match complete')+' · +'+reward.coins+' coins' : reward.proceeds ? 'Sold · +'+reward.proceeds+' coins' : reward.coins ? 'Victory! +' + reward.coins + ' coins' : reward.count ? reward.cards.length + ' cards added' : 'Added to collection'}</h3>
@@ -246,7 +278,7 @@ export function openStory(explainCard, start, online) {
         el('.kt-prize').insertAdjacentHTML('beforeend', `<aside class="kt-goal">
           <b>Professor’s tip · ${firstGym.badge} Badge</b>
           <p>Your first badge, ${esc(p.name)}! Which cards helped you beat ${firstGym.name}? Try building a deck around one of them.</p>
-          <p>Open <b>Decks → Create deck</b>, give it a name and use <b>+</b> to add 60 cards, including a Basic Pokémon. Choose <b>Save deck</b>, then pick it in the Journey battle menu.</p>
+          <p>Open <b>Collection → Decks → Create deck</b>, give it a name and use <b>+</b> to add 60 cards, including a Basic Pokémon. Choose <b>Save deck</b>, then pick it in the Journey battle menu.</p>
           <p>Want a head start? Open ${firstGym.name}’s deck in Decks, change a few cards and choose <b>Save copy</b>.</p>
           ${createButton()}</aside>`);
         el('#kt-create').onclick=createDeck;
@@ -369,8 +401,9 @@ export function openStory(explainCard, start, online) {
       <div class="kt-controls"><label>Keep basic Energy per printing (minimum ${p.reserve})
       <input type="number" min="0" max="9999" value="${p.keepEnergy}" id="kt-keep"></label>
       <button id="kt-energy"></button></div>`;
-    el('#kt-single').onclick = () => {
-      page=2; render();
+    el('#kt-single').onclick = async () => {
+      page=2; await refresh();
+      if (!el('#kt-ownership')) return;
       el('#kt-ownership').value='free';
       el('#kt-ownership').dispatchEvent(new Event('input'));
     };
@@ -390,9 +423,9 @@ export function openStory(explainCard, start, online) {
     const done = p.legends.includes(q.id), locked = p.progress < q.unlock;
     return `<div class="kt-side">${art(q.id,true)}
       <b>${CARDS[q.id].name} · ${q.place}</b><small>${q.story}</small>
-      <small>Win one holo · Retry losses freely</small>
-      <button data-quest="${q.index}" ${locked||done?'disabled':''}>
-        ${done?'✓ Claimed':locked?'Defeat '+q.gate:'Battle'}</button></div>`;
+      <small>${done?'✓ Holo claimed · '+winCoins({},true)+' coins per win':'Win one holo · Retry losses freely'}</small>
+      <button data-quest="${q.index}" ${locked?'disabled':''}>
+        ${done?'Rematch':locked?'Defeat '+q.gate:'Battle'}</button></div>`;
   }
   function tradePanel(t, free) {
     const lines = {
@@ -733,7 +766,7 @@ export function openStory(explainCard, start, online) {
       </details>
       <div class="kt-controls"><strong></strong><span id="kt-hint"></span></div>`;
     el('section').innerHTML = `${editing ? editor : `<h2>Collection · ${Object.keys(p.owned).length} / ${numbers.length}</h2>
-        <p>Favorites protect every copy of a printing. Trade tags and wishlists are private. Sell spare copies here or use bulk buyback in the Shop.</p>
+        <p>Favorites protect every copy of a printing. Other players see anonymous wishlist counts. Sell spare copies here or use bulk buyback in the Shop.</p>
         <form id="kt-reserve" class="kt-controls">
           <label>Keep copies per printing <input type="number" required min="0" max="9999" value="${p.reserve}"></label>
           <button>Save reserve</button>
@@ -756,6 +789,7 @@ export function openStory(explainCard, start, online) {
         <option value="set">Set &amp; number</option><option value="owned">Most owned</option>
         <option value="fewest">Fewest owned</option><option value="type">Type</option>
         <option value="hp">Highest HP</option>
+        ${editing?'':'<option value="demand">Most wishlisted by others</option>'}
       </select></div>
       <div class="kt-cards"></div>`;
     if (!editing) el('#kt-reserve').onsubmit = e => {
@@ -806,6 +840,7 @@ export function openStory(explainCard, start, online) {
       const byName = (a, b) => CARDS[a].name.localeCompare(CARDS[b].name);
       const type = id => CARDS[id].type || CARDS[id].energyType || CARDS[id].kind;
       const compare = {
+        demand: (a,b) => (p.demand?.[b]||0)-(p.demand?.[a]||0),
         name: byName, reverse: (a,b) => byName(b,a),
         set: (a,b) => a.localeCompare(b, 'en', { numeric: true }),
         owned: (a,b) => (p.owned[b]||0) - (p.owned[a]||0), fewest: (a,b) => (p.owned[a]||0) - (p.owned[b]||0),
@@ -813,7 +848,7 @@ export function openStory(explainCard, start, online) {
         hp: (a,b) => (CARDS[b].hp || 0) - (CARDS[a].hp || 0),
       };
       ids.sort((a,b) => compare[sort](a,b) || byName(a,b));
-      el('.kt-cards').innerHTML = ids.map(id => `<div class="${p.owned[id]?'':'kt-missing'}">${p.owned[id]?art(id,true):'<span aria-hidden="true">?</span>'}<b>${esc(CARDS[id].name)}</b><small>${numberLabel(id)}<br>${finish(CARDS[id])} · ${p.owned[id]||0} owned</small>
+      el('.kt-cards').innerHTML = ids.map(id => `<div class="${p.owned[id]?'':'kt-missing'} ${!editing && p.demand?.[id]?'swap-hot':''}">${!editing && p.demand?.[id]?`<strong class="swap-interest">♥ ${p.demand[id]} wishlist${p.demand[id]===1?'':'s'}</strong>`:''}${p.owned[id]?art(id,true):'<span aria-hidden="true">?</span>'}<b>${esc(CARDS[id].name)}</b><small>${numberLabel(id)}<br>${finish(CARDS[id])} · ${p.owned[id]||0} owned</small>
         ${p.owned[id] ? `<details data-rules="${id}"><summary>Card details</summary><article></article></details>` : ''}
         ${editing?'':`<div class="kt-manage">${[['favorites','★ Favorite'],['trading','For trade'],['wishlist','Wishlist']].map(([flag,label])=>
           flag!=='wishlist' && !p.owned[id] ? '' : `<button data-flag="${flag}" value="${id}" aria-pressed="${p[flag].includes(id)}" ${flag==='trading'&&!free[id]?'disabled':''}>${label}</button>`).join('')}

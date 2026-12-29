@@ -1794,3 +1794,25 @@ dialog.kt-dark { color-scheme:dark; --ink:#e0ebfd; --line:#496081; background:#0
 .tune-picker details div { display:grid; grid-template-columns:repeat(auto-fit,minmax(148px,1fr)); gap:4px; }
 .tune-picker label { display:flex; align-items:center; gap:6px; padding:6px 2px; cursor:pointer; }
 .tune-picker input { accent-color:var(--yellow); width:16px; height:16px; }
+
+.kt-more { position:relative; z-index:5; margin-left:auto; }
+.kt-more summary { cursor:pointer; list-style:none; padding:8px 13px; border:1px solid #ffffff60; border-radius:10px; letter-spacing:2px; }
+.kt-more > div { position:absolute; right:0; top:calc(100% + 6px); width:212px; display:grid; gap:5px; padding:10px; background:var(--navy); border-radius:12px; box-shadow:0 8px 24px #0005; }
+.kt-more button { text-align:left; }
+.kt-more hr { width:100%; border:0; border-top:1px solid #ffffff55; }
+.kt-more #kt-out { color:#9f2439; background:#fff0f1; }
+.kt-subtabs { flex-basis:100%; display:flex; flex-wrap:wrap; justify-content:center; gap:5px; }
+.kt-subtabs button { padding:5px 12px; font-size:14px; }
+.swap-listing { display:grid; grid-template-columns:2fr 1fr minmax(165px,1fr); align-items:center; gap:14px; }
+.swap-listing > div:last-child { display:grid; gap:10px; }
+.swap-bundle { display:flex; flex-wrap:wrap; gap:10px; margin:10px 0; }
+.swap-bundle span { display:grid; align-content:start; justify-items:center; gap:4px; width:94px; font-size:12px; text-align:center; }
+.swap-bundle img { width:76px; aspect-ratio:5/7; border-radius:5px; }
+.swap-interest { color:#9d4400; background:#ffecb5; padding:4px; border-radius:7px; font-size:13px; }
+.kt-cards .swap-hot { outline:2px solid #eba92c; }
+.swap-picker { max-height:56dvh; overflow:auto; padding:5px; }
+.swap-create input[type=number] { width:130px; }
+.swap-create summary { color:inherit; }
+.kanto .kt-confirm { max-height:90dvh; overflow:auto; }
+#kt-notices { background:#ffdc63; color:#152952; }
+@media(max-width:700px) { .swap-listing { grid-template-columns:1fr; } .kt-bar { gap:6px; padding:10px; } }

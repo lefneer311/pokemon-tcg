@@ -232,7 +232,19 @@ another story battle on the same account supersedes the previous battle.
   Articuno in Seafoam after Explorer Sol, Moltres on Victory Road after
   Giovanni and Mewtwo in Cerulean Cave after Champion Gary. Each opponent
   starts with the featured card Active. Losses can be retried freely.
-  Claiming a reward leaves the main route and pack odds unchanged.
+  Rematches pay 85 coins per win. Each legendary card is awarded only once.
+* **Trades** lets you offer up to ten different printings with one to four
+  spare copies each. Ask for coins, one type of booster or deck token, or
+  one to four copies of another printing. Each trade exchanges the whole lot.
+  The server holds the cards for 14 days. Cancel a listing to reclaim them
+  early. Expired listings return the cards automatically on the next visit.
+  Other players can complete a trade while you are offline. Open **Trade
+  receipts** in the Story header to review each completed exchange.
+  Wishlist counts exclude your own account. Use the highlighted cards in
+  the offer picker or sort **Collection → Cards** by wishlist count.
+* **Collection** opens Cards, with Decks, Promos and Accessories alongside.
+  The **•••** menu contains Arcade, Audio, Dark mode, Multiplayer, Replay
+  introduction and Sign out.
 * **Shop → Card buyback** supports individual sales from Collection and
   bulk sales. In **Collection → Keep copies per printing**, save an account-wide
   reserve for sales and trainer trades (default 4). A reserve of 0 allows selling
@@ -242,10 +254,9 @@ another story battle on the same account supersedes the previous battle.
   1 coin, commons for 2, uncommons for 5, rares for 15, holo rares for 30
   and secret rares for 75. Promos are excluded from buyback.
   A trade can award a promo only if the recipient has completed its challenge.
-  Trading currently uses NPCs only.
   Favorites and the largest quantity needed by any unlocked or saved deck
   are protected from sales and trades. **For trade** excludes a printing
-  from bulk sales. Trade tags and wishlists are private collection filters.
+  from bulk sales. Trade tags are private. Other players see aggregate wishlist counts.
 * **Promos** lists 53 Black Star challenges. Select **View challenge**
   to jump to an unlocked battle with the required original deck selected.
   The opponent must take no more than the stated number of Prizes.

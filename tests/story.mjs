@@ -255,7 +255,7 @@ try {
     assert.equal(Object.values(attempt.enemy.list).reduce((a,b)=>a+b),60);
     assert.equal(victory(attempt).received,q.id);
     assert.equal(victory(attempt),null);
-    await assert.rejects(challenge(q.index));
+    assert.deepEqual(victory(await challenge(q.index)),{coins:85});
     const next=await account('profile');
     assert.equal(next.owned[q.id],(previous.owned[q.id]||0)+1);
     assert.equal(next.progress,previous.progress);
