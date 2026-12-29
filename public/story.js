@@ -1,3 +1,4 @@
+import {restrictions,bonuses,challengeReward} from './battle-challenges.js';
 import {showCup,cupRecords} from './tournament-ui.js';
 import { milestones, regions, setRank, trainerName } from './progression.js';
 import { tradeViews } from './trade-board.js';
@@ -263,6 +264,7 @@ export function openStory(explainCard, start, online) {
         <button>Continue</button><h3>${reward.pvp ? (reward.pvp==='win'?'Multiplayer victory':'Match complete')+' · +'+reward.coins+' coins' : reward.proceeds ? 'Sold · +'+reward.proceeds+' coins' : reward.coins ? 'Victory! +' + reward.coins + ' coins' : reward.count ? reward.cards.length + ' cards added' : 'Added to collection'}</h3>
         ${reward.pvp ? `<p>${baseCoins} completion coins${reward.pvp==='win'?' + '+(winnerCoins-baseCoins)+' win bonus':''}</p>
           ${reward.bonuses.length ? '<b>Monthly bonuses · '+reward.bonuses.join(' · ')+'</b>':''}` : ''}
+        ${reward.challenge ? `<p>Battle challenges · ${reward.challenge.base} base coins + ${reward.challenge.bonus} bonus coins (+${reward.challenge.percent}%)</p>` : ''}
         ${reward.champion ? `<p>♛ ${reward.champion} · Equip your new title in Achievements.</p>` : ''}
         ${reward.upgrade ? `<p>★ ${reward.upgrade} Badge upgraded</p>` : ''}
         ${reward.design ? `<p>Unlocked · ${esc(reward.design)} · Equip under PvP rewards → Battle designs</p>` : ''}
@@ -345,6 +347,27 @@ export function openStory(explainCard, start, online) {
     el('#kt-title').onchange=e=>refresh('title',{id:e.target.value});
   }
 
+  function challengePicker(base,hard) {
+    const progress=hard?p.regions.kanto.hardProgress:p.progress;
+    if(progress<route.length) return '';
+    return `<details class="kt-challenges" data-base="${base}">
+      <summary>Battle challenges · <span aria-live="polite">0 selected · +0% · ${base} coins</span></summary>
+      <p>${hard?'Hard Mode':'Standard'} · Choose for this battle only. Bonuses for 1–4 challenges are ${bonuses.slice(1).join('%, ')}%.</p>
+      ${restrictions.map(r=>`<label><input type="checkbox" value="${r.id}">
+        <span><strong>${r.name}</strong> · ${r.rule}</span></label>`).join('')}
+    </details>`;
+  }
+  function chosenRules(container) {
+    return [...container.querySelectorAll('.kt-challenges input:checked')].map(input=>input.value);
+  }
+  dialog.addEventListener('change',e=>{
+    const picker=e.target.closest('.kt-challenges');
+    if(!picker) return;
+    const count=chosenRules(picker).length;
+    const {coins}=challengeReward(Number(picker.dataset.base),count);
+    picker.querySelector('summary span').textContent=`${count} selected · +${bonuses[count]}% · ${coins} coins`;
+  });
+
   function journey() {
     const {hard,hardProgress,champion}=p.regions.kanto;
     const progress=hard ? hardProgress : p.progress;
@@ -373,6 +396,7 @@ export function openStory(explainCard, start, online) {
       all('.kt-side-pin').forEach(b=>b.setAttribute('aria-pressed',false));
       index = i;
       const r = route[i], repeat = i < progress;
+      const base=winCoins(r,repeat)*(hard?2:1);
       for (const selector of ['.kt-stops button', '.kt-pin']) {
         all(selector).forEach((b, n) => b.setAttribute('aria-pressed', n === i));
       }
@@ -380,16 +404,17 @@ export function openStory(explainCard, start, online) {
       el('.kt-encounter').innerHTML = `
         <small>${progress === route.length ? (hard?'Kanto Master • ':'Kanto Champion • ') : ''}${r.place} • ${r.badge ? r.badge + ' Badge' : 'Classic'}</small>
         <h2 class="kt-opponent">${portrait(r,i)}${r.name}</h2><div class="kt-fan">${featured.map(id=>art(id)).join('')}</div>
-        <p>${r.text}</p><b>${winCoins(r, repeat)*(hard?2:1)} coins${repeat ? '' : ' + ' + (r.badge && !hard ? esc(DECKS[r.deck].name) : rewardSet(i).name + ' booster')}</b>
+        <p>${r.text}</p><b>${base} ${progress>=route.length?'base ':''}coins${repeat ? '' : ' + ' + (r.badge && !hard ? esc(DECKS[r.deck].name) : rewardSet(i).name + ' booster')}</b>
         ${r.badge && repeat ? `<div class="kt-goal">${preview(r.badge)} <b>${r.badge} card back</b> · ${p.styles.unlocked.includes(r.badge)?'✓ Unlocked':'Win a rematch with '+esc(DECKS[r.deck].name)+' and let '+r.name+' take at most '+rematchLimit+' prizes.'}</div>` : ''}
         ${Object.values(promos).filter(c=>c.index===i).map(c=>`<div class="kt-goal"><b>★ #${c.number} ${esc(c.name)}</b> · ${(p.promos.includes(c.id)?'✓ Repeat · ':'')+objective(c)}</div>`).join('')}
+        ${challengePicker(base,hard)}
         <div class="kt-controls"><label>Battle deck <select>${options()}</select></label>
         <button class="primary">${repeat ? 'Rematch' : 'Battle'}</button></div>`;
       el('select').onchange = e => selected = e.target.value;
       el('.kt-encounter button').onclick = () => {
         if (busy) return;
         dialog.close();
-        start(selected, { name: p.name, index, dark:p.dark }, reward => {
+        start(selected, { name: p.name, index, dark:p.dark, challenges:chosenRules(el('.kt-encounter')) }, reward => {
           document.body.append(dialog);
           dialog.showModal();
           refresh('profile', {}, reward);
@@ -489,6 +514,7 @@ export function openStory(explainCard, start, online) {
     return `<div class="kt-side">${art(q.id,true)}
       <b>${CARDS[q.id].name} · ${q.place}</b><small>${q.story}</small>
       <small>${done?'✓ Holo claimed · '+winCoins({},true)+' coins per win':'Win one holo · Retry losses freely'}</small>
+      ${done?challengePicker(winCoins({},true),false):''}
       <button data-quest="${q.index}" ${locked?'disabled':''}>
         ${done?'Rematch':locked?'Defeat '+q.gate:'Battle'}</button></div>`;
   }
@@ -532,7 +558,7 @@ export function openStory(explainCard, start, online) {
     all('[data-quest]').forEach(b=>b.onclick=()=>{
       if (busy) return;
       dialog.close();
-      start(selected,{name:p.name,dark:p.dark,index:Number(b.dataset.quest)},reward=>{
+      start(selected,{name:p.name,dark:p.dark,index:Number(b.dataset.quest),challenges:chosenRules(b.closest('.kt-side'))},reward=>{
         document.body.append(dialog);
         dialog.showModal();
         refresh('profile',{},reward);

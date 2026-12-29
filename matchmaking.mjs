@@ -78,7 +78,7 @@ setInterval(() => {
 function pair(a, b, campaign) {
   if (a === b || !compatible(a, b) || (!a.cup && (!waiting(a) || !waiting(b)))) return false;
   const seats = campaign ? [a] : [a, b];
-  const worker = new Worker(new URL('./match-worker.mjs', import.meta.url), { workerData: { decks: [a.deck, b.deck], cpu: !!campaign, hard: !!campaign?.hard } });
+  const worker = new Worker(new URL('./match-worker.mjs', import.meta.url), { workerData: { decks: [a.deck, b.deck], cpu: !!campaign, hard: !!campaign?.hard, challenges:campaign?.challenges } });
   const room = { seats, worker };
   a.room = b.room = room;
   if(a.cup) {
@@ -171,7 +171,7 @@ export async function matchmaking(req, res) {
   if (op === 'story') {
     if (!Number.isInteger(data.index)) return reply(400);
     let campaign;
-    try { campaign = await battle(req, deck, data.index); }
+    try { campaign = await battle(req, deck, data.index, data.challenges); }
     catch { return reply(400); }
     if (sessions.size >= 32) return reply(503);
     const seat = { style:campaign, id: campaign.name, token: randomUUID(), frames: [], deck: campaign.deck, format: 'classic', seen: Date.now() };

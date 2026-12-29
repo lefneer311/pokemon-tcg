@@ -1,3 +1,4 @@
+import {restrictions,bonuses} from './battle-challenges.js';
 import { CARDS, DECKS } from './cards.js';
 import { Game } from './engine.js';
 import { stickerChat } from './stickers.js';
@@ -194,6 +195,11 @@ export function findMatch(deck, format, table, campaign, story) {
       dialog.remove();
       myId = view.display || myId;
       player = table.enter(close, myId, view.opponent, view.equipment);
+      if (campaign?.challenges?.length) {
+        const rules=restrictions.filter(r=>campaign.challenges.includes(r.id));
+        const ids=document.querySelector('#match-ids');
+        ids.textContent+=' · +'+bonuses[rules.length]+'% · '+rules.map(r=>r.name).join(' / ');
+      }
       if (campaign?.cup) {
         const ids=document.querySelector('#match-ids');
         const names=ids.textContent;
@@ -258,7 +264,7 @@ export function findMatch(deck, format, table, campaign, story) {
     el('p').textContent = campaign.cup?'Waiting for your tournament opponent…':'Preparing battle…';
     if(campaign.cup) dialog.oncancel=el('.mp-close').onclick=()=>{close();campaign.resume();};
   }
-  request(campaign?.cup ? {op:'cup',game:campaign.cup} : campaign ? { op: 'story', deck, index: campaign.index } : { op: 'join', deck, story: !!story }).then(data => {
+  request(campaign?.cup ? {op:'cup',game:campaign.cup} : campaign ? { op: 'story', deck, index: campaign.index, challenges:campaign.challenges } : { op: 'join', deck, story: !!story }).then(data => {
     token = data.token;
     if (!closed) { if (data.lobby) roster(data.lobby); poll(); }
     else request({ token, op: 'leave' }).catch(() => {});

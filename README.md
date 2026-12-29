@@ -320,6 +320,15 @@ another story battle on the same account supersedes the previous battle.
   are available as rematches. First wins give 120 coins and a booster, or 350 coins,
   a badge and the leader’s deck at a gym. Rematches pay 85 coins for trainers or
   245 for gym leaders, without another pack or deck.
+* **Battle challenges** unlock separately after beating Gary in Standard
+  and Hard Mode. Choose restrictions on a Journey rematch before starting.
+  Short hand removes two opening cards before mulligan bonuses. No Trainers
+  blocks playing Trainer cards from hand. Stand firm prevents manual retreats.
+  Active only limits Energy attachments from hand to the Active Pokémon.
+  One, two, three or four selections add 10%, 30%, 60% or 80% to victory
+  coins. The game applies Hard Mode's multiplier first and rounds the total
+  to the nearest coin. Selections apply to one battle. Legendary rematches
+  use Standard challenges. PvP and tournament payouts are unchanged.
 * **Shop** lists all 26 Classic decks in the same groups as Arcade. Each
   group shows how many you own. Ash is the starter and eight decks are gym
   rewards. The other 17 are available for purchase as you progress. The anime

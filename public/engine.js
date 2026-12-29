@@ -113,7 +113,8 @@ export class Mon {
 }
 
 export class Game {
-  constructor({ decks, controllers, hooks = {}, restoring = false, hard = false }) {
+  constructor({ decks, controllers, hooks = {}, restoring = false, hard = false, challenges = [] }) {
+    this.challenges = new Set(challenges);
     this.hard = hard;
     this.players = [0, 1].map((i) => ({
       idx: i, deckKey: decks[i], deck: restoring ? [] : makeDeck(decks[i]),
@@ -319,7 +320,8 @@ export class Game {
     const mulligans = [0, 0];
     for (const p of this.players) {
       for (;;) {
-        this.draw(p, this.hard ? (p.idx===0 ? 5 : 8) : HAND_SIZE);
+        const handSize=this.hard ? (p.idx===0 ? 5 : 8) : HAND_SIZE;
+        this.draw(p, handSize - (p.idx===0 && this.challenges.has('shortHand') ? 2 : 0));
         if (p.hand.some(isBasic)) break;
         mulligans[p.idx]++;
         this.plog(p, 'log.mulligan');
@@ -436,7 +438,8 @@ export class Game {
     const monEn = (m) => `${m.name} (${m.hpLeft}/${m.maxHp} HP, Energy: ${m.energyTypes.join(', ') || 'none'})`;
 
     const benchLimit = this.stadiumIs('gym1-124') ? 4 : MAX_BENCH;
-    const locked = !this.modern && inPlay(this, 'Hay Fever');
+    const restricted=id=>p.idx===0 && this.challenges.has(id);
+    const locked = restricted('noTrainers') || (!this.modern && inPlay(this, 'Hay Fever'));
     const prehistoric = !this.modern && inPlay(this, 'Prehistoric Power');
     const rain = !this.modern && mons.some(m=>m.card.powerKind==='Rain Dance' && this.powerOn(m));
     for (const c of p.hand) {
@@ -483,7 +486,7 @@ export class Game {
     const cost = a ? this.retreatCost(p, a) : 0;
     const stuck = a && (a.status.asleep || a.status.paralyzed) && !(this.modern && this.canRetreatStuck(a)); // Escape Board
     const guarded = o.active?.card.powerKind==='Guard' && this.powerOn(o.active);
-    if (!guarded && a && !a.card.decoy && !p.flags.retreat && p.bench.length && !stuck && !a.effects.noRetreat && a.energyTypes.length >= cost)
+    if (!restricted('noRetreat') && !guarded && a && !a.card.decoy && !p.flags.retreat && p.bench.length && !stuck && !a.effects.noRetreat && a.energyTypes.length >= cost)
       for (const b of p.bench)
         add('retreat', lbl('retreat', { from: a.name, to: b.name }),
           `Retreat: discard ${cost} Energy from ${a.name} to move it to the Bench; ${monEn(b)} becomes Active. Once per turn.`, { target: b });
@@ -534,6 +537,7 @@ export class Game {
 
     add('end', lbl('end'), 'End your turn without attacking.');
     A.forEach((x, i) => { x.key = 'a' + i; });
+    if (restricted('activeEnergy')) return A.filter(action=>action.kind!=='energy' || action.target===p.active);
     return A;
   }
 

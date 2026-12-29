@@ -1,3 +1,4 @@
+import {restrictions,challengeReward} from './public/battle-challenges.js';
 import {poster,preview,standings} from './public/cup-art.js';
 import * as cup from './public/tournaments.js';
 import { advance, milestones, trainerName } from './public/progression.js';
@@ -210,7 +211,7 @@ function enhancedDeck(deck) {
 }
 
 // Resolve private lists on the server. The worker receives a snapshot for this battle.
-export async function battle(req, key, index) {
+export async function battle(req, key, index, challenges=[]) {
   await connect();
   const name = current(req);
   check(name, 'Sign in first.');
@@ -218,21 +219,31 @@ export async function battle(req, key, index) {
   const deck = p.decks.includes(key) ? key : p.custom.find(d => d.id === key);
   check(deck);
   const style=deckStyle(p,key);
+  check(Array.isArray(challenges) && challenges.length<=restrictions.length &&
+    new Set(challenges).size===challenges.length &&
+    challenges.every(id=>restrictions.some(r=>r.id===id)), 'Invalid battle challenges.');
+  if (index === undefined) check(!challenges.length);
   if (index === undefined) return { deck, style };
   const quest = expeditions.find(q=>q.index===index);
   const {hard,hardProgress}=p.regions.kanto;
+  // Legendary encounters always use Standard rules. First wins grant a card only.
+  if (challenges.length) {
+    const cleared=hard && !quest ? hardProgress : p.progress;
+    check(cleared>=route.length && (!quest || p.legends.includes(quest.id)),
+      'Defeat the champion in this difficulty before accepting challenges.');
+  }
   if (quest) check(p.progress >= quest.unlock);
   else check(Number.isInteger(index) && index >= 0 && index <= (hard ? hardProgress : p.progress) && route[index]);
   const id = randomUUID();
   p.active = id;
   save(name, p);
-  if (quest) return { ...style,deck,enemy:quest.enemy,label:CARDS[quest.id].name,name,id,index};
+  if (quest) return { ...style,challenges,deck,enemy:quest.enemy,label:CARDS[quest.id].name,name,id,index};
   const enemy=opponent(route[index].deck);
-  return { ...style, deck, hard, enemy: hard ? enhancedDeck(enemy) : enemy, label: route[index].name, name, id, index };
+  return { ...style, deck, hard, challenges, enemy: hard ? enhancedDeck(enemy) : enemy, label: route[index].name, name, id, index };
 }
 
 // Only called from a completed server worker. A newer battle supersedes an old one.
-export function victory({ name, id, index, deck, hard }, prizesTaken) {
+export function victory({ name, id, index, deck, hard, challenges=[] }, prizesTaken) {
   if (!db.prepare('SELECT 1 FROM users WHERE name=?').get(name)) return null;
   const p = read(name);
   if (!id || p.active !== id) return null;
@@ -241,10 +252,10 @@ export function victory({ name, id, index, deck, hard }, prizesTaken) {
   if (quest) {
     if (p.progress < quest.unlock) return null;
     if (p.legends.includes(quest.id)) {
-      const coins=winCoins({},true);
-      p.coins+=coins;
-      settle(name,p,quest.place+' rematch',coins,{});
-      return {coins};
+      const reward=challengeReward(winCoins({},true),challenges.length);
+      p.coins+=reward.coins;
+      settle(name,p,quest.place+' rematch',reward.coins,{});
+      return reward;
     }
     p.legends.push(quest.id);
     p.owned[quest.id] = (p.owned[quest.id] || 0)+1;
@@ -258,9 +269,9 @@ export function victory({ name, id, index, deck, hard }, prizesTaken) {
     if (hard) state.hardProgress++;
     else p.progress++;
   }
-  const coins = winCoins(r, !first) * (hard ? 2 : 1);
-  p.coins += coins;
-  const reward = { coins };
+  const reward=challengeReward(winCoins(r,!first)*(hard?2:1),challenges.length);
+  const {coins}=reward;
+  p.coins+=coins;
   if (!first && r.badge && deck===r.deck && prizesTaken<=rematchLimit && !p.styles.unlocked.includes(r.badge)) {
     p.styles.unlocked.push(r.badge);
     reward.design = skins[r.badge].name;

@@ -147,7 +147,7 @@ class CampaignCPU extends AIController {
   }
 }
 const prizeCounts = [0, 0];
-const game = new Game({ decks, hard:workerData.hard, controllers: [controller, workerData.cpu ? new CampaignCPU() : controller], hooks: {
+const game = new Game({ decks, hard:workerData.hard, challenges:workerData.challenges, controllers: [controller, workerData.cpu ? new CampaignCPU() : controller], hooks: {
   onAttack: record('onAttack'), onHit: record('onHit'), onAttackEnd: record('onAttackEnd'),
   onCoin: record('onCoin'), onRps: record('onRps'),
   onAttach: ({ p, mon, card: c }) => record('onAttach')({ p, mon, card: card(c) }),

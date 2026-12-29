@@ -1,3 +1,5 @@
+import {Game,Mon} from '../public/engine.js';
+import {restrictions} from '../public/battle-challenges.js';
 // Use an isolated in-memory database. Rewards are never accepted from HTTP.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -37,6 +39,33 @@ function checkBoosters(reward, set, count = 1) {
   }
 }
 
+// Make every opening card a Basic to avoid random bonus draws during setup.
+const ids=restrictions.map(r=>r.id);
+const bot={choose:(g,p,prompt)=>prompt.options[0].id,setupBench:()=>[]};
+for(const hard of [false,true]) {
+  for(let mask=0;mask<16;mask++) {
+    const challenges=ids.filter((id,i)=>mask & (1<<i));
+    const g=new Game({decks:['ash','ash'],controllers:[bot,bot],hard,challenges});
+    for(const p of g.players) p.deck=Array.from({length:60},(_,uid)=>({...CARDS['base1-58'],uid:uid+1}));
+    await g.setup();
+    for(const p of g.players) {
+      const limited=id=>p.idx===0 && challenges.includes(id);
+      const initial=hard?(p.idx?8:5):7;
+      assert.equal(p.hand.length+1,initial-(limited('shortHand')?2:0));
+      p.bench=[new Mon({...CARDS['base1-46'],uid:100},0)];
+      p.active.energy=[CARDS['base1-100'],CARDS['base1-100']];
+      p.hand=[CARDS['base1-91'],CARDS['base1-100']];
+      g.turn=4;
+      const actions=g.legalActions(p);
+      assert.equal(actions.some(a=>a.kind==='trainer'),!limited('noTrainers'));
+      assert.equal(actions.some(a=>a.kind==='retreat'),!limited('noRetreat'));
+      assert.equal(actions.some(a=>a.kind==='energy' && a.target===p.bench[0]),!limited('activeEnergy'));
+      assert.ok(actions.some(a=>a.kind==='energy' && a.target===p.active));
+      assert.ok(actions.some(a=>a.kind==='attack'));
+    }
+  }
+}
+
 process.env.STORY_DB = ':memory:';
 const server = createServer((req, res) => (req.url === '/story' ? story : matchmaking)(req, res));
 server.listen(0, '127.0.0.1');
@@ -55,7 +84,7 @@ async function post(path, op, fields = {}, status = 200) {
 const account = (...args) => post('story', ...args);
 const match = (...args) => post('match', ...args);
 const login = { name: 'Trainer', password: 'example password' };
-const challenge = index => battle({ headers: { cookie } }, 'ash', index);
+const challenge = (index,rules) => battle({ headers: { cookie } }, 'ash', index,rules);
 const list = DECKS.ash.list;
 const { available, expeditions, trades, surplus } = await import('../public/exchanges.js');
 try {
@@ -88,6 +117,7 @@ try {
   }
   for (const r of route) assert.ok(map.includes(r.place + ' · ' + r.name));
   const starter = await account('register', login);
+  await match('story',{deck:'ash',index:0,challenges:ids},400);
   await account('difficulty',{hard:true},400);
   await account('title',{id:'kanto'},400);
   const {setRank,advance,trainerName,milestones:goals}=await import('../public/progression.js');
@@ -155,8 +185,8 @@ try {
   await match('story', { deck: 'misty', index: 0 }, 400);
   await account('accessory',{id:'bug-catcher-sam-box'},400);
   await account('design',{id:'mint-spire'},400);
-  async function playCampaign(deck) {
-    const { token } = await match('story', { deck, index: 0 });
+  async function playCampaign(deck,rules=[]) {
+    const { token } = await match('story', { deck, index: 0, challenges:rules });
     await match('sticker', { token, id: 'hello' }, 409);
     let seq = 0, finished = false;
     for (let i = 0; i < 500; i++) {
@@ -170,6 +200,10 @@ try {
         break;
       }
       if (!v.prompt) continue;
+      if (rules.length && v.prompt.kind==='action') {
+        assert.ok(v.prompt.options.every(o=>!['trainer','retreat'].includes(o.kind)));
+        assert.ok(v.prompt.options.every(o=>o.kind!=='energy' || o.target===v.mine.active.id));
+      }
       const end = v.prompt.options.findIndex(o => o.label?.key === 'act.end');
       await match('move', { token, seq, index: v.prompt.kind === 'setup-bench' ? [] : Math.max(0, end) });
     }
@@ -408,7 +442,20 @@ try {
   await account('accessory',{id},400);
   assert.equal((await account('style',{kind:'box',style:id})).styles.box,id);
   assert.equal((await account('delete', { id: deck })).deckStyles[deck],undefined);
+  for(const invalid of [null,'shortHand',['fake'],[ids[0],ids[0]],[...ids,ids[0]]])
+    await assert.rejects(challenge(0,invalid));
+  for(const [n,expected] of [85,94,111,136,153].entries()) {
+    const before=(await account('profile')).coins;
+    const fight=await challenge(0,ids.slice(0,n));
+    const reward=victory(fight);
+    assert.equal(reward.coins,expected);
+    assert.equal((await account('profile')).coins,before+expected);
+    assert.equal(victory(fight),null);
+  }
+  assert.equal(victory(await challenge(expeditions[0].index,ids)).coins,153);
+  assert.equal(victory(await challenge(2,ids)).coins,441);
   await account('difficulty',{hard:true});
+  await assert.rejects(challenge(0,ids));
   await assert.rejects(challenge(1));
   for (const [i,r] of route.entries()) {
     const fight=await challenge(i);
@@ -422,8 +469,10 @@ try {
     assert.equal(reward.cards.length,11);
   }
   assert.equal(victory(await challenge(0)).coins,170);
-  await playCampaign('ash');
+  await playCampaign('ash',ids);
+  const boosted=await challenge(2,ids);
   const normal=await account('difficulty',{hard:false});
+  assert.deepEqual(victory(boosted),{coins:882,challenge:{count:4,base:490,bonus:392,percent:80}});
   assert.equal(normal.progress,route.length);
   assert.equal(normal.regions.kanto.hardProgress,route.length);
   assert.ok(normal.achievements.includes('master'));
