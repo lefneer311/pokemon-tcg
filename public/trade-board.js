@@ -30,6 +30,8 @@ export function tradeViews({art,esc,numberLabel,numbers}) {
   function board(section,p,refresh,confirm) {
     const {offers,demand}=p.board;
     const free=available(p);
+    const wishlist=new Set(p.wishlist);
+    const wished=numbers.filter(id=>wishlist.has(id)).sort((a,b)=>CARDS[a].name.localeCompare(CARDS[b].name));
     const owned=offers.filter(o=>o.mine);
     const other=offers.filter(o=>!o.mine);
     const find=s=>section.querySelector(s);
@@ -56,6 +58,14 @@ export function tradeViews({art,esc,numberLabel,numbers}) {
             <select aria-label="Request type" name="kind">${Object.entries(payments).map(([id,name])=>`<option value="${id}">${name}</option>`).join('')}</select>
             <label>Quantity <input type="number" name="count" min="1" max="999999999" value="1" required></label>
           </div>
+          <div class="kt-controls">
+            <label>♥ My wishlist · ${wished.length}
+              <select name="wish" aria-label="Choose from my wishlist" ${wished.length?'':'disabled'}>
+                <option value="">${wished.length?'Choose a wishlisted card':'Add cards in Collection → Cards'}</option>
+                ${wished.map(id=>`<option value="${id}" ${canReceiveTrade(p,id)?'':'disabled'}>${title(id)}${canReceiveTrade(p,id)?'':' · Complete promo challenge first'}</option>`).join('')}
+              </select>
+            </label>
+          </div>
           <div id="swap-print" hidden><input type="search" placeholder="Search card or set" aria-label="Search requested cards">
             <select name="printing" aria-label="Requested printing"></select><div></div></div>
           <h3>2 · Offer up to 10 different cards</h3>
@@ -78,18 +88,19 @@ export function tradeViews({art,esc,numberLabel,numbers}) {
         mine?'Return cards':'Complete trade',()=>refresh(mine?'cancelOffer':'acceptOffer',{id}));
     };
 
-    const form=find('.swap-create form'), {kind,count,printing,search,filter}=form.elements;
+    const form=find('.swap-create form'), {kind,count,printing,search,filter,wish}=form.elements;
     const cards={};
     const total=find('#swap-total');
     const options=numbers.filter(id=>canReceiveTrade(p,id)).sort((a,b)=>CARDS[a].name.localeCompare(CARDS[b].name));
     const spares=options.filter(id=>free[id]>0).sort((a,b)=>(demand[b]||0)-(demand[a]||0));
     const matches=(id,query)=>(CARDS[id].name+' '+numberLabel(id)).toLowerCase().includes(query.trim().toLowerCase());
     function showRequest() {
+      wish.value=wishlist.has(printing.value)?printing.value:'';
       find('#swap-print div').innerHTML=printing.value?bundle({[printing.value]:Number(count.value)}):'No matching cards.';
     }
     function filterRequest() {
       const query=find('#swap-print input').value;
-      printing.innerHTML=options.filter(id=>matches(id,query)).map(id=>`<option value="${id}">${title(id)}</option>`).join('');
+      printing.innerHTML=options.filter(id=>matches(id,query)).map(id=>`<option value="${id}">${wishlist.has(id)?'♥ ':''}${title(id)}</option>`).join('');
       showRequest();
     }
     kind.onchange=()=>{
@@ -98,6 +109,16 @@ export function tradeViews({art,esc,numberLabel,numbers}) {
       printing.required=card;
       count.max=card?4:999999999;
       if (card) { count.value=Math.min(4,Number(count.value)||1); filterRequest(); }
+      else wish.value='';
+    };
+    wish.onchange=()=>{
+      const id=wish.value;
+      if (!id) return;
+      find('#swap-print input').value='';
+      kind.value='card';
+      kind.onchange();
+      printing.value=id;
+      showRequest();
     };
     printing.onchange=showRequest;
     count.oninput=()=>{if(kind.value==='card') showRequest();};

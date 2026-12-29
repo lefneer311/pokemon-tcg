@@ -78,7 +78,7 @@ export function openStory(explainCard, start, online) {
     if (card && !img.src.startsWith('data:')) img.src = card.id.startsWith('basep-') ? promoFace(promos[card.id]) : face(card);
   }, true);
   function inspectImage(event) {
-    const image = event.target.closest('.kt-cards img[data-art], .kt-pulls img[data-art], .kt-side img[data-art]');
+    const image = event.target.closest('img[data-art][role="button"]');
     if (!image) return;
     event.preventDefault();
     const card = artwork(image.dataset.art);
@@ -548,13 +548,36 @@ export function openStory(explainCard, start, online) {
     display('box');
   }
 
+  function coinTimeline(month) {
+    const year=month.slice(0,4);
+    const months=Array.from({length:12},(_,i)=>{
+      const key=year+'-'+String(i+1).padStart(2,'0');
+      const title=new Date(key+'-01T00:00:00Z').toLocaleString('en',{month:'short',timeZone:'UTC'});
+      return {title,active:key===month,...rotation(key)};
+    });
+    const row=(tier,count)=>`<tr><th scope="row">${count} matches</th>${months.map(m=>{
+      const id=m[tier], item=skins[id];
+      const name=item.name.replace(/ coin$/,'');
+      return `<td class="${m.active?'current':''}" title="${item.badge ? item.badge+' Badge' : 'Collector coin'}">
+        ${item.badge ? badgeIcon(item.badge) : preview(id)}<span>${esc(name)}</span></td>`;
+    }).join('')}</tr>`;
+    return `<div class="kt-stock kt-calendar">
+      <h3>${year} · Gym leader coin timeline</h3>
+      <p>Play 12 matches for the top row and 40 for the bottom row. Every third month features collector coins.</p>
+      <div tabindex="0" role="region" aria-label="Monthly coin rewards">
+        <table><thead><tr><th scope="col">Played</th>${months.map(m=>
+          `<th scope="col" ${m.active?'aria-current="date" class="current"':''}>${m.title}</th>`).join('')}</tr></thead>
+        <tbody>${row('mid',12)}${row('top',40)}</tbody></table>
+      </div></div>`;
+  }
+
   function league() {
     const {month}=p.monthly;
     const featured=rotation(month);
     const end=new Date(month+'-01T00:00:00Z');
     end.setUTCMonth(end.getUTCMonth()+1);
     el('section').innerHTML=`<h2>Multiplayer rewards · ${month}</h2>
-      <p>Start with Multiplayer above. Finish a match for ${baseCoins} coins, plus ${winnerCoins-baseCoins} for a win.
+      <p>Choose Multiplayer from the ••• menu. Finish a match for ${baseCoins} coins, plus ${winnerCoins-baseCoins} for a win.
       Leaving ends the match without rewards for either player. Matches against your own account don’t count.</p>
       <p>Bonuses arrive automatically. Both tracks reset ${end.toISOString().slice(0,10)} at 00:00 UTC. Tokens and designs carry over.</p>
       <p>Gym coins swap tiers after six months. March, June, September and December feature collector coins. Repeat designs pay 60 coins.</p>
@@ -571,6 +594,7 @@ export function openStory(explainCard, start, online) {
         <div class="kt-controls kt-gear">${['',...p.styles.unlocked.filter(id=>skins[id]?.kind===kind)].map(id=>
           `<button data-style="${id}" data-kind="${kind}" aria-pressed="${(p.styles[kind]||'')===id}">
             ${preview(id)}${skins[id]?.name || 'Default '+kind}${(p.styles[kind]||'')===id?' ✓':''}</button>`).join('')}</div>`).join('')}`;
+    el('section').insertAdjacentHTML('beforeend',coinTimeline(month));
     el('#kt-spend').onclick=()=>{page=1;render();};
     all('[data-style]').forEach(b=>b.onclick=()=>refresh('style',b.dataset));
   }

@@ -1816,3 +1816,14 @@ dialog.kt-dark { color-scheme:dark; --ink:#e0ebfd; --line:#496081; background:#0
 .kanto .kt-confirm { max-height:90dvh; overflow:auto; }
 #kt-notices { background:#ffdc63; color:#152952; }
 @media(max-width:700px) { .swap-listing { grid-template-columns:1fr; } .kt-bar { gap:6px; padding:10px; } }
+
+.swap-create label:has([name=wish]) { display:grid; gap:6px; min-width:0; font-weight:700; }
+.swap-create [name=wish] { min-width:0; width:100%; }
+.kt-calendar { margin-top:24px; }
+.kt-calendar [role=region] { overflow-x:auto; }
+.kt-calendar table { width:100%; border-collapse:separate; border-spacing:3px; text-align:center; font-size:13px; }
+.kt-calendar :is(th,td) { background:#7089b21a; padding:9px 5px; min-width:77px; border-radius:8px; }
+.kt-calendar th:first-child { position:sticky; left:0; z-index:1; background:#233965; color:white; }
+.kt-calendar .current { background:#ffdc6538; box-shadow:inset 0 0 0 2px #e5ad24; }
+.kt-calendar td > svg,.kt-calendar .kt-medal { width:36px; height:36px; margin:0 auto 5px; }
+.kt-calendar td > svg,.kt-calendar td > span:last-child { display:block; }
