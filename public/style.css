@@ -1438,7 +1438,7 @@ body.network-game #btn-new span { display: inline; }
   .bar-actions { flex-wrap: wrap; }
 }
 #match-ids { display: none; }
-.network-game #match-ids { display: block; color: var(--yellow); font-size: 13px; font-weight: 800; white-space: nowrap; }
+.network-game #match-ids { display: block; color: var(--yellow); font-size: 13px; font-weight: 800; overflow-wrap: anywhere; }
 .mp-me, .mp-players > div { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: white; }
 .mp-me { justify-content: space-between; background: #182f63; color: white; }
 .mp-me strong { display: block; color: var(--yellow); font-size: 25px; letter-spacing: .06em; }
@@ -1827,3 +1827,19 @@ dialog.kt-dark { color-scheme:dark; --ink:#e0ebfd; --line:#496081; background:#0
 .kt-calendar .current { background:#ffdc6538; box-shadow:inset 0 0 0 2px #e5ad24; }
 .kt-calendar td > svg,.kt-calendar .kt-medal { width:36px; height:36px; margin:0 auto 5px; }
 .kt-calendar td > svg,.kt-calendar td > span:last-child { display:block; }
+
+.kt-star { font-size:1.3em; vertical-align:middle; }
+.kt-star.rank-1 { color:#20bb69; -webkit-text-stroke:1px #076237; }
+.kt-star.rank-4 { color:#ffce28; -webkit-text-stroke:1px #926100; }
+.kt-badges .gilded, .kt-badges .champion {
+  background:linear-gradient(135deg,#ffcd45,#fff0b5,#ffbf23);
+  border:2px solid #b11b32;
+  box-shadow:0 0 0 2px #e99e0b, inset 0 0 0 2px #fff2aa;
+}
+.kt-badges .champion { font-size:16px; font-weight:900; }
+.kt-hard .kt-side-pin { display:none; }
+.kt-hard-info { padding:12px; border-radius:12px; background:#831830; color:white; text-align:center; }
+.kt-milestones { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:14px; }
+.kt-milestones .kt-stock { margin:0; border-top:5px solid #95a4be; }
+.kt-milestones .won { border-color:#20bb69; }
+.kt-milestones b { background:#ffe599; color:#473004; padding:3px 8px; border-radius:8px; font-size:13px; }

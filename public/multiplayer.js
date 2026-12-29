@@ -188,6 +188,7 @@ export function findMatch(deck, format, table, campaign, story) {
     if (closed) return;
     if (!player) {
       dialog.remove();
+      myId = view.display || myId;
       player = table.enter(close, myId, view.opponent, view.equipment);
       if (!campaign) chat = stickerChat(id=>request({op:'sticker',token,id}),getLang,myId,view.opponent);
       if (view.sticker) chat?.receive(view.sticker);

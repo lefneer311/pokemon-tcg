@@ -154,7 +154,7 @@ function describeOption(o) {
 // A rule-based player: scores every legal move with Pokémon TCG know-how, then turns the scores into
 // probabilities (softmax), so the coach bars and the win meter work exactly as with a decision model.
 // It is also the backup whenever the chosen decision model can't be reached.
-function attackOutcome(game, p, idx, attacker = p.active, defender = game.opp(p).active) {
+export function attackOutcome(game, p, idx, attacker = p.active, defender = game.opp(p).active) {
   const atk = game.attacksOf(attacker)[idx];
   const [lo, hi] = game.baseRange(attacker, defender, atk);
   const avg = (lo + hi) / 2;

@@ -1,3 +1,4 @@
+import { milestones, regions, setRank, trainerName } from './progression.js';
 import { tradeViews } from './trade-board.js';
 import { openAudio, watchStoryMenu } from './audio.js';
 import { t } from './i18n.js';
@@ -31,7 +32,7 @@ const numberLabel = id => {
   if (set==='basep') return 'Black Star '+n+'/53';
   return stock.find(s=>s.id===set).name+' '+n+'/'+(set==='base5'?82:setSizes[set]);
 };
-const tabs = ['Journey', 'Shop', 'Collection', 'Decks', 'Promos', 'Side quests', 'PvP rewards', 'Accessories', 'Trades'];
+const tabs = ['Journey', 'Shop', 'Collection', 'Decks', 'Promos', 'Side quests', 'PvP rewards', 'Accessories', 'Trades', 'Achievements'];
 const collectionPages=[2,3,4,7];
 const playerTrades=tradeViews({art,esc,numberLabel,numbers});
 
@@ -66,6 +67,7 @@ export function openStory(explainCard, start, online) {
       targetBattle = c.index;
       selected = c.deck;
       page = 0;
+      if (p.regions.kanto.hard && c.index>p.regions.kanto.hardProgress) return refresh('difficulty',{hard:false});
       render();
       el('.kt-encounter').scrollIntoView({block:'nearest'});
     });
@@ -178,7 +180,7 @@ export function openStory(explainCard, start, online) {
     const tab=(i,label,active)=>`<button data-page="${i}" aria-pressed="${active}">${label}</button>`;
     dialog.innerHTML = `
       <div class="kt-bar"><strong>Kanto League</strong>
-        ${p?.name ? `<span>${esc(p.name)}</span><b>● ${p.coins} coins</b>
+        ${p?.name ? `<span>${esc(trainerName(p,p.name))}</span><b>● ${p.coins} coins</b>
           <button id="kt-notices" ${p.tradeNotices?.length?'':'hidden'}>Trade receipts · ${p.tradeNotices?.length||0}</button>` : ''}
         <details class="kt-more"><summary aria-label="Story options">•••</summary><div>
           <button id="kt-back">Arcade</button>
@@ -186,7 +188,7 @@ export function openStory(explainCard, start, online) {
           ${p?.name ? `<button id="kt-theme">Dark mode</button><button id="kt-online">Multiplayer</button>
           <button id="kt-intro">Replay introduction</button><hr><button id="kt-out">Sign out</button>` : ''}
         </div></details></div>
-      ${p?.name ? `<nav aria-label="Story Mode">${[0,1,2,8,5,6].map(i=>tab(i,tabs[i],i===2?collection:page===i)).join('')}
+      ${p?.name ? `<nav aria-label="Story Mode">${[0,1,2,8,5,6,9].map(i=>tab(i,tabs[i],i===2?collection:page===i)).join('')}
         ${collection?`<div class="kt-subtabs" role="group" aria-label="Collection">${collectionPages.map(i=>tab(i,i===2?'Cards':tabs[i],page===i)).join('')}</div>`:''}</nav>` : ''}
       <div role="alert"></div><section></section>
       <footer class="kt-credit">Illustrations by <a href="https://openmoji.org/" target="_blank" rel="noopener">OpenMoji</a> · <a href="vendor/openmoji/LICENSE.txt" target="_blank" rel="noopener">CC BY-SA 4.0</a></footer>`;
@@ -236,16 +238,18 @@ export function openStory(explainCard, start, online) {
       if (busy) return;
       page=Number(b.dataset.page);
       editingDeck=false;
-      if ([2,6,7,8].includes(page)) refresh();
+      if ([2,6,7,8,9].includes(page)) refresh();
       else render();
     });
     [journey, shop, () => library(false), editingDeck ? () => library(true) : deckPicker, promoGallery, sideQuests, league, gallery,
-      ()=>playerTrades.board(el('section'),p,refresh,confirmExchange)][page]();
+      ()=>playerTrades.board(el('section'),p,refresh,confirmExchange), achievements][page]();
     if (reward) {
       el('section').insertAdjacentHTML('afterbegin', `<div class="kt-prize">
         <button>Continue</button><h3>${reward.pvp ? (reward.pvp==='win'?'Multiplayer victory':'Match complete')+' · +'+reward.coins+' coins' : reward.proceeds ? 'Sold · +'+reward.proceeds+' coins' : reward.coins ? 'Victory! +' + reward.coins + ' coins' : reward.count ? reward.cards.length + ' cards added' : 'Added to collection'}</h3>
         ${reward.pvp ? `<p>${baseCoins} completion coins${reward.pvp==='win'?' + '+(winnerCoins-baseCoins)+' win bonus':''}</p>
           ${reward.bonuses.length ? '<b>Monthly bonuses · '+reward.bonuses.join(' · ')+'</b>':''}` : ''}
+        ${reward.champion ? `<p>♛ ${reward.champion} · Equip your new title in Achievements.</p>` : ''}
+        ${reward.upgrade ? `<p>★ ${reward.upgrade} Badge upgraded</p>` : ''}
         ${reward.design ? `<p>Unlocked · ${esc(reward.design)} · Equip under PvP rewards → Battle designs</p>` : ''}
         ${reward.received ? `<div class="kt-pulls"><div>${art(reward.received,true)}<b>${esc(CARDS[reward.received].name)}</b></div></div>` : ''}
         ${reward.promos ? `<h3>Black Star reward</h3><div class="kt-pulls">${reward.promos.map(id=>`<div>${art(id,true)}<b>★ ${promos[id].number} · ${esc(promos[id].name)}</b></div>`).join('')}</div>` : ''}
@@ -287,35 +291,81 @@ export function openStory(explainCard, start, online) {
     }
   }
   let mapMode = true;
+  function star(set) {
+    const rank=setRank(p.owned,set.id);
+    const label=rank===4?'Four or more of every card':rank?'Complete set':'Incomplete set';
+    return `<span class="kt-star rank-${rank}" role="img" title="${label}" aria-label="${label}">${rank?'★':'☆'}</span>`;
+  }
+
+  function badges() {
+    const {hardProgress}=p.regions.kanto;
+    return `<div class="kt-badges">${route.map((r,i)=>{
+      if (!r.badge) return '';
+      const gold=i<hardProgress, earned=i<p.progress;
+      const status=gold?'Hard Mode cleared':earned?'Earned':'Locked';
+      return `<span class="${earned?'earned':''} ${gold?'gilded':''}" title="${r.name} · ${status}">
+        ${badgeIcon(r.badge)}${r.badge}${gold?' ★':''}</span>`;
+    }).join('')}</div>`;
+  }
+
+  function achievements() {
+    const earned=milestones.filter(m=>p.achievements.includes(m.id));
+    el('section').innerHTML=`<h2>Achievements · ${earned.length} / ${milestones.length}</h2>
+      <div class="kt-stock">
+        <label>Trainer title <select id="kt-title"><option value="">No title</option>
+          ${earned.filter(m=>m.title).map(m=>`<option value="${m.id}" ${p.title===m.id?'selected':''}>${m.title}</option>`).join('')}
+        </select></label>
+        <p>Equipping a title shows your trainer name and title to multiplayer opponents. Choose No title to use a player ID.</p>
+        <div class="kt-badges">${regions.map(r=>{
+          const won=p.regions[r.id]?.champion;
+          return `<span class="${won?'earned champion':''}">♛ ${r.name} Champion · ${won?'Earned':p.unlockedRegions.includes(r.id)?'Unclaimed':'Locked'}</span>`;
+        }).join('')}</div>
+        ${badges()}
+      </div>
+      <div class="kt-milestones">${milestones.map(m=>{
+        const done=earned.includes(m);
+        return `<article class="kt-stock ${done?'won':''}"><strong>${done?'✓':'○'} ${m.name}</strong>
+          <p>${m.goal}</p>${m.title?`<b>Title · ${m.title}</b>`:''}</article>`;
+      }).join('')}</div>`;
+    el('#kt-title').onchange=e=>refresh('title',{id:e.target.value});
+  }
+
   function journey() {
+    const {hard,hardProgress,champion}=p.regions.kanto;
+    const progress=hard ? hardProgress : p.progress;
     el('nav').insertAdjacentHTML('afterend', `
       <div class="kt-switch" role="group" aria-label="Journey view">
         <button id="kt-map-view">${illustration('1F5FA')}Map</button>
         <button id="kt-list-view">${illustration('1F9ED')}Battle List</button>
+        ${champion?`<button id="kt-hard" aria-pressed="${hard}">Hard Mode · ${hard?'On':'Off'}</button>`:''}
       </div>`);
-    const badges = route.slice(0, p.progress).filter(r => r.badge);
-    let index = targetBattle ?? Math.min(p.progress, route.length - 1);
+    if (champion) el('#kt-hard').onclick=()=>refresh('difficulty',{hard:!hard});
+    let index = targetBattle ?? Math.min(progress, route.length - 1);
     targetBattle = undefined;
-    el('section').innerHTML = `<div class="kt-badges"><b>${badges.length}/8 badges</b>
-      ${route.filter(r => r.badge).map(r => `<span class="${badges.includes(r) ? 'earned' : ''}" title="${r.name} · ${badges.includes(r) ? 'Earned' : 'Locked'}">${badgeIcon(r.badge)}${r.badge}</span>`).join('')}</div>
+    el('section').innerHTML = `<div class="kt-badges">
+      <b>Kanto · ${p.progress}/${route.length} battles · ${route.slice(0,p.progress).filter(r=>r.badge).length}/8 badges</b>
+      ${champion?`<span class="earned champion">♛ Kanto Champion</span>
+        <b>Hard Mode · ${hardProgress}/${route.length}</b> · Johto unlocked (coming soon)`:''}</div>
+      ${badges()}
+      ${hard?'<p class="kt-hard-info">Hard Mode · Start with 5 cards against 8. Face upgraded decks for double coins and a booster per first win. Beat gyms to gild your badges.</p>':''}
       <p class="kt-key">Choose a trainer or gym. ✓ Cleared · Gold next · Gray locked</p>
-      <div class="kt-road">${regionMap(p.progress,p.trades,p.legends)}<div class="kt-stops">${route.map((r, i) =>
-        `<button ${i > p.progress ? 'disabled' : ''}>${portrait(r,i)}${i < p.progress ? '✓' : i + 1} · ${r.place}${r.badge ? ' ◆' : ''}<small>${r.name}</small></button>`).join('')}</div>
+      <div class="kt-road ${hard?"kt-hard":""}">${regionMap(progress,p.trades,p.legends)}<div class="kt-stops">${route.map((r, i) =>
+        `<button ${i > progress ? 'disabled' : ''}>${portrait(r,i)}${i < progress ? '✓' : i + 1} · ${r.place}${r.badge ? ' ◆' : ''}<small>${r.name}</small></button>`).join('')}</div>
       <div class="kt-encounter"></div></div>`;
-    el('.kt-switch').insertAdjacentHTML('beforeend',
+    if (!hard) el('.kt-switch').insertAdjacentHTML('beforeend',
       '<small class="kt-key">Optional · ⇄ Trainer trade · ★ Legendary battle · Gray = locked</small>');
     function focus(i) {
       all('.kt-side-pin').forEach(b=>b.setAttribute('aria-pressed',false));
       index = i;
-      const r = route[i], repeat = i < p.progress;
+      const r = route[i], repeat = i < progress;
       for (const selector of ['.kt-stops button', '.kt-pin']) {
         all(selector).forEach((b, n) => b.setAttribute('aria-pressed', n === i));
       }
       const featured = DECKS[r.deck]?.featured || (i === 0 ? ['base1-45','base2-33','base1-69'] : ['base1-57','base1-27','base1-48']);
       el('.kt-encounter').innerHTML = `
-        <small>${p.progress === route.length ? 'Kanto Champion • ' : ''}${r.place} • ${r.badge ? r.badge + ' Badge' : 'Classic'}</small>
+        <small>${progress === route.length ? (hard?'Kanto Master • ':'Kanto Champion • ') : ''}${r.place} • ${r.badge ? r.badge + ' Badge' : 'Classic'}</small>
         <h2 class="kt-opponent">${portrait(r,i)}${r.name}</h2><div class="kt-fan">${featured.map(id=>art(id)).join('')}</div>
-        <p>${r.text}</p><b>${winCoins(r, repeat)} coins${repeat ? '' : ' + ' + (r.badge ? esc(DECKS[r.deck].name) : rewardSet(i).name + ' booster')}</b>
+        <p>${r.text}</p><b>${winCoins(r, repeat)*(hard?2:1)} coins${repeat ? '' : ' + ' + (r.badge && !hard ? esc(DECKS[r.deck].name) : rewardSet(i).name + ' booster')}</b>
         ${r.badge && repeat ? `<div class="kt-goal">${preview(r.badge)} <b>${r.badge} card back</b> · ${p.styles.unlocked.includes(r.badge)?'✓ Unlocked':'Win a rematch with '+esc(DECKS[r.deck].name)+' and let '+r.name+' take at most '+rematchLimit+' prizes.'}</div>` : ''}
         ${Object.values(promos).filter(c=>c.index===i).map(c=>`<div class="kt-goal"><b>★ #${c.number} ${esc(c.name)}</b> · ${(p.promos.includes(c.id)?'✓ Repeat · ':'')+objective(c)}</div>`).join('')}
         <div class="kt-controls"><label>Battle deck <select>${options()}</select></label>
@@ -650,11 +700,12 @@ export function openStory(explainCard, start, online) {
       ${['coin','back'].map(kind=>`<details class="kt-stock"><summary>Collector ${kind==='coin'?'coins':'card backs'} · 40 designs</summary>
         <p>Permanent cosmetic unlocks. Equip under PvP rewards → Battle designs. Owning a monthly reward converts it to 60 coins.</p>
         <div class="kt-products">${premium.map(pair=>pair[kind]).map(id=>offer(id,skins[id].name,preview(id),premiumCost)).join('')}</div></details>`).join('')}
+      <p>☆ Incomplete · <span class="kt-star rank-1">★</span> Every card · <span class="kt-star rank-4">★</span> Four or more of every card</p>
       <p>Each deck purchase adds all 60 cards to your collection, including duplicates.</p>
       <p>Each 11-card pack includes 3 uncommons and 1 rare. Common and basic Energy counts vary by set.</p>
       <p>Game odds per pack · 1 in 3 for a holo, including a 1 in 72 chance of a secret rare in Team Rocket. Buy 24 packs for the price of 20 or a 36-pack box for 2,100 coins.</p>
       ${catalog.map(({ group, set, decks }) => `<div class="kt-stock" data-group="${group}">
-        <h3>${set?.name || 'Anime trainers'} · ${decks.filter(k => p.decks.includes(k)).length}/${decks.length} decks owned</h3>
+        <h3>${set?star(set):''} ${set?.name || 'Anime trainers'} · ${decks.filter(k => p.decks.includes(k)).length}/${decks.length} decks owned</h3>
         <div class="kt-products">${set ? booster(set) : ''}${decks.map(precon).join('')}</div>
       </div>`).join('')}`;
 

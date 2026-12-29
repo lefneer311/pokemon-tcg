@@ -88,6 +88,18 @@ try {
   }
   for (const r of route) assert.ok(map.includes(r.place + ' · ' + r.name));
   const starter = await account('register', login);
+  await account('difficulty',{hard:true},400);
+  await account('title',{id:'kanto'},400);
+  const {setRank}=await import('../public/progression.js');
+  for (const set of stock) {
+    const keys=Object.keys(CARDS).filter(k=>CARDS[k].set===set.id);
+    const full=Object.fromEntries(keys.map(k=>[k,4]));
+    assert.equal(setRank(full,set.id),4);
+    full[keys[0]]=1;
+    assert.equal(setRank(full,set.id),1);
+    delete full[keys[0]];
+    assert.equal(setRank(full,set.id),0);
+  }
   assert.deepEqual(starter.owned, list);
   await account('theme',{dark:'false'},400);
   await account('theme',{dark:true});
@@ -118,25 +130,28 @@ try {
   await match('story', { deck: 'misty', index: 0 }, 400);
   await account('accessory',{id:'bug-catcher-sam-box'},400);
   await account('design',{id:'mint-spire'},400);
-  const { token } = await match('story', { deck, index: 0 });
-  await match('sticker', { token, id: 'hello' }, 409);
-  let seq = 0, finished = false;
-  for (let i = 0; i < 500; i++) {
-    const v = await match('poll', { token, seq, wait: true });
-    assert.equal(v.opponent, route[0].name);
-    assert.equal(v.seq, ++seq);
-    if (v.result) {
-      assert.ok(['win','loss','draw'].includes(v.result));
-      assert.equal(!!v.reward, v.result === 'win');
-      finished = true;
-      break;
+  async function playCampaign(deck) {
+    const { token } = await match('story', { deck, index: 0 });
+    await match('sticker', { token, id: 'hello' }, 409);
+    let seq = 0, finished = false;
+    for (let i = 0; i < 500; i++) {
+      const v = await match('poll', { token, seq, wait: true });
+      assert.equal(v.opponent, route[0].name);
+      assert.equal(v.seq, ++seq);
+      if (v.result) {
+        assert.ok(['win','loss','draw'].includes(v.result));
+        assert.equal(!!v.reward, v.result === 'win');
+        finished = true;
+        break;
+      }
+      if (!v.prompt) continue;
+      const end = v.prompt.options.findIndex(o => o.label?.key === 'act.end');
+      await match('move', { token, seq, index: v.prompt.kind === 'setup-bench' ? [] : Math.max(0, end) });
     }
-    if (!v.prompt) continue;
-    const end = v.prompt.options.findIndex(o => o.label?.key === 'act.end');
-    await match('move', { token, seq, index: v.prompt.kind === 'setup-bench' ? [] : Math.max(0, end) });
+    assert.ok(finished);
+    await match('leave', { token });
   }
-  assert.ok(finished);
-  await match('leave', { token });
+  await playCampaign(deck);
   const old = await challenge(0);
   const latest = await challenge(0);
   assert.equal(victory(old), null);
@@ -319,6 +334,9 @@ try {
   assert.equal((await challenge(0)).back,'Boulder');
   await account('deckStyle',{id:'ash',back:null,coin:null});
   assert.equal((await challenge(0)).back,'');
+  const champion=await account('title',{id:'kanto'});
+  assert.deepEqual(champion.unlockedRegions,['kanto','johto']);
+  assert.ok(champion.regions.kanto.champion);
   const a = await match('join', { deck: 'ash', story:true });
   const b = await match('join', { deck: 'zap' });
   await match('preferences',{token:b.token,allow:true,deck},400);
@@ -345,6 +363,9 @@ try {
   const remote = await match('poll', { token: b.token, wait: true });
   assert.deepEqual(remote.equipment[1], { cover: opening.equipment[0].cover || 'halo', coin: look.coin });
   assert.equal(remote.equipment[0].key,'zap');
+  assert.equal(opening.display,'Trainer the Kanto Champion');
+  assert.equal(remote.opponent,opening.display);
+  await account('title',{id:''});
   for (const seat of [a,b]) await match('leave', { token: seat.token });
   const id='lass-ivy-box';
   const before=(await account('profile')).coins;
@@ -354,6 +375,26 @@ try {
   await account('accessory',{id},400);
   assert.equal((await account('style',{kind:'box',style:id})).styles.box,id);
   assert.equal((await account('delete', { id: deck })).deckStyles[deck],undefined);
+  await account('difficulty',{hard:true});
+  await assert.rejects(challenge(1));
+  for (const [i,r] of route.entries()) {
+    const fight=await challenge(i);
+    assert.equal(fight.hard,true);
+    const upgraded=fight.enemy.list;
+    assert.equal(deckError(upgraded,upgraded,CARDS),undefined,r.name);
+    if (DECKS[r.deck]) assert.notDeepEqual(upgraded,DECKS[r.deck].list,r.name);
+    const reward=victory(fight);
+    assert.equal(reward.coins,r.badge?700:240);
+    assert.equal(reward.upgrade,r.badge);
+    assert.equal(reward.cards.length,11);
+  }
+  assert.equal(victory(await challenge(0)).coins,170);
+  await playCampaign('ash');
+  const normal=await account('difficulty',{hard:false});
+  assert.equal(normal.progress,route.length);
+  assert.equal(normal.regions.kanto.hardProgress,route.length);
+  assert.ok(normal.achievements.includes('master'));
+  assert.equal((await challenge(1)).enemy,route[1].deck);
   await account('logout');
   assert.deepEqual(await account('profile'), {});
   console.log('Story battle, accounts, economy, progression, deck rules and custom matchmaking passed');

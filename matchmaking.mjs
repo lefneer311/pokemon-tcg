@@ -73,11 +73,11 @@ setInterval(() => {
 function pair(a, b, campaign) {
   if (a === b || !compatible(a, b) || !waiting(a) || !waiting(b)) return false;
   const seats = campaign ? [a] : [a, b];
-  const worker = new Worker(new URL('./match-worker.mjs', import.meta.url), { workerData: { decks: [a.deck, b.deck], cpu: !!campaign } });
+  const worker = new Worker(new URL('./match-worker.mjs', import.meta.url), { workerData: { decks: [a.deck, b.deck], cpu: !!campaign, hard: !!campaign?.hard } });
   const room = { seats, worker };
   a.room = b.room = room;
-  a.opponent = b.id;
-  b.opponent = a.id;
+  a.opponent = b.entry?.display || b.id;
+  b.opponent = a.entry?.display || a.id;
   changed();
   worker.on('message', ({ views, player }) => {
     if (!room.worker) return;
@@ -96,6 +96,7 @@ function pair(a, b, campaign) {
     for (const [i, seat] of seats.entries()) {
       // Only the owner receives the deck key or title. Shared covers carry no list or ID.
       if (views[i].seq===1) {
+        views[i].display=seat.entry?.display;
         const own=typeof seat.deck==='string' ? {key:seat.deck} : {cover:seat.deck.cover,title:seat.deck.name};
         const other=seats[1-i];
         views[i].equipment=[

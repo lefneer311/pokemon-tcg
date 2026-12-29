@@ -1,7 +1,7 @@
 // Each worker owns one engine, including its module-level stadium and card counters.
 import { parentPort, workerData } from 'node:worker_threads';
 import { Game } from './public/engine.js';
-import { AIController } from './public/ai.js';
+import { AIController, attackOutcome } from './public/ai.js';
 import { loadDeck, CARDS, DECKS } from './public/cards.js';
 
 const decks = workerData.decks.map((deck, i) => {
@@ -120,13 +120,26 @@ class CampaignCPU extends AIController {
 
   async chooseAction(g, p, actions) {
     publish(null, null);
-    const action = await super.chooseAction(g, p, actions);
+    let finish;
+    if (workerData.hard) {
+      // Take a safe knockout before spending cards. Reserve a draw for next turn.
+      const target=g.opp(p).active;
+      finish=actions.find(a=>{
+        if (a.kind!=='attack' || target.effects.shield) return false;
+        const {min,atk}=attackOutcome(g,p,a.index);
+        return min>=target.hpLeft && (atk.fx.selfDamage || 0)<p.active.hpLeft;
+      });
+      const safe=actions.filter(a=>a.kind!=='trainer' ||
+        !((a.tkind==='bill' && p.deck.length<=2) || (a.tkind==='professorOak' && p.deck.length<=7)));
+      if (safe.length) actions=safe;
+    }
+    const action = finish || await super.chooseAction(g, p, actions);
     events.push({ type: 'move', data: { p: p.idx, label: action.label } });
     return action;
   }
 }
 const prizeCounts = [0, 0];
-const game = new Game({ decks, controllers: [controller, workerData.cpu ? new CampaignCPU() : controller], hooks: {
+const game = new Game({ decks, hard:workerData.hard, controllers: [controller, workerData.cpu ? new CampaignCPU() : controller], hooks: {
   onAttack: record('onAttack'), onHit: record('onHit'), onAttackEnd: record('onAttackEnd'),
   onCoin: record('onCoin'), onRps: record('onRps'),
   onAttach: ({ p, mon, card: c }) => record('onAttach')({ p, mon, card: card(c) }),

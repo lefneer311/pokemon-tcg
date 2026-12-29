@@ -1,3 +1,4 @@
+import { advance, milestones, trainerName } from './public/progression.js';
 import { season, award, skins, tokens, accessories, rematchLimit, premium, premiumCost } from './public/league.js';
 import { defaultReserve, available, surplus, price, trades, expeditions } from './public/exchanges.js';
 import { covers } from './public/deck-covers.js';
@@ -56,9 +57,11 @@ function read(name) {
   for (const key of ['favorites','trading','wishlist','trades','legends']) p[key] ??= [];
   p.reserve ??= defaultReserve;
   p.keepEnergy ??= 24;
+  advance(p);
   return p;
 }
 function save(name, p) {
+  advance(p);
   db.prepare('UPDATE users SET profile=? WHERE name=?').run(JSON.stringify(p), name);
 }
 function record(name,event,delta,balance,cards) {
@@ -91,7 +94,7 @@ export async function entrant(req, story, deck) {
   const name=current(req);
   const profile=name && read(name);
   if (story) check(profile?.decks.includes(deck),'Select an unlocked deck.');
-  if (profile) return { name, token:cookie(req), story, ...(story ? deckStyle(profile,deck) : {box:profile.styles.box,coin:profile.styles.coin}) };
+  if (profile) return { name, display:profile.title ? trainerName(profile,name) : undefined, token:cookie(req), story, ...(story ? deckStyle(profile,deck) : {box:profile.styles.box,coin:profile.styles.coin}) };
 }
 
 // Only called on a worker's terminal frame. Commit both accounts together.
@@ -156,6 +159,24 @@ function opponent(key) {
     'base1-95':2, 'base1-81':4, 'base1-99':24 } };
 }
 
+// Keep the original evolution lines and replace excess Energy with draw and disruption.
+function enhancedDeck(deck) {
+  const list = { ...(typeof deck==='string' ? DECKS[deck] : deck).list };
+  const energy=Object.keys(list).filter(id=>CARDS[id].kind==='energy' && !CARDS[id].special);
+  const tools=['base1-91','base1-92','base1-93','base1-84','base1-88'];
+  for (let n=0; n<8; n++) {
+    const remove=energy.sort((a,b)=>(list[b]||0)-(list[a]||0))[0];
+    if (!list[remove] || energy.reduce((sum,k)=>sum+(list[k]||0),0)<=16) break;
+    const add=tools.find(id=>Object.keys(list).reduce((sum,k)=>
+      sum+(CARDS[k].name===CARDS[id].name ? list[k] : 0),0)<4);
+    if (!add) break;
+    if (!--list[remove]) delete list[remove];
+    list[add]=(list[add]||0)+1;
+    tools.push(tools.splice(tools.indexOf(add),1)[0]);
+  }
+  return {list};
+}
+
 // Resolve private lists on the server. The worker receives a snapshot for this battle.
 export async function battle(req, key, index) {
   await connect();
@@ -167,17 +188,19 @@ export async function battle(req, key, index) {
   const style=deckStyle(p,key);
   if (index === undefined) return { deck, style };
   const quest = expeditions.find(q=>q.index===index);
+  const {hard,hardProgress}=p.regions.kanto;
   if (quest) check(p.progress >= quest.unlock);
-  else check(Number.isInteger(index) && index >= 0 && index <= p.progress && route[index]);
+  else check(Number.isInteger(index) && index >= 0 && index <= (hard ? hardProgress : p.progress) && route[index]);
   const id = randomUUID();
   p.active = id;
   save(name, p);
   if (quest) return { ...style,deck,enemy:quest.enemy,label:CARDS[quest.id].name,name,id,index};
-  return { ...style, deck, enemy: opponent(route[index].deck), label: route[index].name, name, id, index };
+  const enemy=opponent(route[index].deck);
+  return { ...style, deck, hard, enemy: hard ? enhancedDeck(enemy) : enemy, label: route[index].name, name, id, index };
 }
 
 // Only called from a completed server worker. A newer battle supersedes an old one.
-export function victory({ name, id, index, deck }, prizesTaken) {
+export function victory({ name, id, index, deck, hard }, prizesTaken) {
   if (!db.prepare('SELECT 1 FROM users WHERE name=?').get(name)) return null;
   const p = read(name);
   if (!id || p.active !== id) return null;
@@ -197,9 +220,13 @@ export function victory({ name, id, index, deck }, prizesTaken) {
     return {received:quest.id};
   }
   const r = route[index];
-  const first = index === p.progress;
-  if (first) p.progress++;
-  const coins = winCoins(r, !first);
+  const state=p.regions.kanto;
+  const first = index === (hard ? state.hardProgress : p.progress);
+  if (first) {
+    if (hard) state.hardProgress++;
+    else p.progress++;
+  }
+  const coins = winCoins(r, !first) * (hard ? 2 : 1);
   p.coins += coins;
   const reward = { coins };
   if (!first && r.badge && deck===r.deck && prizesTaken<=rematchLimit && !p.styles.unlocked.includes(r.badge)) {
@@ -214,7 +241,9 @@ export function victory({ name, id, index, deck }, prizesTaken) {
     }
     reward.promos = earned;
   }
-  if (first && r.badge) {
+  if (first && index===route.length-1) reward.champion=hard ? 'Kanto Master' : 'Kanto Champion';
+  if (first && hard && r.badge) reward.upgrade=r.badge;
+  if (first && !hard && r.badge) {
     grant(p, r.deck);
     reward.deck = r.deck;
   } else if (first) {
@@ -331,6 +360,7 @@ function playerTrade(name,data) {
   const free=available(buyer);
   buyer.trading=buyer.trading.filter(key=>free[key]>0);
   (seller.tradeNotices ??= []).push({id:row.id,cards,want,stamp:Date.now()});
+  buyer.playerTrade = seller.playerTrade = true;
   save(row.owner,seller);
   save(name,buyer);
   const event=kind==='card'?'Player trade':`Player trade · ${count} × ${tokens[kind] || 'coins'}`;
@@ -387,6 +417,16 @@ function exchange(p,data) {
 }
 function edit(p, data) {
   const { op, id, list, name } = data;
+  if (op==='difficulty') {
+    check(p.regions.kanto.champion && typeof data.hard==='boolean','Finish Kanto first.');
+    p.regions.kanto.hard=data.hard;
+    return;
+  }
+  if (op==='title') {
+    check(id==='' || (p.achievements.includes(id) && milestones.some(m=>m.id===id && m.title)),'Title locked.');
+    p.title=id;
+    return;
+  }
   if (op==='readTrade') {
     p.tradeNotices=(p.tradeNotices || []).filter(n=>n.id!==id);
     return;
@@ -497,7 +537,7 @@ async function authenticate(data, res) {
   try { hash = await promisify(scrypt)(data.password, salt, 64); }
   finally { hashing--; }
   if (data.op === 'register') {
-    const p = { routeVersion: 2, coins: 0, progress: 0, owned: {}, decks: [], custom: [] };
+    const p = { trainerName:data.name, routeVersion: 2, coins: 0, progress: 0, owned: {}, decks: [], custom: [] };
     grant(p, 'ash');
     check(db.prepare('INSERT OR IGNORE INTO users VALUES(?,?,?,?)').run(name, salt, hash, JSON.stringify(p)).changes, 'Trainer name taken.');
   } else {
@@ -703,6 +743,7 @@ export async function admin(req,res) {
         }
         p.coins = coins;
         p.suspended = suspended;
+        if (username!==name) p.trainerName=username;
         db.prepare('UPDATE users SET name=?,salt=?,hash=?,profile=? WHERE name=?')
           .run(username,hash ? salt : row.salt,hash || row.hash,JSON.stringify(p),name);
         db.exec('COMMIT');

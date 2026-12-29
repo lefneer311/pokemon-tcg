@@ -113,7 +113,8 @@ export class Mon {
 }
 
 export class Game {
-  constructor({ decks, controllers, hooks = {}, restoring = false }) {
+  constructor({ decks, controllers, hooks = {}, restoring = false, hard = false }) {
+    this.hard = hard;
     this.players = [0, 1].map((i) => ({
       idx: i, deckKey: decks[i], deck: restoring ? [] : makeDeck(decks[i]),
       hand: [], discard: [], prizes: [], active: null, bench: [], lost: [], // lost: the Lost Zone (cards out of the game)
@@ -318,7 +319,7 @@ export class Game {
     const mulligans = [0, 0];
     for (const p of this.players) {
       for (;;) {
-        this.draw(p, HAND_SIZE);
+        this.draw(p, this.hard ? (p.idx===0 ? 5 : 8) : HAND_SIZE);
         if (p.hand.some(isBasic)) break;
         mulligans[p.idx]++;
         this.plog(p, 'log.mulligan');
