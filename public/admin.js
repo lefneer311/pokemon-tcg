@@ -18,6 +18,8 @@ function signOut() {
   $('count').textContent = 'Players';
   $('entries').replaceChildren();
   $('older').hidden = true;
+  $('announcement').reset();
+  $('recipient').replaceChildren();
   editor.reset();
   login.reset();
   editor.hidden = $('panel').hidden = $('logout').hidden = true;
@@ -77,6 +79,11 @@ async function request(op, fields={}) {
       return;
     }
     if (!res.ok) return message(data.error,true);
+    if (op === 'announce') {
+      $('announcement').reset();
+      message(fields.recipient==='*' ? 'Notice sent to '+data.sent+' accounts and active arcade guests.' : 'Notice sent to '+fields.recipient+'.');
+      return;
+    }
     if (op === 'history') {
       const entries = $('entries');
       if (!fields.offset) entries.replaceChildren();
@@ -97,6 +104,10 @@ async function request(op, fields={}) {
     login.hidden = true;
     $('panel').hidden = $('logout').hidden = false;
     players = data.users;
+    const target=$('recipient').value;
+    $('recipient').replaceChildren(new Option('Choose recipient',''),new Option('All players','*'),
+      ...players.map(p=>new Option(p.name,p.name)));
+    $('recipient').value=target;
     $('cup-status').textContent=data.cup || 'No active tournament';
     $('count').textContent = 'Players · ' + players.length;
     if (op === 'update') {
@@ -139,4 +150,13 @@ request('list');
 $('start-cup').onclick=()=>{
   const mode=$('format').value;
   if(confirm('Open '+mode+' registration for five minutes?')) request('startCup',{mode});
+};
+
+$('announcement').onsubmit=e=>{
+  e.preventDefault();
+  const recipient=$('recipient').value;
+  const body=$('notice-body').value.trim();
+  if(!body) return message('Enter a message.',true);
+  if(recipient==='*' && !confirm('Send this notice to all players, including arcade guests?')) return;
+  request('announce',{recipient,message:body});
 };

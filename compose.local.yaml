@@ -1,12 +1,12 @@
 services:
   pokemon-tcg:
+    environment:
+      STORY_SECURE: "1"
     build:
       context: .
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - story-data:/data
-    ports:
-      - "30878:8080"
     restart: unless-stopped
     read_only: true
     tmpfs:
@@ -15,6 +15,59 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - pokemon-tcg
+    environment:
+      DOMAIN: ptcg.mydomain.local
+      NO_PROXY: pokemon-tcg,localhost,127.0.0.1
+      no_proxy: pokemon-tcg,localhost,127.0.0.1
+      XDG_CONFIG_HOME: /tmp/config
+      XDG_DATA_HOME: /data
+    ports:
+      - "30878:8080"
+      - "30443:8443"
+    volumes:
+      - certificates:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        case "$$DOMAIN" in
+          *.local) tls="tls internal" ;;
+          *) tls="tls {
+            issuer acme https://acme-v02.api.letsencrypt.org/directory
+          }" ;;
+        esac
+        cat > /tmp/Caddyfile <<EOF
+        {
+          admin off
+          servers {
+            protocols h1 h2
+          }
+          skip_install_trust
+          auto_https disable_redirects
+          http_port 8080
+          https_port 8443
+        }
+        http://:8080 {
+          redir https://$$DOMAIN:30443{uri} 308
+        }
+        https://$$DOMAIN:8443 {
+          $$tls
+          reverse_proxy pokemon-tcg:8080
+        }
+        EOF
+        exec caddy run --config /tmp/Caddyfile --adapter caddyfile
 
 volumes:
+  certificates:
   story-data:

@@ -52,17 +52,18 @@ The app is ad-hoc signed, not notarized with an Apple Developer ID. The cask rem
 ### TrueNAS SCALE Custom App
 
 On SCALE 24.10 or newer, use [compose.yaml](compose.yaml) for a self-updating
-Custom App. The NAS needs access to Docker Hub for Node 24 and to
+Custom App. The NAS needs access to Docker Hub for Node 24 and Caddy 2 and to
 `codeload.github.com` for the public game archive. Players need internet
 access for artwork that still uses remote URLs. Keep the app on a trusted LAN. Registration is open.
-Use an HTTPS reverse proxy for passwords and set `STORY_SECURE: "1"` under
-`environment` when using HTTPS. Use a unique password. An administrator can reset player passwords.
+The YAML includes a Caddy HTTPS proxy and enables Secure cookies. Use a unique password. An administrator can reset player passwords.
 
-1. Create two directories or datasets. Give the Apps user and group (UID/GID
+1. Create three directories or datasets. Give the Apps user and group (UID/GID
    568) read, write and traversal access. Only trusted admins and the app
    should have write access. The game directory contains executable code.
    * `/mnt/vApps/ptcg-academy/game` holds the managed game cache under `.ptcg`.
    * `/mnt/vApps/ptcg-academy/data` holds accounts and saves in `story.sqlite`.
+   * `/mnt/vApps/ptcg-academy/tls` holds private CA keys, certificates and ACME
+     registration. Only the HTTPS container needs access. Back it up securely.
 2. **If upgrading with existing accounts**, stop the old app first. Back up
    the entire old `/data` volume and copy its contents into the new data
    directory, including any SQLite sidecar files. If you already used a host
@@ -89,8 +90,10 @@ Use an HTTPS reverse proxy for passwords and set `STORY_SECURE: "1"` under
    Trainer names are lowercase with periods removed and spaces replaced by
    hyphens. Deck and pack filenames use their deck key or set ID.
    Local development can set `CARD_ASSETS` to the image library path.
-   Keep the same port and hostname for browser-local arcade saves.
-4. Save and open `http://NAS-IP:30878/play` after startup. The container
+   Changing from HTTP to HTTPS creates a new browser origin. Arcade saves
+   and preferences remain on the old origin. Story accounts stay in SQLite.
+4. Configure DNS and trust as described below. Save and open
+   `https://ptcg.mydomain.local:30443/play/` after startup. The container
    fetches the game, prepares the browser files and runs story tests on
    new downloads. There is no source checkout or Docker build to manage.
 
@@ -108,11 +111,39 @@ TrueNAS stores the pasted YAML separately. Only changes to the deployment
 configuration itself require repasting it. Stop the app before backing up
 or restoring the complete data directory. Protect this directory as private.
 
+### HTTPS and certificate renewal
+
+Set `DOMAIN` under the `https` service in the TrueNAS YAML. Use a lowercase
+hostname without a scheme, port or path. Port 30878 redirects to HTTPS on
+30443. Update bookmarks and kiosk launch URLs. The game backend stays
+on the private Compose network. Caddy issues and renews certificates
+automatically and reuses its persisted account and keys on redeploy.
+
+* **Local name** — Let's Encrypt cannot issue a certificate for a `.local`
+  address. The default `ptcg.mydomain.local` uses Caddy's private CA.
+  Map the name to the NAS LAN IP on each device or in local DNS. Some
+  clients reserve `.local` for multicast DNS and may need a hosts entry.
+  After first startup, securely copy only the public root certificate from
+  `/mnt/vApps/ptcg-academy/tls/caddy/pki/authorities/local/root.crt`
+  on the NAS to each client. Verify its fingerprint against the NAS copy.
+  On Windows, import into **Trusted Root Certification Authorities** for
+  the kiosk user or computer. Trusting this CA authorizes it to certify
+  other domains too. Protect its private keys and never distribute them.
+* **Let's Encrypt** — change `DOMAIN` to a registered hostname you control.
+  Point public DNS at the validation endpoint, including any AAAA record.
+  For TLS-ALPN-01, forward external TCP 443 to NAS TCP 30443. HTTP-01
+  can use external TCP 80 forwarded to 30878. Keep validation reachable
+  for renewals. These must reach Caddy directly. Do not forward the
+  TrueNAS management UI. Public forwarding can expose the game, open
+  registration and admin login. Keep the default LAN configuration unless
+  you intend this exposure. Check the HTTPS container logs for issuance
+  errors. Public certificates need no local CA installation.
+
 For a single-window Microsoft Edge kiosk, launch Edge directly at the game
 URL so there is no earlier page in the tab history. For example, on Windows:
 
 ```cmd
-start msedge --kiosk http://NAS-IP:30878/ --edge-kiosk-type=fullscreen
+start msedge --kiosk https://ptcg.mydomain.local:30443/ --edge-kiosk-type=fullscreen
 ```
 
 **Quit** on the deck selection screen requests that the browser close the
@@ -124,12 +155,14 @@ Assigned Access may automatically relaunch the kiosk after it closes.
 
 To build your checkout with the Dockerfile and a named save volume, use
 [compose.local.yaml](compose.local.yaml). This tests local edits without
-fetching the GitHub branch. Run the smoke tests on an idle instance.
+fetching the GitHub branch. Resolve `ptcg.mydomain.local` to the Docker
+host and run the smoke tests on an idle instance.
 
 ```sh
 docker compose -f compose.local.yaml up -d --build --wait
-node tests/standalone.mjs
-node tests/multiplayer.mjs
+docker compose -f compose.local.yaml cp https:/data/caddy/pki/authorities/local/root.crt ./tcg-root.crt
+NODE_EXTRA_CA_CERTS=./tcg-root.crt node tests/standalone.mjs https://ptcg.mydomain.local:30443
+NODE_EXTRA_CA_CERTS=./tcg-root.crt node tests/multiplayer.mjs https://ptcg.mydomain.local:30443
 docker compose -f compose.local.yaml down
 ```
 
@@ -142,6 +175,13 @@ code** in the TrueNAS app logs and enter it along with a new password of at
 least 16 characters, twice. Sign in as `admin`. Only people who can read the
 server logs should have access to the setup code. It expires after 15 minutes
 or a restart. Reload the page after expiry to generate another.
+
+Under **Player notice**, select an account or **All players** and send
+up to 500 characters of plain text. The game checks every five seconds
+during menus and battles. Notices appear in order, without pausing timers.
+**Acknowledge** dismisses the message across the account's devices. Existing
+accounts receive missed messages on their next login. Broadcasts are also
+visible to anonymous arcade guests while connected, so keep them public.
 
 The server stores a random salt and scrypt verifier in the administrator table
 in `/data/story.sqlite`. Keep the same data volume across deployments and
@@ -465,7 +505,7 @@ matchmaking. The local Node development server also supports two tabs at
 the same address.
 
 To check matchmaking on an idle test deployment, run
-`node tests/multiplayer.mjs http://NAS-IP:30878` from the checkout. This joins real
+`node tests/multiplayer.mjs https://ptcg.mydomain.local:30443` from the checkout. This joins real
 queues and plays a Classic match while checking a separate Modern match.
 
 ### Run it from source

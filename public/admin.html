@@ -29,6 +29,12 @@
 <button>Sign in</button>
 </form>
 <section hidden id="panel">
+<form id="announcement">
+<h2>Player notice</h2>
+<label>Send to <select id="recipient" required><option value="">Choose recipient</option></select></label>
+<label>Message<textarea required rows="3" maxlength="500" id="notice-body" placeholder="Enter a notice for players"></textarea></label>
+<button>Send notice</button>
+</form>
 <aside>
 <h2 id="count">Players</h2>
 <label>Find a trainer<input id="search" type="search"></label>

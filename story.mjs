@@ -21,6 +21,10 @@ async function connect() {
   mkdirSync(dirname(file), { recursive: true });
   const conn = new DatabaseSync(file);
   conn.exec(`CREATE TABLE IF NOT EXISTS users(name TEXT PRIMARY KEY, salt TEXT, hash BLOB, profile TEXT);
+    CREATE TABLE IF NOT EXISTS notices(id INTEGER PRIMARY KEY AUTOINCREMENT, body TEXT NOT NULL, posted INTEGER NOT NULL, broadcast INTEGER NOT NULL);
+    CREATE INDEX IF NOT EXISTS broadcasts ON notices(broadcast,id);
+    CREATE TABLE IF NOT EXISTS inbox(name TEXT NOT NULL, id INTEGER NOT NULL, PRIMARY KEY(name,id));
+    CREATE INDEX IF NOT EXISTS recipients ON inbox(id);
     CREATE TABLE IF NOT EXISTS cup(id INTEGER PRIMARY KEY,state TEXT);
     CREATE TABLE IF NOT EXISTS offers(id TEXT PRIMARY KEY, owner TEXT NOT NULL, expires INTEGER NOT NULL, cards TEXT NOT NULL, want TEXT NOT NULL);
     CREATE INDEX IF NOT EXISTS offers_expiry ON offers(expires);
@@ -571,6 +575,33 @@ async function authenticate(data, res) {
   return name;
 }
 
+// Account delivery persists until acknowledged. Anonymous arcade tabs follow
+// only broadcasts sent while connected, using a per-tab sequence cursor.
+function announce({recipient,message}) {
+  check(typeof message==='string' && message.trim() && message.length<=500,'Enter 1–500 characters.');
+  check(typeof recipient==='string' && (recipient==='*' || db.prepare('SELECT 1 FROM users WHERE name=?').get(recipient)),'Choose a valid recipient.');
+  return atomic(()=>{
+    const now=Date.now();
+    db.prepare('DELETE FROM notices WHERE posted<? AND NOT EXISTS (SELECT 1 FROM inbox WHERE inbox.id=notices.id)').run(now-86400000);
+    const {lastInsertRowid}=db.prepare('INSERT INTO notices(body,posted,broadcast) VALUES(?,?,?)').run(message.trim(),now,Number(recipient==='*'));
+    return db.prepare("INSERT INTO inbox(name,id) SELECT name,? FROM users WHERE ?='*' OR name=?").run(lastInsertRowid,recipient,recipient).changes;
+  });
+}
+function notices(name,{ack,after}) {
+  if(ack!==undefined) {
+    check(name && Number.isSafeInteger(ack));
+    db.prepare('DELETE FROM inbox WHERE name=? AND id=?').run(name,ack);
+  }
+  if(name) {
+    const notice=db.prepare('SELECT id,body,posted FROM inbox JOIN notices USING(id) WHERE name=? ORDER BY id LIMIT 1').get(name);
+    return {notice,account:true};
+  }
+  const cursor=db.prepare('SELECT coalesce(max(id),0) AS n FROM notices WHERE broadcast=1').get().n;
+  const notice=Number.isSafeInteger(after) && after>=0 ?
+    db.prepare('SELECT id,body,posted FROM notices WHERE broadcast=1 AND id>? AND posted>? ORDER BY id LIMIT 1').get(after,Date.now()-86400000) : undefined;
+  return {notice,cursor};
+}
+
 export async function story(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Content-Type', 'application/json');
@@ -582,6 +613,7 @@ export async function story(req, res) {
     check(data && typeof data.op === 'string');
     await connect();
     let name = current(req), reward;
+    if(data.op==='notices') return res.end(JSON.stringify(notices(name,data)));
     if (name || data.op==='login') expireOffers();
     if(data.op==='cupStatus') {
       check(name);
@@ -727,6 +759,8 @@ export async function admin(req,res) {
       operator = null;
       adminCookie(res,'',0);
       return res.end('{}');
+    } else if (data.op==='announce') {
+      return res.end(JSON.stringify({sent:announce(data)}));
     } else if (data.op==='startCup') {
       startCup(data.mode);
     } else if (data.op === 'history') {
@@ -754,6 +788,7 @@ export async function admin(req,res) {
           db.prepare('DELETE FROM sessions WHERE name=?').run(name);
           delete p.active;
         }
+        if (username !== name) db.prepare('UPDATE inbox SET name=? WHERE name=?').run(username,name);
         if (username !== name) db.prepare('UPDATE offers SET owner=? WHERE owner=?').run(username,name);
         if (username !== name) db.prepare('UPDATE ledger SET name=? WHERE name=?').run(username,name);
         if (p.coins !== coins) record(username,'Admin balance adjustment',coins-p.coins,coins,{});

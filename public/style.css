@@ -1854,3 +1854,14 @@ dialog.kt-dark { color-scheme:dark; --ink:#e0ebfd; --line:#496081; background:#0
 .cup-clock:empty { display:none; }
 .cup-build { position:sticky; bottom:0; top:80px; padding:10px; border-radius:12px; background:#162956; color:white; z-index:1; }
 #draft-work input { display:block; width:100%; }
+
+#academy-notice {
+  position:fixed; inset:auto 14px max(14px,env(safe-area-inset-bottom)) auto; margin:0;
+  width:min(350px,calc(100vw - 28px)); max-height:45dvh; overflow:auto;
+  box-sizing:border-box; padding:16px; border:1px solid #5472ad; border-top:4px solid #ffd245;
+  border-radius:16px; background:#102750; color:#fff; box-shadow:0 12px 40px #06133066;
+  text-align:left; font:16px/1.4 system-ui,sans-serif; z-index:2147483647;
+}
+#academy-notice strong {color:#ffdb67}
+#academy-notice p {white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 14px;color:white}
+#academy-notice button {background:#ffda56;color:#182849;border:none;border-radius:9px;min-height:40px;padding:8px 14px;font-weight:800;cursor:pointer}

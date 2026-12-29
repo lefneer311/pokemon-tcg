@@ -29,3 +29,6 @@ p {color:#415678}
 #tickets {display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;min-width:0;border:1px solid #bccbe0;border-radius:12px;padding:14px}
 #tickets label {margin:0;font-size:14px}
 #tickets legend {font-weight:700;padding:0 6px}
+#announcement {grid-column:1/-1}
+#announcement label {margin:10px 0}
+#announcement textarea, #announcement select {display:block;width:100%;margin-top:5px;font:inherit;font-weight:400;padding:10px;border:1px solid #bccbe0;border-radius:9px;resize:vertical}

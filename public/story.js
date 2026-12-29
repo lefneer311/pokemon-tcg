@@ -107,6 +107,7 @@ export function openStory(explainCard, start, online) {
     dialog.setAttribute('aria-busy', 'true');
     try {
       p = await storyRequest(op, { ...fields, cup:page===10, board:page===8, demand:page===2 });
+      if (['register','login','logout'].includes(op)) window.dispatchEvent(new Event('trainer-session'));
       if (op === 'delete' || op === 'logout') editingDeck = false;
       if (op === 'save') {
         selected = fields.id || p.custom.at(-1).id;

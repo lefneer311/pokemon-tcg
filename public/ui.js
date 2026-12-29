@@ -1,3 +1,4 @@
+import { watchNotices } from './notices.js';
 import { equipment, trainerKit } from './playmat.js';
 import { backArt } from './league.js';
 import { deckBox } from './story-art.js';
@@ -2715,7 +2716,10 @@ document.querySelectorAll('input[name="dice"]').forEach((r) => (r.onchange = () 
 // Static hosting and the desktop app do not have a matchmaking service.
 if (!inApp) {
   fetch('/api/match').then(r => r.ok && r.json()).then(info => {
-    if (info?.available) $('#story-start').hidden = $('#find-match').hidden = false;
+    if (info?.available) {
+      $('#story-start').hidden = $('#find-match').hidden = false;
+      watchNotices();
+    }
   }).catch(() => {});
 }
 // Both modes use the same table, controller, choice stages and animation hooks.
