@@ -1,0 +1,217 @@
+import {randomInt,randomUUID} from 'node:crypto';
+import {CARDS,DECKS} from './cards.js';
+import {deckError} from './kanto.js';
+import {trainerName} from './progression.js';
+
+const minute=60000, modes=['Limited','Unlimited','Draft'];
+const bots=['Gary','Red','Blue','Jeff','Lass','Ivy','Sam','Rex','Ada','Brock','Misty','Erika','Koga','Sabrina','Blaine','Giovanni'];
+const cpuDecks=['zap','brushfire','overgrowth','blackout','water-blast','lightning-bug','power-reserve'];
+const sets=['base1','base2','base3','base5'];
+const energy=[97,98,99,100,101,102].map(n=>'base1-'+n);
+const pick=a=>a[randomInt(a.length)];
+function check(ok,msg='Tournament action unavailable.') { if(!ok) throw new RangeError(msg); }
+function counts(cards) {
+  const list={};
+  for(const id of cards) list[id]=(list[id]||0)+1;
+  return list;
+}
+
+// Ten evolution cores. Each has a second line and two supporting Basics.
+export const starters=[
+  [46,24,4,28,23,58,61], [63,42,2,65,64,49,48],
+  [44,30,15,45,54,52,57], [43,32,1,50,29,58,61],
+  [52,34,8,61,40,56,49], [59,38,13,41,25,53,48],
+  [69,33,17,45,54,58,57], [55,37,11,61,40,47,48],
+  [46,24,4,61,40,36,53], [63,42,2,61,40,56,41],
+].map(([a,b,c,d,e,f,g])=>[a,a,a,a,b,b,c,d,d,d,e,e,f,f,g,g,
+  91,91,91,92,92,93,94,94,95,95,81,82,84,88].map(n=>'base1-'+n));
+
+function booster(set,pack) {
+  const open=()=>pack({owned:{}},set);
+  return open().map(id=>{
+    // Sampling a random non-energy slot preserves the set's rarity distribution.
+    while(CARDS[id].kind==='energy') id=pick(open());
+    return id;
+  });
+}
+function inventory(player) {
+  const list=counts([...player.starter,...player.picks]);
+  for(const id of energy) list[id]=60;
+  return list;
+}
+function suggested(player) {
+  const list=counts(player.starter);
+  const types=player.starter.map(id=>CARDS[id].type);
+  const sources=types.map(type=>energy.find(id=>CARDS[id].energyType===type)).filter(Boolean);
+  // Use up to eight drafted trainers and compatible Basics, respecting reprints.
+  let added=0;
+  for(const id of player.picks) {
+    const card=CARDS[id];
+    if(card.kind!=='trainer' && !(card.stage===0 && (card.type==='Colorless' || types.includes(card.type)))) continue;
+    const count=Object.keys(list).reduce((n,k)=>n+(CARDS[k].name===card.name?list[k]:0),0);
+    if(count>=4) continue;
+    list[id]=(list[id]||0)+1;
+    if(++added===8) break;
+  }
+  for(let i=0;i<30-added;i++) {
+    const id=sources[i%sources.length];
+    list[id]=(list[id]||0)+1;
+  }
+  return list;
+}
+
+export function schedule(now) {
+  const d=new Date(now);
+  d.setDate(d.getDate()+(5-d.getDay()+7)%7);
+  d.setHours(17,30,0,0);
+  if(+d<now) d.setDate(d.getDate()+7);
+  const week=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/604800000);
+  return {start:+d,mode:modes[week%3]};
+}
+export function create(mode,end) {
+  check(modes.includes(mode),'Select a tournament format.');
+  return {id:randomUUID(),mode,end,phase:'Registration',players:[],rounds:[],step:0,
+    fee:mode==='Draft'?800:500,prizes:mode==='Draft'?[1200,500,300]:[4000,2400,1600]};
+}
+export function enter(t,name,p,data) {
+  check(t.phase==='Registration' && t.players.length<16 && !t.players.some(x=>x.name===name));
+  const player={name,label:trainerName(p,name)};
+  if(t.mode!=='Draft') {
+    const custom=p.custom.find(d=>d.id===data.deck);
+    check(p.decks.includes(data.deck) || (t.mode==='Unlimited' && custom),'Choose an eligible deck.');
+    player.deck=custom?structuredClone(custom):data.deck;
+  }
+  if(data.payment==='challenger') {
+    check(p.tickets.challenger>0,'No challenger tokens left.');
+    p.tickets.challenger--;
+  } else {
+    check(data.payment==='coins' && p.coins>=t.fee,'Insufficient coins.');
+    p.coins-=t.fee;
+  }
+  t.players.push(player);
+}
+function shuffle(a) {
+  for(let i=a.length-1;i>0;i--) {
+    const j=randomInt(i+1);
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function deal(t,pack) {
+  for(const p of t.players) p.hand=booster(sets[Math.floor(t.step/11)],pack);
+}
+function round(t,ids,now) {
+  t.phase='Battle';
+  t.end=now+12*minute;
+  const games=[];
+  for(let i=0;i<ids.length;i+=2) {
+    const seats=ids.slice(i,i+2);
+    games.push({id:randomUUID(),seats,score:[0,0],joined:seats.filter(k=>t.players[k].bot)});
+  }
+  t.rounds.push(games);
+}
+export function decide(game,winner,reason) {
+  if(game.winner!=null) return;
+  check(game.seats.includes(winner));
+  Object.assign(game,{winner,reason,loser:game.seats.find(i=>i!==winner)});
+}
+export function breakTie(game,reason) {
+  const [a,b]=game.score;
+  const both=game.joined.length===1 ? game.joined : game.seats;
+  decide(game,a===b?pick(both):game.seats[a>b?0:1],a!==b?reason:both.length===1?'Walkover':'Coin toss');
+}
+export function advanceEvent(t,now,{pack,credit}) {
+  const due=now>=t.end;
+  if(t.phase==='Registration' && due) {
+    if(!t.players.length) { t.phase='Cancelled'; return; }
+    let i=0;
+    while(t.players.length<16) t.players.push({bot:true,label:bots[i++],deck:pick(cpuDecks)});
+    shuffle(t.players);
+    if(t.mode!=='Draft') return round(t,t.players.map((_,i)=>i),now);
+    for(const p of t.players) {
+      const starter=pick(starters).slice();
+      // One wildcard alongside the Stage 2 and Professor Oak.
+      starter[27]=pick(['base1-71','base1-74','base1-77','base1-79']);
+      Object.assign(p,{starter,picks:[]});
+    }
+    t.phase='Study';
+    t.end=now+5*minute;
+  } else if(t.phase==='Study' && due) {
+    t.phase='Draft';
+    deal(t,pack);
+    t.end=now+minute;
+  } else if(t.phase==='Draft' && (due || t.players.every(p=>p.bot || p.choice!=null))) {
+    const hands=t.players.map(p=>{
+      p.picks.push(p.hand.splice(p.choice??randomInt(p.hand.length),1)[0]);
+      delete p.choice;
+      return p.hand;
+    });
+    t.step++;
+    if(t.step===44) {
+      t.phase='Build';
+      t.end=now+5*minute;
+      for(const p of t.players) p.suggested=suggested(p);
+    } else {
+      if(t.step%11===0) deal(t,pack);
+      else t.players.forEach((p,i)=>p.hand=hands[(i+15)%16]);
+      t.end=now+minute;
+    }
+  } else if(t.phase==='Build' && (due || t.players.every(p=>p.bot || p.ready))) {
+    for(const p of t.players) {
+      const list=p.ready || p.suggested;
+      p.deck={id:randomUUID(),name:'Draft · '+CARDS[p.starter[6]].name,list,cover:'halo'};
+      if(!p.bot) {
+        const cards=counts([...p.starter,...p.picks]);
+        for(const id of energy) if(list[id]) cards[id]=list[id];
+        credit(p,'Draft collection',0,cards);
+      }
+    }
+    round(t,t.players.map((_,i)=>i),now);
+  } else if(t.phase==='Battle') {
+    const games=t.rounds.at(-1);
+    if(due) for(const game of games) if(game.winner==null) breakTie(game,'Prizes');
+    if(games.some(g=>g.winner==null)) return;
+    if(t.rounds.length===4) {
+      t.podium=[games[0].winner,games[0].loser,games[1].winner];
+      t.phase='Finished';
+      t.podium.forEach((id,i)=>{
+        const p=t.players[id];
+        if(!p.bot) credit(p,t.mode+' · place '+(i+1),t.prizes[i],{},t.mode+(i+1));
+      });
+    } else {
+      const next=games.map(g=>g.winner);
+      if(t.rounds.length===3) next.push(...games.map(g=>g.loser));
+      round(t,next,now);
+    }
+  }
+}
+export function draftAction(t,p,data) {
+  check(p && !p.bot);
+  if(data.op==='pickCard') {
+    check(t.phase==='Draft' && t.step===data.step && p.choice==null && Number.isInteger(data.index) && p.hand[data.index]);
+    p.choice=data.index;
+  } else {
+    check(t.phase==='Build' && !p.ready);
+    const error=deckError(data.list,inventory(p),CARDS);
+    check(!error,error);
+    p.ready=data.list;
+  }
+}
+export function activeGame(t,i) {
+  return t?.phase==='Battle' && t.rounds.at(-1).find(g=>g.winner==null && g.seats.includes(i));
+}
+export function view(t,name,now) {
+  const next=schedule(now);
+  if(!t) return {next,now};
+  const {id,phase,mode,fee,prizes,end,step,rounds,podium}=t;
+  const i=t.players.findIndex(p=>p.name===name);
+  const p=t.players[i];
+  const game=activeGame(t,i);
+  const draft=p && ['Study','Draft','Build'].includes(phase);
+  return {next,now,id,phase,mode,fee,prizes,end,step,rounds,podium,
+    roster:t.players.map(p=>({label:p.label,bot:p.bot})),seat:i,
+    game:game?.id,deck:typeof p?.deck==='string'?DECKS[p.deck].name:p?.deck?.name,
+    ...(draft && {starter:p.starter,picks:p.picks,hand:p.hand,chosen:p.choice,
+      set:sets[Math.floor(step/11)],pool:phase==='Build'?inventory(p):undefined,
+      suggested:p.suggested,ready:!!p.ready})};
+}

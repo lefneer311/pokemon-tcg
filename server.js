@@ -6,7 +6,7 @@
 //   local – an open decision model from Hugging Face, run by this server as a child process
 //           (Kev via its own repo, Laya via uvx). Weights download on first start.
 import { story, admin } from './story.mjs';
-import { matchmaking } from './matchmaking.mjs';
+import { matchmaking, tournamentClock } from './matchmaking.mjs';
 import { createServer } from 'node:http';
 import { spawn, execFile } from 'node:child_process';
 import { readFile, writeFile, readdir, stat } from 'node:fs/promises';
@@ -348,6 +348,7 @@ const server = createServer(async (req, res) => {
 for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { stopLocal(); process.exit(0); });
 process.on('exit', () => { if (local.proc) killGroup(local.proc); });
 
+setInterval(tournamentClock,1000).unref();
 server.listen(PORT, standalone ? '0.0.0.0' : '127.0.0.1', () => {
   console.log(`Pokémon TCG Academy → http://localhost:${PORT}`);
   if (standalone) return;

@@ -3,6 +3,7 @@ services:
     build:
       context: .
     volumes:
+      - /etc/localtime:/etc/localtime:ro
       - story-data:/data
     ports:
       - "30878:8080"

@@ -15,6 +15,10 @@ export function setRank(owned,id) {
 
 const gyms = route.map((r,i)=>r.badge ? i : -1).filter(i=>i>=0);
 export const milestones = [
+  ...['Limited','Unlimited','Draft'].flatMap(mode=>['Champion','Runner-up','Bronze'].map((rank,i)=>[
+    mode+(i+1),mode+' · '+rank,'Finish '+['first','second','third'][i]+' in a '+mode+' tournament',
+    ()=>false,i===0?'the '+mode+' Champion':undefined,
+  ])),
   ['start','First steps','Win your first Journey battle',p=>p.progress>0],
   ['badge','Gym debut','Earn your first badge',p=>p.progress>gyms[0]],
   ['league','League qualified','Earn all eight Kanto badges',p=>p.progress>gyms.at(-1)],

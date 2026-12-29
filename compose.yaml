@@ -10,6 +10,7 @@ services:
       TCG_STANDALONE: "1"
       PORT: "8080"
     volumes:
+      - /etc/localtime:/etc/localtime:ro
       - /mnt/vApps/ptcg-academy/game:/game
       - /mnt/vApps/ptcg-academy/data:/data
       - /mnt/vApps/ptcg-academy/assets:/assets:ro

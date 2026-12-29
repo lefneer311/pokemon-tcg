@@ -1,3 +1,4 @@
+import * as cup from './public/tournaments.js';
 import { advance, milestones, trainerName } from './public/progression.js';
 import { season, award, skins, tokens, accessories, rematchLimit, premium, premiumCost } from './public/league.js';
 import { defaultReserve, available, surplus, price, trades, expeditions } from './public/exchanges.js';
@@ -20,6 +21,7 @@ async function connect() {
   mkdirSync(dirname(file), { recursive: true });
   const conn = new DatabaseSync(file);
   conn.exec(`CREATE TABLE IF NOT EXISTS users(name TEXT PRIMARY KEY, salt TEXT, hash BLOB, profile TEXT);
+    CREATE TABLE IF NOT EXISTS cup(id INTEGER PRIMARY KEY,state TEXT);
     CREATE TABLE IF NOT EXISTS offers(id TEXT PRIMARY KEY, owner TEXT NOT NULL, expires INTEGER NOT NULL, cards TEXT NOT NULL, want TEXT NOT NULL);
     CREATE INDEX IF NOT EXISTS offers_expiry ON offers(expires);
     CREATE TABLE IF NOT EXISTS ledger(id INTEGER PRIMARY KEY, name TEXT, stamp INTEGER, event TEXT, delta INTEGER, balance INTEGER, cards TEXT);
@@ -269,6 +271,8 @@ function creditCards(p,cards) {
 function release(row,reason) {
   const p=read(row.owner), cards=JSON.parse(row.cards);
   creditCards(p,cards);
+  const {deck}=JSON.parse(row.want);
+  if(deck) p.custom.push({...deck,list:cards});
   save(row.owner,p);
   record(row.owner,reason,0,p.coins,cards);
   db.prepare('DELETE FROM offers WHERE id=?').run(row.id);
@@ -299,17 +303,26 @@ function wishlistCounts(name) {
 const printing=id=>typeof id==='string' && Object.hasOwn(CARDS,id) &&
   (CARDS[id].set==='basep' || stock.some(s=>s.id===CARDS[id].set));
 const copies=n=>Number.isInteger(n) && n>=1 && n<=4;
-function postOffer(name,{cards,want}) {
+function postOffer(name,{cards,want,deckId}) {
+  const p=read(name);
+  let deck;
+  if(deckId) {
+    const index=p.custom.findIndex(d=>d.id===deckId);
+    check(index>=0 && !locked(name,deckId),'Deck unavailable or locked for tournament.');
+    const [selected]=p.custom.splice(index,1);
+    cards=selected.list;
+    deck={id:selected.id,name:selected.name,cover:selected.cover};
+  }
   check(cards && typeof cards==='object' && !Array.isArray(cards));
   const entries=Object.entries(cards);
-  check(entries.length>=1 && entries.length<=10,'Offer 1–10 distinct cards.');
-  const p=read(name), free=available(p);
+  check(deck || entries.length>=1 && entries.length<=10,'Offer 1–10 distinct cards.');
+  const free=available(deck?{...p,reserve:0}:p);
   for (const [id,n] of entries) {
-    check(printing(id) && copies(n) && free[id]>=n,'Offer up to four spare copies per printing.');
+    check(printing(id) && (deck || copies(n)) && free[id]>=n,deck?"Cards needed by another deck or marked favorite.":'Offer up to four spare copies per printing.');
   }
   check(want && typeof want.kind==='string');
   const {kind,count}=want;
-  const request={kind,count};
+  const request={kind,count,deck};
   if (kind==='card') {
     check(printing(want.id) && copies(count) && !Object.hasOwn(cards,want.id),'Request a different card, up to four copies.');
     check(canReceiveTrade(p,want.id),'Complete the promo challenge first.');
@@ -357,6 +370,10 @@ function playerTrade(name,data) {
     if (kind==='coins') coins=count;
   }
   creditCards(buyer,cards);
+  if(want.deck) {
+    delete seller.deckStyles?.[want.deck.id];
+    buyer.custom.push({...want.deck,id:randomUUID(),list:cards});
+  }
   const free=available(buyer);
   buyer.trading=buyer.trading.filter(key=>free[key]>0);
   (seller.tradeNotices ??= []).push({id:row.id,cards,want,stamp:Date.now()});
@@ -415,7 +432,7 @@ function exchange(p,data) {
   p.coins += proceeds;
   return {proceeds,event:'Shop buyback',changes};
 }
-function edit(p, data) {
+function edit(p, data, account) {
   const { op, id, list, name } = data;
   if (op==='difficulty') {
     check(p.regions.kanto.champion && typeof data.hard==='boolean','Finish Kanto first.');
@@ -508,6 +525,7 @@ function edit(p, data) {
   }
   if (['mark','trade','sell','bulk'].includes(op)) return exchange(p,data);
   const i = p.custom.findIndex(d => d.id === id);
+  if (i>=0) check(!locked(account,id),'Deck locked for tournament.');
   if (op === 'delete') {
     check(i >= 0);
     p.custom.splice(i, 1);
@@ -565,7 +583,14 @@ export async function story(req, res) {
     await connect();
     let name = current(req), reward;
     if (name || data.op==='login') expireOffers();
-    if (['postOffer','cancelOffer','acceptOffer'].includes(data.op)) {
+    if(data.op==='cupStatus') {
+      check(name);
+      return res.end(JSON.stringify(cup.view(bracket(),name,Date.now())));
+    }
+    if (['enterCup','pickCard','buildCup'].includes(data.op)) {
+      check(name);
+      atomic(()=>participate(name,data));
+    } else if (['postOffer','cancelOffer','acceptOffer'].includes(data.op)) {
       check(name,'Sign in again.');
       atomic(()=>playerTrade(name,data));
     } else if (data.op === 'logout') {
@@ -577,7 +602,7 @@ export async function story(req, res) {
       check(name, 'Sign in again.');
       const p = read(name);
       const before = p.coins;
-      reward = edit(p, data);
+      reward = edit(p, data,name);
       const free = available(p);
       p.trading = p.trading.filter(key=>free[key]>0);
       if (reward) {
@@ -590,7 +615,7 @@ export async function story(req, res) {
     }
     if (!name) return res.end('{}');
     const { active, ...profile } = read(name);
-    res.end(JSON.stringify({ name, ...profile, reward, demand:data.demand===true ? wishlistCounts(name) : undefined, board:data.board===true ? tradeBoard(name) : undefined }));
+    res.end(JSON.stringify({ name, ...profile, reward, tournament:data.cup ? cup.view(bracket(),name,Date.now()) : undefined, demand:data.demand===true ? wishlistCounts(name) : undefined, board:data.board===true ? tradeBoard(name) : undefined }));
   } catch (err) {
     const userError = err instanceof RangeError || err instanceof SyntaxError;
     if (!userError) console.error(err);
@@ -702,6 +727,8 @@ export async function admin(req,res) {
       operator = null;
       adminCookie(res,'',0);
       return res.end('{}');
+    } else if (data.op==='startCup') {
+      startCup(data.mode);
     } else if (data.op === 'history') {
       check(typeof data.name==='string' && Number.isSafeInteger(data.offset) && data.offset>=0);
       const rows = db.prepare('SELECT stamp,event,delta,balance,cards FROM ledger WHERE name=? ORDER BY id DESC LIMIT 21 OFFSET ?').all(data.name,data.offset);
@@ -721,6 +748,7 @@ export async function admin(req,res) {
         check(row,'Account no longer exists. Refresh the list.');
         const p = read(name);
         check(original?.coins === p.coins && original.suspended === !!p.suspended,'Account changed. Refresh before saving.');
+        check(username===name || !locked(name),"Cannot rename a tournament entrant.");
         check(username === name || !db.prepare('SELECT 1 FROM users WHERE name=?').get(username),'Trainer name taken.');
         if (password || username !== name || suspended) {
           db.prepare('DELETE FROM sessions WHERE name=?').run(name);
@@ -731,13 +759,14 @@ export async function admin(req,res) {
         if (p.coins !== coins) record(username,'Admin balance adjustment',coins-p.coins,coins,{});
         if (data.tickets !== undefined) {
           const keys=Object.keys(tokens);
+          if(data.tickets?.challenger!==undefined) keys.push('challenger');
           check(data.tickets && Object.keys(data.tickets).length===keys.length,'Provide all token balances.');
           for (const key of keys) {
             const next=data.tickets[key], before=p.tickets[key] ?? 0;
             check(Number.isSafeInteger(next) && next>=0 && next<=999999999,'Invalid token balance.');
             check(original.tickets && (original.tickets[key] ?? 0)===before,'Token balance changed. Refresh before saving.');
             if (before===next) continue;
-            record(username,`Admin · ${tokens[key]} tokens · ${before} → ${next}`,0,coins,{});
+            record(username,`Admin · ${tokens[key] || "Challenger"} tokens · ${before} → ${next}`,0,coins,{});
             p.tickets[key]=next;
           }
         }
@@ -750,10 +779,101 @@ export async function admin(req,res) {
       } catch (err) { db.exec('ROLLBACK'); throw err; }
     } else check(data.op === 'list');
     const users = db.prepare('SELECT name FROM users ORDER BY name').all().map(row=>summary(row.name));
-    res.end(JSON.stringify({users,remaining:operator.until-Date.now()}));
+    res.end(JSON.stringify({users,cup:bracket()?.phase,remaining:operator.until-Date.now()}));
   } catch (err) {
     if (err instanceof RangeError || err instanceof SyntaxError) return fail(400,err instanceof RangeError ? err.message : 'Invalid JSON.');
     console.error(err);
     fail(500,'Account storage unavailable.');
   }
+}
+
+// One durable bracket. Fees, picks, deck grants and payouts commit with its state.
+function bracket() {
+  return JSON.parse(db.prepare('SELECT state FROM cup WHERE id=1').get()?.state || 'null');
+}
+function storeCup(t) {
+  db.prepare('INSERT OR REPLACE INTO cup VALUES(1,?)').run(JSON.stringify(t));
+}
+const running=t=>t && !['Cancelled','Finished'].includes(t.phase);
+function locked(name,id) {
+  const t=bracket();
+  return running(t) && t.players.some(p=>p.name===name && (!id || p.deck?.id===id));
+}
+function credit(player,event,coins,cards,place) {
+  const p=read(player.name);
+  p.coins+=coins;
+  if(place) {
+    if(!p.achievements.includes(place)) p.achievements.push(place);
+  } else {
+    creditCards(p,cards);
+    p.custom.push(player.deck);
+  }
+  save(player.name,p);
+  record(player.name,event,coins,p.coins,cards);
+}
+function updateCup(t) {
+  cup.advanceEvent(t,Date.now(),{pack,credit});
+  storeCup(t);
+}
+function startCup(mode,end=Date.now()+300000) {
+  check(!running(bracket()),'A tournament is already running.');
+  storeCup(cup.create(mode,end));
+}
+function participate(name,data) {
+  const t=bracket();
+  check(running(t) && data.event===t.id && Date.now()<t.end,'Phase ended. Refresh the bracket.');
+  if(data.op==='enterCup') {
+    const p=read(name), before=p.coins;
+    cup.enter(t,name,p,data);
+    save(name,p);
+    record(name,t.mode+' entry · '+data.payment,p.coins-before,p.coins,{});
+  } else cup.draftAction(t,t.players.find(p=>p.name===name),data);
+  updateCup(t);
+}
+export async function cupSeat(req,id) {
+  await connect();
+  const name=current(req), t=bracket();
+  check(name && t);
+  const i=t.players.findIndex(p=>p.name===name);
+  const game=cup.activeGame(t,i);
+  check(game && game.id===id && Date.now()<t.end);
+  if(!game.joined.includes(i)) {
+    game.joined.push(i);
+    storeCup(t);
+  }
+  return {id,i,end:t.end,ids:game.seats,players:game.seats.map(k=>t.players[k])};
+}
+export function withdrawCheckIn({id,i}) {
+  const t=bracket();
+  const game=cup.activeGame(t,i);
+  if(game && game.id===id && Date.now()<t.end) {
+    game.joined=game.joined.filter(k=>k!==i);
+    storeCup(t);
+  }
+}
+export function reportGame(id,order,score,result) {
+  atomic(()=>{
+    const t=bracket();
+    const game=t?.phase==='Battle' && t.rounds.at(-1).find(g=>g.id===id);
+    if(!game || game.winner!=null) return;
+    if(Date.now()<t.end) {
+      game.score=game.seats.map(k=>score[order.indexOf(k)]);
+      if(result==='draw') cup.breakTie(game,'Prizes');
+      else if(result) cup.decide(game,order[result==='win'?0:1],result==='left'?'Forfeit':'Victory');
+    }
+    updateCup(t);
+  });
+}
+export async function tickCup() {
+  await connect();
+  const now=Date.now(), next=cup.schedule(now);
+  let t=bracket();
+  if(!running(t) && next.start-now<=30*60000) {
+    startCup(next.mode,next.start);
+    t=bracket();
+  }
+  if(running(t) && now>=t.end) atomic(()=>updateCup(t));
+  if(t?.phase!=='Battle') return [];
+  return t.rounds.at(-1).filter(g=>g.winner==null && g.seats.every(k=>t.players[k].bot))
+    .map(g=>({id:g.id,order:g.seats,decks:g.seats.map(k=>t.players[k].deck)}));
 }

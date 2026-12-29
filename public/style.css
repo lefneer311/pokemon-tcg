@@ -1843,3 +1843,14 @@ dialog.kt-dark { color-scheme:dark; --ink:#e0ebfd; --line:#496081; background:#0
 .kt-milestones .kt-stock { margin:0; border-top:5px solid #95a4be; }
 .kt-milestones .won { border-color:#20bb69; }
 .kt-milestones b { background:#ffe599; color:#473004; padding:3px 8px; border-radius:8px; font-size:13px; }
+.cup-grid { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(235px,1fr); gap:14px; overflow-x:auto; }
+.cup-grid > div { display:flex; flex-direction:column; justify-content:space-around; }
+.cup-grid h3 { text-align:center; }
+.cup-grid article { margin:5px 0; padding:12px; overflow-wrap:anywhere; }
+.cup-grid p { display:flex; justify-content:space-between; margin:6px 0; }
+.cup-won { font-weight:900; color:#148452; }
+.kt-dark .cup-won { color:#5ee5ad; }
+.cup-clock { font-variant-numeric:tabular-nums; background:#ffda59; color:#142655; border-radius:12px; padding:6px 15px; }
+.cup-clock:empty { display:none; }
+.cup-build { position:sticky; bottom:0; top:80px; padding:10px; border-radius:12px; background:#162956; color:white; z-index:1; }
+#draft-work input { display:block; width:100%; }

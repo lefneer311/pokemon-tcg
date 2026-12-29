@@ -11,6 +11,14 @@ const decks = workerData.decks.map((deck, i) => {
   return key;
 });
 await Promise.all(decks.map(loadDeck));
+if(workerData.simulate) {
+  const score=[0,0];
+  const match=new Game({decks,controllers:[new AIController(),new AIController()],
+    hooks:{onPrize:p=>{score[p.idx]++;}}});
+  await match.run();
+  parentPort.postMessage({score,result:match.winner==='draw'?'draw':match.winner.idx===0?'win':'loss'});
+  parentPort.close();
+} else {
 // Engine UIDs are assigned in deck-list order. Replace them with stable
 // references that carry no information about a card's original position.
 const refs = new Map();
@@ -157,3 +165,5 @@ if (questLead) {
 }
 await game.run();
 publish(null, null);
+
+}

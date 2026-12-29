@@ -1,3 +1,4 @@
+import {showCup} from './tournament-ui.js';
 import { milestones, regions, setRank, trainerName } from './progression.js';
 import { tradeViews } from './trade-board.js';
 import { openAudio, watchStoryMenu } from './audio.js';
@@ -32,7 +33,7 @@ const numberLabel = id => {
   if (set==='basep') return 'Black Star '+n+'/53';
   return stock.find(s=>s.id===set).name+' '+n+'/'+(set==='base5'?82:setSizes[set]);
 };
-const tabs = ['Journey', 'Shop', 'Collection', 'Decks', 'Promos', 'Side quests', 'PvP rewards', 'Accessories', 'Trades', 'Achievements'];
+const tabs = ['Journey', 'Shop', 'Collection', 'Decks', 'Promos', 'Side quests', 'PvP rewards', 'Accessories', 'Trades', 'Achievements', 'Tournaments'];
 const collectionPages=[2,3,4,7];
 const playerTrades=tradeViews({art,esc,numberLabel,numbers});
 
@@ -105,7 +106,7 @@ export function openStory(explainCard, start, online) {
     busy = true;
     dialog.setAttribute('aria-busy', 'true');
     try {
-      p = await storyRequest(op, { ...fields, board:page===8, demand:page===2 });
+      p = await storyRequest(op, { ...fields, cup:page===10, board:page===8, demand:page===2 });
       if (op === 'delete' || op === 'logout') editingDeck = false;
       if (op === 'save') {
         selected = fields.id || p.custom.at(-1).id;
@@ -188,7 +189,7 @@ export function openStory(explainCard, start, online) {
           ${p?.name ? `<button id="kt-theme">Dark mode</button><button id="kt-online">Multiplayer</button>
           <button id="kt-intro">Replay introduction</button><hr><button id="kt-out">Sign out</button>` : ''}
         </div></details></div>
-      ${p?.name ? `<nav aria-label="Story Mode">${[0,1,2,8,5,6,9].map(i=>tab(i,tabs[i],i===2?collection:page===i)).join('')}
+      ${p?.name ? `<nav aria-label="Story Mode">${[0,1,2,8,5,6,10,9].map(i=>tab(i,tabs[i],i===2?collection:page===i)).join('')}
         ${collection?`<div class="kt-subtabs" role="group" aria-label="Collection">${collectionPages.map(i=>tab(i,i===2?'Cards':tabs[i],page===i)).join('')}</div>`:''}</nav>` : ''}
       <div role="alert"></div><section></section>
       <footer class="kt-credit">Illustrations by <a href="https://openmoji.org/" target="_blank" rel="noopener">OpenMoji</a> · <a href="vendor/openmoji/LICENSE.txt" target="_blank" rel="noopener">CC BY-SA 4.0</a></footer>`;
@@ -238,11 +239,17 @@ export function openStory(explainCard, start, online) {
       if (busy) return;
       page=Number(b.dataset.page);
       editingDeck=false;
-      if ([2,6,7,8,9].includes(page)) refresh();
+      if ([2,6,7,8,9,10].includes(page)) refresh();
       else render();
     });
     [journey, shop, () => library(false), editingDeck ? () => library(true) : deckPicker, promoGallery, sideQuests, league, gallery,
-      ()=>playerTrades.board(el('section'),p,refresh,confirmExchange), achievements][page]();
+      ()=>playerTrades.board(el('section'),p,refresh,confirmExchange), achievements,
+      ()=>showCup(el('section'),p,{art,esc,send:refresh,confirm:confirmExchange,status:()=>storyRequest('cupStatus'),
+        play:(cup,until)=>{
+          dialog.close();
+          const resume=()=>{document.body.append(dialog); dialog.showModal(); refresh();};
+          start('ash',{cup,until,name:trainerName(p,p.name),dark:p.dark,resume},resume);
+        }})][page]();
     if (reward) {
       el('section').insertAdjacentHTML('afterbegin', `<div class="kt-prize">
         <button>Continue</button><h3>${reward.pvp ? (reward.pvp==='win'?'Multiplayer victory':'Match complete')+' · +'+reward.coins+' coins' : reward.proceeds ? 'Sold · +'+reward.proceeds+' coins' : reward.coins ? 'Victory! +' + reward.coins + ' coins' : reward.count ? reward.cards.length + ' cards added' : 'Added to collection'}</h3>

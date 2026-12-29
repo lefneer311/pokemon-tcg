@@ -97,6 +97,7 @@ async function request(op, fields={}) {
     login.hidden = true;
     $('panel').hidden = $('logout').hidden = false;
     players = data.users;
+    $('cup-status').textContent=data.cup || 'No active tournament';
     $('count').textContent = 'Players · ' + players.length;
     if (op === 'update') {
       $('search').value = '';
@@ -135,3 +136,7 @@ $('reload').onclick = () => request('list');
 $('search').oninput = drawList;
 window.addEventListener('pageshow',e=>{if (e.persisted) { signOut(); request('list'); }});
 request('list');
+$('start-cup').onclick=()=>{
+  const mode=$('format').value;
+  if(confirm('Open '+mode+' registration for five minutes?')) request('startCup',{mode});
+};

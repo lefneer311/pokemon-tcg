@@ -3,13 +3,13 @@ import { randomInt, randomUUID } from 'node:crypto';
 import { Worker } from 'node:worker_threads';
 import { DECKS } from './public/cards.js';
 
-import { battle, victory, entrant, settleMatch } from './story.mjs';
+import { withdrawCheckIn, cupSeat, reportGame, tickCup, battle, victory, entrant, settleMatch } from './story.mjs';
 
 const compatible = (a, b) => a.format === b.format && a.allow === b.allow;
 const sessions = new Map();
 const ttl = 60000;
 let revision = 0;
-const waiting = seat => !seat.room && !seat.view && Date.now() - seat.seen < ttl;
+const waiting = seat => !seat.cup && !seat.room && !seat.view && Date.now() - seat.seen < ttl;
 function publicId() {
   let id;
   do { id = 'P-' + randomInt(10000, 100000); }
@@ -61,6 +61,11 @@ function stop(room, result) {
   }
 }
 function leave(seat) {
+  if(seat.cup && !seat.room && !seat.view) withdrawCheckIn(seat.cup);
+  if(seat.cup && seat.room && Date.now()<seat.cup.end) {
+    const c=seat.cup;
+    reportGame(c.id,[c.i,c.ids.find(k=>k!==c.i)],[seat.view?.mine.taken||0,seat.view?.other.taken||0],'left');
+  }
   if (seat.room) stop(seat.room, 'left');
   sessions.delete(seat.token);
   seat.wake?.();
@@ -71,23 +76,35 @@ setInterval(() => {
 }, 5000).unref();
 
 function pair(a, b, campaign) {
-  if (a === b || !compatible(a, b) || !waiting(a) || !waiting(b)) return false;
+  if (a === b || !compatible(a, b) || (!a.cup && (!waiting(a) || !waiting(b)))) return false;
   const seats = campaign ? [a] : [a, b];
   const worker = new Worker(new URL('./match-worker.mjs', import.meta.url), { workerData: { decks: [a.deck, b.deck], cpu: !!campaign, hard: !!campaign?.hard } });
   const room = { seats, worker };
   a.room = b.room = room;
+  if(a.cup) {
+    const timer=setTimeout(()=>stop(room,'timeout'),Math.max(0,a.cup.end-Date.now()));
+    worker.once('exit',()=>clearTimeout(timer));
+  }
   a.opponent = b.entry?.display || b.id;
   b.opponent = a.entry?.display || a.id;
   changed();
   worker.on('message', ({ views, player }) => {
     if (!room.worker) return;
     if (seats.some(s=>s.frames.length>=96)) return stop(room,'error');
-    if (!campaign && views[0].result) {
+    if(a.cup) {
+      const c=a.cup, v=views[0];
+      if(Date.now()>=c.end) return stop(room,'timeout');
+      if(v.result || v.mine.taken!==a.view?.mine.taken || v.other.taken!==a.view?.other.taken) {
+        try { reportGame(c.id,[c.i,c.ids.find(k=>k!==c.i)],[v.mine.taken,v.other.taken],v.result); }
+        catch(err) { console.error(err); return stop(room,'error'); }
+      }
+    }
+    if (!a.cup && !campaign && views[0].result) {
       if (seats.some(s=>Date.now()-s.seen>=ttl)) return stop(room,'left');
       try { settleMatch(seats.map(s=>s.entry),views); }
       catch (err) { console.error(err); return stop(room,'error'); }
     }
-    if (campaign && views[0].result === 'win') {
+    if (!a.cup && campaign && views[0].result === 'win') {
       try { views[0].reward = victory(campaign, views[0].other.taken); }
       catch (err) { console.error(err); return stop(room, 'error'); }
     }
@@ -98,10 +115,10 @@ function pair(a, b, campaign) {
       if (views[i].seq===1) {
         views[i].display=seat.entry?.display;
         const own=typeof seat.deck==='string' ? {key:seat.deck} : {cover:seat.deck.cover,title:seat.deck.name};
-        const other=seats[1-i];
+        const other=seats[1-i] || b;
         views[i].equipment=[
           {...own,box:seat.style?.box,coin:seat.style?.coin,back:seat.style?.back},
-          campaign ? {index:campaign.index} : {cover:other.deck.cover || 'halo',box:other.style?.box,coin:other.style?.coin},
+          campaign && !a.cup ? {index:campaign.index} : {cover:other.deck.cover || 'halo',box:other.style?.box,coin:other.style?.coin},
         ];
       }
       views[i].opponent = seat.opponent;
@@ -138,6 +155,19 @@ export async function matchmaking(req, res) {
   } catch { return reply(400); }
   if (!data || typeof data !== 'object') return reply(400);
   const { op, deck, token, seq, index } = data;
+  if(op==='cup') {
+    let c;
+    try { c=await cupSeat(req,data.game); } catch { return reply(409); }
+    const active=[...sessions.values()].filter(s=>s.cup?.id===c.id && !s.view?.result);
+    if(active.some(s=>s.cup.i===c.i)) return reply(409);
+    const seatFor=p=>({id:p.label,deck:p.deck,format:'classic',frames:[],seen:Date.now()});
+    const me=c.ids.indexOf(c.i), opponent=c.players[1-me];
+    const seat={...seatFor(c.players[me]),cup:c,token:randomUUID()};
+    sessions.set(seat.token,seat);
+    if(opponent.bot) pair(seat,seatFor(opponent),{});
+    else if(active.length) pair(active[0],seat);
+    return reply(200,{token:seat.token});
+  }
   if (op === 'story') {
     if (!Number.isInteger(data.index)) return reply(400);
     let campaign;
@@ -165,6 +195,8 @@ export async function matchmaking(req, res) {
   if (!seat) return reply(404);
   seat.seen = Date.now();
   if (op === 'leave') { leave(seat); return reply(200); }
+  if(seat.cup && !['move','poll'].includes(op)) return reply(400);
+  if(seat.cup && !seat.room && !seat.view && Date.now()>=seat.cup.end) return reply(200,{result:'timeout'});
   if (op === 'sticker') {
     if (!validSticker(data.id)) return reply(400);
     if (seat.room?.seats.length !== 2 || !seat.view?.seq) return reply(409);
@@ -220,7 +252,7 @@ export async function matchmaking(req, res) {
     if (!Number.isSafeInteger(ack) || ack < 0 || ack > (seat.view?.seq ?? 0)) return reply(400);
     while (seat.frames.length && seat.frames[0].seq <= ack) seat.frames.shift();
     if (data.wait && !seat.sticker && !seat.frames.length && !seat.view?.result &&
-        (seat.room || data.revision === revision)) await waitForChange(seat, res);
+        (seat.room || seat.cup || data.revision === revision)) await waitForChange(seat, res);
     if (res.destroyed) return;
     if (!sessions.has(token)) return reply(404);
     if (waiting(seat)) return reply(200, { lobby: lobby(seat) });
@@ -241,4 +273,22 @@ export async function matchmaking(req, res) {
   seat.room.actor = null;
   seat.room.worker.postMessage(index);
   return reply(200);
+}
+
+// Run NPC-only matches through the same engine, limiting concurrent workers.
+const simulating=new Set();
+export async function tournamentClock() {
+  try {
+    for(const g of await tickCup()) {
+      if(simulating.size>=2 || simulating.has(g.id)) continue;
+      const worker=new Worker(new URL('./match-worker.mjs',import.meta.url),{workerData:{simulate:true,decks:g.decks}});
+      simulating.add(g.id);
+      const timeout=setTimeout(()=>worker.terminate(),60000);
+      worker.on('message',({score,result})=>{
+        try { reportGame(g.id,g.order,score,result); } catch(e) { console.error(e); }
+      });
+      worker.on('error',e=>console.error(e));
+      worker.on('exit',()=>{clearTimeout(timeout);simulating.delete(g.id);});
+    }
+  } catch(e) { console.error(e); }
 }

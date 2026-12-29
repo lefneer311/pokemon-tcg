@@ -162,7 +162,9 @@ export function findMatch(deck, format, table, campaign, story) {
     request({ op: 'select', token, target }).catch(fail);
   }
   let playback = Promise.resolve(), chat;
+  let countdown;
   function close() {
+    clearInterval(countdown);
     if (closed) return;
     closed = true;
     chat?.close();
@@ -174,6 +176,8 @@ export function findMatch(deck, format, table, campaign, story) {
     if (closed) return;
     close();
     if (player) table.exit();
+    if (campaign?.cup && !player) campaign.resume();
+    if (error==='timeout') return window.alert('Round ended. Check the tournament bracket for results.');
     if (error !== 'left') console.error(error);
     window.alert(t(error === 'left' ? 'mp.left' : 'mp.error'));
   }
@@ -190,6 +194,16 @@ export function findMatch(deck, format, table, campaign, story) {
       dialog.remove();
       myId = view.display || myId;
       player = table.enter(close, myId, view.opponent, view.equipment);
+      if (campaign?.cup) {
+        const ids=document.querySelector('#match-ids');
+        const names=ids.textContent;
+        const update=()=>{
+          const s=Math.max(0,Math.ceil((campaign.until-Date.now())/1000));
+          ids.textContent=names+' · '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+        };
+        update();
+        countdown=setInterval(update,1000);
+      }
       if (!campaign) chat = stickerChat(id=>request({op:'sticker',token,id}),getLang,myId,view.opponent);
       if (view.sticker) chat?.receive(view.sticker);
     }
@@ -225,6 +239,7 @@ export function findMatch(deck, format, table, campaign, story) {
     try {
       const view = await request({ token, op: 'poll', seq, revision, wait: true });
       if (closed) return;
+      if (view.result==='timeout') return fail('timeout');
       if (view.result === 'left' || view.result === 'error') return fail(view.result);
       if (view.lobby) roster(view.lobby);
       if (view.sticker) chat?.receive(view.sticker);
@@ -240,9 +255,10 @@ export function findMatch(deck, format, table, campaign, story) {
     myId = campaign.name;
     el('header b').textContent = 'Story Mode';
     el('.mp-me').hidden = true;
-    el('p').textContent = 'Preparing battle…';
+    el('p').textContent = campaign.cup?'Waiting for your tournament opponent…':'Preparing battle…';
+    if(campaign.cup) dialog.oncancel=el('.mp-close').onclick=()=>{close();campaign.resume();};
   }
-  request(campaign ? { op: 'story', deck, index: campaign.index } : { op: 'join', deck, story: !!story }).then(data => {
+  request(campaign?.cup ? {op:'cup',game:campaign.cup} : campaign ? { op: 'story', deck, index: campaign.index } : { op: 'join', deck, story: !!story }).then(data => {
     token = data.token;
     if (!closed) { if (data.lobby) roster(data.lobby); poll(); }
     else request({ token, op: 'leave' }).catch(() => {});

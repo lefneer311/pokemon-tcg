@@ -1,0 +1,162 @@
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {once} from 'node:events';
+import {DatabaseSync} from 'node:sqlite';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {Worker} from 'node:worker_threads';
+import {story,admin,tickCup,reportGame} from '../story.mjs';
+import {matchmaking} from '../matchmaking.mjs';
+import {CARDS} from '../public/cards.js';
+import {deckError} from '../public/kanto.js';
+import {starters,schedule,create,enter,advanceEvent,decide} from '../public/tournaments.js';
+
+assert.equal(starters.length,10);
+for(const s of starters) {
+  assert.equal(s.length,30);
+  assert.equal(s.filter(k=>CARDS[k].stage===2).length,1);
+}
+const friday=new Date(2026,0,2,17,30);
+assert.equal(schedule(+friday-60000).start,+friday);
+assert.equal(new Set([0,1,2].map(n=>schedule(+friday+7*n*86400000).mode)).size,3);
+for(const mode of ['Limited','Unlimited']) {
+  const t=create(mode,10);
+  for(let i=0;i<16;i++) enter(t,'trainer'+i,{decks:['ash'],custom:[],coins:500},{deck:'ash',payment:'coins'});
+  const awards=[];
+  const run=()=>advanceEvent(t,11,{credit:(p,e,n,c,a)=>awards.push([n,a])});
+  run();
+  for(let n=0;n<4;n++) {
+    const games=t.rounds[n];
+    assert.equal(games.length,[8,4,2,2][n]);
+    for(const g of games) decide(g,g.seats[0],'Victory');
+    run();
+  }
+  run();
+  assert.deepEqual(awards,[[4000,mode+'1'],[2400,mode+'2'],[1600,mode+'3']]);
+}
+const dir=mkdtempSync(tmpdir()+'/cup-');
+process.env.STORY_DB=dir+'/db';
+delete process.env.TCG_ADMIN_PASSWORD_HASH;
+process.env.TCG_ADMIN_PASSWORD='local-test-only-password';
+const server=createServer((req,res)=>({'/story':story,'/admin':admin,'/match':matchmaking}[req.url])(req,res));
+server.listen(0,'127.0.0.1');
+await once(server,'listening');
+const db=new DatabaseSync(process.env.STORY_DB);
+function client(path) {
+  let cookie='';
+  return async(op,fields={},expected=200)=>{
+    const res=await fetch('http://127.0.0.1:'+server.address().port+'/'+(fields.path||path),{
+      method:'POST',headers:{'content-type':'application/json','X-TCG-Admin':'1',cookie},
+      body:JSON.stringify({op,...fields})});
+    cookie=res.headers.get('set-cookie')?.split(';')[0]||cookie;
+    const data=await res.json();
+    assert.equal(res.status,expected,op+' '+data.error);
+    return data;
+  };
+}
+const state=()=>JSON.parse(db.prepare('SELECT state FROM cup').get().state);
+const expire=async()=>{
+  db.exec("UPDATE cup SET state=json_set(state,'$.end',0)");
+  await tickCup();
+};
+try {
+  const a=client('story'),b=client('story'),operator=client('admin');
+  await a('register',{name:'Alex',password:'test-password'});
+  await b('register',{name:'Beth',password:'test-password'});
+  const {users}=await operator('login',{username:'admin',password:process.env.TCG_ADMIN_PASSWORD});
+  for(const original of users) await operator('update',{original,name:original.name,username:original.name,password:'',coins:1000,suspended:false,
+    tickets:{single:0,five:0,ten:0,deck:0,challenger:1}});
+  await operator('startCup',{mode:'Draft'});
+  await operator('startCup',{mode:'Limited'},400);
+  const event=state().id;
+  await a('enterCup',{event,payment:'challenger'});
+  await a('enterCup',{event,payment:'coins'},400);
+  await b('enterCup',{event,payment:'coins'});
+  assert.equal((await a('profile')).tickets.challenger,0);
+  assert.equal((await b('profile')).coins,200);
+  await expire();
+  assert.equal(state().phase,'Study');
+  assert.ok(state().players.some(p=>p.bot && p.label==='Gary'));
+  await expire();
+  await a('pickCard',{event,step:0,index:0});
+  await a('pickCard',{event,step:0,index:1},400);
+  assert.equal(state().step,0);
+  await b('pickCard',{event,step:0,index:0});
+  assert.equal(state().step,1);
+  for(let i=1;i<44;i++) await expire();
+  const t=state();
+  for(const p of t.players) {
+    assert.equal(p.picks.length,44);
+    assert.ok(p.picks.every(k=>CARDS[k].kind!=='energy'));
+    assert.equal(deckError(p.suggested,p.suggested,CARDS),undefined);
+  }
+  const me=await a('cupStatus');
+  await a('buildCup',{event,list:{}},400);
+  await a('buildCup',{event,list:me.suggested});
+  await expire();
+  const deck=(await a('profile')).custom[0];
+  assert.deepEqual(deck.list,me.suggested);
+  await a('delete',{id:deck.id},400);
+  await a('save',{...deck},400);
+  const want={kind:'coins',count:10};
+  await a('postOffer',{deckId:deck.id,want},400);
+  const bracket=state(), game=bracket.rounds[0].find(g=>g.seats.includes(me.seat));
+  const order=[me.seat,game.seats.find(i=>i!==me.seat)];
+  const worker=new Worker(new URL('../match-worker.mjs',import.meta.url),{workerData:{simulate:true,decks:order.map(i=>bracket.players[i].deck)}});
+  const [result]=await once(worker,'message');
+  assert.ok(result.result);
+  reportGame(game.id,order,[3,1],null);
+  await expire();
+  assert.equal(state().rounds[0].find(g=>g.id===game.id).winner,me.seat);
+  for(let i=1;i<4;i++) {
+    const g=state().rounds[i].find(g=>g.seats.includes(me.seat));
+    reportGame(g.id,g.seats,[0,0],g.seats[0]===me.seat?'win':'loss');
+    if(state().phase==='Battle' && state().rounds.length===i+1) await expire();
+  }
+  assert.equal((await a('profile')).coins,2200);
+  await a('title',{id:'Draft1'});
+  await a('postOffer',{deckId:deck.id,want});
+  const listing=async()=> (await a('profile',{board:true})).board.offers[0];
+  await a('cancelOffer',{id:(await listing()).id});
+  assert.deepEqual((await a('profile')).custom[0],deck);
+  await a('postOffer',{deckId:deck.id,want});
+  await b('acceptOffer',{id:(await listing()).id});
+  assert.deepEqual((await b('profile')).custom.at(-1).list,deck.list);
+  assert.equal((await a('profile')).custom.length,0);
+  await operator('startCup',{mode:'Limited'});
+  await a('enterCup',{event:state().id,payment:'coins',deck:'ash'});
+  await expire();
+  const {token}=await a('cup',{path:'match',game:(await a('cupStatus')).game});
+  const view=await a('poll',{path:'match',token,wait:true});
+  assert.equal(view.prompt.kind,'call');
+  await a('leave',{token,path:'match'});
+  assert.ok(state().rounds[0].some(g=>g.reason==='Forfeit'));
+  // Seed two adjacent seats to verify that private tournament games never
+  // enter the public queue, and that both sides use their registered lists.
+  while(state().phase==='Battle') await expire();
+  await operator('startCup',{mode:'Unlimited'});
+  await a('enterCup',{event:state().id,payment:'coins',deck:'ash'});
+  const acquired=(await b('profile')).custom.at(-1);
+  await b('enterCup',{event:state().id,payment:'challenger',deck:acquired.id});
+  await b('delete',{id:acquired.id},400);
+  await expire();
+  const head=state();
+  head.players.sort((x,y)=>Number(!!x.bot)-Number(!!y.bot));
+  const duel=head.rounds[0][0];
+  duel.joined=[];
+  db.prepare('UPDATE cup SET state=?').run(JSON.stringify(head));
+  const join={path:'match',game:duel.id};
+  const first=await a('cup',join);
+  await a('cup',join,409);
+  const second=await b('cup',join);
+  const poll=seat=>({path:'match',token:seat.token,wait:true});
+  const mine=await a('poll',poll(first)), other=await b('poll',poll(second));
+  assert.equal(mine.equipment[0].key,'ash');
+  assert.equal(other.equipment[0].title,acquired.name);
+  assert.equal(other.opponent,'Alex the Draft Champion');
+  assert.equal(other.equipment[1].key,undefined);
+  await b('leave',poll(second));
+  assert.equal((await a('poll',poll(first))).result,'left');
+  await a('leave',poll(first));
+  console.log('Tournament schedule, administration, drafts, matches, prizes, locks and deck trades passed');
+} finally {server.close();db.close();rmSync(dir,{recursive:true});}

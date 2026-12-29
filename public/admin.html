@@ -33,6 +33,7 @@
 <h2 id="count">Players</h2>
 <label>Find a trainer<input id="search" type="search"></label>
 <button id="reload">Refresh list</button>
+<select aria-label="Tournament format" id="format"><option>Limited</option><option>Unlimited</option><option>Draft</option></select><button id="start-cup" type="button">Start tournament</button><small id="cup-status"></small>
 <div id="players"></div>
 </aside>
 <form id="editor" hidden>
@@ -46,6 +47,7 @@
 <label>5× boosters<input name="five" type="number" min="0" max="999999999" required></label>
 <label>10× boosters<input name="ten" type="number" min="0" max="999999999" required></label>
 <label>Preconstructed deck<input name="deck" type="number" min="0" max="999999999" required></label>
+<label>Challenger<input name="challenger" type="number" min="0" max="999999999" required></label>
 </fieldset>
 <label>Reset password<input name="password" type="password" autocomplete="new-password" placeholder="Leave blank to keep current password" minlength="8" maxlength="128"></label>
 <label><input type="checkbox" name="suspended"> Suspend login</label>

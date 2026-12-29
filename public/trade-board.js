@@ -41,7 +41,7 @@ export function tradeViews({art,esc,numberLabel,numbers}) {
       const eligible=Object.keys(cards).every(key=>canReceiveTrade(p,key));
       const balance=want.kind==='card' ? free[want.id] : want.kind==='coins' ? p.coins : p.tickets[want.kind];
       const reason=!eligible?'Complete the promo challenge first':!(balance>=want.count)?'Insufficient '+(want.kind==='card'?'spares':payments[want.kind].toLowerCase()):'';
-      return `<article class="kt-stock swap-listing"><div><b>${mine?'You offer':'You receive'}</b>${bundle(cards)}</div>
+      return `<article class="kt-stock swap-listing"><div><b>${mine?'You offer':'You receive'}</b>${want.deck?'<h3>Custom deck · '+esc(want.deck.name)+'</h3>':''}${bundle(cards)}</div>
         <div><b>${mine?'You request':'You give'}</b>${payment(want)}</div>
         <div><small>Expires ${date(expires)}</small>
         <button data-listing="${id}" ${!mine&&reason?'disabled':''}>${mine?'Cancel listing':reason||'Review trade'}</button></div></article>`;
@@ -68,12 +68,15 @@ export function tradeViews({art,esc,numberLabel,numbers}) {
           </div>
           <div id="swap-print" hidden><input type="search" placeholder="Search card or set" aria-label="Search requested cards">
             <select name="printing" aria-label="Requested printing"></select><div></div></div>
-          <h3>2 · Offer up to 10 different cards</h3>
+          <h3>2 · Offer cards or an entire custom deck</h3>
+          <select name="whole" aria-label="Deck to trade"><option value="">Individual cards</option>
+            ${p.custom.map(d=>`<option value="${d.id}">${esc(d.name)} · 60 cards</option>`).join('')}</select>
+          <div id="whole-preview"></div><div id="individual">
           <p>Choose up to four spare copies of each printing. Favorites, saved decks and the reserve set in Collection → Cards are protected. Promo recipients must have completed the challenge.</p>
           <div class="kt-controls"><input type="search" name="search" placeholder="Search your cards" aria-label="Search offered cards">
             <select aria-label="Offer filter" name="filter"><option value="all">All spares</option><option value="wanted">Wishlisted by others</option><option value="tagged">Tagged for trade</option><option value="chosen">Selected</option></select>
           </div>
-          <div class="kt-controls"><button class="primary" type="submit">Review listing</button><b id="swap-total"></b></div>
+          </div><div class="kt-controls"><button class="primary" type="submit">Review listing</button><b id="swap-total"></b></div>
           <div class="kt-cards swap-picker"></div>
         </form>
       </details>
@@ -123,7 +126,18 @@ export function tradeViews({art,esc,numberLabel,numbers}) {
     printing.onchange=showRequest;
     count.oninput=()=>{if(kind.value==='card') showRequest();};
     find('#swap-print input').oninput=filterRequest;
+    const whole=form.elements.whole;
+    whole.onchange=draw;
     function draw() {
+      const deck=p.custom.find(d=>d.id===whole.value);
+      find('#individual').hidden=!!deck;
+      find('.swap-picker').style.display=deck?'none':'';
+      find('#whole-preview').innerHTML=deck?'<p>Transfers the saved deck and all 60 cards, including reserved copies. Favorites and other decks remain protected.</p>'+bundle(deck.list):'';
+      if(deck) {
+        total.textContent='60 cards';
+        find('[type=submit]').disabled=false;
+        return;
+      }
       const size=Object.keys(cards).length;
       total.textContent=size+' / 10 selected';
       find('[type=submit]').disabled=!size;
@@ -150,8 +164,9 @@ export function tradeViews({art,esc,numberLabel,numbers}) {
       e.preventDefault();
       const want={kind:kind.value,count:Number(count.value)};
       if (want.kind==='card') want.id=printing.value;
-      confirm('Post for 14 days?',`<h3>You request</h3>${payment(want)}<h3>Cards held until traded or returned</h3>${bundle(cards)}`,
-        'Post listing',()=>refresh('postOffer',{cards,want}));
+      const deck=p.custom.find(d=>d.id===whole.value);
+      confirm(deck?'Trade entire deck including reserved copies?':'Post for 14 days?',`<h3>You request</h3>${payment(want)}<h3>Cards held until traded or returned</h3>${bundle(deck?.list||cards)}`,
+        'Post listing',()=>refresh('postOffer',{cards,want,deckId:deck?.id}));
     };
     draw();
   }

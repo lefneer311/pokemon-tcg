@@ -189,6 +189,49 @@ Administrator sessions expire after 30 minutes, on server restart or when
 another administrator login succeeds. Run `node tests/admin.mjs` for the
 isolated authentication and account tests.
 
+### Friday tournaments
+
+Open **Story Mode → Tournaments**. Friday registration runs from 5:00 to
+5:30 pm on the server. The format rotates weekly. Existing TrueNAS installs
+should add `- /etc/localtime:/etc/localtime:ro` under the app's `volumes`
+in the pasted YAML and redeploy so the container uses the NAS clock.
+Check the next event time on the tournament page, shown in your device's
+time zone. The server must be running during registration. From **/admin**,
+choose a format and start a five-minute registration window at any time
+when no other event is active. Edit Challenger balances in the account form.
+
+The bracket has 16 spots. Gary and other CPU trainers fill vacancies if at
+least one person registers. Entry is final. Your trainer name and equipped
+title appear on the bracket. Select **Play tournament match** at the start
+of each round. Two elimination rounds lead to semifinals, then the final
+and third-place match run together. The 12-minute clock starts for the
+whole round. At timeout, more prizes taken wins. Ties go to the sole
+attendee or a coin toss. Leaving an active match forfeits it. Bracket and
+draft progress persist in SQLite. Live battles run in memory, so avoid
+restarting the application during a tournament.
+
+| Format | Entry in coins or one Challenger token | First | Second | Third |
+| --- | ---: | ---: | ---: | ---: |
+| Limited (preconstructed) | 500 | 4,000 | 2,400 | 1,600 |
+| Unlimited (custom allowed) | 500 | 4,000 | 2,400 | 1,600 |
+| Draft | 800 | 1,200 | 500 | 300 |
+
+Decks lock at registration or after draft construction. Each podium place
+earns a format achievement. Winners can equip their title in Achievements.
+
+Draft begins with five minutes to study a random 30-card starter. Pick and
+confirm one card per pass from Base Set, Jungle, Fossil and Team Rocket
+boosters. Each pick lasts up to one minute and defaults to a random card.
+Energy slots are resampled from non-Energy pack slots. After 44 picks,
+build a legal 60-card deck within five minutes. Lock it or receive the
+suggested deck. You keep the saved deck, all 74 cards and its basic Energy.
+
+**Trades → Create trade request** can offer a whole custom deck. Posting
+transfers the deck and its 60 cards into escrow, including reserved copies.
+Cards needed by other decks, favorites and tournament locks remain protected.
+Cancelling or expiry restores the deck. Accepting adds it to the buyer's
+saved decks and transfers all cards under the usual promo eligibility rules.
+
 ### Kanto Story Mode
 
 Open **Story Mode** on the deck selection screen. Create a trainer account
