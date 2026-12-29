@@ -31,7 +31,7 @@ const goals = [
   [28,"Surfing Pikachu",27,"blaine",2],
   [29,"Marill",28,"ash",1],
   [30,"Togepi",29,"giovanni",2],
-  [31,"Cleffa",30,"giovanni",2],
+  [31,"Cleffa",34,"giovanni",2],
   [32,"Smeargle",0,"ash",0],
   [33,"Scizor",1,"ash",0],
   [34,"Entei",2,"gym-brock",0],
@@ -53,7 +53,7 @@ const goals = [
   [50,"Celebi",26,"ash",0],
   [51,"Rapidash",28,"giovanni",0],
   [52,"Ho-oh",29,"ash",0],
-  [53,"Suicune",30,"ash",0],
+  [53,"Suicune",34,"ash",0],
 ];
 
 export const challenges = goals.map(([number,name,index,deck,limit]) => ({

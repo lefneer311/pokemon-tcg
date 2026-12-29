@@ -42,7 +42,11 @@ const places = {
   'Viridian Gym entrance': [141, 310, 'Gym gate', 0, -32],
   'Viridian City': [200, 310, 'Viridian', 67, 5],
   'Victory Road': [65, 208, 'Victory Rd'],
-  'Indigo Plateau': [65, 90, 'Indigo Plateau', 0, -32],
+  'Elite Four I': [32, 148, ''],
+  'Elite Four II': [32, 90, ''],
+  'Elite Four III': [32, 32, ''],
+  'Elite Four IV': [98, 32, ''],
+  'Indigo Plateau': [98, 90, 'Gary', 0, 39],
 };
 
 const icons = {
@@ -62,7 +66,7 @@ export function regionMap(progress, completedTrades = [], legends = []) {
     const title = `${i+1}. ${r.place} · ${r.name} · ${state}`;
     return `<button class="kt-pin ${kind} ${state}" style="left:${x/8}%;top:${y/6}%"
       title="${title}" aria-label="${title}" ${i > progress ? 'disabled' : ''}>
-      <svg viewBox="0 0 24 24" aria-hidden="true">${icons[kind]}</svg></button>`;
+      <svg viewBox="0 0 24 24" aria-hidden="true">${r.featured ? `<text x="12" y="18" text-anchor="middle" font-size="16" font-weight="bold">${r.place.split(" ").at(-1)}</text>` : icons[kind]}</svg></button>`;
   }).join('');
   const optional = [...trades, ...expeditions].map(q => {
     const [x,y] = optionalPlaces[q.place];
@@ -82,7 +86,7 @@ export function regionMap(progress, completedTrades = [], legends = []) {
         <pattern id="pines" width="32" height="32" patternUnits="userSpaceOnUse">
           <path d="M6 1 0 15h12ZM22 16l-6 14h12Z" fill="#47966d"/>
         </pattern>
-        <path id="roads" d="M200 408V90H713V482H353V238H713M540 90V377H610M65 90V310H200M458 422V482"/>
+        <path id="roads" d="M200 408V90H713V482H353V238H713M540 90V377H610M98 90V32H32V148L65 208V310H200M458 422V482"/>
       </defs>
       <rect width="800" height="600" fill="#74cbe8"/>
       <rect width="800" height="600" fill="url(#waves)"/>

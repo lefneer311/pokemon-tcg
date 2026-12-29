@@ -309,7 +309,11 @@ Sessions expire after 30 days. Battles run on the server with the Classic CPU
 rules. Progress saves between battles. Leaving a battle forfeits it. Starting
 another story battle on the same account supersedes the previous battle.
 
-* **Journey** begins with Ash and runs through 31 battles. Use the dark bar
+* **Journey** begins with Ash and runs through 35 battles. After Victory
+  Road, defeat Lorelei, Bruno, Agatha and Lance in order before challenging
+  Gary. Each victory saves your progress. Existing champions can rematch
+  the Elite Four without losing their completion or Hard Mode unlocks.
+  Use the dark bar
   directly below the tabs to switch between **Map** and **Battle List**.
   Pick a cleared stop for a rematch. There are two to four trainers between gyms. Saves from
   the 19-battle route resume after the last trainer defeated. Earlier additions

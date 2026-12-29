@@ -14,10 +14,24 @@ export function setRank(owned,id) {
 }
 
 const gyms = route.map((r,i)=>r.badge ? i : -1).filter(i=>i>=0);
+const championTitles={Limited:'the Limitbreaker',Unlimited:'the Unlimited',Draft:'the Draft Champion'};
+const collections=[
+  ['Water','Without Fathom','the Unfathomable'],
+  ['Fire','Wushu','the Fire Dragon'],
+  ['Grass','Plants and stuff','the Evergreen'],
+].map(([type,name,title])=>{
+  const ids=Object.keys(CARDS).filter(id=>{
+    const c=CARDS[id];
+    return (sets.has(c.set) || c.set==='basep') && c.kind==='pokemon' && c.type===type;
+  });
+  return ['collection-'+type,name,'Own every '+type+' Pokémon printing, including promos',
+    p=>ids.length>0 && ids.every(id=>p.owned[id]>=1),title,ids];
+});
 export const milestones = [
+  ...collections,
   ...['Limited','Unlimited','Draft'].flatMap(mode=>['Champion','Runner-up','Bronze'].map((rank,i)=>[
     mode+(i+1),mode+' · '+rank,'Finish '+['first','second','third'][i]+' in a '+mode+' tournament',
-    ()=>false,i===0?'the '+mode+' Champion':undefined,
+    ()=>false,i===0?championTitles[mode]:undefined,
   ])),
   ['start','First steps','Win your first Journey battle',p=>p.progress>0],
   ['badge','Gym debut','Earn your first badge',p=>p.progress>gyms[0]],
@@ -37,7 +51,7 @@ export const milestones = [
   ['player','Friendly rivalry','Finish a Story PvP match',p=>p.monthly.played>0],
   ['win','Head to head','Win a Story PvP match',p=>p.monthly.wins>0],
   ['streak','Season veteran','Win 20 Story PvP matches in one month',p=>p.monthly.wins>=20,'the Ace'],
-].map(([id,name,goal,test,title])=>({id,name,goal,test,title}));
+].map(([id,name,goal,test,title,ids])=>({id,name,goal,test,title,ids}));
 
 export function advance(p) {
   p.regions ??= {};

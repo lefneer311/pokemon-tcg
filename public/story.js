@@ -340,7 +340,7 @@ export function openStory(explainCard, start, online) {
       <div class="kt-milestones">${milestones.map(m=>{
         const done=earned.includes(m);
         return `<article class="kt-stock ${done?'won':''}"><strong>${done?'✓':'○'} ${m.name}</strong>
-          <p>${m.goal}</p>${m.title?`<b>Title · ${m.title}</b>`:''}</article>`;
+          <p>${m.goal}${m.ids?' · '+m.ids.filter(id=>p.owned[id]>0).length+' / '+m.ids.length:''}</p>${m.title?`<b>Title · ${m.title}</b>`:''}</article>`;
       }).join('')}</div>`;
     el('#kt-title').onchange=e=>refresh('title',{id:e.target.value});
   }
@@ -376,7 +376,7 @@ export function openStory(explainCard, start, online) {
       for (const selector of ['.kt-stops button', '.kt-pin']) {
         all(selector).forEach((b, n) => b.setAttribute('aria-pressed', n === i));
       }
-      const featured = DECKS[r.deck]?.featured || (i === 0 ? ['base1-45','base2-33','base1-69'] : ['base1-57','base1-27','base1-48']);
+      const featured = r.featured || DECKS[r.deck]?.featured || (i === 0 ? ['base1-45','base2-33','base1-69'] : ['base1-57','base1-27','base1-48']);
       el('.kt-encounter').innerHTML = `
         <small>${progress === route.length ? (hard?'Kanto Master • ':'Kanto Champion • ') : ''}${r.place} • ${r.badge ? r.badge + ' Badge' : 'Classic'}</small>
         <h2 class="kt-opponent">${portrait(r,i)}${r.name}</h2><div class="kt-fan">${featured.map(id=>art(id)).join('')}</div>

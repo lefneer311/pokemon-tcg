@@ -90,7 +90,32 @@ try {
   const starter = await account('register', login);
   await account('difficulty',{hard:true},400);
   await account('title',{id:'kanto'},400);
-  const {setRank}=await import('../public/progression.js');
+  const {setRank,advance,trainerName,milestones:goals}=await import('../public/progression.js');
+  for(const [id,title] of [['Limited1','the Limitbreaker'],['Unlimited1','the Unlimited'],['Draft1','the Draft Champion']]) {
+    assert.equal(trainerName({...starter,title:id,achievements:[id]},starter.name),'Trainer '+title);
+  }
+  for(const [type,name,title] of [
+    ['Water','Without Fathom','the Unfathomable'],
+    ['Fire','Wushu','the Fire Dragon'],
+    ['Grass','Plants and stuff','the Evergreen'],
+  ]) {
+    const goal=goals.find(m=>m.name===name);
+    const ids=Object.values(CARDS).filter(c=>c.kind==='pokemon' && c.type===type).map(c=>c.id);
+    const profile=structuredClone(starter);
+    profile.owned=Object.fromEntries(ids.map(id=>[id,1]));
+    const promo=ids.find(id=>id.startsWith('basep-'));
+    delete profile.owned[promo];
+    advance(profile);
+    assert.ok(!profile.achievements.includes(goal.id));
+    profile.owned[promo]=1;
+    advance(profile);
+    profile.title=goal.id;
+    assert.equal(trainerName(profile,starter.name),'Trainer '+title);
+    delete profile.owned[promo];
+    advance(profile);
+    assert.ok(profile.achievements.includes(goal.id));
+  }
+  assert.deepEqual(route.slice(-5).map(r=>r.name),['Lorelei','Bruno','Agatha','Lance','Champion Gary']);
   for (const set of stock) {
     const keys=Object.keys(CARDS).filter(k=>CARDS[k].set===set.id);
     const full=Object.fromEntries(keys.map(k=>[k,4]));
@@ -178,7 +203,14 @@ try {
       await account('deck', { id: 'thunderstorm' }, 400);
     }
     if (route[i].badge) await account('deck', { id: route[i].deck }, 400);
-    const reward = victory(await challenge(i));
+    const encounter=await challenge(i);
+    if(route[i].featured) {
+      await assert.rejects(challenge(route.length-1));
+      const cards=encounter.enemy.list;
+      assert.equal(deckError(cards,cards,CARDS),undefined);
+      assert.ok(route[i].featured.every(id=>cards[id]));
+    }
+    const reward = victory(encounter);
     if (route[i].badge) {
       assert.equal(reward.deck, route[i].deck);
       assert.equal(reward.coins, 350);
@@ -300,6 +332,7 @@ try {
     await account('trade',fields,400);
   }
   const { challenges, canReceiveTrade } = await import('../public/promos.js');
+  for(const c of challenges.filter(c=>[31,53].includes(c.number))) assert.equal(route[c.index].name,'Champion Gary');
   assert.equal(new Set(challenges.map(c=>c.id)).size,53);
   const prior=(await account('profile')).owned['basep-3'] || 0;
   assert.equal(victory(await challenge(2),2).promos,undefined);

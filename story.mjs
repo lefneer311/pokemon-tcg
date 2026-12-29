@@ -11,7 +11,7 @@ import { dirname, resolve } from 'node:path';
 import { canReceiveTrade, earnedPromos } from './public/promos.js';
 import { DECKS, CARDS } from './public/cards.js';
 import { slotsFor, finish } from './public/boosters.js';
-import { route, rewardSet, winCoins, stock, prices, bundles, deckError } from './public/kanto.js';
+import { eliteDecks, route, rewardSet, winCoins, stock, prices, bundles, deckError } from './public/kanto.js';
 
 let db;
 async function connect() {
@@ -73,8 +73,12 @@ function read(name) {
       check(last >= 0, 'Unknown campaign progress.');
       p.progress = last + 1;
     }
-    p.routeVersion = 2;
+  } else if (p.routeVersion===2) {
+    // Only a win over Gary cleared all 31 battles on the previous route.
+    if (p.progress===31) p.progress=route.length;
+    if (p.regions?.kanto?.hardProgress===31) p.regions.kanto.hardProgress=route.length;
   }
+  p.routeVersion=3;
   season(p);
   p.promos ??= [];
   if (!p.promoInventory) {
@@ -181,6 +185,7 @@ const trainers = {
   birds: { 'base1-57':4, 'base1-22':4, 'base1-27':4, 'base1-48':4, 'base2-62':4 },
 };
 function opponent(key) {
+  if (Object.hasOwn(eliteDecks,key)) return {list:eliteDecks[key]};
   if (!Object.hasOwn(trainers, key)) return key;
   return { list: { ...trainers[key], 'base1-91':4, 'base1-94':4, 'base1-88':2,
     'base1-95':2, 'base1-81':4, 'base1-99':24 } };
@@ -580,7 +585,7 @@ async function authenticate(req, data, res) {
   try { hash = await promisify(scrypt)(data.password, salt, 64); }
   finally { hashing--; }
   if (data.op === 'register') {
-    const p = { trainerName:data.name, routeVersion: 2, coins: 0, progress: 0, owned: {}, decks: [], custom: [] };
+    const p = { trainerName:data.name, routeVersion: 3, coins: 0, progress: 0, owned: {}, decks: [], custom: [] };
     grant(p, 'ash');
     check(db.prepare('INSERT OR IGNORE INTO users VALUES(?,?,?,?)').run(name, salt, hash, JSON.stringify(p)).changes, 'Trainer name taken.');
   } else {

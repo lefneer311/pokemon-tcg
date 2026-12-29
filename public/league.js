@@ -25,6 +25,7 @@ const trainers = {
   'Swimmer Kai':['jade','≋'], 'Scientist Ada':['halo','⚛︎'], Blaine:['ember'],
   'Ace Trainer Lee':['storm','♠'], 'Tamer Vic':['gold','✦'], Giovanni:['dune'],
   'Black Belt Jin':['jadepeak','✊︎'], 'Champion Gary':['gold','♛'],
+  Lorelei:['frost','❄︎'], Bruno:['dune','✊︎'], Agatha:['dusk','☾'], Lance:['ember','♞'],
   Zapdos:['storm','ϟ'], Articuno:['frost','❄︎'], Moltres:['ember','☀'], Mewtwo:['orbit','◈'],
 };
 

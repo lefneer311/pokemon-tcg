@@ -1,5 +1,14 @@
 import { DECKS, DECK_GROUPS } from './cards.js';
 
+// The Elite Four share a draw and disruption package, with distinct evolution lines.
+const support={'base1-91':4,'base1-88':2,'base1-92':2,'base1-93':2,'base1-95':2,'base1-84':2,'base1-81':2};
+export const eliteDecks={
+  lorelei:{...support,'base1-41':4,'base1-25':3,'base3-10':4,'base3-2':2,'base3-54':4,'base3-32':3,'base1-102':24},
+  bruno:{...support,'base1-52':4,'base1-34':3,'base1-8':2,'base1-7':4,'base3-7':4,'base1-56':3,'base1-97':24},
+  agatha:{...support,'base3-33':4,'base3-6':4,'base3-5':3,'base3-57':3,'base3-34':2,'base1-49':2,'base1-31':2,'base1-101':18,'base1-99':6},
+  lance:{...support,'base1-26':4,'base1-18':4,'base3-4':3,'base1-35':4,'base1-6':3,'base3-10':2,'base1-102':20,'base1-96':4},
+};
+
 export const route = [
   ['Viridian Forest', 'Bug Catcher Sam', 'bugs', 'A swarm blocks the trail north. Knock out the larvae before they evolve.'],
   ['Viridian Forest exit', 'Lass Ivy', 'brushfire', 'A campfire lights the last clearing. Keep Water in reserve for Ninetales.'],
@@ -31,8 +40,12 @@ export const route = [
   ['Viridian Gym entrance', 'Tamer Vic', 'power-reserve', 'Clear the last guard before the spinning tiles.'],
   ['Viridian City', 'Giovanni', 'giovanni', 'Defeat the Rocket boss for entry to Victory Road.', 'Earth'],
   ['Victory Road', 'Black Belt Jin', 'bodyguard', 'Push through the final mountain pass.'],
+  ['Elite Four I', 'Lorelei', 'lorelei', 'Ice lines the first chamber. Break through Lapras and Dewgong before Articuno freezes your Active Pokémon.', null, ['base3-2','base1-25','base3-10']],
+  ['Elite Four II', 'Bruno', 'bruno', 'Bruno sends his fighters straight into the fray. Keep wounded Pokémon out of reach of Hitmonlee’s Stretch Kick.', null, ['base1-7','base1-8','base3-7']],
+  ['Elite Four III', 'Agatha', 'agatha', 'The lights flicker. Watch your Bench for damage that Gengar can move into place for a knockout.', null, ['base3-6','base3-5','base3-34']],
+  ['Elite Four IV', 'Lance', 'lance', 'Only the dragon master stands between you and Gary. Slow down Dragonair before it becomes Dragonite.', null, ['base1-18','base3-4','base1-6']],
   ['Indigo Plateau', 'Champion Gary', 'psych-out', 'Beat your rival to become the Kanto Champion.'],
-].map(([place, name, deck, text, badge]) => ({ place, name, deck, text, badge }));
+].map(([place, name, deck, text, badge, featured]) => ({ place, name, deck, text, badge:badge || undefined, featured }));
 
 export function winCoins(encounter, repeat) {
   if (encounter.badge) return repeat ? 245 : 350;
