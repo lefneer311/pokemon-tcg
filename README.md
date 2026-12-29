@@ -251,9 +251,23 @@ Open **Story Mode → Tournaments**. Friday registration runs from 5:00 to
 should add `- /etc/localtime:/etc/localtime:ro` under the app's `volumes`
 in the pasted YAML and redeploy so the container uses the NAS clock.
 Check the next event time on the tournament page, shown in your device's
-time zone. The server must be running during registration. From **/admin**,
+time zone. The server must be running during registration. From **/admin → Tournaments**,
 choose a format and start a five-minute registration window at any time
 when no other event is active. Edit Challenger balances in the account form.
+
+The tournament dashboard shows the current phase, countdown, draft readiness,
+match results and standings. Choose a round for its scorecard, or select the
+bracket to zoom. Each elimination round pairs as many players with CPU
+trainers as possible. Winners of the semifinals face each other for the title
+and the two losing semifinalists play for bronze.
+
+In **Story Mode → Tournaments → Past tournaments**, select the podium
+thumbnail for a zoomable final bracket. Expand the event to see all
+placements, wins and prizes taken. Second-round losses share fifth place
+and opening-round losses share ninth. Each completed event saves a
+thumbnail, high-resolution graphic and results in the account database.
+The latest completed bracket from before this upgrade is imported if still
+available. Private deck lists and draft pools are excluded from the archive.
 
 The bracket has 16 spots. Gary and other CPU trainers fill vacancies if at
 least one person registers. Entry is final. Your trainer name and equipped

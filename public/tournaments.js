@@ -101,6 +101,23 @@ function deal(t,pack) {
   for(const p of t.players) p.hand=booster(sets[Math.floor(t.step/11)],pack);
 }
 function round(t,ids,now) {
+  // Reseed each elimination round without changing roster IDs or draft order.
+  // The last round is fixed: semifinal winners play for gold, losers for bronze.
+  if(t.rounds.length<3) {
+    // Start with the shuffled roster or previous winners in bracket order.
+    // Each exchange converts a human pair and a CPU pair into two mixed games.
+    const humanPairs=[],cpuPairs=[];
+    for(let i=0;i<ids.length;i+=2) {
+      const a=t.players[ids[i]],b=t.players[ids[i+1]];
+      if(!a.bot && !b.bot) humanPairs.push(i);
+      if(a.bot && b.bot) cpuPairs.push(i);
+    }
+    while(humanPairs.length && cpuPairs.length) {
+      const a=humanPairs.shift(),b=cpuPairs.shift();
+      const left=Math.min(a,b)+1,right=Math.max(a,b);
+      [ids[left],ids[right]]=[ids[right],ids[left]];
+    }
+  }
   t.phase='Battle';
   t.end=now+12*minute;
   const games=[];
@@ -174,6 +191,7 @@ export function advanceEvent(t,now,{pack,credit}) {
     if(t.rounds.length===4) {
       t.podium=[games[0].winner,games[0].loser,games[1].winner];
       t.phase='Finished';
+      t.finished=now;
       t.podium.forEach((id,i)=>{
         const p=t.players[id];
         if(!p.bot) credit(p,t.mode+' · place '+(i+1),t.prizes[i],{},t.mode+(i+1));
@@ -204,11 +222,11 @@ export function view(t,name,now) {
   const next=schedule(now);
   if(!t) return {next,now};
   const {id,phase,mode,fee,prizes,end,step,rounds,podium}=t;
-  const i=t.players.findIndex(p=>p.name===name);
+  const i=name==null?-1:t.players.findIndex(p=>p.name===name);
   const p=t.players[i];
   const game=activeGame(t,i);
   const draft=p && ['Study','Draft','Build'].includes(phase);
-  return {next,now,id,phase,mode,fee,prizes,end,step,rounds,podium,
+  return {next,now,id,phase,mode,fee,prizes,end,step,rounds,podium,finished:t.finished,
     roster:t.players.map(p=>({label:p.label,bot:p.bot})),seat:i,
     game:game?.id,deck:typeof p?.deck==='string'?DECKS[p.deck].name:p?.deck?.name,
     ...(draft && {starter:p.starter,picks:p.picks,hand:p.hand,chosen:p.choice,

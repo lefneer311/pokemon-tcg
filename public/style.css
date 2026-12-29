@@ -1865,3 +1865,17 @@ dialog.kt-dark { color-scheme:dark; --ink:#e0ebfd; --line:#496081; background:#0
 #academy-notice strong {color:#ffdb67}
 #academy-notice p {white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 14px;color:white}
 #academy-notice button {background:#ffda56;color:#182849;border:none;border-radius:9px;min-height:40px;padding:8px 14px;font-weight:800;cursor:pointer}
+dialog.cup-zoom {width:96vw;max-width:96vw;max-height:96dvh;box-sizing:border-box;padding:12px;border:0;border-radius:14px;background:#0c1a36}
+.cup-zoom::backdrop {background:#05112ccc}
+.cup-zoom button {margin:0 8px 10px 0;background:#ffe170;color:#102041;font:bold 15px system-ui;border-radius:9px;padding:8px 14px;cursor:pointer}
+.cup-zoom div {overflow:auto;max-height:80dvh}
+.cup-zoom img {display:block;width:100%;max-width:108dvh;margin:auto;cursor:zoom-in}
+.cup-zoom img.full {width:1920px;max-width:none;cursor:zoom-out}
+.kanto .cup-poster,.cup-records article button {display:block;border:0;padding:0;background:none;cursor:zoom-in}
+.cup-poster {width:min(100%,1050px);margin:16px auto}
+.cup-poster img,.cup-records img {display:block;width:100%;height:auto}
+.cup-records article {display:grid;grid-template-columns:minmax(160px,300px) 1fr;gap:16px;align-items:start;margin:16px 0}
+.cup-records summary {cursor:pointer;font-weight:bold;padding:10px 0}
+.cup-records li {padding:5px;overflow-wrap:anywhere}
+@media(max-width:650px){.cup-records article{grid-template-columns:1fr}}
+.cup-rounds {display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0 20px}

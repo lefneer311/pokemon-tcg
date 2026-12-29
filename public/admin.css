@@ -32,3 +32,21 @@ p {color:#415678}
 #announcement {grid-column:1/-1}
 #announcement label {margin:10px 0}
 #announcement textarea, #announcement select {display:block;width:100%;margin-top:5px;font:inherit;font-weight:400;padding:10px;border:1px solid #bccbe0;border-radius:9px;resize:vertical}
+#admin-views,.cup-tools,.cup-summary {display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:18px}
+#admin-views [aria-pressed=false] {background:white;color:#22477e}
+.cup-tools select {font:inherit;padding:8px}
+#cup-live {background:white;padding:16px;border-radius:16px;overflow:auto}
+.cup-summary {justify-content:space-between;background:#132e5c;color:white;padding:16px;border-radius:12px}
+#remaining {font-size:28px;color:#ffda55;font-variant-numeric:tabular-nums}
+#view-bracket {display:block;background:none;padding:0;width:100%;cursor:zoom-in;margin-bottom:18px}
+#view-bracket img {width:100%;display:block}
+#cup-live table {width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+#cup-live td,#cup-live th {padding:9px 6px;border-bottom:1px solid #dae3ef}
+#cup-live tr:nth-child(even) {background:#edf3fc}
+dialog.cup-zoom {width:96vw;max-width:96vw;max-height:96dvh;box-sizing:border-box;padding:12px;border:0;border-radius:14px;background:#0c1a36}
+.cup-zoom::backdrop {background:#05112ccc}
+.cup-zoom button {margin:0 8px 10px 0;background:#ffe170;color:#102041;font:bold 15px system-ui;border-radius:9px;padding:8px 14px;cursor:pointer}
+.cup-zoom div {overflow:auto;max-height:80dvh}
+.cup-zoom img {display:block;width:100%;max-width:108dvh;margin:auto;cursor:zoom-in}
+.cup-zoom img.full {width:1920px;max-width:none;cursor:zoom-out}
+.cup-rounds {display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0 20px}

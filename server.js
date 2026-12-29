@@ -301,7 +301,7 @@ const server = createServer(async (req, res) => {
   if (url.pathname === '/api/admin') return admin(req, res);
   if (['/admin','/admin/','/admin.html','/play/admin.html'].includes(url.pathname)) {
     res.setHeader('Cache-Control','no-store');
-    res.setHeader('Content-Security-Policy', "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+    res.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
     url.pathname = '/admin.html';
   }
   if (url.pathname === '/api/story') return story(req, res);

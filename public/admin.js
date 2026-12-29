@@ -1,3 +1,4 @@
+import {poster,roundButtons,stages,svgUrl,zoomPoster} from './cup-art.js';
 const $ = id => document.getElementById(id);
 const balances = [...document.querySelectorAll('#tickets input')];
 const setup = $('setup');
@@ -8,6 +9,8 @@ function message(text, error=false) {
   $('status').classList.toggle('error',error);
 }
 function signOut() {
+  viewAdmin(false);
+  $('admin-views').hidden=true;
   setup.reset();
   setup.hidden = true;
   clearTimeout(timer); timer = null;
@@ -102,13 +105,14 @@ async function request(op, fields={}) {
     }
     login.reset();
     login.hidden = true;
-    $('panel').hidden = $('logout').hidden = false;
+    $('admin-views').hidden = $('logout').hidden = false;
+    $('panel').hidden = !$('tournament-admin').hidden;
     players = data.users;
     const target=$('recipient').value;
     $('recipient').replaceChildren(new Option('Choose recipient',''),new Option('All players','*'),
       ...players.map(p=>new Option(p.name,p.name)));
     $('recipient').value=target;
-    $('cup-status').textContent=data.cup || 'No active tournament';
+    if(op==='startCup') viewAdmin(true);
     $('count').textContent = 'Players · ' + players.length;
     if (op === 'update') {
       $('search').value = '';
@@ -146,7 +150,6 @@ $('logout').onclick = () => request('logout');
 $('reload').onclick = () => request('list');
 $('search').oninput = drawList;
 window.addEventListener('pageshow',e=>{if (e.persisted) { signOut(); request('list'); }});
-request('list');
 $('start-cup').onclick=()=>{
   const mode=$('format').value;
   if(confirm('Open '+mode+' registration for five minutes?')) request('startCup',{mode});
@@ -160,3 +163,84 @@ $('announcement').onsubmit=e=>{
   if(recipient==='*' && !confirm('Send this notice to all players, including arcade guests?')) return;
   request('announce',{recipient,message:body});
 };
+
+let monitorTimer,clockTimer,monitorVersion=0;
+function stopMonitor() {
+  monitorVersion++;
+  clearTimeout(monitorTimer);
+  clearInterval(clockTimer);
+  $('cup-live').replaceChildren();
+  document.querySelector('.cup-zoom')?.close();
+}
+function viewAdmin(cups) {
+  $('panel').hidden=cups;
+  $('tournament-admin').hidden=!cups;
+  $('accounts').setAttribute('aria-pressed',!cups);
+  $('tournaments').setAttribute('aria-pressed',cups);
+  document.querySelector('h1').textContent=cups?'Tournament administration':'Account administration';
+  stopMonitor();
+  if(cups) watchTournament(monitorVersion);
+}
+$('accounts').onclick=()=>viewAdmin(false);
+$('tournaments').onclick=()=>viewAdmin(true);
+
+async function watchTournament(version) {
+  try {
+    const res=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json','X-TCG-Admin':'1'},
+      body:JSON.stringify({op:'cupMonitor'}),signal:AbortSignal.timeout(8000)});
+    const t=await res.json();
+    if(version!==monitorVersion) return;
+    if(res.status===401) { signOut(); message('Session expired.',true); return; }
+    if(!res.ok) throw Error();
+    const live=$('cup-live');
+    const active=t.id && !['Finished','Cancelled'].includes(t.phase);
+    $('start-cup').disabled=!!active;
+    $('cup-status').textContent='Next scheduled · '+t.next.mode+' · '+new Date(t.next.start).toLocaleString();
+    clearInterval(clockTimer);
+    if(!t.id) live.textContent='No tournament in progress.';
+    else {
+      const games=t.rounds.at(-1)||[];
+      const phase=t.phase==='Battle'?stages[t.rounds.length-1]:t.phase;
+      const progress=t.phase==='Draft'?`Pack ${1+Math.floor(t.step/11)} of 4 · Pick ${1+t.step%11} of 11 · ${t.confirmed}/${t.humans} confirmed`:
+        t.phase==='Build'?`${t.confirmed}/${t.humans} decks locked`:
+        games.length?`${games.filter(g=>g.winner!=null).length}/${games.length} matches decided`:
+        t.phase==='Study'?'Reviewing starter decks':`${t.roster.length}/16 entrants`;
+      live.innerHTML=`<div class="cup-summary"><div><h2>${t.mode} · ${phase}</h2>${progress}</div>
+        <div>${t.humans} human · ${t.roster.length-t.humans} CPU<br>Prizes · ${t.prizes.join(' / ')}</div><strong id="remaining"></strong></div>
+        ${games.length?'<button id="view-bracket" aria-label="Enlarge tournament bracket"></button>':''}
+        <h2>${t.podium?'Final placements':'Live standings'}</h2>
+        <p>Active players are ordered by wins, then prizes taken. Places are awarded by elimination round.</p>
+        <table><thead><tr><th>Place</th><th>Trainer</th><th>Wins</th><th>Prizes</th><th>Status</th></tr></thead><tbody></tbody></table>`;
+      if(games.length) {
+        const img=new Image();
+        img.src=svgUrl(poster(t));
+        img.alt='Live bracket · Click to zoom';
+        $('view-bracket').append(img);
+        $('view-bracket').after(roundButtons(t));
+        $('view-bracket').onclick=()=>zoomPoster(poster(t,2));
+      }
+      for(const row of t.standings) {
+        const game=games.find(g=>g.seats.includes(row.seat));
+        const state=row.place?row.place===1?'Champion':'Placed':!game?phase:
+          game.winner!=null?game.winner===row.seat?'Advanced':'Bronze playoff':
+          game.joined.length===2?'Playing':game.joined.includes(row.seat)?'Ready':'Awaiting player';
+        const tr=live.querySelector('tbody').insertRow();
+        for(const value of [row.place||'—',row.label+(row.bot?' · CPU':''),row.wins,row.prizes,state]) tr.insertCell().textContent=value;
+      }
+      if(active) {
+        const deadline=Date.now()+t.end-t.now;
+        const update=()=>{
+          const secs=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+          $('remaining').textContent=Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
+        };
+        update();
+        clockTimer=setInterval(update,500);
+      }
+    }
+  } catch {
+    if(version!==monitorVersion) return;
+    $('cup-status').textContent='Unable to refresh · Retrying…';
+  }
+  monitorTimer=setTimeout(()=>watchTournament(version),3000);
+}
+request('list');

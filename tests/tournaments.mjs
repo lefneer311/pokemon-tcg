@@ -19,6 +19,22 @@ for(const s of starters) {
 const friday=new Date(2026,0,2,17,30);
 assert.equal(schedule(+friday-60000).start,+friday);
 assert.equal(new Set([0,1,2].map(n=>schedule(+friday+7*n*86400000).mode)).size,3);
+// Check maximal human/CPU pairing even after an upset changes the field.
+for(let count=1;count<=16;count++) {
+  const t=create('Limited',10);
+  for(let i=0;i<count;i++) enter(t,'player'+i,{custom:[],decks:['ash'],coins:500},{deck:'ash',payment:'coins'});
+  for(let n=0;n<3;n++) {
+    advanceEvent(t,11,{});
+    const games=t.rounds[n], ids=games.flatMap(g=>g.seats);
+    assert.equal(new Set(ids).size,16>>n);
+    const humans=ids.filter(i=>!t.players[i].bot).length;
+    assert.equal(games.filter(g=>g.seats.every(i=>!t.players[i].bot)).length,Math.max(0,humans-games.length));
+    for(const g of games) decide(g,g.seats.find(i=>!t.players[i].bot)??g.seats[0],'Victory');
+  }
+  advanceEvent(t,11,{});
+  assert.deepEqual(t.rounds[3][0].seats,t.rounds[2].map(g=>g.winner));
+  assert.deepEqual(t.rounds[3][1].seats,t.rounds[2].map(g=>g.loser));
+}
 for(const mode of ['Limited','Unlimited']) {
   const t=create(mode,10);
   for(let i=0;i<16;i++) enter(t,'trainer'+i,{decks:['ash'],custom:[],coins:500},{deck:'ash',payment:'coins'});
@@ -115,6 +131,20 @@ try {
   }
   assert.equal((await a('profile')).coins,2200);
   await a('title',{id:'Draft1'});
+  await a('cupMonitor',{path:'admin'},401);
+  const monitor=await operator('cupMonitor');
+  assert.equal(monitor.phase,'Finished');
+  assert.equal(monitor.standings[0].label,'Alex');
+  assert.equal(monitor.humans,2);
+  assert.ok(!JSON.stringify(monitor).includes('starter'));
+  await client('story')('cupHistory',{},400);
+  const archive=(await a('cupHistory')).items[0];
+  assert.deepEqual(archive.placements.map(p=>p.place),[1,2,3,4,5,5,5,5,9,9,9,9,9,9,9,9]);
+  assert.match(archive.small,/Podium/);
+  const {hires}=await a('cupImage',{id:event});
+  assert.match(hires,/width="3040"/);
+  assert.match(hires,/CHAMPIONSHIP/);
+  assert.match(hires,/BRONZE/);
   await a('postOffer',{deckId:deck.id,want});
   const listing=async()=> (await a('profile',{board:true})).board.offers[0];
   await a('cancelOffer',{id:(await listing()).id});
@@ -140,10 +170,15 @@ try {
   await b('enterCup',{event:state().id,payment:'challenger',deck:acquired.id});
   await b('delete',{id:acquired.id},400);
   await expire();
+  assert.equal((await b('cupHistory')).items.length,2);
+  assert.equal((await b('cupImage',{id:event})).hires,hires);
   const head=state();
   head.players.sort((x,y)=>Number(!!x.bot)-Number(!!y.bot));
   const duel=head.rounds[0][0];
-  duel.joined=[];
+  head.rounds[0].forEach((g,i)=>{
+    g.seats=[2*i,2*i+1];
+    g.joined=i?g.seats.slice():[];
+  });
   db.prepare('UPDATE cup SET state=?').run(JSON.stringify(head));
   const join={path:'match',game:duel.id};
   const first=await a('cup',join);

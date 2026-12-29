@@ -1,3 +1,4 @@
+import {poster,preview,standings} from './public/cup-art.js';
 import * as cup from './public/tournaments.js';
 import { advance, milestones, trainerName } from './public/progression.js';
 import { season, award, skins, tokens, accessories, rematchLimit, premium, premiumCost } from './public/league.js';
@@ -25,6 +26,8 @@ async function connect() {
     CREATE INDEX IF NOT EXISTS broadcasts ON notices(broadcast,id);
     CREATE TABLE IF NOT EXISTS inbox(name TEXT NOT NULL, id INTEGER NOT NULL, PRIMARY KEY(name,id));
     CREATE INDEX IF NOT EXISTS recipients ON inbox(id);
+    CREATE TABLE IF NOT EXISTS cup_archive(id TEXT PRIMARY KEY, mode TEXT, finished INTEGER,
+      placements TEXT NOT NULL, small TEXT NOT NULL, hires TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS cup(id INTEGER PRIMARY KEY,state TEXT);
     CREATE TABLE IF NOT EXISTS offers(id TEXT PRIMARY KEY, owner TEXT NOT NULL, expires INTEGER NOT NULL, cards TEXT NOT NULL, want TEXT NOT NULL);
     CREATE INDEX IF NOT EXISTS offers_expiry ON offers(expires);
@@ -33,6 +36,7 @@ async function connect() {
     CREATE TABLE IF NOT EXISTS administrator(id INTEGER PRIMARY KEY CHECK(id=1), verifier TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, name TEXT, expires INTEGER);`);
   db = conn;
+  archiveCup(bracket());
 }
 function check(ok, message = 'Invalid request.') {
   if (!ok) throw new RangeError(message);
@@ -631,6 +635,14 @@ export async function story(req, res) {
     let name = current(req), reward;
     if(data.op==='notices') return res.end(JSON.stringify(notices(name,data)));
     if (name || data.op==='login') expireOffers();
+    if(data.op==='cupHistory' || data.op==='cupImage') {
+      check(name);
+      if(data.op==='cupHistory') return res.end(JSON.stringify(historyPage(data)));
+      check(typeof data.id==='string');
+      const image=db.prepare('SELECT hires FROM cup_archive WHERE id=?').get(data.id);
+      check(image,'Tournament unavailable.');
+      return res.end(JSON.stringify(image));
+    }
     if(data.op==='cupStatus') {
       check(name);
       return res.end(JSON.stringify(cup.view(bracket(),name,Date.now())));
@@ -773,6 +785,8 @@ export async function admin(req,res) {
       return res.end('{}');
     } else if (data.op==='announce') {
       return res.end(JSON.stringify({sent:announce(data)}));
+    } else if (data.op==='cupMonitor') {
+      return res.end(JSON.stringify(monitorCup()));
     } else if (data.op==='startCup') {
       startCup(data.mode);
     } else if (data.op === 'history') {
@@ -834,6 +848,27 @@ export async function admin(req,res) {
   }
 }
 
+function archiveCup(t) {
+  if(t?.phase!=='Finished' || db.prepare('SELECT 1 FROM cup_archive WHERE id=?').get(t.id)) return;
+  const snapshot=cup.view(t,null,Date.now());
+  db.prepare('INSERT INTO cup_archive(id,mode,finished,placements,small,hires) VALUES(?,?,?,?,?,?)')
+    .run(t.id,t.mode,t.finished??null,JSON.stringify(standings(snapshot)),preview(snapshot),poster(snapshot,2));
+}
+function historyPage({before=Number.MAX_SAFE_INTEGER}) {
+  check(Number.isSafeInteger(before) && before>0);
+  const items=db.prepare('SELECT rowid AS seq,id,mode,finished,placements,small FROM cup_archive WHERE rowid<? ORDER BY rowid DESC LIMIT 5').all(before);
+  const more=items.length>4;
+  if(more) items.pop();
+  return {items:items.map(item=>({...item,placements:JSON.parse(item.placements)})),more};
+}
+function monitorCup() {
+  const t=bracket(), summary=cup.view(t,null,Date.now());
+  if(!t) return summary;
+  const humans=t.players.filter(p=>!p.bot);
+  const count=humans.filter(p=>t.phase==='Draft'?p.choice!=null:p.ready).length;
+  return {...summary,standings:standings(summary),humans:humans.length,confirmed:count};
+}
+
 // One durable bracket. Fees, picks, deck grants and payouts commit with its state.
 function bracket() {
   return JSON.parse(db.prepare('SELECT state FROM cup WHERE id=1').get()?.state || 'null');
@@ -860,6 +895,7 @@ function credit(player,event,coins,cards,place) {
 }
 function updateCup(t) {
   cup.advanceEvent(t,Date.now(),{pack,credit});
+  archiveCup(t);
   storeCup(t);
 }
 function startCup(mode,end=Date.now()+300000) {

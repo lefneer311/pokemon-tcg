@@ -1,11 +1,60 @@
+import {poster,roundButtons,svgUrl,zoomPoster,stages as rounds} from './cup-art.js';
 import {CARDS,DECKS} from './cards.js';
 import {stock,deckError} from './kanto.js';
 
 const time=stamp=>new Date(stamp).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
-const rounds=['Round 1','Round 2','Semifinals','Finals'];
+export function cupRecords(request) {
+  const history=document.createElement('details');
+  history.className='kt-stock cup-records';
+  history.innerHTML='<summary>Past tournaments · Results and placements</summary><div></div><button>Show results</button>';
+  const more=history.querySelector('button');
+  let before;
+  async function load() {
+    if(more.disabled || more.hidden) return;
+    more.disabled=true;
+    try {
+      const page=await request('cupHistory',{before});
+      for(const item of page.items) {
+        const result=document.createElement('article');
+        result.innerHTML='<button><img></button><details><summary></summary><ol></ol></details>';
+        const title=item.mode+' · '+(item.finished?new Date(item.finished).toLocaleString():'Previous event');
+        result.querySelector('summary').textContent=title+' · All placements';
+        const img=result.querySelector('img');
+        img.alt=title+' · View full bracket';
+        img.src=svgUrl(item.small);
+        const enlarge=result.querySelector('button');
+        enlarge.onclick=async()=>{
+          enlarge.disabled=true;
+          try {
+            const {hires}=await request('cupImage',{id:item.id});
+            if(result.isConnected) zoomPoster(hires);
+          } catch { img.alt='Unable to load bracket. Click to retry.'; }
+          finally { enlarge.disabled=false; }
+        };
+        for(const row of item.placements) {
+          const li=document.createElement('li');
+          li.value=row.place;
+          li.textContent=row.label+(row.bot?' · CPU':'')+' · '+row.wins+' wins · '+row.prizes+' prizes';
+          result.querySelector('ol').append(li);
+        }
+        history.querySelector('div').append(result);
+        before=item.seq;
+      }
+      more.hidden=!page.more;
+      more.textContent='Older tournaments';
+      if(!before) history.querySelector('div').textContent='No completed tournaments yet.';
+    } catch { more.textContent='Retry loading tournaments'; }
+    finally { more.disabled=false; }
+  }
+  history.ontoggle=()=>{if(history.open && !before) load();};
+  more.onclick=load;
+  return history;
+}
+
+
 const compact=ids=>Object.entries(ids.reduce((a,id)=>{a[id]=(a[id]||0)+1;return a;},{}));
 
-export function showCup(root,p,{art,esc,send,confirm,status,play}) {
+export function showCup(root,p,{art,esc,send,confirm,status,play,history}) {
   const t=p.tournament;
   const find=s=>root.querySelector(s);
   const started=Date.now();
@@ -30,6 +79,17 @@ export function showCup(root,p,{art,esc,send,confirm,status,play}) {
       <article class="kt-stock">${n===3?`<b>${j?'Third place':'Championship'}</b>`:''}
         ${g.seats.map((i,k)=>`<p class="${g.winner===i?'cup-won':''}">${g.winner===i?'✓ ':''}${label(i)} <b>${g.score[k]}</b></p>`).join('')}
         <small>${g.reason || 'In progress'}</small></article>`).join('')}</div>`).join('')||''}</div>`;
+  if(t.rounds?.length) {
+    const button=document.createElement('button');
+    button.className='cup-poster';
+    const img=new Image();
+    img.src=svgUrl(poster(t));
+    img.alt='View '+t.mode+' tournament bracket · Zoom in';
+    button.append(img);
+    button.onclick=()=>zoomPoster(poster(t,2));
+    find('.cup-grid').before(button,roundButtons(t));
+  }
+  root.append(history);
   const box=find('.cup-action');
   if(t.phase==='Registration') {
     box.innerHTML=`<p>${t.roster.length} / 16 · ${t.roster.map((_,i)=>label(i)).join(', ')}</p>

@@ -1,4 +1,4 @@
-import {showCup} from './tournament-ui.js';
+import {showCup,cupRecords} from './tournament-ui.js';
 import { milestones, regions, setRank, trainerName } from './progression.js';
 import { tradeViews } from './trade-board.js';
 import { openAudio, watchStoryMenu } from './audio.js';
@@ -50,7 +50,7 @@ export function openStory(explainCard, start, online) {
   const options = () => choices().map(d => `<option value="${d.id}" ${d.id === selected ? 'selected' : ''}>${esc(d.name)}${d.format ? '' : ' · Custom'}</option>`).join('');
   dialog.onclose = () => dialog.remove();
 
-  let targetBattle;
+  let targetBattle, history, historyKey;
   function objective(c) {
     return `Beat ${route[c.index].name} with ${esc(DECKS[c.deck].name)}. Opponent may take ${c.limit === 0 ? 'no Prizes' : 'at most '+c.limit+' Prize'+(c.limit===1?'':'s')}.`;
   }
@@ -245,12 +245,19 @@ export function openStory(explainCard, start, online) {
     });
     [journey, shop, () => library(false), editingDeck ? () => library(true) : deckPicker, promoGallery, sideQuests, league, gallery,
       ()=>playerTrades.board(el('section'),p,refresh,confirmExchange), achievements,
-      ()=>showCup(el('section'),p,{art,esc,send:refresh,confirm:confirmExchange,status:()=>storyRequest('cupStatus'),
+      ()=>{
+        const key=[p.name,p.tournament.id,p.tournament.phase==='Finished'].join('/');
+        if(key!==historyKey) {
+          historyKey=key;
+          history=cupRecords(storyRequest);
+        }
+        showCup(el('section'),p,{history,art,esc,send:refresh,confirm:confirmExchange,status:()=>storyRequest('cupStatus'),
         play:(cup,until)=>{
           dialog.close();
           const resume=()=>{document.body.append(dialog); dialog.showModal(); refresh();};
           start('ash',{cup,until,name:trainerName(p,p.name),dark:p.dark,resume},resume);
-        }})][page]();
+        }});
+      }][page]();
     if (reward) {
       el('section').insertAdjacentHTML('afterbegin', `<div class="kt-prize">
         <button>Continue</button><h3>${reward.pvp ? (reward.pvp==='win'?'Multiplayer victory':'Match complete')+' · +'+reward.coins+' coins' : reward.proceeds ? 'Sold · +'+reward.proceeds+' coins' : reward.coins ? 'Victory! +' + reward.coins + ' coins' : reward.count ? reward.cards.length + ' cards added' : 'Added to collection'}</h3>

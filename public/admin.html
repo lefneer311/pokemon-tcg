@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Account administration · TCG Academy</title>
 <link rel="stylesheet" href="/admin.css">
-<script src="/admin.js" defer></script>
+<script src="/admin.js" type="module"></script>
 </head>
 <body>
 <header><b>TCG Academy</b><a href="/play/">Back to game</a><button id="logout" hidden>Sign out</button></header>
@@ -28,6 +28,12 @@
 <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
 <button>Sign in</button>
 </form>
+<nav hidden id="admin-views"><button id="accounts" aria-pressed="true">Accounts</button>
+<button id="tournaments" aria-pressed="false">Tournaments</button></nav>
+<div hidden id="tournament-admin">
+<div class="cup-tools"><select aria-label="Tournament format" id="format"><option>Limited</option><option>Unlimited</option><option>Draft</option></select><button id="start-cup" type="button">Start tournament</button><small id="cup-status"></small></div>
+<div id="cup-live"></div>
+</div>
 <section hidden id="panel">
 <form id="announcement">
 <h2>Player notice</h2>
@@ -39,7 +45,6 @@
 <h2 id="count">Players</h2>
 <label>Find a trainer<input id="search" type="search"></label>
 <button id="reload">Refresh list</button>
-<select aria-label="Tournament format" id="format"><option>Limited</option><option>Unlimited</option><option>Draft</option></select><button id="start-cup" type="button">Start tournament</button><small id="cup-status"></small>
 <div id="players"></div>
 </aside>
 <form id="editor" hidden>
