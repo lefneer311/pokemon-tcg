@@ -55,7 +55,7 @@ On SCALE 24.10 or newer, use [compose.yaml](compose.yaml) for a self-updating
 Custom App. The NAS needs access to Docker Hub for Node 24 and Caddy 2 and to
 `codeload.github.com` for the public game archive. Players need internet
 access for artwork that still uses remote URLs. Keep the app on a trusted LAN. Registration is open.
-The YAML includes a Caddy HTTPS proxy and enables Secure cookies. Use a unique password. An administrator can reset player passwords.
+Caddy serves HTTP and HTTPS by default. Use HTTPS for passwords. Use a unique password. An administrator can reset player passwords.
 
 1. Create three directories or datasets. Give the Apps user and group (UID/GID
    568) read, write and traversal access. Only trusted admins and the app
@@ -92,8 +92,8 @@ The YAML includes a Caddy HTTPS proxy and enables Secure cookies. Use a unique p
    Local development can set `CARD_ASSETS` to the image library path.
    Changing from HTTP to HTTPS creates a new browser origin. Arcade saves
    and preferences remain on the old origin. Story accounts stay in SQLite.
-4. Configure DNS and trust as described below. Save and open
-   `https://ptcg.mydomain.local:30443/play/` after startup. The container
+4. Save and open `http://NAS-IP:30878/play/` after startup, or configure DNS
+   and certificate trust below for `https://ptcg.mydomain.local:30443/play/`. The container
    fetches the game, prepares the browser files and runs story tests on
    new downloads. There is no source checkout or Docker build to manage.
 
@@ -113,10 +113,26 @@ or restoring the complete data directory. Protect this directory as private.
 
 ### HTTPS and certificate renewal
 
-Set `DOMAIN` under the `https` service in the TrueNAS YAML. Use a lowercase
-hostname without a scheme, port or path. Port 30878 redirects to HTTPS on
-30443. Update bookmarks and kiosk launch URLs. The game backend stays
-on the private Compose network. Caddy issues and renews certificates
+Edit the quoted settings under **https → environment** in the saved
+TrueNAS YAML and redeploy. Use a lowercase hostname for `DOMAIN` without
+a scheme, port or path.
+
+| HTTPS_ENABLED | REDIRECT_HTTP | Behavior |
+| --- | --- | --- |
+| `"true"` | `"false"` | Default. HTTP on 30878 and HTTPS on 30443 |
+| `"true"` | `"true"` | Temporary HTTP redirect to HTTPS, preserving path and query |
+| `"false"` | Either | HTTP only. No TLS listener or certificate requests |
+
+The Compose port mapping and certificate volume remain configured in
+HTTP-only mode. If a browser remembers the previous permanent redirect,
+clear its cached redirect or test in a private window. HTTP sends passwords
+and session cookies in plaintext. Use it only on a trusted LAN.
+Keep `STORY_SECURE: "auto"` and leave the game backend on the private
+Compose network. It trusts the protocol header set by Caddy. HTTP and
+HTTPS use separate sign-ins with the same accounts. Only HTTPS sessions
+use Secure cookies. Sign in again after upgrading.
+
+Caddy issues and renews certificates
 automatically and reuses its persisted account and keys on redeploy.
 
 * **Local name** — Let's Encrypt cannot issue a certificate for a `.local`
@@ -204,8 +220,7 @@ To skip interactive setup, supply a precomputed hash instead.
 
 2. Paste the printed line under `environment` alongside `STORY_DB` in the
    TrueNAS Custom App YAML. Keep your actual verifier out of Git and logs.
-   Anyone with a copy can try password guesses offline. Use HTTPS and set
-   `STORY_SECURE: "1"` behind an HTTPS proxy. Save and redeploy the app.
+   Anyone with a copy can try password guesses offline. Use HTTPS for administration. Save and redeploy the app.
 3. Sign in at `/admin` as `admin` using the password you entered. You can
    rename accounts, reset passwords, change coin and redemption token balances, and suspend or
    restore login. Blank passwords preserve the existing password. Changes

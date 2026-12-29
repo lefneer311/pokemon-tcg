@@ -1,7 +1,7 @@
 services:
   pokemon-tcg:
     environment:
-      STORY_SECURE: "1"
+      STORY_SECURE: "auto"
     build:
       context: .
     volumes:
@@ -21,6 +21,8 @@ services:
     depends_on:
       - pokemon-tcg
     environment:
+      HTTPS_ENABLED: "true"
+      REDIRECT_HTTP: "false"  # Ignored when HTTPS is disabled
       DOMAIN: ptcg.mydomain.local
       NO_PROXY: pokemon-tcg,localhost,127.0.0.1
       no_proxy: pokemon-tcg,localhost,127.0.0.1
@@ -41,12 +43,15 @@ services:
     entrypoint: ["/bin/sh", "-ec"]
     command:
       - |
-        case "$$DOMAIN" in
-          *.local) tls="tls internal" ;;
-          *) tls="tls {
-            issuer acme https://acme-v02.api.letsencrypt.org/directory
-          }" ;;
+        case "$$HTTPS_ENABLED:$$REDIRECT_HTTP" in
+          true:true|true:false|false:true|false:false) ;;
+          *) echo "HTTPS_ENABLED and REDIRECT_HTTP must be true or false" >&2; exit 1 ;;
         esac
+        http="reverse_proxy pokemon-tcg:8080"
+        if [ "$$HTTPS_ENABLED:$$REDIRECT_HTTP" = "true:true" ]; then
+          http="header Cache-Control no-store
+          redir https://$$DOMAIN:30443{uri} 307"
+        fi
         cat > /tmp/Caddyfile <<EOF
         {
           admin off
@@ -59,13 +64,23 @@ services:
           https_port 8443
         }
         http://:8080 {
-          redir https://$$DOMAIN:30443{uri} 308
+          $$http
         }
+        EOF
+        if [ "$$HTTPS_ENABLED" = "true" ]; then
+        case "$$DOMAIN" in
+          *.local) tls="tls internal" ;;
+          *) tls="tls {
+            issuer acme https://acme-v02.api.letsencrypt.org/directory
+          }" ;;
+        esac
+        cat >> /tmp/Caddyfile <<EOF
         https://$$DOMAIN:8443 {
           $$tls
           reverse_proxy pokemon-tcg:8080
         }
         EOF
+        fi
         exec caddy run --config /tmp/Caddyfile --adapter caddyfile
 
 volumes:

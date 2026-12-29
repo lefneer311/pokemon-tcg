@@ -37,7 +37,24 @@ async function connect() {
 function check(ok, message = 'Invalid request.') {
   if (!ok) throw new RangeError(message);
 }
-const cookie = req => req.headers.cookie?.match(/(?:^|; *)tcg_session=([\da-f]{64})(?:;|$)/)?.[1] || '';
+// In auto mode only Caddy exposes a port. It overwrites X-Forwarded-Proto.
+// Distinct names keep HTTP logins from replacing or shadowing Secure cookies.
+function sessionName(req,kind) {
+  if(process.env.STORY_SECURE!=='auto') return 'tcg_'+kind;
+  return (req.headers['x-forwarded-proto']==='https'?'__Secure-tcg_':'tcg_http_')+kind;
+}
+function sessionToken(req,kind) {
+  const key=sessionName(req,kind)+'=';
+  const value=req.headers.cookie?.split(/; */).find(c=>c.startsWith(key))?.slice(key.length);
+  return /^[a-f0-9]{64}$/.test(value) ? value : '';
+}
+function setSession(req,res,kind,value,age) {
+  const key=sessionName(req,kind);
+  const secure=process.env.STORY_SECURE==='1' || key.startsWith('__Secure-');
+  const path=kind==='admin'?'/api/admin':'/api';
+  res.setHeader('Set-Cookie',key+'='+value+'; HttpOnly; SameSite=Strict; Path='+path+'; Max-Age='+age+(secure?'; Secure':''));
+}
+const cookie=req=>sessionToken(req,'session');
 function current(req) {
   return db.prepare('SELECT name FROM sessions WHERE token=? AND expires>?').get(cookie(req), Date.now())?.name;
 }
@@ -547,7 +564,7 @@ function edit(p, data, account) {
 }
 
 let hashing = 0;
-async function authenticate(data, res) {
+async function authenticate(req, data, res) {
   const name = String(data.name).toLowerCase();
   check(typeof data.name === 'string' && /^[a-z0-9_-]{3,24}$/.test(name), 'Use 3–24 letters, numbers, underscores or hyphens.');
   check(typeof data.password === 'string' && data.password.length >= 8 && data.password.length <= 128, 'Use 8–128 characters for the password.');
@@ -570,8 +587,7 @@ async function authenticate(data, res) {
   const token = randomBytes(32).toString('hex');
   db.prepare('DELETE FROM sessions WHERE expires<=?').run(Date.now());
   db.prepare('INSERT INTO sessions VALUES(?,?,?)').run(token, name, Date.now() + 2592000000);
-  res.setHeader('Set-Cookie', 'tcg_session=' + token + '; HttpOnly; SameSite=Strict; Path=/api; Max-Age=2592000' +
-    (process.env.STORY_SECURE === '1' ? '; Secure' : ''));
+  setSession(req,res,'session',token,2592000);
   return name;
 }
 
@@ -629,7 +645,7 @@ export async function story(req, res) {
       db.prepare('DELETE FROM sessions WHERE token=?').run(cookie(req));
       name = undefined;
     } else if (['register','login'].includes(data.op)) {
-      name = await authenticate(data, res);
+      name = await authenticate(req, data, res);
     } else if (data.op !== 'profile') {
       check(name, 'Sign in again.');
       const p = read(name);
@@ -713,10 +729,6 @@ async function setupAdmin(data,res,fail) {
   } finally { verifying = false; }
 }
 
-function adminCookie(res, value, age) {
-  res.setHeader('Set-Cookie', 'tcg_admin=' + value + '; HttpOnly; SameSite=Strict; Path=/api/admin; Max-Age=' + age +
-    (process.env.STORY_SECURE === '1' ? '; Secure' : ''));
-}
 function summary(name) {
   const p = read(name);
   return { name, coins:p.coins, tickets:p.tickets, progress:p.progress, suspended:!!p.suspended };
@@ -740,7 +752,7 @@ export async function admin(req,res) {
     if (secret === null) return await setupAdmin(data,res,fail);
     if (secret.length < 16) return fail(503,'Administration is disabled. Check the server credential configuration.');
     if (data.op === 'setup') return fail(409,'Administrator already configured. Sign in.');
-    const token = req.headers.cookie?.match(/(?:^|; *)tcg_admin=([a-f0-9]{64})(?:;|$)/)?.[1];
+    const token = sessionToken(req,'admin');
     const authorized = () => operator && operator.token === token && operator.until > Date.now() &&
       timingSafeEqual(operator.secret,digest(secret));
     if (data.op === 'login') {
@@ -753,11 +765,11 @@ export async function admin(req,res) {
       }
       attempts = [];
       operator = {token:randomBytes(32).toString('hex'), until:Date.now()+1800000, secret:digest(secret)};
-      adminCookie(res,operator.token,1800);
+      setSession(req,res,'admin',operator.token,1800);
     } else if (!authorized()) return fail(401,'Sign in as administrator.');
     else if (data.op === 'logout') {
       operator = null;
-      adminCookie(res,'',0);
+      setSession(req,res,'admin','',0);
       return res.end('{}');
     } else if (data.op==='announce') {
       return res.end(JSON.stringify({sent:announce(data)}));
