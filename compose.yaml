@@ -100,7 +100,7 @@ services:
       XDG_DATA_HOME: /data
     ports:
       - "30878:8080"
-      - "30443:8443"
+      - "30879:8443"
     volumes:
       - /mnt/vApps/ptcg-academy/tls:/data
     read_only: true
@@ -120,7 +120,7 @@ services:
         http="reverse_proxy pokemon-tcg:8080"
         if [ "$$HTTPS_ENABLED:$$REDIRECT_HTTP" = "true:true" ]; then
           http="header Cache-Control no-store
-          redir https://$$DOMAIN:30443{uri} 307"
+          redir https://$$DOMAIN:30879{uri} 307"
         fi
         cat > /tmp/Caddyfile <<EOF
         {
