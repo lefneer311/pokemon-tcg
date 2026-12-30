@@ -1,5 +1,7 @@
 # Painted player avatars
 
+[Painting instructions and nine reference portraits](PAINTING.md) · [Fitting checklist](FIT-CHECKS.md)
+
 [Preview gallery](previews/) · [Installable library](avatars/) · [Art direction](https://github.com/lefneer311/pokemon-tcg/blob/feature/story-mode/docs/PTCG-Academy-Art-Style-Guide.md)
 
 **Forward-facing proof of concept** — Download [studio.html](previews/studio.html) using Download raw file and open it in a browser. The file works offline. Use Save PNG to keep the current portrait. Selections last until reload.

@@ -1,5 +1,7 @@
 # Portrait fitting checklist
 
+Start with [the component painting guide](PAINTING.md). Match the expression, mark making, lighting and material treatment against the nine reference portraits before signing off on fit. Include the laboratory comparison and the bare-face expression check.
+
 Use this review for every new asset, change to placement, palette or pose. The current measurements apply to the 1024 × 1024 forward canvas. Record new landmarks for other poses. Keep a copy of the last approved portrait and change one option at a time.
 
 ## 1. Prepare a registered layer
