@@ -2522,7 +2522,7 @@ function versus(names, intro) {
   scene.setAttribute('aria-label','Battle matchup');
   const side=i=>{
     const {npc,avatar,deckName}=intro[i];
-    const face=npc ? portrait({name:names[i]}) : headshot(avatar);
+    const face=npc ? portrait({name:names[i]}) : headshot(avatar, i===0 ? 'right' : 'left');
     return `<div class="vs-side">
       <div class="vs-face">${face}</div>
       <strong>${esc(names[i])}</strong>

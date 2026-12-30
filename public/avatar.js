@@ -36,19 +36,46 @@ const cuts=[
   'M18 56Q2 52 13 36Q5 23 23 20Q25 6 40 13Q53 0 63 14Q82 8 82 26Q98 30 83 56L74 40Q64 47 56 37Q43 49 35 38Q29 46 23 42Z',
   ''
 ];
-export function headshot(value) {
+// Quiet landscape shapes keep the face legible in small circular crops.
+function backdrop(accent) {
+  const palette = [
+    ['#f4d3aa','#c99778','#ae7961'], ['#b9ddf0','#8aaab9','#526d82'],
+    ['#d5ddba','#9bac87','#698772'], ['#f2dfb7','#c8ad85','#a98e69'],
+    ['#ddd6df','#b3a2b9','#847e9b'], ['#d5ded8','#97aba8','#627f80'],
+    ['#f1d9cd','#d6aa9e','#b88b89']
+  ][accent];
+  const [sky, distant, near] = palette;
+  return `<rect width="100" height="100" fill="${sky}"/>
+    <path fill="#fff3df" opacity=".72" d="M0 23Q10 15 18 20Q24 12 33 18L39 23ZM67 31Q80 22 89 26L100 24V31Z"/>
+    <path fill="${distant}" d="M0 60Q14 52 27 54Q42 36 63 49Q83 40 100 52V100H0Z"/>
+    <path fill="${near}" d="M0 74Q16 63 32 70Q63 82 79 65L100 61V100H0Z"/>`;
+}
+
+export function headshot(value, facing = 'forward') {
   const a=validAvatar(value)?value:starter;
   const [girl,,eyes,,brows,specs,hair,,hat]=a;
   const tone=k=>'#'+colors[k][a[keys.indexOf(k)]];
-  const skin=tone('skin'), ink='#17152d', dye=tone('dye'), pop=tone('accent');
+  const skin=tone('skin'), ink='#29353f', dye=tone('dye'), pop=tone('accent');
+  const turn = facing === 'right' ? 1 : facing === 'left' ? -1 : 0;
+  const features = turn ? `translate(${turn * 5} 0)` : '';
+  const skinShade = '#653745';
   const path=(d,c,extra='')=>d?`<path d="${d}" fill="${c}" ${extra}/>`:'';
   const circle=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
   const pair=svg=>svg+`<g transform="translate(100) scale(-1 1)">${svg}</g>`;
-  const h=[6.6,4,5.2,0][eyes];
-  const eye=eyes===3?path('M28 59Q35 50 42 58','none'):
-    `<g transform="translate(35 56) scale(1 ${h/7})"><ellipse rx="8" ry="7" fill="white" stroke="none"/>${circle(1,0,5.8,tone('iris'))}${circle(1,-1,3,ink)}${circle(-1,-3,1.9,'white')}${path(girl?'M-8 0L-11 -6L-7 -4Q0 -11 8 -2Q0 -8 -8 0':'M-8 -1Q0 -11 8 -2','none')}</g>`;
+  const h=[5,3.4,4.1,0][eyes];
+  const eye=eyes===3?path('M28 58Q35 50 42 57','none'):
+    `<g transform="translate(35 55) scale(1 ${h/6})">
+      ${path('M-8 0Q-4 -7 3 -6Q7 -5 8 -1Q4 6 -2 5Q-6 4 -8 0','#fff3df','stroke="none"')}
+      ${circle(.4,-.5,4.5,tone('iris'))}${circle(.4,-1,2.2,ink)}${circle(-1.4,-2.8,1.1,'#fff3df')}
+      ${path('M-8 0Q-4 -7 3 -6Q7 -5 8 -1','none','stroke-width="1.5"')}
+    </g>`;
   const glasses=specs?pair(specs===1?circle(35,56,11,'#adeaff40'):
     path('M23 49H46L45 59Q44 66 32 65Q23 65 23 55Z',specs===3?'#232940':'#adeaff40'))+path('M46 54Q50 52 54 54','none'):'';
+  const jacket = path('M2 106Q9 87 35 81L50 89L65 81Q91 87 98 106Z',pop)
+    + path('M54 92L65 81Q91 87 98 106H68Z',ink,'stroke="none" opacity=".30"')
+    + path('M34 84L50 92L66 84L61 106H39Z','#e8ddc5')
+    + path('M31 82L42 92L36 100L24 89ZM69 82L58 92L64 100L76 89Z',pop)
+    + path('M12 99L25 94M77 94L88 99','none','stroke-width=".65"');
   const hats=['',
     path('M14 38Q15 6 48 6Q82 6 85 38Z',pop)+path('M15 34Q54 25 87 33L95 39L48 41Z',pop)+path('M40 19L49 11L58 19L49 27Z','white'),
     circle(50,8,7,pop)+path('M14 36Q15 7 48 7Q86 7 86 38Z',pop)+path('M12 29Q48 21 88 29V42Q49 34 12 42Z',pop)+path('M68 30H79V39H68Z','white'),
@@ -56,21 +83,24 @@ export function headshot(value) {
     path('M14 28Q54 21 86 28L85 37H16Z',pop)+path('M15 36Q48 24 86 33L96 39L52 42Z','white'),
     path('M15 38Q-3 22 28 13L59 6Q89 2 91 24L82 33Q56 27 15 38Z',pop)+circle(73,19,5,'white')];
   return `<svg class="trainer-face" viewBox="0 0 100 100" aria-hidden="true">
-    <rect width="100" height="100" fill="${pop}"/><path fill="#fff" opacity=".28" d="M0 67L67 0H88L0 88ZM30 100L100 30V39L39 100Z"/>
-    <g stroke="${ink}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    ${backdrop(a[9])}
+    <g stroke="${ink}" stroke-width="1.16" stroke-linecap="round" stroke-linejoin="round">
     ${path(['','','M15 39Q9 75 15 81H85Q91 72 85 38Z','M16 37Q4 58 12 67Q-3 80 16 93H84Q103 80 88 67Q96 58 84 37Z','M67 26Q91 1 96 37L92 80L83 65L76 80Z'][hair],dye)}
-    ${path('M6 106Q9 83 50 82Q91 83 94 106',ink)}
-    ${path('M40 74V88L50 96L60 88V74',skin)}
-    ${pair(path('M6 105Q6 87 29 85L25 76L39 80L48 105',pop)+path('M30 85L39 100H34L25 85','white'))}
+    ${jacket}
+    ${path('M40 74V86Q50 96 60 86V74Z',skin)}
+    ${path('M40 75H60V85Q49 88 40 81Z',skinShade,'stroke="none" opacity=".30"')}
     ${pair(circle(21,59,7,skin))}
     ${path(girl?'M20 49C18 5 82 5 80 49L77 64Q75 75 50 87Q25 75 23 64Z':'M20 49C18 5 82 5 80 49L78 67L62 82Q50 89 38 82L22 67Z',skin)}
-    ${girl?pair(circle(20,66,2.7,'#ffd558')):''}
-    ${girl?pair(path('M28 68L31 66M32 68L35 66','none','stroke="#d84770" stroke-width="1"')):''}
-    ${pair(eye+path(['M28 46Q34 43 41 46','M27 44L41 45V47L27 46Z','M27 43L42 48L38 48Z','M27 47Q32 40 42 45'][brows],brows===0?'none':ink)+path('M28 66L35 65','#f77579','stroke="#ed6969" opacity=".55" stroke-width="3"'))}
-    ${path('M50 61L48 65L51 66','none','opacity=".4" stroke-width="1"')}
-    ${path(eyes===1?'M44 73L56 72':'M43 72Q50 78 58 71Q50 73 43 72','white')}
-    ${glasses}${path(cuts[hair],dye)}
-    ${hair!==7?path('M25 31Q37 17 56 21L42 24L44 26Z','#fff','stroke="none" opacity=".23"'):''}
+    ${path(turn===-1?'M23 42Q25 63 33 71Q42 82 51 86Q26 80 22 64Z':'M77 39Q77 63 66 73Q58 82 49 86Q72 81 78 65Z',skinShade,'stroke="none" opacity=".25"')}
+    <g transform="${features}">
+    ${pair(eye+path(['M27 46Q34 43 42 46','M27 44Q33 42 42 46L42 48Q34 45 27 46Z','M27 43L42 48L38 48Z','M27 47Q32 40 42 45'][brows],brows===0?'none':ink))}
+    ${path('M50 57Q49 62 47 65L51 66','none','opacity=".7" stroke-width=".85"')}
+    ${path(eyes===1?'M43 73Q50 72 57 72':eyes===3?'M41 71Q49 75 59 70Q55 83 47 79Z':'M42 72Q50 77 59 71Q54 79 48 77Z',eyes===1?'none':'#fff3df')}
+    ${glasses}
+    </g>
+    ${girl?pair(circle(20,66,1.8,'#dfb861')):''}
+    ${path(cuts[hair],dye)}
+    ${hair!==7?path('M24 31Q31 19 51 17Q44 21 39 22L44 23Q32 25 24 31Z','#fff3df','stroke="none" opacity=".29"'):''}
     ${hats[hat]}</g></svg>`;
 }
 
