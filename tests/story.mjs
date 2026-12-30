@@ -404,7 +404,12 @@ try {
   assert.equal((await challenge(0)).back,'Boulder');
   await account('deckStyle',{id:'ash',back:null,coin:null});
   assert.equal((await challenge(0)).back,'');
-  const avatar=[1,2,0,2,3,1,4,3,2,5];
+  const legacyAvatar=[1,2,0,2,3,1,4,3,2,5];
+  await account('avatar',{avatar:legacyAvatar});
+  assert.deepEqual((await account('profile')).avatar,legacyAvatar);
+  const avatar=[1,2,7,2,3,1,4,3,2,5,5,6];
+  await account('avatar',{avatar:[...legacyAvatar,6,0]},400);
+  await account('avatar',{avatar:[...legacyAvatar,0,7]},400);
   for (const bad of [null,[],[99,...avatar.slice(1)],['1',...avatar.slice(1)]])
     await account('avatar',{avatar:bad},400);
   await account('avatar',{avatar});
