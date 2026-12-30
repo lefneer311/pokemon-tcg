@@ -149,7 +149,7 @@ export function installSm(Game, { Mon, shuffle, C, isBasic, isType, MAX_BENCH })
           break;
         }
         case 'darkInvitation': {
-          this.plog(p, 'log.t.sawHand', { list: o.hand.map((x) => x.name).join(', ') || '—', c: power.name });
+          await this.showHand(p, o);
           const x = await this.pickCard(p, 'search', o.hand.filter(isBasic), 'prompt.q.darkInvitation', { c: power.name }, "Choose a Basic Pokémon from the opponent's hand to put onto their Bench.", { unique: false, ai: (y) => -y.hp });
           if (x) {
             o.hand.splice(o.hand.indexOf(x), 1);
@@ -604,7 +604,7 @@ export function installSm(Game, { Mon, shuffle, C, isBasic, isType, MAX_BENCH })
         if (t) { p.flags.swimTarget = t.id; return -1e9; }
       }
       if (fx.bonusIfOppHandHas) {
-        this.plog(p, 'log.t.sawHand', { list: o.hand.map((x) => x.name).join(', ') || '—', c: atk.name });
+        await this.showHand(p, o);
         if (o.hand.some((x) => x.kind === fx.bonusIfOppHandHas.kind)) bonus += fx.bonusIfOppHandHas.n;
       }
       return bonus;
@@ -818,7 +818,7 @@ export function installSm(Game, { Mon, shuffle, C, isBasic, isType, MAX_BENCH })
         this.plog(p, 'log.peekPrize', { list: p.idx === 0 ? seen.map((x) => x.name).join(', ') : { $hidden: true }, n: seen.length });
       }
       if (fx.useOppSupporter) {
-        this.plog(p, 'log.t.sawHand', { list: o.hand.map((x) => x.name).join(', ') || '—', c: atk.name });
+        await this.showHand(p, o);
         const sups = o.hand.filter((x) => x.ttype === 'supporter');
         // The Supporter's effect is used as the attack's effect; the card stays in the opponent's hand.
         const opts = [];

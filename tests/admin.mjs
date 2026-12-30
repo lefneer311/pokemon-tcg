@@ -1,3 +1,4 @@
+import {premium,accessories} from '../public/league.js';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
@@ -67,6 +68,14 @@ try {
   const login = {op:'login',name:'trainer',password:edit.password};
   await call('story',{...login,password:player.password},'',400);
   const updated = await call('story',login);
+  const report={op:'reportBug',body:'🎴'.repeat(300)};
+  for (const body of [' ',null,'x'.repeat(301)]) await call('story',{...report,body},updated.cookie,400);
+  await call('story',{...report,name:'fake'});
+  await call('story',report,updated.cookie);
+  await call('admin',{op:'bugReports'},updated.cookie,401);
+  const {reports}=(await call('admin',{op:'bugReports'},cookie)).data;
+  assert.deepEqual(reports.map(r=>r.name),['trainer',null]);
+  assert.equal(reports[0].body,report.body);
   assert.deepEqual(updated.data.owned,existing.data.owned);
   assert.equal(updated.data.coins,500);
   const second=await call('story',{op:'register',name:'other',password:randomUUID()});
@@ -83,7 +92,7 @@ try {
   assert.equal((await inbox('',{after:next.id})).notice,undefined);
   assert.equal((await inbox(updated.cookie,{ack:next.id})).notice,undefined);
   assert.deepEqual((await inbox(second.cookie)).notice,next);
-  const tickets={single:6,five:2,ten:1,deck:3};
+  const tickets={single:6,five:2,ten:1,deck:3,accessory:2};
   const adjust={...edit,original:updated.data,name:'trainer',password:'',tickets};
   for (const deck of [-1,0.5,'1',1000000000]) await call('admin',{...adjust,tickets:{...tickets,deck}},cookie,400);
   await call('admin',adjust,cookie);
@@ -97,6 +106,19 @@ try {
   assert.deepEqual((await call('story',{op:'profile'},updated.cookie)).data,{});
   await call('story',login,'',400);
   await call('admin',{...suspend,suspended:false,original:suspend},cookie);
+  const session=(await call('story',login)).cookie;
+  const redeem={op:'design',id:premium[0].back,ticket:'accessory'};
+  await call('story',{...redeem,ticket:'deck'},session,400);
+  await call('story',{...redeem,op:'accessory',id:accessories.at(-1).box},session,400);
+  const first=(await call('story',redeem,session)).data;
+  assert.equal(first.coins,500);
+  assert.equal(first.tickets.accessory,1);
+  assert.ok(first.styles.unlocked.includes(redeem.id));
+  await call('story',redeem,session,400);
+  const last=(await call('story',{...redeem,id:premium[0].coin},session)).data;
+  assert.equal(last.tickets.accessory,0);
+  assert.equal(last.coins,500);
+  await call('story',{...redeem,id:premium[1].coin},session,400);
   await call('story',login);
   await call('admin',{op:'logout'},cookie);
   await call('admin',list,cookie,401);

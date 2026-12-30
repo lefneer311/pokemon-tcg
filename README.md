@@ -226,11 +226,19 @@ To skip interactive setup, supply a precomputed hash instead.
    restore login. Blank passwords preserve the existing password. Changes
    to access invalidate player sessions and pending story rewards.
    Under **Redemption tokens**, enter the new totals for 1×, 5× and 10×
-   booster tokens and preconstructed deck tokens. Save changes to apply them.
+   booster tokens, preconstructed deck tokens, challenger tokens and accessory tokens.
+   Save changes to apply them. One accessory token buys a collector card back,
+   a collector coin or a defeated trainer’s deck box and coin together.
+   Choose **Redeem** on the shop item to spend a token and keep your coins.
    If a balance changes during editing, refresh the list and review the new totals.
    A rename frees the previous trainer name. Choose **View transactions**
    to inspect purchases, sales, trades, victory rewards and balance adjustments
    recorded since this update. History follows the account through renames.
+
+Players can choose **Report bug** in Arcade, Story Mode’s **•••** menu or
+match settings. Reports are limited to 300 characters and saved in the story
+database. Open **/admin → Bug reports** for the newest reports, including
+the submission time and trainer name or an Arcade guest label.
 
 For migration, remove any old `TCG_ADMIN_PASSWORD` environment setting.
 After verifying the new login, remove the old `admin-password` file beside

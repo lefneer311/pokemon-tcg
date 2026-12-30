@@ -688,7 +688,7 @@ export function installSwshV(Game, { Mon, shuffle, C, isBasic, isType, MAX_BENCH
       if (fx.allHeadsShield && this.multiHeads === fx.flipMulti && inPlay) { a.effects.shield = { kind: 'all', expires: this.turn + 1 }; this.log('log.shield.all', { m: a.name }, 'status'); }
       if (fx.alteredCreation) {
         p.until.alteredCreation = 1e9;
-        const extra = a.energyTypes.filter((t) => isType(t, fx.alteredCreation.type)).length >= 1 && a.energyTypes.length > atk.cost.length;
+        const extra = this.extraEnergy(a, atk, fx.alteredCreation.type) > 0;
         if (extra) p.until.alteredPrize = 1e9;
         this.plog(p, extra ? 'log.alteredCreationPrize' : 'log.alteredCreation', {});
       }

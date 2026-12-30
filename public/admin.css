@@ -50,3 +50,5 @@ dialog.cup-zoom {width:96vw;max-width:96vw;max-height:96dvh;box-sizing:border-bo
 .cup-zoom img {display:block;width:100%;max-width:108dvh;margin:auto;cursor:zoom-in}
 .cup-zoom img.full {width:1920px;max-width:none;cursor:zoom-out}
 .cup-rounds {display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+#report-list {margin:24px 0;overflow-wrap:anywhere}
+#report-list p {white-space:pre-wrap;border-bottom:1px solid #bccbe0;padding-bottom:16px}

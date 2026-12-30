@@ -29,7 +29,13 @@
 <button>Sign in</button>
 </form>
 <nav hidden id="admin-views"><button id="accounts" aria-pressed="true">Accounts</button>
-<button id="tournaments" aria-pressed="false">Tournaments</button></nav>
+<button id="tournaments" aria-pressed="false">Tournaments</button>
+<button id="reports" aria-pressed="false">Bug reports</button></nav>
+<div hidden id="report-admin">
+<button id="reload-reports">Refresh</button>
+<div id="report-list"></div>
+<button hidden id="older-reports">Older reports</button>
+</div>
 <div hidden id="tournament-admin">
 <div class="cup-tools"><select aria-label="Tournament format" id="format"><option>Limited</option><option>Unlimited</option><option>Draft</option></select><button id="start-cup" type="button">Start tournament</button><small id="cup-status"></small></div>
 <div id="cup-live"></div>
@@ -58,6 +64,7 @@
 <label>5× boosters<input name="five" type="number" min="0" max="999999999" required></label>
 <label>10× boosters<input name="ten" type="number" min="0" max="999999999" required></label>
 <label>Preconstructed deck<input name="deck" type="number" min="0" max="999999999" required></label>
+<label>Accessory<input name="accessory" type="number" min="0" max="999999999" required></label>
 <label>Challenger<input name="challenger" type="number" min="0" max="999999999" required></label>
 </fieldset>
 <label>Reset password<input name="password" type="password" autocomplete="new-password" placeholder="Leave blank to keep current password" minlength="8" maxlength="128"></label>

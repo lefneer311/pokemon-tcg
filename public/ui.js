@@ -2122,6 +2122,7 @@ class HumanController {
         const pictured = prompt.options.filter((o) => !o.label);
         const words = prompt.options.filter((o) => o.label);
         const pic = (o) => {
+          if (prompt.kind === 'show-hand') return `<span class="pick-card" data-inspect="c${o.card.uid}"><img src="${o.card.img}" alt="${esc(cardName(o.card))}"></span>`;
           if (o.back) return `<button data-id="${o.id}" class="pick-card">${backImg()}</button>`;
           if (o.mon) return `<button data-id="${o.id}" class="pick-card"><img src="${o.mon.card.img}" alt="${esc(o.mon.name)}"><span class="sub">${o.mon.hpLeft}/${o.mon.maxHp} ${t('ui.hp')}</span></button>`;
           return `<button data-id="${o.id}" class="pick-card" data-inspect="c${o.card.uid}"><img src="${o.card.img}" alt="${esc(cardName(o.card))}"></button>`;
@@ -2717,6 +2718,10 @@ document.querySelectorAll('input[name="dice"]').forEach((r) => (r.onchange = () 
 if (!inApp) {
   fetch('/api/match').then(r => r.ok && r.json()).then(info => {
     if (info?.available) {
+      for (const button of [$('#start-report'), $('#settings-report')]) {
+        button.hidden = false;
+        button.onclick = openBugReport;
+      }
       $('#story-start').hidden = $('#find-match').hidden = false;
       watchNotices();
     }
@@ -2765,7 +2770,7 @@ const networkTable = {
   },
   exit: abandonGame,
 };
-import { openStory } from './story.js';
+import { openStory, openBugReport } from './story.js';
 let returnToStory;
 $('#story-start').onclick = () => openStory(explainCard, (deck, campaign, resume) => {
   let reward;

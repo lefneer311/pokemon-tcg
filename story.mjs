@@ -23,6 +23,7 @@ async function connect() {
   mkdirSync(dirname(file), { recursive: true });
   const conn = new DatabaseSync(file);
   conn.exec(`CREATE TABLE IF NOT EXISTS users(name TEXT PRIMARY KEY, salt TEXT, hash BLOB, profile TEXT);
+    CREATE TABLE IF NOT EXISTS bug_reports(id INTEGER PRIMARY KEY, name TEXT, body TEXT NOT NULL, stamp INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS notices(id INTEGER PRIMARY KEY AUTOINCREMENT, body TEXT NOT NULL, posted INTEGER NOT NULL, broadcast INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS broadcasts ON notices(broadcast,id);
     CREATE TABLE IF NOT EXISTS inbox(name TEXT NOT NULL, id INTEGER NOT NULL, PRIMARY KEY(name,id));
@@ -473,6 +474,16 @@ function exchange(p,data) {
   p.coins += proceeds;
   return {proceeds,event:'Shop buyback',changes};
 }
+function payAccessory(p, ticket, cost, name) {
+  if (ticket !== undefined) {
+    check(ticket==='accessory' && p.tickets.accessory>0,'No matching accessory token available.');
+    p.tickets.accessory--;
+    return 'Redeemed accessory token · '+name;
+  }
+  check(p.coins>=cost, 'Not enough coins.');
+  p.coins-=cost;
+  return name;
+}
 function edit(p, data, account) {
   const { op, id, list, name } = data;
   if (op==='difficulty') {
@@ -497,22 +508,20 @@ function edit(p, data, account) {
   if (op==='design') {
     check(premium.some(pair=>pair.coin===id || pair.back===id));
     check(!p.styles.unlocked.includes(id), 'Already owned.');
-    check(p.coins>=premiumCost, 'Not enough coins.');
-    p.coins-=premiumCost;
+    const event=payAccessory(p,data.ticket,premiumCost,skins[id].name);
     p.styles.unlocked.push(id);
     // Buying a design before its milestone converts that award to coins.
     (p.monthly.priorStyles ??= []).push(id);
-    return {design:skins[id].name,event:skins[id].name};
+    return {design:skins[id].name,event};
   }
   if (op==='accessory') {
     const item = accessories.find(a=>a.box===id);
     check(item && p.progress>item.index, 'Defeat this trainer first.');
     check(!p.styles.unlocked.includes(id), 'Already owned.');
-    check(p.coins>=item.cost, 'Not enough coins.');
-    p.coins-=item.cost;
-    p.styles.unlocked.push(item.box,item.coin);
     const design=item.name+' box and coin';
-    return {design,event:design};
+    const event=payAccessory(p,data.ticket,item.cost,design);
+    p.styles.unlocked.push(item.box,item.coin);
+    return {design,event};
   }
   if (op==='deckStyle') {
     check(p.decks.includes(id) || p.custom.some(d=>d.id===id), 'Select an owned deck.');
@@ -649,6 +658,15 @@ export async function story(req, res) {
     check(data && typeof data.op === 'string');
     await connect();
     let name = current(req), reward;
+    if (data.op==='reportBug') {
+      const body=typeof data.body==='string' ? data.body.trim() : '';
+      check(body && Array.from(body).length<=300,'Enter a report of 1–300 characters.');
+      const now=Date.now();
+      const recent=db.prepare('SELECT count(*) AS n FROM bug_reports WHERE stamp>? AND name IS ?').get(now-60000,name??null);
+      check(recent.n < (name ? 5 : 20),'Too many reports. Try again in a minute.');
+      db.prepare('INSERT INTO bug_reports(name,body,stamp) VALUES(?,?,?)').run(name??null,body,now);
+      return res.end('{"reported":true}');
+    }
     if(data.op==='notices') return res.end(JSON.stringify(notices(name,data)));
     if (name || data.op==='login') expireOffers();
     if(data.op==='cupHistory' || data.op==='cupImage') {
@@ -805,6 +823,11 @@ export async function admin(req,res) {
       return res.end(JSON.stringify(monitorCup()));
     } else if (data.op==='startCup') {
       startCup(data.mode);
+    } else if (data.op==='bugReports') {
+      const before=data.before ?? Number.MAX_SAFE_INTEGER;
+      check(Number.isSafeInteger(before) && before>0);
+      const rows=db.prepare('SELECT * FROM bug_reports WHERE id<? ORDER BY id DESC LIMIT 21').all(before);
+      return res.end(JSON.stringify({reports:rows.slice(0,20),more:rows.length>20}));
     } else if (data.op === 'history') {
       check(typeof data.name==='string' && Number.isSafeInteger(data.offset) && data.offset>=0);
       const rows = db.prepare('SELECT stamp,event,delta,balance,cards FROM ledger WHERE name=? ORDER BY id DESC LIMIT 21 OFFSET ?').all(data.name,data.offset);
@@ -837,13 +860,14 @@ export async function admin(req,res) {
         if (data.tickets !== undefined) {
           const keys=Object.keys(tokens);
           if(data.tickets?.challenger!==undefined) keys.push('challenger');
+          if(data.tickets?.accessory!==undefined) keys.push('accessory');
           check(data.tickets && Object.keys(data.tickets).length===keys.length,'Provide all token balances.');
           for (const key of keys) {
             const next=data.tickets[key], before=p.tickets[key] ?? 0;
             check(Number.isSafeInteger(next) && next>=0 && next<=999999999,'Invalid token balance.');
             check(original.tickets && (original.tickets[key] ?? 0)===before,'Token balance changed. Refresh before saving.');
             if (before===next) continue;
-            record(username,`Admin · ${tokens[key] || "Challenger"} tokens · ${before} → ${next}`,0,coins,{});
+            record(username,`Admin · ${tokens[key] || (key==='accessory' ? 'Accessory' : 'Challenger')} tokens · ${before} → ${next}`,0,coins,{});
             p.tickets[key]=next;
           }
         }

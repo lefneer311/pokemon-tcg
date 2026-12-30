@@ -84,6 +84,7 @@
     <div class="dialog settings" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="settings-title">
       <button class="close" id="settings-close" aria-label="Close" data-i18n-aria="ui.close"><i class="ic ic-x"></i></button>
       <h2 id="settings-title" data-i18n="ui.settings"></h2>
+      <button hidden id="settings-report">Report bug</button>
       <section class="set-sec">
         <h3 id="eng-title" data-i18n="eng.title"></h3>
         <div id="engine-box"></div>
@@ -118,6 +119,7 @@
   <div id="start" class="overlay start-screen">
     <div class="app-drag" data-tauri-drag-region></div>
     <div class="start-tools">
+      <button hidden id="start-report">Report bug</button>
       <button id="start-audio" data-i18n="ui.audio">Audio</button>
       <div class="lang start-lang" role="group" aria-label="Language" data-i18n-aria="ui.language">
         <button data-lang="en" lang="en" title="English">EN</button><button data-lang="tr" lang="tr" title="Türkçe">TR</button><button data-lang="ja" lang="ja" title="日本語">JA</button><button data-lang="es" lang="es" title="Español">ES</button>

@@ -132,8 +132,8 @@ export async function playExtra(g,p,c) {
     case 'base3-61': if (await flip()) await move(g,p,p.discard,p.deck,1,x=>x!==c,'Choose the next card to draw'); break;
     case 'base5-15': for (const q of [p,o]) q.until.faceUp=true; break;
     case 'base5-16': {
-      const x=await card(g,p,o.hand,'Inspect the opposing hand and choose a Trainer');
-      const t=trainer(x||{})?x:await card(g,p,o.hand.filter(trainer),'Return a Trainer to the deck');
+      await g.showHand(p,o);
+      const t=await card(g,p,o.hand.filter(trainer),'Return a Trainer to the deck');
       if (t) { o.deck.push(take(o.hand,t)); shuffle(o.deck); }
       break;
     }
@@ -398,7 +398,6 @@ export async function classicRoll(g,p,a,d,atk,base) {
     else return null;
   }
   if (fx.birthday && await yes(g,p,'Is today your birthday?') && await flip()) base+=50;
-  if (fx.marill) base+=10*Math.min(2,Math.max(0,a.energyTypes.length-atk.cost.length));
   if (fx.metalPincer) for (let i=0;i<20 && await flip();i++) base+=10;
   if (fx.seething) base+=10*await heads(a.damage/10);
   if (fx.burningFire) {
@@ -414,7 +413,6 @@ export async function classicRoll(g,p,a,d,atk,base) {
   if (fx.bolt && d.used.rod) base+=20;
   if (fx.pulled && d.damage) base=10;
   if (fx.emptyEnergy) p.discard.push(...a.energy.splice(0));
-  if (fx.hydro) base+=Math.min(40,20*Math.max(0,g.extraWater(a,atk)));
   if (fx.magnetism) base+=p.bench.filter(x=>['Magnemite','Magneton','Dark Magneton'].includes(x.name)).length*10;
   if (fx.partners) base+=g.allMons(p).filter(x=>x.name===fx.partners).length*20;
   if (fx.group) {

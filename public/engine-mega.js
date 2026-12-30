@@ -556,7 +556,7 @@ export function installMega(Game, { Mon, shuffle, C, isBasic, MAX_BENCH }) {
     async megaAfter(p, o, a, d, atk, fx) {
       // Fetch and Hide: the opponent reveals their hand; one Item from it goes to the bottom of their deck.
       if (fx.fetchHide) {
-        this.plog(p, 'log.t.sawHand', { list: o.hand.map((x) => x.name).join(', ') || '—', c: atk.name });
+        await this.showHand(p, o);
         const x = await this.pickCard(p, 'search', o.hand.filter((y) => y.ttype === 'item'), 'prompt.q.fetchHide', { c: atk.name }, "Choose an Item card from the opponent's hand to put on the bottom of their deck.", { ai: (y) => (y.tkind === 'rareCandy' || y.tkind === 'ultraBall' ? 3 : 1) });
         if (x) { o.hand.splice(o.hand.indexOf(x), 1); o.deck.unshift(x); this.log('log.fetchHide', { c: C(x), P: { $pl: o.idx } }, 'status'); }
       }

@@ -24,6 +24,46 @@ export async function storyRequest(op, fields = {}) {
   if (!res.ok) throw Error(data.error || 'Could not load account.');
   return data;
 }
+export function openBugReport() {
+  const dialog=document.createElement('dialog');
+  dialog.className='bug-report';
+  dialog.setAttribute('aria-label','Report a bug');
+  dialog.innerHTML=`<form>
+    <h2>Report a bug</h2>
+    <label>What happened?<textarea required rows="5" placeholder="Include the card, move or screen and what you expected."></textarea></label>
+    <output>0 / 300</output>
+    <p role="status"></p>
+    <button type="button">Cancel</button> <button class="primary" disabled>Send report</button>
+  </form>`;
+  const form=dialog.querySelector('form'), input=form.querySelector('textarea');
+  const [close,send]=form.querySelectorAll('button'), status=form.querySelector('p');
+  close.onclick=()=>dialog.close();
+  dialog.onclose=()=>dialog.remove();
+  dialog.onkeydown=e=>e.stopPropagation();
+  input.oninput=()=>{
+    const chars=Array.from(input.value);
+    if (chars.length>300) input.value=chars.slice(0,300).join('');
+    form.querySelector('output').textContent=Math.min(chars.length,300)+' / 300';
+    send.disabled=!input.value.trim();
+  };
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    if (send.disabled) return;
+    send.disabled=input.disabled=true;
+    try {
+      await storyRequest('reportBug',{body:input.value});
+      status.textContent='Report sent. Thank you!';
+      send.hidden=true;
+      close.textContent='Close';
+      close.focus();
+    } catch (error) {
+      status.textContent=error.message;
+      send.disabled=input.disabled=false;
+    }
+  };
+  document.body.append(dialog);
+  dialog.showModal();
+}
 const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const sum = list => Object.values(list).reduce((n, v) => n + v, 0);
 const artwork = id => CARDS[id] || promos[id];
@@ -189,7 +229,7 @@ export function openStory(explainCard, start, online) {
           <button id="kt-back">Arcade</button>
           <button id="kt-audio">${esc(t('ui.audio'))}</button>
           ${p?.name ? `<button id="kt-theme">Dark mode</button><button id="kt-online">Multiplayer</button>
-          <button id="kt-intro">Replay introduction</button><hr><button id="kt-out">Sign out</button>` : ''}
+          <button id="kt-intro">Replay introduction</button><button id="kt-report">Report bug</button><hr><button id="kt-out">Sign out</button>` : ''}
         </div></details></div>
       ${p?.name ? `<nav aria-label="Story Mode">${[0,1,2,8,5,6,10,9].map(i=>tab(i,tabs[i],i===2?collection:page===i)).join('')}
         ${collection?`<div class="kt-subtabs" role="group" aria-label="Collection">${collectionPages.map(i=>tab(i,i===2?'Cards':tabs[i],page===i)).join('')}</div>`:''}</nav>` : ''}
@@ -229,6 +269,7 @@ export function openStory(explainCard, start, online) {
         notices.textContent='Trade receipts · '+p.tradeNotices.length;
       } catch (err) { el('[role=alert]').textContent=err.message; }
     });
+    el('#kt-report').onclick = openBugReport;
     el('#kt-intro').onclick = introduction;
     el('#kt-theme').onclick=()=>refresh('theme',{dark:!p.dark});
     el('#kt-online').onclick = () => online({profile:p, selected}, dialog,
@@ -573,7 +614,7 @@ export function openStory(explainCard, start, online) {
   }
 
   function wallet() {
-    return `<div class="kt-wallet"><b>Redemption tokens</b>${Object.entries(tokens).map(([id,name])=>
+    return `<div class="kt-wallet"><b>Redemption tokens</b>${Object.entries({...tokens,accessory:"Accessory"}).map(([id,name])=>
       `<span>${name} <strong>× ${p.tickets[id]||0}</strong></span>`).join('')}</div>`;
   }
   function preview(id) {
@@ -731,7 +772,8 @@ export function openStory(explainCard, start, online) {
       const owned=p.styles.unlocked.includes(id);
       return `<div class="kt-offer"><div>${image}</div><b>${title}</b>
         ${featured.includes(id)?'<small>Also on this month’s track</small>':''}
-        <button data-offer="${id}" ${owned || p.coins<cost?'disabled':''}>${owned?'✓ Owned':'Buy · '+cost.toLocaleString('en-US')+' coins'}</button></div>`;
+        <button data-offer="${id}" ${owned || p.coins<cost?'disabled':''}>${owned?'✓ Owned':'Buy · '+cost.toLocaleString('en-US')+' coins'}</button>
+        ${owned?'':`<button data-offer="${id}" data-redeem ${p.tickets.accessory?'':'disabled'}>Redeem · 1 accessory token</button>`}</div>`;
     }
     el('section').innerHTML = `<h2>Poké Mart</h2>${wallet()}
       <p>Choose a quantity for a coin purchase, or use a token for the exact item shown on its button. Tokens cost no coins.</p><div class="kt-stock" id="kt-buyback"></div>
@@ -753,6 +795,12 @@ export function openStory(explainCard, start, online) {
     buyback();
     all('[data-offer]').forEach(b=>b.onclick=()=>{
       const id=b.dataset.offer, set=offers.find(a=>a.box===id);
+      if (b.hasAttribute('data-redeem')) {
+        const item=set ? set.name+' deck box and coin' : skins[id].name;
+        return confirmExchange('Redeem accessory token',`<p>Use one accessory token for ${esc(item)}? No coins will be spent.</p>
+          <p>Tokens remaining · <b>${p.tickets.accessory-1}</b></p>`,'Redeem 1 token',
+          ()=>refresh(set?'accessory':'design',{id,ticket:'accessory'}));
+      }
       if (set) confirmPurchase('accessory',{id},set.name+' deck box and coin',set.cost);
       else confirmPurchase('design',{id},skins[id].name,premiumCost);
     });

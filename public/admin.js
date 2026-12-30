@@ -87,6 +87,20 @@ async function request(op, fields={}) {
       message(fields.recipient==='*' ? 'Notice sent to '+data.sent+' accounts and active arcade guests.' : 'Notice sent to '+fields.recipient+'.');
       return;
     }
+    if (op==='bugReports') {
+      const list=$('report-list');
+      if (!fields.before) list.replaceChildren();
+      for (const report of data.reports) {
+        const heading=document.createElement('strong'), body=document.createElement('p');
+        heading.textContent=(report.name || 'Arcade guest')+' · '+new Date(report.stamp).toLocaleString();
+        body.textContent=report.body;
+        list.append(heading,body);
+      }
+      if (!list.childElementCount) list.textContent='No reports yet.';
+      $('older-reports').hidden=!data.more;
+      $('older-reports').onclick=()=>request('bugReports',{before:data.reports.at(-1).id});
+      return;
+    }
     if (op === 'history') {
       const entries = $('entries');
       if (!fields.offset) entries.replaceChildren();
@@ -172,15 +186,24 @@ function stopMonitor() {
   $('cup-live').replaceChildren();
   document.querySelector('.cup-zoom')?.close();
 }
-function viewAdmin(cups) {
-  $('panel').hidden=cups;
+function viewAdmin(cups, reports=false) {
+  $('panel').hidden=cups || reports;
+  $('report-admin').hidden=!reports;
+  $('reports').setAttribute('aria-pressed',reports);
+  if (!reports) $('report-list').replaceChildren();
   $('tournament-admin').hidden=!cups;
-  $('accounts').setAttribute('aria-pressed',!cups);
+  $('accounts').setAttribute('aria-pressed',!cups && !reports);
   $('tournaments').setAttribute('aria-pressed',cups);
-  document.querySelector('h1').textContent=cups?'Tournament administration':'Account administration';
+  document.querySelector('h1').textContent=reports?'Bug reports':cups?'Tournament administration':'Account administration';
   stopMonitor();
   if(cups) watchTournament(monitorVersion);
 }
+$('reports').onclick=()=>{
+  viewAdmin(false,true);
+  $('older-reports').hidden=true;
+  request('bugReports');
+};
+$('reload-reports').onclick=()=>request('bugReports');
 $('accounts').onclick=()=>viewAdmin(false);
 $('tournaments').onclick=()=>viewAdmin(true);
 

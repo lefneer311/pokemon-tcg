@@ -35,6 +35,51 @@ const withCoin = async (h, fn) => { const r = Math.random; Math.random = () => (
 const attackBy = async (g, p, name) => { const i = g.attacksOf(p.active).findIndex((a) => a.name === name); if (i < 0) throw new Error('no attack ' + name); await g.attack(p, i); };
 
 // ---------------- Classic ----------------
+for (const [water, other, expected] of [[3,0,30],[4,0,40],[5,0,50],[6,0,50],[4,1,50],[2,3,30]]) {
+  const g=newGame(['lockdown','brushfire']);
+  const [p,o]=g.players;
+  p.active=mon(g,'Vaporeon',{energy:[...Array(water).fill('Water'),...Array(other).fill('Grass')],
+    pick:c=>c.attacks.some(a=>a.name==='Water Gun')});
+  o.active=mon(g,'Snorlax');
+  const atk=g.attacksOf(p.active).find(a=>a.name==='Water Gun');
+  check('Water Gun preview '+water+'+'+other,g.baseRange(p.active,o.active,atk)[0]===expected);
+  await attackBy(g,p,'Water Gun');
+  check('Water Gun damage '+water+'+'+other,o.active.damage===expected,o.active.damage);
+}
+{
+  const g=newGame(['lockdown','brushfire']);
+  const [p,o]=g.players;
+  o.active=mon(g,'Snorlax');
+  for (const [name,move,expected] of [['Marill','Water Gun',40],['Dark Blastoise','Hydrocannon',70],['Blastoise','Hydro Pump',50]]) {
+    p.active=mon(g,name,{energy:['Water','Water','Water','Water'],pick:c=>c.attacks.some(a=>a.name===move)});
+    const atk=g.attacksOf(p.active).find(a=>a.name===move);
+    check(name+' preview',g.baseRange(p.active,o.active,atk)[0]===expected);
+    o.active.damage=0;
+    await attackBy(g,p,move);
+    check(name+' damage',o.active.damage===expected);
+  }
+  p.active.energy=[{energyType:'Water|Metal'},en('Grass')];
+  check('Wildcard needed for Metal is not extra Water',g.extraEnergy(p.active,{cost:['Metal']},'Water')===0);
+  p.active.energy.push(en('Metal'));
+  check('Unused wildcard supplies extra Water',g.extraEnergy(p.active,{cost:['Metal']},'Water')===1);
+}
+{
+  const reveals=[];
+  const inspect=prompt=>{
+    reveals.push(prompt.options.filter(x=>x.card).map(x=>x.card.uid));
+    check('private hand prompt',prompt.kind==='show-hand');
+    return 'continue';
+  };
+  const g=newGame(['lockdown','brushfire'],{answers0:[inspect,inspect],answers1:[inspect]});
+  const [p,o]=g.players;
+  p.hand=[card('Potion')];
+  o.hand=[card('Switch'),card('Switch')];
+  const expected=[o.hand.map(x=>x.uid),p.hand.map(x=>x.uid),[]];
+  await g.playTrainer(p,{card:card('Lass'),tkind:'lass'});
+  check('Lass shuffles Trainers after inspection',!p.hand.length && !o.hand.length);
+  await g.playTrainer(p,{card:card('Secret Mission'),tkind:'secretMission'});
+  check('Lass shows duplicate and single cards, Secret Mission shows empty hand',JSON.stringify(reveals)===JSON.stringify(expected));
+}
 { // Headache: the opponent can't play Trainers during their next turn
   const g = newGame(['lockdown', 'brushfire']);
   const [me, op] = g.players;

@@ -263,6 +263,14 @@ export class Game {
     this.hooks.onUpdate?.(this);
   }
   async pause(ms) { if (this.hooks.pause) await this.hooks.pause(ms); }
+  showHand(viewer, owner) {
+    return this.ask(viewer, {
+      kind: 'show-hand', title: 'Opponent’s hand',
+      text: owner.hand.length ? 'Review the revealed cards.' : 'Their hand is empty.',
+      options: [...owner.hand.map((card, i) => ({id:String(i), card})),
+        {id:'continue', label:{key:'ui.continue'}, en:'Continue'}],
+    });
+  }
   ask(p, prompt) { return this.controllers[p.idx].choose(this, p, prompt); }
 
   draw(p, n = 1) {
@@ -864,7 +872,9 @@ export class Game {
       if (fx.discardSelfBonus) return [base, base + fx.discardSelfBonus.n * Math.min(fx.discardSelfBonus.max, a.energy.length)];
       if (fx.discardTypeTimes) return [base, base + fx.discardTypeTimes.n * Math.max(...fx.discardTypeTimes.types.map((t) => Math.min(fx.discardTypeTimes.max, a.energy.filter((en) => !en.special && en.energyType === t).length)))];
     }
-    if (fx.extraWater) base += Math.min(fx.extraWater, 10 * Math.max(0, this.extraWater(a, atk)));
+    if (fx.extraWater) base += Math.min(fx.extraWater, 10 * this.extraEnergy(a, atk, 'Water'));
+    if (fx.hydro) base += Math.min(40, 20 * this.extraEnergy(a, atk, 'Water'));
+    if (fx.marill) base += 10 * Math.min(2, Math.max(0, a.energyTypes.length - atk.cost.length));
     if (fx.doubleVs && d.card.type === fx.doubleVs) base *= 2;
     if (fx.mirrorMove) { const h = a.effects.lastHit; return h ? [h.dmg, h.dmg] : [0, 0]; }
     if (fx.spiral || fx.lure) return [0, 0];
@@ -879,8 +889,19 @@ export class Game {
   }
 
   countType(m, type) { return m.energyTypes.filter((t) => isType(t, type)).length; }
-  // Water Energy attached beyond what pays the attack's Water cost.
-  extraWater(m, atk) { return this.countType(m, 'Water') - atk.cost.filter((c) => c === 'Water').length;
+  // Reserve bonus units only if the remaining Energy can still cover the full attack.
+  extraEnergy(m, atk, type) {
+    const pool = m.payTypes;
+    let extra = 0;
+    for (let i = pool.length - 1; i >= 0 && pool.length > atk.cost.length; i--) {
+      if (!isType(pool[i], type)) continue;
+      const rest = pool.filter((_, j) => j !== i);
+      if (canPay(rest, atk.cost)) {
+        pool.splice(i, 1);
+        extra++;
+      }
+    }
+    return extra;
   }
 
   // `noWR`: Swift-like, ignores everything on the Defending Pokémon. `noWROnly`: skips only Weakness and Resistance.
@@ -1108,6 +1129,8 @@ export class Game {
         L('oak', { n: this.draw(p, 7) });
         break;
       case 'lass':
+        await this.showHand(p, o);
+        await this.showHand(o, p);
         for (const q of this.players) {
           const tr = q.hand.filter((x) => x.kind === 'trainer');
           q.hand = q.hand.filter((x) => x.kind !== 'trainer');
@@ -1262,7 +1285,7 @@ export class Game {
         L('played');
         break;
       case 'erikasPerfume': {
-        this.plog(p, 'log.t.sawHand', { list: o.hand.map((x) => x.name).join(', ') || '—', c: C(c) });
+        await this.showHand(p, o);
         for (let k = 0; k < MAX_BENCH && o.bench.length < (this.stadiumIs("gym1-124") ? 4 : MAX_BENCH); k++) {
           const b = await this.pickCard(p, 'perfume', o.hand.filter(isBasic), 'prompt.q.perfume', { c: C(c) }, "Choose a Basic Pokémon from the opponent's hand to put onto their Bench, or nothing to stop.", { none: true, unique: false, ai: (x) => 60 - x.hp });
           if (!b) break;
@@ -1284,7 +1307,7 @@ export class Game {
         break;
       }
       case 'secretMission': {
-        this.plog(p, 'log.t.sawHand', { list: o.hand.map((x) => x.name).join(', ') || '—', c: C(c) });
+        await this.showHand(p, o);
         const out = await discardLoop('discard', 'prompt.q.discardMore');
         L('drew', { n: this.draw(p, out.length) });
         break;
@@ -1381,8 +1404,9 @@ export class Game {
     if (act.pkind==='decoy') { p.discard.push(...this.removeFromPlay(p,m)); await this.refillActive(); return; }
     if (act.pkind==='reveal') { revealSecret(this,p,m); await this.refillActive(); return; }
     if (act.pkind==='unshape') { p.discard.push(m.stack.pop()); delete m.used.shape; return; }
-    if (act.pkind==='faceUp' || act.pkind==='clairvoyance') {
-      await this.pickCard(p,'show',act.pkind==='faceUp'?this.players.flatMap(x=>x.prizes):o.hand,'Inspect cards',{},{},{unique:false}); return;
+    if (act.pkind==='clairvoyance') return this.showHand(p, o);
+    if (act.pkind==='faceUp') {
+      await this.pickCard(p,'show',this.players.flatMap(x=>x.prizes),'Inspect cards',{},{},{unique:false}); return;
     }
     p.flags.powers[m.id] = true;
     if (!ACTIVE_POWERS.has(act.pkind)) return activate(this,p,m,act.pkind);
@@ -1976,7 +2000,7 @@ export class Game {
       }
       this.plog(p, 'log.recovered', { n: got, t: { $type: fx.flipRecoverEnergy.type } });
     }
-    if (fx.peekHand) this.plog(p, 'log.t.sawHand', { list: o.hand.map((x) => x.name).join(', ') || '—', c: atk.name });
+    if (fx.peekHand) await this.showHand(p, o);
     if (fx.falseCharity && o.deck.length && (await flip(O('peekTop'), O('nothing')))) {
       const top = o.deck.pop();
       if (top.kind === 'trainer') { o.discard.push(top); this.log('log.falseCharityDiscard', { c: C(top) }); }

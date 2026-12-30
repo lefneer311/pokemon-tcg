@@ -1294,8 +1294,8 @@ body.arena-on #modal .dialog.sheet .choice-grid.small .pick-card img { width: 76
 
 /* Language on the home page (the header is under the start screen there): the same switch, drawn for the dark page. */
 .start-tools { position: absolute; top: 16px; right: 16px; z-index: 3; display: flex; gap: 10px; }
-#start-audio { padding: 5px 12px; color: white; }
-.start-lang, #start-audio { border: 1px solid rgba(255,255,255,.18); background: rgba(9,18,44,.85); }
+#start-report, #start-audio { padding: 5px 12px; color: white; }
+.start-lang, #start-report, #start-audio { border: 1px solid rgba(255,255,255,.18); background: rgba(9,18,44,.85); }
 .start-lang button { background: transparent; color: rgba(255,255,255,.7); padding: 6px 12px; }
 .start-lang button:hover { color: #fff; }
 .start-lang button.on { background: var(--yellow); color: #1d2a5a; }
@@ -1887,3 +1887,10 @@ dialog.cup-zoom {width:96vw;max-width:96vw;max-height:96dvh;box-sizing:border-bo
 .kt-challenges p { font-size:14px; margin:10px 0; }
 .kt-challenges label { display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-top:1px solid #7995bf55; cursor:pointer; font-size:14px; }
 .kanto .kt-challenges input { flex:none; width:18px; height:18px; margin:1px 0; accent-color:#2456ad; }
+
+.bug-report { width:min(420px,94vw); margin:auto; padding:22px; border:1px solid #51638f; border-radius:18px; background:#101d3a; color:white; }
+.bug-report::backdrop { background:#050b20aa; }
+.bug-report textarea { width:100%; display:block; margin-top:8px; padding:10px; font:inherit; border-radius:8px; resize:vertical; }
+.bug-report output { display:block; text-align:right; font-size:14px; }
+.bug-report p { margin:8px 0; }
+@media(max-width:480px) { .start-tools { gap:4px; } #start-report, #start-audio { font-size:13px; padding:5px; } }
