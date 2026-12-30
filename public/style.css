@@ -1902,19 +1902,21 @@ dialog.cup-zoom {width:96vw;max-width:96vw;max-height:96dvh;box-sizing:border-bo
 #kt-avatar + .kt-more { margin-left:0; }
 .avatar-editor { margin:auto; padding:0; width:min(670px,94vw); max-height:94dvh; border:0; border-radius:22px; color:#fff; background:#101b38; }
 .avatar-editor::backdrop { background:#050a20bb; }
-.avatar-editor form { display:grid; grid-template-columns:2fr 3fr; align-items:center; }
-.avatar-preview { text-align:center; padding:18px; align-self:stretch; display:grid; align-content:center; justify-items:center; gap:14px; background:repeating-linear-gradient(120deg,#fff1 0 2px,transparent 2px 20px),linear-gradient(155deg,#3644a3,#0d1738); }
-.avatar-preview h2 { color:white; margin:0; }
-.avatar-preview div { width:min(180px,30vw); border-radius:50%; border:5px solid white; box-shadow:0 7px #090b27; }
-.avatar-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:22px; gap:12px; }
-.avatar-fields label { color:#cfdbff; font-size:14px; display:grid; gap:4px; }
-.avatar-fields select { width:100%; min-width:0; font:inherit; font-weight:bold; color:#14214b; background:white; padding:8px; border-radius:9px; }
-.avatar-editor footer { grid-column:1/-1; display:flex; justify-content:flex-end; gap:10px; padding:16px; border-top:1px solid #ffffff20; }
-@media(max-width:580px) {
-  .avatar-editor form { grid-template-columns:1fr; }
-  .avatar-preview { position:sticky; top:0; padding:10px; grid-template-columns:1fr 1fr; align-items:center; }
-  .avatar-preview div { width:min(115px,22dvh); }
-  .avatar-fields { padding:14px; gap:8px; }
+.avatar-editor form { padding:20px; }
+.avatar-editor h2 { margin:0 0 14px; color:white; }
+.portrait-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.portrait-option { position:relative; min-width:0; cursor:pointer; }
+.portrait-option input { position:absolute; width:1px; height:1px; opacity:0; }
+.portrait-option > span { display:block; padding:4px; border:2px solid #66799d; border-radius:12px; text-align:center; }
+.portrait-option .trainer-face { border-radius:7px; }
+.portrait-label { display:block; margin:5px 0 2px; font-size:.86rem; }
+.portrait-option input:checked + span { border-color:#ffc95d; background:#524021; }
+.portrait-option input:focus-visible + span { outline:2px solid white; outline-offset:2px; }
+.avatar-editor footer { display:flex; justify-content:flex-end; gap:10px; padding-top:16px; }
+@media(max-width:480px) {
+  .avatar-editor form { padding:12px; }
+  .portrait-gallery { gap:6px; }
+  .portrait-label { font-size:.73rem; }
 }
 
 /* Battle introduction */

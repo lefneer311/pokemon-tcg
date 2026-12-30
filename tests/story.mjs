@@ -1,4 +1,5 @@
-import {validAvatar,rivalAvatar} from '../public/avatar.js';
+import {headshot,validAvatar} from '../public/avatar.js';
+import {rivalHeadshot} from '../public/rival-avatar.js';
 import {Game,Mon} from '../public/engine.js';
 import {restrictions} from '../public/battle-challenges.js';
 // Use an isolated in-memory database. Rewards are never accepted from HTTP.
@@ -16,9 +17,9 @@ import { route, catalog, stock, deckError } from '../public/kanto.js';
 
 import { trainerKit, equipment } from '../public/playmat.js';
 
-assert.equal(new Set(route.map(r=>rivalAvatar(r.name).join(','))).size,route.length);
+assert.equal(new Set(route.map(r=>rivalHeadshot(r.name))).size,route.length);
 for (const [index, trainer] of route.entries()) {
-  assert.ok(validAvatar(rivalAvatar(trainer.name)));
+  assert.match(rivalHeadshot(trainer.name), /<svg/);
   const kit = trainerKit(index, trainer.name);
   assert.equal(kit.badge, trainer.badge);
   assert.ok(kit.badge || (kit.mark && kit.mark !== '★'), trainer.name);
@@ -405,12 +406,10 @@ try {
   await account('deckStyle',{id:'ash',back:null,coin:null});
   assert.equal((await challenge(0)).back,'');
   const legacyAvatar=[1,2,0,2,3,1,4,3,2,5];
-  await account('avatar',{avatar:legacyAvatar});
-  assert.deepEqual((await account('profile')).avatar,legacyAvatar);
-  const avatar=[1,2,7,2,3,1,4,3,2,5,5,6];
-  await account('avatar',{avatar:[...legacyAvatar,6,0]},400);
-  await account('avatar',{avatar:[...legacyAvatar,0,7]},400);
-  for (const bad of [null,[],[99,...avatar.slice(1)],['1',...avatar.slice(1)]])
+  assert.equal(headshot(legacyAvatar),headshot('woodland'));
+  const avatar='laboratory';
+  assert.ok(validAvatar(avatar));
+  for (const bad of [null,[],legacyAvatar,'missing','__proto__'])
     await account('avatar',{avatar:bad},400);
   await account('avatar',{avatar});
   assert.deepEqual((await account('profile')).avatar,avatar);

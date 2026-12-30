@@ -1,4 +1,6 @@
-import {headshot,rivalAvatar} from './avatar.js';
+import {portraitId} from './avatar.js';
+import {portraitArt} from './player-portrait-art.js';
+import {rivalHeadshot} from './rival-avatar.js';
 
 // Both the browser and the archive renderer embed raster data. An SVG displayed
 // through <img> cannot load external images, and the archive must survive renames.
@@ -47,14 +49,20 @@ function portrait(p,i,x,y,size) {
   if (p.bot && portraits[p.label]) {
     return `<use href="#trainer-${i}" transform="translate(${x} ${y}) scale(${size/100})"/>`;
   }
-  return headshot(p.bot?rivalAvatar(p.label):p.avatar).replace('<svg ',`<svg x="${x}" y="${y}" width="${size}" height="${size}" `);
+  if (!p.bot) {
+    return `<use href="#player-${portraitId(p.avatar)}" transform="translate(${x} ${y}) scale(${size/100})"/>`;
+  }
+  const face=rivalHeadshot(p.label);
+  return face.replace('<svg ',`<svg x="${x}" y="${y}" width="${size}" height="${size}" `);
 }
 function sheet(t,w,h,content,scale) {
   const [color]=themes[t.mode];
   const images=t.roster.map((p,i)=>p.bot && portraits[p.label] && content.includes(`href="#trainer-${i}"`)
     ? `<image id="trainer-${i}" width="100" height="100" preserveAspectRatio="xMidYMid meet" href="${portraits[p.label]}"/>` : '').join('');
+  const players=Object.entries(portraitArt).filter(([id])=>content.includes(`href="#player-${id}"`))
+    .map(([id,source])=>`<image id="player-${id}" width="100" height="100" href="${source}"/>`).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w*scale}" height="${h*scale}" viewBox="0 0 ${w} ${h}" font-family="Arial,sans-serif" font-weight="bold">
-    <defs>${images}<linearGradient id="sky" x2="1" y2="1"><stop stop-color="${color}"/><stop offset=".75" stop-color="#08152d"/></linearGradient></defs>
+    <defs>${images}${players}<linearGradient id="sky" x2="1" y2="1"><stop stop-color="${color}"/><stop offset=".75" stop-color="#08152d"/></linearGradient></defs>
     ${rect(0,0,w,h,'url(#sky)',18)}
     <g opacity=".08" fill="none" stroke="white" stroke-width="24" transform="translate(${w-55} 10) rotate(-28)">
       <circle r="185"/><circle r="48"/><path d="M-185 0H-48M48 0H185"/></g>

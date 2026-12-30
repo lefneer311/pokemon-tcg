@@ -63,7 +63,8 @@ try {
     podium:[0,1],rounds:[[{joined:[],score:[6,1],seats:[0,1],winner:0}]]};
   for(const svg of [preview(t),poster(t,2)]) {
     assert.ok(svg.includes(bots.Gary));
-    assert.equal(svg.match(/data:image/g).length,1);
+    assert.equal(svg.match(/data:image/g).length,2);
+    assert.match(svg,/id="player-bluff".*href="data:image\/webp;base64,/);
     assert.ok(!svg.includes('/card-art/'));
   }
   await rm(join(tmp,'trainers/champion-gary.png'));

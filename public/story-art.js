@@ -1,4 +1,4 @@
-import {headshot,rivalAvatar} from './avatar.js';
+import {rivalHeadshot} from './rival-avatar.js';
 import { theme, coverImage } from './deck-covers.js';
 import {trainerImage,slug} from './artwork.js';
 import { storyImages, DECKS, CARDS } from './cards.js';
@@ -13,7 +13,7 @@ export function portrait(r) {
   // Legendary encounters use the existing card illustration instead of a human trainer.
   const lead={Zapdos:'base3-15',Articuno:'base3-2',Moltres:'base3-12',Mewtwo:'base1-10'}[r.name];
   if (lead && CARDS[lead]) return `<img class="vs-legend" src="${CARDS[lead].img}" alt="">`;
-  return headshot(rivalAvatar(r.name)).replace('class="trainer-face"', 'class="kt-icon kt-portrait trainer-face"');
+  return rivalHeadshot(r.name).replace('class="trainer-face"', 'class="kt-icon kt-portrait trainer-face"');
 }
 
 export function environment({place,name,badge}) {
