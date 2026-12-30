@@ -407,9 +407,9 @@ try {
   assert.equal((await challenge(0)).back,'');
   const legacyAvatar=[1,2,0,2,3,1,4,3,2,5];
   assert.equal(headshot(legacyAvatar),headshot(appearance(legacyAvatar)));
-  const avatar={...appearance("laboratory"),pose:9,frames:"#123456"};
+  const avatar={...appearance("laboratory"),pose:9,mirrored:true,frames:"#123456"};
   assert.ok(validAvatar(avatar));
-  for (const bad of [null,[],legacyAvatar,{...avatar,pose:10},{...avatar,dye:"bad"},"bluff","missing",'__proto__'])
+  for (const bad of [null,[],legacyAvatar,{...avatar,mirrored:1},{...avatar,pose:10},{...avatar,dye:"bad"},"bluff","missing",'__proto__'])
     await account('avatar',{avatar:bad},400);
   await account('avatar',{avatar});
   assert.deepEqual((await account('profile')).avatar,avatar);

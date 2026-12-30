@@ -20,6 +20,12 @@ for(let face=0;face<6;face++) {
     assert.ok(validAvatar(avatar));
     const svg=headshot(avatar);
     assert.ok(svg.includes(avatar.frames) && !/undefined|NaN|null/.test(svg));
+    const mirrored=headshot({...avatar,mirrored:true});
+    assert.notEqual(mirrored,svg);
+    assert.equal(headshot({...avatar,mirrored:false}),svg);
+    assert.equal(mirrored.split("/>")[0],svg.split("/>")[0]);
+    const opposite=[0,2,1,4,3,5,7,6,9,8][pose];
+    if(opposite!==pose) assert.equal(mirrored,headshot({...avatar,pose:opposite}));
     poses.add(svg);
   }
   assert.equal(poses.size,10);

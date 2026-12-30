@@ -140,5 +140,5 @@ export function drawTrainer(a) {
     (t.chin===50?ear(a,76,true):'')+features(a,t,up)+hair(a,t)+ear(a,t.ear,false)+headwear(a,t);
   const torso=jacket(a,back);
   const portrait=(back?neck+torso+tail:torso+tail+neck)+rotate(head);
-  return `<g stroke-linejoin="round" stroke-linecap="round" transform="scale(2)">${[1,3,6,8].includes(a.pose)?mirror(portrait):portrait}</g>`;
+  return `<g stroke-linejoin="round" stroke-linecap="round" transform="scale(2)">${[1,3,6,8].includes(a.pose)!==Boolean(a.mirrored)?mirror(portrait):portrait}</g>`;
 }

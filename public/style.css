@@ -1910,6 +1910,7 @@ dialog.cup-zoom {width:96vw;max-width:96vw;max-height:96dvh;box-sizing:border-bo
 .studio-settings summary { cursor:pointer; font-weight:bold; color:#ffdb73; }
 .studio-settings label { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:10px; font-size:14px; }
 .studio-settings :is(select,input) { width:58%; height:34px; background:#233555; color:white; border:1px solid #607aa6; border-radius:6px; }
+.studio-settings input[type="checkbox"] { width:22px; height:22px; margin:0; accent-color:#ffdb73; }
 .avatar-editor footer { grid-column:1/-1; display:flex; justify-content:flex-end; gap:10px; }
 @media(max-width:600px) {
   .avatar-editor form { grid-template-columns:1fr; padding:12px; gap:8px; }
