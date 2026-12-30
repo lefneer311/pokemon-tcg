@@ -73,8 +73,8 @@
       "Curls": "poses/forward/hair-front/curls.webp"
     },
     "headwear": {
-      "Honey": "poses/forward/headwear/honey.webp",
-      "Poppy": "poses/forward/headwear/poppy.webp",
+      "Cap": "poses/forward/headwear/cap.webp",
+      "Bow": "poses/forward/headwear/bow.webp",
       "Spruce": "poses/forward/headwear/spruce.webp",
       "Artist": "poses/forward/headwear/artist.webp"
     },

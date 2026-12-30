@@ -6,7 +6,7 @@
 
 ![Sixteen portraits composited in the workshop](previews/forward.png)
 
-Revision 5 opens with Broad, Field and Artist. From left to right the comparison shows Trail, Varsity, Summit and Field. Rows show Angular, Broad, Heart and Round. Varsity adjusts the width of its raised collar independently of the sleeves. Field has a lower collar for Broad and Round. Artist, Honey and Poppy sit lower and fit more closely, with a separate adjustment when both hair layers are off.
+Revision 6 opens with Broad, Field and Artist. The columns show Artist, Cap, Spruce and Bow. Rows show Angular, Broad, Heart and Round. Use Hat in the paint palette to recolor any of the four. Cap replaces Honey and Poppy. Both hair layers follow the hat band and temple boundaries. Bow sits on top of the hairstyle.
 
 The prototype uses 58 painted layers including nine scenes. It tests one forward pose. No game update or TrueNAS installation is needed. The story-mode client does not yet read this library.
 

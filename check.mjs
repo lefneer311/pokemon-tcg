@@ -47,6 +47,30 @@ try {
       }
     }
     await choose();
+    // Hair can only appear below the inner rim. Compare with an uncovered scalp
+    // using the same headwear, including the space outside the painted sides.
+    for(const faces of Object.keys(fits)){
+      for(const headwear of ['Cap','Spruce','Artist']){
+        const portrait={faces,headwear};
+        await choose({...portrait,'hair-front':'None','hair-back':'None'});
+        const crown=()=>ctx.getImageData(0,0,1024,heads[faces][2]-2).data;
+        const before=crown();
+        await choose({...portrait,'hair-front':'Breeze','hair-back':'Waves'});
+        const after=crown();
+        for(let i=0;i<before.length;i+=4){
+          const x=(i/4)%1024;
+          if(Math.abs(x-heads[faces][0])<heads[faces][1]+12)continue;
+          if(before[i]!==after[i])throw Error('Exposed hair '+faces+' '+headwear+' '+x+' '+Math.floor(i/4096));
+        }
+      }
+    }
+    for(const headwear of ['Cap','Spruce','Artist','Bow']){
+      await choose({headwear,Hat:'#bf3332'});
+      const before=canvas.toDataURL();
+      await choose({headwear,Hat:'#176892'});
+      if(before===canvas.toDataURL())throw Error('Headwear color '+headwear);
+    }
+    await choose();
     const before=canvas.toDataURL();
     await choose({Hair:'#901925',Skin:'#9b5840',Primary:'#462112',Secondary:'#c6a354',Frames:'#426931',Iris:'#457045',glasses:'Reader'});
     if(before===canvas.toDataURL())throw Error('No change');

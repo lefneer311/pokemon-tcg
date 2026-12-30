@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:#f6efdf;color:#2e302b;font:16px system-ui}main{max-width:1100px;margin:auto;padding:4vw 20px;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw}section{position:sticky;top:20px;align-self:start}canvas{display:block;width:100%;border-radius:14px;box-shadow:0 6px 20px #48290622}h1{font: bold 38px Georgia;margin:8px 0 24px}small{font-weight:bold;letter-spacing:2px;color:#a04425}article,footer{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:14px;font-weight:600}select,input,button{margin-top:5px;border:1px solid #c7bca7;background:#fffaf0;color:inherit;width:100%;height:38px;border-radius:7px;font:inherit;padding:4px 8px}button{cursor:pointer;font-weight:600}footer{margin-top:14px}#save{background:#244f47;color:white}h2{font:22px Georgia;margin-bottom:12px}@media(max-width:730px){main{display:block;padding:12px}section{top:0;background:#f6efdf;padding:8px 0 15px}canvas{width:min(43vh,100%);margin:auto}h1{font-size:26px;margin:4px 0 12px}}
 </style>
 <main><section><canvas width="1024" height="1024" aria-label="Your portrait"></canvas><footer><button id="mix">Surprise me</button><button id="save">Save PNG</button></footer></section>
-<div><small>TRAINER STUDIO &nbsp; / &nbsp; 05</small><h1>Portrait workshop</h1><article id="parts"></article><h2>Paint palette</h2><article id="colors"></article><button id="reset">Restore original</button></div></main>
+<div><small>TRAINER STUDIO &nbsp; / &nbsp; 06</small><h1>Portrait workshop</h1><article id="parts"></article><h2>Paint palette</h2><article id="colors"></article><button id="reset">Restore original</button></div></main>
 <script>
 const library=/*library*/;
 const controls={},images={},initial={eyes:'Focus',mouths:'Grin',backgrounds:'Academy',faces:'Broad',glasses:'Round',headwear:'Artist',clothing:'Field',earrings:'Star','hair-back':'Waves',eyebrows:'Soft'};
@@ -17,7 +17,7 @@ function control(key,label,parent,options){
  }else{el.type='color';el.value=palette[key]}
  controls[key]=el;el.name=key;field.append(el);parent.append(field);el.oninput=render;
 }
-const palette={Skin:'#e59d6c',Hair:'#903625',Iris:'#38658a',Frames:'#a43729',Primary:'#354165',Secondary:'#c64630'};
+const palette={Skin:'#e59d6c',Hair:'#903625',Iris:'#38658a',Frames:'#a43729',Primary:'#354165',Secondary:'#c64630',Hat:'#bb4737'};
 for(const [key,label] of Object.entries({faces:'Face',backgrounds:'Scene',eyes:'Eyes',eyebrows:'Brows',noses:'Nose',mouths:'Expression','hair-front':'Fringe','hair-back':'Length',clothing:'Jacket',earrings:'Earrings',glasses:'Glasses',headwear:'Headwear'})){
  const options=Object.keys(library[key]);
  if(['hair-back','glasses','earrings','headwear','hair-front'].includes(key))options.unshift('None');
@@ -85,13 +85,6 @@ function fieldArms(face,fit){
    ctx.restore();
  }
 }
-// Only the front brim overlaps the forehead. The rear edge belongs behind the head.
-const brims={
- Artist:'M0 340 L248 340 C262 282 691 275 720 338 L1024 338',
- Spruce:'M0 339 L232 339 C280 253 760 251 818 340 L1024 340',
- Honey:'M0 400 L267 400 L267 355 Q522 184 767 355 L767 400 L1024 400',
- Poppy:'M0 400 L243 400 L243 355 Q496 184 747 355 L747 400 L1024 400'
-};
 // Original bridge center, top rim, width including hinges, vertical scale.
 const frames={
  Round:[519,390,443,.78],
@@ -117,13 +110,57 @@ function wearFrames(name,fit){
  ctx.scale(2*half/width,sy);
  ctx.translate(-bridge,-top);
 }
-// Keep wisps under the crown and let them spread below the band.
+// In painted layer coordinates, each seat follows the inner edge of the band.
+// The same transform drives the lining, the front edge and both hair masks.
 const hats={
- Spruce:[-11,22,.96,332],
- Artist:[22,27,.93,341],
- Honey:[-9,31,.94,335],
- Poppy:[12,31,.96,335]
+ Artist:{cx:486,half:237,top:44,base:340,height:286,
+   seat:'M253 340 C276 285 686 280 717 340'},
+ Spruce:{cx:523,half:292,top:18,base:339,height:305,
+   seat:'M239 339 C298 253 754 251 807 339'},
+ Cap:{cx:521,half:310,top:24,base:333,height:255,
+   seat:'M250 333 Q521 193 792 333',
+   bill:'M0 400 H309 V352 Q521 232 734 352 V400 H1024'}
 };
+const heads={
+ Angular:[513,214,347], Broad:[512,227,349],
+ Heart:[510,212,352], Round:[510,222,351]
+};
+function hatTransform(name){
+ const [x,r,y]=heads[controls.faces.value];
+ const {cx,half,base,height,top}=hats[name];
+ const ease={Artist:8,Spruce:37,Cap:22}[name];
+ ctx.translate(x,y);
+ ctx.scale((r+ease)/half,height/(base-top));
+ ctx.translate(-cx,-base);
+}
+function tuckHair(name){
+ const {seat,base}=hats[name];
+ const [x,radius,y]=heads[controls.faces.value];
+ // Keep the compressed hair inside the temples up to the outer corners.
+ ctx.clip(new Path2D(`M${x-radius} 0 H${x+radius} V${y} Q${x+radius+30} ${y+62} 1024 ${y+110} V1024 H0 V${y+110} Q${x-radius-30} ${y+62} ${x-radius} ${y} Z`));
+ hatTransform(name);
+ // Release strands only below the side seams. The bill hangs over the hair.
+ const [l,r]=name==='Cap'?[250,792]:name==='Artist'?[253,717]:[239,807];
+ ctx.clip(new Path2D(seat+` Q${r+10} ${base+85} 1300 ${base+212}
+ V1600 H-300 V${base+212} Q${l-10} ${base+85} ${l} ${base} Z`));
+ ctx.resetTransform();
+}
+function paintHat(name){
+ const hatPixels=layer.getImageData(0,0,1024,1024);
+ const p=hatPixels.data;
+ const color=rgb(controls.Hat.value);
+ const mid={Bow:103,Artist:112,Cap:174,Spruce:77}[name];
+ for(let i=0;i<p.length;i+=4){
+   if(!p[i+3])continue;
+   const tone=(p[i]+2*p[i+1]+p[i+2])/4;
+   for(let c=0;c<3;c++){
+     const ink=[28,19,22][c],v=color[c];
+     p[i+c]=tone<mid?ink+(v-ink)*Math.max(0,(tone-24)/(mid-24)):
+       v+([255,242,216][c]-v)*(tone-mid)/(255-mid);
+   }
+ }
+ layer.putImageData(hatPixels,0,0);
+}
 // Bring the ribbing in around the neck while keeping the outer sleeves fixed.
 function varsityInset(fit){
  if(fit===fits.Broad)return 6;
@@ -183,21 +220,23 @@ function place(key,fit){
    if(key==='noses')centered(fit.width,fit.nose-579);
    if(key==='eyes'||key==='eyebrows')centered(fit.width,fit.eye-462);
    if(key==='glasses')wearFrames(name,fit);
-   if(key.startsWith("hair")){
-     centered(fit.crown,(fit.eye-462)*.5);
-     const hat=hats[controls.headwear.value];
-     if(hat){
-       if(controls.headwear.value!=='Spruce'&&key==='hair-front')centered(.955,8);
-       const y=hat[3], edge=controls.headwear.value==='Spruce'?230:238;
-       ctx.clip(new Path2D(`M0 1024 V${y+133} Q${edge} ${y+100} ${edge} ${y} L320 218 H704 L${1024-edge} ${y} Q${1024-edge} ${y+100} 1024 ${y+133} V1024Z`));
-     }
+   if(key.startsWith('hair')){
+     const hat=controls.headwear.value;
+     if(hats[hat])tuckHair(hat);
+     const pressed=hats[hat]&&key==='hair-front';
+     centered(fit.crown*(pressed ? .93 : 1),(fit.eye-462)*.5+(pressed?10:0));
    }
    if(key==='headwear'||key==='lining'){
-     const [dx,dy,scale]=hats[name];
-     const bare=controls['hair-front'].value==='None'&&controls['hair-back'].value==='None';
-     const snug=bare&&name!=='Spruce';
-     centered(fit.crown*scale*(snug ? .91 : 1),(fit.eye-462)*.5+dy+(snug?14:0),dx);
-     if(key==='headwear')ctx.clip(new Path2D(brims[name]+' V0 H0 Z'));
+     if(name==='Bow'){
+       ctx.translate(512+172*fit.crown,175+(fit.eye-462)*.5);
+       ctx.rotate(.47);
+       ctx.translate(-512,-512);
+     }else{
+       hatTransform(name);
+       if(key==='headwear'){
+         ctx.clip(new Path2D((hats[name].bill??hats[name].seat)+' L1024 340 V0 H0 V340 Z'));
+       }
+     }
    }
    ctx.drawImage(temp,0,0);
  }
@@ -258,9 +297,10 @@ async function render(){
    if(k==='backgrounds'){
      ctx.drawImage(loaded[i],0,0);
      const hat=selected.indexOf('headwear');
-     if(hat>=0){
+     if(hat>=0&&hats[controls.headwear.value]){
        layer.clearRect(0,0,1024,1024);
        layer.drawImage(loaded[hat],0,0);
+       paintHat(controls.headwear.value);
        place('lining',fits[controls.faces.value]);
      }
      return;
@@ -269,6 +309,7 @@ async function render(){
      fieldArms(loaded[selected.indexOf('faces')],fits[controls.faces.value]);
    }
    layer.clearRect(0,0,1024,1024);layer.drawImage(loaded[i],0,0);
+   if(k==='headwear')paintHat(controls.headwear.value);
    if(k==="glasses")unfold(controls.glasses.value);
    if(!['backgrounds','earrings','headwear','mouths'].includes(k))tint(k);
    place(k,fits[controls.faces.value]);
