@@ -1,4 +1,4 @@
-import {headshot,validAvatar} from '../public/avatar.js';
+import {appearance,headshot,validAvatar} from '../public/avatar.js';
 import {rivalHeadshot} from '../public/rival-avatar.js';
 import {Game,Mon} from '../public/engine.js';
 import {restrictions} from '../public/battle-challenges.js';
@@ -406,10 +406,10 @@ try {
   await account('deckStyle',{id:'ash',back:null,coin:null});
   assert.equal((await challenge(0)).back,'');
   const legacyAvatar=[1,2,0,2,3,1,4,3,2,5];
-  assert.equal(headshot(legacyAvatar),headshot('woodland'));
-  const avatar='laboratory';
+  assert.equal(headshot(legacyAvatar),headshot(appearance(legacyAvatar)));
+  const avatar={...appearance("laboratory"),pose:9,frames:"#123456"};
   assert.ok(validAvatar(avatar));
-  for (const bad of [null,[],legacyAvatar,'missing','__proto__'])
+  for (const bad of [null,[],legacyAvatar,{...avatar,pose:10},{...avatar,dye:"bad"},"bluff","missing",'__proto__'])
     await account('avatar',{avatar:bad},400);
   await account('avatar',{avatar});
   assert.deepEqual((await account('profile')).avatar,avatar);

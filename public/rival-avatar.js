@@ -1,3 +1,4 @@
+import {eyeShapes,noseLines,mouths} from './expressions.js';
 // Profiles store only indices into these palettes, never URLs or SVG markup.
 const fields = {
   look:['Boy','Girl'],
@@ -33,30 +34,7 @@ function appearance(value) {
   return [...value];
 }
 
-const eyeShapes = [
-  ['M-8 0Q-3 -6 3 -5Q6 -4 8 -1Q3 5 -3 4Q-6 3 -8 0','M-8 0Q-3 -6 3 -5Q6 -4 8 -1',4],
-  ['M-8 0L-5 -3Q1 -4 8 -1Q3 3 -3 3Z','M-8 0L-5 -3Q1 -4 8 -1',2.8],
-  ['M-8 -1Q-4 -4 2 -4Q6 -3 8 0Q2 4 -4 3Z','M-8 -1Q-4 -4 2 -4Q6 -3 8 0',3.1],
-  null,
-  ['M-8 0Q-5 -5 1 -5Q6 -4 8 0Q3 5 -4 4Z','M-8 0Q-5 -5 1 -5Q6 -4 8 0',3.8],
-  ['M-8 -2Q-2 -7 8 0Q2 4 -4 3Z','M-8 -2Q-2 -7 8 0',3.1],
-  ['M-8 0Q0 -3 8 -1Q5 3 -2 3Z','M-8 0Q0 -3 8 -1',2.7],
-  ['M-7 0Q-6 -6 1 -6Q7 -5 8 0Q5 6 -2 5Q-6 4 -7 0','M-7 0Q-6 -6 1 -6Q7 -5 8 0',4.4]
-];
-const noseLines = [
-  'M50 56Q50 61 47 65L51 67', 'M48 62Q45 65 48 67Q51 68 53 65',
-  'M49 55Q50 60 53 64L50 67L47 66','M47 59Q46 63 44 65Q48 68 51 66L54 66',
-  'M50 59Q50 62 53 64Q51 67 47 65','M50 54Q50 60 46 67L51 69'
-];
-const mouths = [
-  ['M42 73Q48 77 57 72Q53 79 47 78Z','#fff3df'],
-  ['M43 74Q50 73 57 74','none'],
-  ['M40 71Q50 75 60 70Q56 82 49 81Q44 80 40 71Z','#713b3d','M42 72Q50 75 58 71L55 76Q48 77 45 75Z'],
-  ['M43 75L48 73L57 73','none'],
-  ['M43 74Q53 76 59 70Q56 77 51 78Z','#fff3df'],
-  ['M42 70Q50 74 58 69Q59 80 52 82Q45 81 42 70Z','#713b3d','M43 71Q51 74 57 70L56 74Q49 76 45 74Z'],
-  ['M43 73Q50 77 57 72','none']
-];
+
 
 // Silhouettes, fringe, then highlights. Both looks share the full wardrobe.
 const cuts = [

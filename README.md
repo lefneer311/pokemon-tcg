@@ -322,7 +322,7 @@ rules. Progress saves between battles. Leaving a battle forfeits it. Starting
 another story battle on the same account supersedes the previous battle.
 
 * **Trainer studio** opens from your portrait in the top right or **••• → Avatar**.
-  Choose an illustrated portrait. **Save avatar** updates your account across devices.
+  Choose a face, pose and landscape. Customize facial features, accessories and colors, including both jacket panels. **Save avatar** updates your account across devices.
   Before a battle, the skippable VS screen shows both portraits, display names,
   deck boxes and deck names. Your portrait stays in the battle header.
   Mounted trainer images take precedence over the built-in illustrations.

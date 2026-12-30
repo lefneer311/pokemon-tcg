@@ -9,7 +9,23 @@ import {portrait,environment,deckBox,product} from '../public/story-art.js';
 import {CARDS,storyImages} from '../public/cards.js';
 import {equipment,trainerKit} from '../public/playmat.js';
 import {backArt,coinArt} from '../public/league.js';
+import {appearance,headshot,validAvatar} from '../public/avatar.js';
 import {preview,poster,setPortraits} from '../public/cup-art.js';
+
+// Every face can turn both ways, including the over-the-shoulder views.
+for(let face=0;face<6;face++) {
+  const poses=new Set();
+  for(let pose=0;pose<10;pose++) {
+    const avatar={...appearance(),face,pose,earrings:3,glasses:2,frames:'#c02244'};
+    assert.ok(validAvatar(avatar));
+    const svg=headshot(avatar);
+    assert.ok(svg.includes(avatar.frames) && !/undefined|NaN|null/.test(svg));
+    poses.add(svg);
+  }
+  assert.equal(poses.size,10);
+}
+assert.equal(appearance('harbor').background,4);
+assert.equal(appearance([1,2,0,2,3,1,4,3,2,5]).hair,4);
 
 for (const [name,id] of Object.entries({Zapdos:'base3-15',Moltres:'base3-12',Articuno:'base3-2',Mewtwo:'base1-10'})) {
   assert.ok(portrait({name}).includes(CARDS[id].img));
@@ -64,7 +80,7 @@ try {
   for(const svg of [preview(t),poster(t,2)]) {
     assert.ok(svg.includes(bots.Gary));
     assert.equal(svg.match(/data:image/g).length,2);
-    assert.match(svg,/id="player-bluff".*href="data:image\/webp;base64,/);
+    assert.match(svg,/id="player-1"[\s\S]*?href="data:image\/webp;base64,/);
     assert.ok(!svg.includes('/card-art/'));
   }
   await rm(join(tmp,'trainers/champion-gary.png'));

@@ -1902,21 +1902,20 @@ dialog.cup-zoom {width:96vw;max-width:96vw;max-height:96dvh;box-sizing:border-bo
 #kt-avatar + .kt-more { margin-left:0; }
 .avatar-editor { margin:auto; padding:0; width:min(670px,94vw); max-height:94dvh; border:0; border-radius:22px; color:#fff; background:#101b38; }
 .avatar-editor::backdrop { background:#050a20bb; }
-.avatar-editor form { padding:20px; }
+.avatar-editor form { padding:18px; display:grid; grid-template-columns:44% 1fr; gap:18px; }
 .avatar-editor h2 { margin:0 0 14px; color:white; }
-.portrait-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-.portrait-option { position:relative; min-width:0; cursor:pointer; }
-.portrait-option input { position:absolute; width:1px; height:1px; opacity:0; }
-.portrait-option > span { display:block; padding:4px; border:2px solid #66799d; border-radius:12px; text-align:center; }
-.portrait-option .trainer-face { border-radius:7px; }
-.portrait-label { display:block; margin:5px 0 2px; font-size:.86rem; }
-.portrait-option input:checked + span { border-color:#ffc95d; background:#524021; }
-.portrait-option input:focus-visible + span { outline:2px solid white; outline-offset:2px; }
-.avatar-editor footer { display:flex; justify-content:flex-end; gap:10px; padding-top:16px; }
-@media(max-width:480px) {
-  .avatar-editor form { padding:12px; }
-  .portrait-gallery { gap:6px; }
-  .portrait-label { font-size:.73rem; }
+.studio-face .trainer-face { border-radius:14px; }
+.studio-settings { min-width:0; overflow:auto; max-height:69dvh; }
+.studio-settings details { padding:10px; border-bottom:1px solid #405174; }
+.studio-settings summary { cursor:pointer; font-weight:bold; color:#ffdb73; }
+.studio-settings label { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:10px; font-size:14px; }
+.studio-settings :is(select,input) { width:58%; height:34px; background:#233555; color:white; border:1px solid #607aa6; border-radius:6px; }
+.avatar-editor footer { grid-column:1/-1; display:flex; justify-content:flex-end; gap:10px; }
+@media(max-width:600px) {
+  .avatar-editor form { grid-template-columns:1fr; padding:12px; gap:8px; }
+  .studio-face { text-align:center; }
+  .studio-face .trainer-face { width:min(50vw,28dvh); margin:auto; }
+  .studio-settings { max-height:42dvh; }
 }
 
 /* Battle introduction */
