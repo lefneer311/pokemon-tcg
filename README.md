@@ -6,7 +6,9 @@
 
 ![Sixteen portraits composited in the workshop](previews/forward.png)
 
-Revision 7 opens with Broad, Summit and Cap. Read [the fitting checklist](FIT-CHECKS.md) before producing new artwork. The columns show Artist, Cap, Spruce and Bow. Rows show Angular, Broad, Heart and Round. Use Hat in the paint palette to recolor any of the four. Cap replaces Honey and Poppy. Both hair layers follow the hat band and temple boundaries. Bow sits on top of the hairstyle.
+Revision 8 opens with Broad, Summit and Cap. Read [the fitting checklist](FIT-CHECKS.md) before producing new artwork. The columns show Artist, Cap, Spruce and Bow. Rows show Angular, Broad, Heart and Round. Use Hat in the paint palette to recolor any of the four. Cap replaces Honey and Poppy. Both hair layers follow the hat band and temple boundaries. Bow sits on top of the hairstyle.
+
+[Inspect the Broad and Summit neckline at full resolution](previews/broad-summit.png).
 
 The prototype uses 58 painted layers including nine scenes. It tests one forward pose. No game update or TrueNAS installation is needed. The story-mode client does not yet read this library.
 

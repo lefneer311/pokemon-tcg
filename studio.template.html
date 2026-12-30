@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:#f6efdf;color:#2e302b;font:16px system-ui}main{max-width:1100px;margin:auto;padding:4vw 20px;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw}section{position:sticky;top:20px;align-self:start}canvas{display:block;width:100%;border-radius:14px;box-shadow:0 6px 20px #48290622}h1{font: bold 38px Georgia;margin:8px 0 24px}small{font-weight:bold;letter-spacing:2px;color:#a04425}article,footer{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:14px;font-weight:600}select,input,button{margin-top:5px;border:1px solid #c7bca7;background:#fffaf0;color:inherit;width:100%;height:38px;border-radius:7px;font:inherit;padding:4px 8px}button{cursor:pointer;font-weight:600}footer{margin-top:14px}#save{background:#244f47;color:white}h2{font:22px Georgia;margin-bottom:12px}@media(max-width:730px){main{display:block;padding:12px}section{top:0;background:#f6efdf;padding:8px 0 15px}canvas{width:min(43vh,100%);margin:auto}h1{font-size:26px;margin:4px 0 12px}}
 </style>
 <main><section><canvas width="1024" height="1024" aria-label="Your portrait"></canvas><footer><button id="mix">Surprise me</button><button id="save">Save PNG</button></footer></section>
-<div><small>TRAINER STUDIO &nbsp; / &nbsp; 07</small><h1>Portrait workshop</h1><article id="parts"></article><h2>Paint palette</h2><article id="colors"></article><button id="reset">Restore original</button></div></main>
+<div><small>TRAINER STUDIO &nbsp; / &nbsp; 08</small><h1>Portrait workshop</h1><article id="parts"></article><h2>Paint palette</h2><article id="colors"></article><button id="reset">Restore original</button></div></main>
 <script>
 const library=/*library*/;
 const controls={},images={},initial={eyes:'Focus',mouths:'Grin',backgrounds:'Academy',faces:'Broad',glasses:'Round',headwear:'Cap',clothing:'Summit',earrings:'Star','hair-back':'Waves',eyebrows:'Soft'};
@@ -59,6 +59,8 @@ const openings={
  Trail:'M323 640 C340 665 380 690 402 710 Q430 731 441 804 L513 843 L587 801 Q610 724 627 708 Q688 656 700 640',
  Varsity:'M348 705 C379 735 435 736 446 766 L456 805 L514 836 L566 805 Q573 757 594 748 L672 705',
  WideField:'M310 702 Q338 726 424 752 Q433 755 437 801 L518 842 L592 801 Q600 752 606 750 Q690 720 704 702',
+ // Broad needs the actual asymmetric inner hood seams below the jaw.
+ BroadSummit:"M316 670 Q345 679 362 720 C385 748 422 776 436 805 L512 843 L579 805 Q601 767 641 720 Q655 699 704 666",
  WideSummit:'M315 672 Q362 717 398 740 L432 802 L512 843 L579 805 Q600 754 631 733 Q665 709 704 672',
  Summit:'M351 665 C353 698 404 746 431 801 L512 843 L579 805 Q603 742 630 703 Q651 673 652 665',
  Field:'M310 640 Q335 673 424 719 Q433 721 437 801 L518 842 L592 801 Q600 725 606 718 Q690 666 704 640'
@@ -221,16 +223,19 @@ function place(key,fit){
        }
        centered(1-varsityInset(fit)/210);
      }
-     const hood=style==='Summit'&&(fit===fits.Broad||fit===fits.Round);
-     const top=wide?665:580;
-     if(key==='clothing'&&top!==580){
-       ctx.drawImage(temp,0,580,1024,225,0,top,1024,805-top);
+     const opening=style==='Summit'&&fit===fits.Broad ? 'BroadSummit'
+       : style==='Summit'&&fit===fits.Round ? 'WideSummit'
+       : wide ? 'WideField' : style;
+     const sourceTop=opening==="BroadSummit" ? 500 : 580;
+     const top=opening==="BroadSummit" ? 580 : wide ? 665 : 580;
+     if(key==="clothing"&&top!==sourceTop){
+       ctx.drawImage(temp,0,sourceTop,1024,805-sourceTop,0,top,1024,805-top);
        ctx.drawImage(temp,0,805,1024,219,0,805,1024,219);
        ctx.restore();
        return;
      }
      if(key==='faces'){
-       ctx.clip(new Path2D(openings[wide?'WideField':hood?'WideSummit':style]+' L1024 620 V0 H0 V620 Z'));
+       ctx.clip(new Path2D(openings[opening]+' L1024 620 V0 H0 V620 Z'));
        ctx.resetTransform();
      }
    }

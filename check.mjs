@@ -32,9 +32,11 @@ try {
       for(const clothing of ['Trail','Varsity','Summit','Field']){
         await choose({faces,clothing});
         if(clothing==="Field" && ["Broad","Round"].includes(faces)){
-          const jaw=sample(432,718);
-          await choose({faces,clothing:"Summit"});
-          if(sample(432,718)!==jaw)throw Error("Field covers jaw "+faces);
+          const jaw=ctx.getImageData(427,713,10,10).data;
+          layer.clearRect(0,0,1024,1024);
+          layer.drawImage(await images["faces"+faces],0,0);
+          const source=layer.getImageData(427,713,10,10).data;
+          if(jaw.some((v,i)=>Math.abs(v-source[i])>5))throw Error("Field covers jaw "+faces);
           await choose({faces,clothing});
         }
         if(clothing==='Summit'&&['Broad','Round'].includes(faces)){
@@ -43,6 +45,27 @@ try {
           await choose({faces,clothing:'Varsity'});
           const reference=ctx.getImageData(x-3,y-3,6,6).data;
           if(corner.some((v,i)=>Math.abs(v-reference[i])>5))throw Error('Summit jaw corner '+faces);
+          await choose({faces,clothing});
+        }
+        if(faces==='Broad'&&clothing==='Summit'){
+          // Sample both painted seams independently from jaw to eyelets.
+          const read=()=>ctx.getImageData(0,730,1024,31).data;
+          const base=read();
+          await choose({faces,clothing,Skin:'#704136'});
+          const skin=read();
+          await choose({faces,clothing,Secondary:'#00c4ac'});
+          const lining=read();
+          for(const [row,left,right] of [[730,362,639],[740,372,630],[750,383,622],[760,393,614]]){
+            for(const [side,x,out] of [['left',left,-1],['right',right,1]]){
+              const at=offset=>4*((row-730)*1024+x+offset*out);
+              for(const d of [4,5,6]){
+                if(base[at(-d)]===skin[at(-d)]||base[at(d)]!==skin[at(d)])
+                  throw Error('Broad neck boundary '+side+' at '+row);
+              }
+              if(base[at(9)]===lining[at(9)]||base[at(-9)]!==lining[at(-9)])
+                throw Error('Summit lining boundary '+side+' at '+row);
+            }
+          }
           await choose({faces,clothing});
         }
         const leftArm=sample(45,1000),rightArm=sample(979,1000);
