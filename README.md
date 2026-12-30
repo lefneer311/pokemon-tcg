@@ -6,7 +6,7 @@
 
 ![Eight portraits composited in the workshop](previews/forward.png)
 
-Revision 2 opens with the Artist beret, Summit hoodie and star earrings. Switch Face to compare the first row. Each face has independent ear anchors and fit settings for facial features, hair, eyewear, headwear and clothing. The front and rear hair share a color ramp. The fit data and masks live in the studio renderer.
+Revision 3 opens with round glasses, a Spruce beanie and copper hair on the Round face. The top row compares all four frame styles. Each frame uses its own bridge anchor, scale and vertical fit. Hat linings render behind the hair and the brim sits above it. Both hair layers use a shared pigment with separate shading calibration.
 
 The prototype uses 58 painted layers including nine scenes. It tests one forward pose. No game update or TrueNAS installation is needed. The story-mode client does not yet read this library.
 

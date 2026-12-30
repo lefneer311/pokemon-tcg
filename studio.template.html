@@ -3,10 +3,10 @@
 *{box-sizing:border-box}body{margin:0;background:#f6efdf;color:#2e302b;font:16px system-ui}main{max-width:1100px;margin:auto;padding:4vw 20px;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw}section{position:sticky;top:20px;align-self:start}canvas{display:block;width:100%;border-radius:14px;box-shadow:0 6px 20px #48290622}h1{font: bold 38px Georgia;margin:8px 0 24px}small{font-weight:bold;letter-spacing:2px;color:#a04425}article,footer{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:14px;font-weight:600}select,input,button{margin-top:5px;border:1px solid #c7bca7;background:#fffaf0;color:inherit;width:100%;height:38px;border-radius:7px;font:inherit;padding:4px 8px}button{cursor:pointer;font-weight:600}footer{margin-top:14px}#save{background:#244f47;color:white}h2{font:22px Georgia;margin-bottom:12px}@media(max-width:730px){main{display:block;padding:12px}section{top:0;background:#f6efdf;padding:8px 0 15px}canvas{width:min(43vh,100%);margin:auto}h1{font-size:26px;margin:4px 0 12px}}
 </style>
 <main><section><canvas width="1024" height="1024" aria-label="Your portrait"></canvas><footer><button id="mix">Surprise me</button><button id="save">Save PNG</button></footer></section>
-<div><small>TRAINER STUDIO &nbsp; / &nbsp; 02</small><h1>Portrait workshop</h1><article id="parts"></article><h2>Paint palette</h2><article id="colors"></article><button id="reset">Restore original</button></div></main>
+<div><small>TRAINER STUDIO &nbsp; / &nbsp; 03</small><h1>Portrait workshop</h1><article id="parts"></article><h2>Paint palette</h2><article id="colors"></article><button id="reset">Restore original</button></div></main>
 <script>
 const library=/*library*/;
-const controls={},images={},initial={eyes:'Focus',mouths:'Grin',backgrounds:'Academy',headwear:'Artist',clothing:'Summit',earrings:'Star','hair-back':'Waves',eyebrows:'Soft'};
+const controls={},images={},initial={eyes:'Focus',mouths:'Grin',backgrounds:'Academy',faces:'Round',glasses:'Round',headwear:'Spruce',clothing:'Summit',earrings:'Star','hair-back':'Waves',eyebrows:'Soft'};
 function control(key,label,parent,options){
  const field=document.createElement('label');
  field.textContent=label;
@@ -17,7 +17,7 @@ function control(key,label,parent,options){
  }else{el.type='color';el.value=palette[key]}
  controls[key]=el;el.name=key;field.append(el);parent.append(field);el.oninput=render;
 }
-const palette={Skin:'#e59d6c',Hair:'#623e32',Iris:'#38658a',Frames:'#a43729',Primary:'#354165',Secondary:'#c64630'};
+const palette={Skin:'#e59d6c',Hair:'#903625',Iris:'#38658a',Frames:'#a43729',Primary:'#354165',Secondary:'#c64630'};
 for(const [key,label] of Object.entries({faces:'Face',backgrounds:'Scene',eyes:'Eyes',eyebrows:'Brows',noses:'Nose',mouths:'Expression','hair-front':'Fringe','hair-back':'Length',clothing:'Jacket',earrings:'Earrings',glasses:'Glasses',headwear:'Headwear'})){
  const options=Object.keys(library[key]);
  if(['hair-back','glasses','earrings','headwear','hair-front'].includes(key))options.unshift('None');
@@ -68,8 +68,40 @@ const brims={
  Honey:'M0 400 L267 400 L267 355 Q522 184 767 355 L767 400 L1024 400',
  Poppy:'M0 400 L243 400 L243 355 Q496 184 747 355 L747 400 L1024 400'
 };
+// Original bridge center, top rim, width including hinges, vertical scale.
+const frames={
+ Round:[519,390,443,.78],
+ Oval:[516,408,456,.83],
+ Reader:[502,408,486,.83],
+ Wing:[496,396,490,.81]
+};
+function wearFrames(name,fit){
+ const [bridge,top,width,sy]=frames[name];
+ const half=Math.round(190*fit.width);
+ const rim=fit.eye-46+{Round:0,Oval:5,Reader:11,Wing:4}[name];
+ const hinge=rim+(464-top)*sy;
+ // Continue the hinges to the temples behind the fringe.
+ for(const side of [-1,1]){
+   ctx.beginPath();
+   ctx.moveTo(512+side*(half-4),hinge);
+   ctx.lineTo(512+side*222*fit.width,fit.eye-4);
+   ctx.lineCap='round';
+   ctx.lineWidth=9;ctx.strokeStyle='#321f20';ctx.stroke();
+   ctx.lineWidth=5;ctx.strokeStyle=controls.Frames.value;ctx.stroke();
+ }
+ ctx.translate(512,rim);
+ ctx.scale(2*half/width,sy);
+ ctx.translate(-bridge,-top);
+}
+// Keep wisps under the crown and let them spread below the band.
+const hats={
+ Spruce:[-11,22,.96,332],
+ Artist:[20,13,1,311],
+ Honey:[-11,17,1,305],
+ Poppy:[14,17,1,305]
+};
 function place(key,fit){
- const name=controls[key].value;
+ const name=controls[key==='lining'?'headwear':key].value;
  const centered=(scale,y=0,x=0)=>{ctx.translate(512+x,y);ctx.scale(scale,1);ctx.translate(-512,0)};
  ctx.save();
  if(key==='earrings'){
@@ -88,14 +120,19 @@ function place(key,fit){
    if(key==='mouths')centered(fit.width,fit.lip-650);
    if(key==='noses')centered(fit.width,fit.nose-579);
    if(key==='eyes'||key==='eyebrows')centered(fit.width,fit.eye-462);
-   if(key==='glasses')centered(fit.width,fit.eye-474,{Round:-6,Oval:-4,Reader:9,Wing:12}[name]);
+   if(key==='glasses')wearFrames(name,fit);
    if(key.startsWith("hair")){
      centered(fit.crown,(fit.eye-462)*.5);
-     if(controls.headwear.value!=="None")ctx.clip(new Path2D("M0 291 L236 291 L315 165 H710 L790 291 H1024 V1024 H0 Z"));
+     const hat=hats[controls.headwear.value];
+     if(hat){
+       const y=hat[3], edge=controls.headwear.value==='Spruce'?230:247;
+       ctx.clip(new Path2D(`M0 1024 V${y+133} Q${edge} ${y+100} ${edge} ${y} L320 218 H704 L${1024-edge} ${y} Q${1024-edge} ${y+100} 1024 ${y+133} V1024Z`));
+     }
    }
-   if(key==='headwear'){
-     centered(fit.crown,(fit.eye-462)*.5,{Artist:20,Honey:-12,Poppy:14,Spruce:-10}[name]);
-     ctx.clip(new Path2D(brims[name]+' V0 H0 Z'));
+   if(key==='headwear'||key==='lining'){
+     const [dx,dy,scale]=hats[name];
+     centered(fit.crown*scale,(fit.eye-462)*.5+dy,dx);
+     if(key==='headwear')ctx.clip(new Path2D(brims[name]+' V0 H0 Z'));
    }
    ctx.drawImage(temp,0,0);
  }
@@ -105,7 +142,10 @@ function place(key,fit){
 function tint(key){
  // Normalize the two different painted chestnuts to one ramp, including at reset.
  const hair=key.startsWith('hair')||key==='eyebrows';
- const pivot=key==='hair-back'?72:65;
+ const back=key==='hair-back';
+ // The rear sheet uses flat blocks of shadow and bright copper rim light.
+ // Match those values to the textured fringe before applying the chosen pigment.
+ const pivot=back?77:65;
  if(!hair&&Object.keys(palette).every(k=>controls[k].value===palette[k]))return;
  const target=Object.fromEntries(Object.keys(palette).map(k=>[k,rgb(controls[k].value)]));
  const pixels=layer.getImageData(0,0,1024,1024),p=pixels.data;
@@ -119,12 +159,13 @@ function tint(key){
    else if(key==='faces'||key==='noses')channel='Skin';
    else if(hair){
      const tone=(r+2*g+b)/4;
-     const amount=Math.max(0,Math.min(1,(tone-29)/(pivot-29)));
-     const shine=Math.max(0,Math.min(1,(tone-pivot)/148));
+     const floor=back?34:24;
+     const amount=Math.max(0,Math.min(1,(tone-floor)/(pivot-floor)));
+     const shine=Math.max(0,Math.min(1,(tone-pivot)/(back?260:170)));
      for(let c=0;c<3;c++){
        const mid=target.Hair[c];
        const ink=Math.min(21,mid*.22);
-       p[i+c]=ink+(mid-ink)*amount+([255,215,161][c]-mid)*shine;
+       p[i+c]=ink+(mid-ink)*amount+(255-mid)*shine*(.38+.62*mid/255);
      }
      continue;
    }
@@ -148,6 +189,17 @@ async function render(){
  }));
  if(id!==revision)return;
  selected.forEach((k,i)=>{
+   // Sandwich the crown around the head so the cuff has a visible underside.
+   if(k==='backgrounds'){
+     ctx.drawImage(loaded[i],0,0);
+     const hat=selected.indexOf('headwear');
+     if(hat>=0){
+       layer.clearRect(0,0,1024,1024);
+       layer.drawImage(loaded[hat],0,0);
+       place('lining',fits[controls.faces.value]);
+     }
+     return;
+   }
    layer.clearRect(0,0,1024,1024);layer.drawImage(loaded[i],0,0);
    if(k==="glasses")unfold(controls.glasses.value);
    if(!['backgrounds','earrings','headwear','mouths'].includes(k))tint(k);
