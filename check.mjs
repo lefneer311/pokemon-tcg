@@ -11,6 +11,17 @@ try {
   await page.setContent(readFileSync('previews/studio.html','utf8'));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=390));
   await page.evaluate(async()=>{
+    if(view.value!=='study')throw Error('Missing master preview');
+    await render();
+    const original=canvas.toDataURL();
+    const sampleStudy=(x,y)=>output.getImageData(x,y,1,1).data.join();
+    const corner=sampleStudy(10,10),curl=sampleStudy(293,300);
+    await choose({...laboratory,view:'study',mirrored:true});
+    if(corner!==sampleStudy(10,10)||curl!==sampleStudy(730,300))throw Error("Study mirror");
+    await choose({...laboratory,view:'study'});
+    if(canvas.toDataURL()!==original)throw Error('Study reset');
+    await choose({...laboratory,view:'study',backgrounds:'Coast'});
+    if(corner===sampleStudy(10,10)||curl!==sampleStudy(293,300))throw Error('Scene separation');
     await choose();
     for(const [key,options] of Object.entries(library)){
       for(const name in options){

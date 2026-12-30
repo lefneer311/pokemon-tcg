@@ -64,3 +64,7 @@ Read [the production and scoring requirements](PRODUCTION.md) before prompting. 
 - [ ] Enlarge both ears. Check the thin hoop through each lobe, plus the individual smaller piercings on the exposed ear rim and near the lobe. Toggle all jewelry off. No metal marks may remain. Repeat with the swept fringe, then mirror and check sides.
 - [ ] Mirror the subject against a fixed asymmetric background. Check the far eye, earring count, glasses, part, cast shadows, arms and rear shoulder. Compare preview and saved PNG. Toggle twice. Check saved game orientation after reopening wherever the renderer is implemented.
 - [ ] Record pass, fail or pending with evidence for every row. Stop batch production on any failure or pending approval.
+
+## 5. Full figure transparency
+
+Inspect solid hair and clothing on bright and dark backgrounds. Near-opaque pixels inside a painted mass can admit scenery even when the outline looks correct. Sample the same interior point before and after a scene change and at its reflected coordinate after mirroring. The pixel must stay unchanged. Preserve antialiasing on the contour. Run `node study.mjs` for the laboratory master after the normal checks.

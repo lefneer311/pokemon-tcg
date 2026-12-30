@@ -1,5 +1,7 @@
 # Painted player avatars
 
+[Review the new laboratory painting](studies/lab-10/README.md) · [Compare with the approved portrait](studies/lab-10/comparison.png)
+
 **Start with [mandatory prompt instructions](AGENTS.md) and [production requirements](PRODUCTION.md) before every generation or edit.** Revision 9 failed visual review. The left panel below is the reference. The center and right are rejected studies.
 
 [Painting instructions and nine reference portraits](PAINTING.md) · [Fitting checklist](FIT-CHECKS.md)
@@ -14,7 +16,7 @@ Run `node lab.mjs` after building to refresh the [laboratory portrait](previews/
 
 ![Sixteen portraits composited in the workshop](previews/forward.png)
 
-Revision 9 opens with the laboratory portrait. The Revision 9 study button restores it. Mirror image reverses the trainer in both preview and export while keeping the scene fixed. Read [the fitting checklist](FIT-CHECKS.md) before producing new artwork. The columns show Artist, Cap, Spruce and Bow. Rows show Angular, Broad, Heart and Round. Use Hat in the paint palette to recolor any of the four. Cap replaces Honey and Poppy. Both hair layers follow the hat band and temple boundaries. Bow sits on top of the hairstyle.
+The workshop opens with [study 10](studies/lab-10/README.md), a complete painted figure with scene selection and mirroring. Switch View to Layer editor for the previous prototype. The Revision 9 study button restores it. Mirror image reverses the trainer in both preview and export while keeping the scene fixed. Read [the fitting checklist](FIT-CHECKS.md) before producing new artwork. The columns show Artist, Cap, Spruce and Bow. Rows show Angular, Broad, Heart and Round. Use Hat in the paint palette to recolor any of the four. Cap replaces Honey and Poppy. Both hair layers follow the hat band and temple boundaries. Bow sits on top of the hairstyle.
 
 [Inspect the Broad and Summit neckline at full resolution](previews/broad-summit.png).
 

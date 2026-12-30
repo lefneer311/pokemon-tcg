@@ -2,9 +2,12 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6efdf;color:#2e302b;font:16px system-ui}main{max-width:1100px;margin:auto;padding:4vw 20px;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw}section{position:sticky;top:20px;align-self:start}canvas{display:block;width:100%;border-radius:14px;box-shadow:0 6px 20px #48290622}h1{font: bold 38px Georgia;margin:8px 0 24px}small{font-weight:bold;letter-spacing:2px;color:#a04425}article,footer{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:14px;font-weight:600}select,input,button{margin-top:5px;border:1px solid #c7bca7;background:#fffaf0;color:inherit;width:100%;height:38px;border-radius:7px;font:inherit;padding:4px 8px}button{cursor:pointer;font-weight:600}footer{margin-top:14px}#save{background:#244f47;color:white}h2{font:22px Georgia;margin-bottom:12px}@media(max-width:730px){main{display:block;padding:12px}section{top:0;background:#f6efdf;padding:8px 0 15px}canvas{width:min(43vh,100%);margin:auto}h1{font-size:26px;margin:4px 0 12px}}
 #mirror{width:20px;height:20px;vertical-align:middle;margin:0 4px 12px 0}
+[hidden]{display:none!important}#view{margin-bottom:14px}#note{margin:0 0 18px;line-height:1.5}
 </style>
 <main><section><canvas width="1024" height="1024" aria-label="Your portrait"></canvas><footer><button id="mix">Surprise me</button><button id="save">Save PNG</button></footer></section>
-<div><small>TRAINER STUDIO &nbsp; / &nbsp; 09</small><h1>Portrait workshop</h1><label><input id="mirror" type="checkbox"> Mirror image</label><article id="parts"></article><h2>Paint palette</h2><article id="colors"></article><button id="reset">Revision 9 study</button></div></main>
+<div><small>TRAINER STUDIO &nbsp; / &nbsp; 10</small><h1>Portrait workshop</h1>
+<label>View<select id="view"><option value="study">Laboratory painting</option><option value="editor">Layer editor · revision 9</option></select></label>
+<p id="note">Single painted figure for review. Change the scene or mirror the portrait. Switch to the layer editor to compare the previous study.</p><label><input id="mirror" type="checkbox"> Mirror image</label><article id="parts"></article><h2>Paint palette</h2><article id="colors"></article><button id="reset">Revision 9 study</button></div></main>
 <script>
 const library=/*library*/;
 const controls={},images={},initial={eyes:'Focus',mouths:'Grin',backgrounds:'Academy',faces:'Broad',glasses:'Round',headwear:'Cap',clothing:'Summit',earrings:'Star','hair-back':'Waves',eyebrows:'Soft'};
@@ -314,15 +317,24 @@ function tint(key){
  }
  layer.putImageData(pixels,0,0)
 }
+const view=document.querySelector('#view');
+const painting=new Image();
+painting.src=/*painting*/;
+view.onchange=()=>render();
 let revision=0;
 async function render(){
  const id=++revision;
  const order=['backgrounds','hair-back','clothing','faces','eyes','eyebrows','noses','mouths','earrings','glasses','hair-front','headwear'];
- const selected=order.filter(k=>controls[k].value!=='None');
+ const study=view.value==='study';
+ document.querySelector('#note').hidden=!study;
+ for(const [key,el] of Object.entries(controls))el.parentElement.hidden=study&&key!=='backgrounds';
+ for(const el of document.querySelectorAll('h2,#colors,#reset'))el.hidden=study;
+ const selected=study?['backgrounds']:order.filter(k=>controls[k].value!=='None');
  const loaded=await Promise.all(selected.map(k=>{
    const name=controls[k].value;
    return images[k+name]??=(async()=>{const img=new Image();img.src=library[k][name];await img.decode();return img})();
  }));
+ if(study)await painting.decode();
  if(id!==revision)return;
  // Keep registration and clipping in native coordinates. Flip only the completed figure.
  ctx=mirror.checked?subject.getContext('2d'):output;
@@ -349,6 +361,12 @@ async function render(){
    if(!['backgrounds','earrings','headwear','mouths'].includes(k))tint(k);
    place(k,fits[controls.faces.value]);
  });
+ if(study){
+   ctx.save();
+   ctx.imageSmoothingQuality='high';
+   ctx.drawImage(painting,0,0,1024,1024);
+   ctx.restore();
+ }
  if(mirror.checked){
    output.save();
    output.setTransform(-1,0,0,1,1024,0);
@@ -358,6 +376,7 @@ async function render(){
  }
 }
 function choose(values={}){
+ view.value=values.view??'editor';
  mirror.checked=values.mirrored??false;
  for(const [k,el] of Object.entries(controls))el.value=values[k]??initial[k]??palette[k]??el.options[0].value;
  return render();
@@ -365,9 +384,9 @@ function choose(values={}){
 const laboratory={faces:'Heart',backgrounds:'Study',eyes:'Poised',eyebrows:'Lift',noses:'Plane',mouths:'Knowing','hair-front':'Undercut','hair-back':'None',headwear:'None',clothing:'Scholar',glasses:'Wire',earrings:'Hoops',Hair:'#382e33',Frames:'#885730',Iris:'#553b29',Primary:'#633b4a',Secondary:'#ead7b5'};
 reset.onclick=()=>choose(laboratory);
 mix.onclick=()=>{
- for(const el of Object.values(controls))if(el.options)el.selectedIndex=Math.floor(Math.random()*el.options.length);
+ for(const el of Object.values(controls))if(el.options&&!el.parentElement.hidden)el.selectedIndex=Math.floor(Math.random()*el.options.length);
  render();
 };
 save.onclick=async()=>{await render();const a=document.createElement('a');a.href=canvas.toDataURL();a.download='trainer.png';a.click()};
-choose(laboratory);
+choose({...laboratory,view:'study'});
 </script></html>
