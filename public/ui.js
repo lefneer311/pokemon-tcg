@@ -1332,13 +1332,15 @@ function fly(from, to, { front = null, delay = 0, rot = 0, offsetY = 0, faceUp =
   const getTarget = typeof to === 'function' ? to : () => to;
   let tEl = getTarget();
   if (!from || !tEl) return Promise.resolve();
+  // Dragged cards can start at a screen rectangle instead of a DOM element.
+  const sleeve = from.closest?.('#opp-piles,#opp-prizes,#opp-hand,.mat.opp') ? rivalBack : battleBack;
   const a = cardBox(from.getBoundingClientRect());
   let b = layoutBox(tEl);
   const w = b.width, h = b.height;
   const el = document.createElement('div');
   el.className = 'fly';
   Object.assign(el.style, { left: '0px', top: '0px', width: `${w}px`, height: `${h}px`, transformOrigin: '50% 50%', visibility: 'hidden' });
-  el.innerHTML = `<div class="fly-inner ${front ? '' : 'back-only'}">${front ? `<img class="ff" src="${front}" alt="">` : ''}<img class="fb" src="${from.closest('#opp-piles,#opp-prizes,#opp-hand,.mat.opp') ? rivalBack : battleBack}" alt=""></div>`;
+  el.innerHTML = `<div class="fly-inner ${front ? '' : 'back-only'}">${front ? `<img class="ff" src="${front}" alt="">` : ''}<img class="fb" src="${sleeve}" alt=""></div>`;
   document.body.append(el);
   const inner = el.firstChild;
   const D = 760, s0 = a.width / w;
