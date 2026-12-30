@@ -2,12 +2,18 @@
 
 [Preview gallery](previews/) · [Installable library](avatars/) · [Art direction](https://github.com/lefneer311/pokemon-tcg/blob/feature/story-mode/docs/PTCG-Academy-Art-Style-Guide.md)
 
-**Status** — Library layout ready. No painted layers released yet. The first milestone is a forward-facing composite and a fit check of interchangeable parts.
+**Forward-facing proof of concept** — Download [studio.html](previews/studio.html) using Download raw file and open it in a browser. The file works offline. Use Save PNG to keep the current portrait. Selections last until reload.
+
+![Eight portraits composited in the workshop](previews/forward.png)
+
+The prototype uses 58 painted layers including nine scenes. It tests one forward pose. No game update or TrueNAS installation is needed. The story-mode client does not yet read this library.
+
+Run `node build.mjs` to embed the manifest and WebP layers in the standalone workshop. Edit `studio.template.html` to change placement logic, paint controls or render order. Run `node check.mjs` with Playwright installed and CHROMIUM set to the browser executable. Color channels use the painted palette to identify tints, so extreme shifts can also tint adjacent details. The glasses and hair overlaps remain experimental.
 
 ## Where artwork goes
 
 - `previews/` holds rendered examples and comparison sheets for review. These flattened images stay out of the game.
-- `avatars/` holds approved layers, backgrounds, textures and the future manifest. Empty folders have .gitkeep markers.
+- `avatars/` holds approved layers, backgrounds, textures and the manifest. Empty folders have .gitkeep markers.
 - Pose layers share a 1024 × 1024 transparent canvas. Preserve the canvas bounds when exporting so the layers align. Keep front and rear hair separate.
 
 ## TrueNAS

@@ -1,0 +1,88 @@
+{
+  "size": 1024,
+  "pose": "forward",
+  "layers": {
+    "backgrounds": {
+      "Bluff": "backgrounds/bluff.webp",
+      "Academy": "backgrounds/academy.webp",
+      "Woodland": "backgrounds/woodland.webp",
+      "Ridge": "backgrounds/ridge.webp",
+      "Harbor": "backgrounds/harbor.webp",
+      "Meadow": "backgrounds/meadow.webp",
+      "Study": "backgrounds/study.webp",
+      "Coast": "backgrounds/coast.webp",
+      "Pass": "backgrounds/pass.webp"
+    },
+    "hair-back": {
+      "Bob": "poses/forward/hair-back/bob.webp",
+      "Waves": "poses/forward/hair-back/waves.webp"
+    },
+    "earrings": {
+      "Gold": "poses/forward/earrings/gold.webp",
+      "Turquoise": "poses/forward/earrings/turquoise.webp",
+      "Star": "poses/forward/earrings/star.webp"
+    },
+    "clothing": {
+      "Trail": "poses/forward/clothing/trail.webp",
+      "Varsity": "poses/forward/clothing/varsity.webp",
+      "Summit": "poses/forward/clothing/summit.webp",
+      "Field": "poses/forward/clothing/field.webp"
+    },
+    "faces": {
+      "Angular": "poses/forward/faces/angular.webp",
+      "Broad": "poses/forward/faces/broad.webp",
+      "Heart": "poses/forward/faces/heart.webp",
+      "Round": "poses/forward/faces/round.webp"
+    },
+    "eyes": {
+      "Keen": "poses/forward/eyes/keen.webp",
+      "Bright": "poses/forward/eyes/bright.webp",
+      "Open": "poses/forward/eyes/open.webp",
+      "Gentle": "poses/forward/eyes/gentle.webp",
+      "Focus": "poses/forward/eyes/focus.webp",
+      "Spark": "poses/forward/eyes/spark.webp"
+    },
+    "eyebrows": {
+      "Bold": "poses/forward/eyebrows/bold.webp",
+      "Arched": "poses/forward/eyebrows/arched.webp",
+      "Fierce": "poses/forward/eyebrows/fierce.webp",
+      "Soft": "poses/forward/eyebrows/soft.webp"
+    },
+    "mouths": {
+      "Smile": "poses/forward/mouths/smile.webp",
+      "Laugh": "poses/forward/mouths/laugh.webp",
+      "Smirk": "poses/forward/mouths/smirk.webp",
+      "Grin": "poses/forward/mouths/grin.webp",
+      "Calm": "poses/forward/mouths/calm.webp",
+      "Resolute": "poses/forward/mouths/resolute.webp"
+    },
+    "noses": {
+      "Button": "poses/forward/noses/button.webp",
+      "Rounded": "poses/forward/noses/rounded.webp",
+      "Fine": "poses/forward/noses/fine.webp",
+      "Straight": "poses/forward/noses/straight.webp"
+    },
+    "hair-front": {
+      "Breeze": "poses/forward/hair-front/breeze.webp",
+      "Part": "poses/forward/hair-front/part.webp",
+      "Tousled": "poses/forward/hair-front/tousled.webp",
+      "Feather": "poses/forward/hair-front/feather.webp",
+      "Ringlets": "poses/forward/hair-front/ringlets.webp",
+      "Sweep": "poses/forward/hair-front/sweep.webp",
+      "Silk": "poses/forward/hair-front/silk.webp",
+      "Curls": "poses/forward/hair-front/curls.webp"
+    },
+    "headwear": {
+      "Honey": "poses/forward/headwear/honey.webp",
+      "Poppy": "poses/forward/headwear/poppy.webp",
+      "Spruce": "poses/forward/headwear/spruce.webp",
+      "Artist": "poses/forward/headwear/artist.webp"
+    },
+    "glasses": {
+      "Round": "poses/forward/glasses/round.webp",
+      "Reader": "poses/forward/glasses/reader.webp",
+      "Oval": "poses/forward/glasses/oval.webp",
+      "Wing": "poses/forward/glasses/wing.webp"
+    }
+  }
+}
