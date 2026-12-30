@@ -91,7 +91,9 @@ The colors below are **proposed working swatches**, visually inferred from the r
 
 Use R2 as the primary style reference, R3 for serious expressions or dramatic posture. Characters should have natural anime anatomy rather than miniature or exaggerated mascot proportions. Distinguish age, face shape, complexion, build, nose, eyebrows, jawline, hairstyle and expression. Wardrobe is practical late-20th-century adventure clothing with individual personality. Technology/accessories should look usable.
 
-- Neutral/default portrait: slightly three-quarter or frontal view, shoulders relaxed, direct or near-direct gaze, clear eyes, age-appropriate friendly confidence. Rival variants may be determined, not all aggressive.
+- Vary head direction across the roster. Aim for a roughly even mix of slight turns to the viewer’s left, slight turns to the viewer’s right, and frontal poses. Let the gaze follow the pose or meet the viewer naturally.
+- Give later opponents more competitive energy through expectant grins, determined expressions, and gestures that suit their role. A military trainer might salute with a stern expression. A scientist’s glasses can catch a monitor reflection that obscures their eyes when the silhouette and expression still read at thumbnail size.
+- Use backgrounds that reflect where each encounter happens. Keep scenery quiet around the face and vary adjacent portraits enough that the early journey feels like a progression through distinct places.
 - Heads remain centered in a consistent scale across the roster; entire hair silhouette and both eyes visible; no important details near circular crop edge.
 - Stage portrait camera: approximately eye-level, head and shoulders; no dramatic fisheye, foreshortened hands or low-angle hero exaggeration.
 - Aim for head/face within central 70% of canvas; leave roughly 10% breathing room above hair and at edges. Extend shoulders slightly beyond portrait bottom if useful.
@@ -289,7 +291,7 @@ Accept at least 14/16 with **no zero** and mandatory passes on identity, technic
 
 ## 11. Batch order
 
-1. Approve style anchors and portrait template first (early woodland characters and an adult field specialist).
+1. Bug Catcher Sam, Lass Ivy, Youngster Ben and Fossil Hunter Cal are approved for use in their revised portraits with location backgrounds and varied poses. Preserve their relaxed early-story demeanor and use these portraits as style anchors.
 2. Produce remaining 35 route portraits with approved continuity. Reuse filenames for aliases where required.
 3. Validate authorized historical product media, then create only original products needed for uncovered or newly designed items; maintain packaging-view consistency.
 4. Draft environmental concepts, beginning with forest trail and academy laboratory, but implement background loader and overlay specification before mass generation.
