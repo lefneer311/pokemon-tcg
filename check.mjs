@@ -144,6 +144,12 @@ try {
     if(before===canvas.toDataURL())throw Error('No change');
     await choose();
     if(before!==canvas.toDataURL())throw Error('Reset failed');
+    await choose(laboratory);
+    const pixel=(x,y)=>ctx.getImageData(x,y,1,1).data.join();
+    const scene=pixel(14,60),hair=pixel(245,330),temple=pixel(778,330);
+    await choose({...laboratory,mirrored:true});
+    if(hair===temple||pixel(14,60)!==scene||pixel(778,330)!==hair||pixel(245,330)!==temple)
+      throw Error("Mirror must reverse the figure alone");
   });
   await page.click('#mix');
   const download=page.waitForEvent('download');

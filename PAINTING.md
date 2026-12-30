@@ -30,7 +30,7 @@ Rebuild the expression of 7 before producing a batch. Compare at equal **pupil s
 2. For the laboratory smile, measure from the base of the nose to the lowest chin contour along that axis. Place the center of the closed lip seam roughly **30%** of that distance below the nose. Start the mouth at about **two thirds of the pupil spacing** in width. Move the far corner up slightly. Keep the center nearly level.
 3. In the supplied recreation the mouth sits around **42%** down that interval, spans about **four fifths** of the pupil spacing and ends in dark hooks. Raise and shorten the seam first. Remove both hooks, then add back only the small accent needed to show the lifted corner. Leave breathing room above the chin.
 4. Lower the upper lids a little over the irises. Ease the steep inward brow angle. Let the expression read as a calm, curious scientist before adding jewelry or frames.
-5. Restore the wire rims, small hoops, swept forelock and dark plum outerwear. Compare the open space around the temples, the weight of the chin shadow and how much shoulder is visible. An optional wider framing study can show more clothing. Keep the registered game canvas unchanged during that study.
+5. Restore the wire rims, small hoops and additional ear piercings, swept forelock and dark plum outerwear. Compare the open space around the temples, the weight of the chin shadow and how much shoulder is visible. A full bust comparison is required. Keep the registered game canvas unchanged during that study.
 
 These ratios describe a closed, nearly forward smile. For a laugh, anchor the **upper lip** first and open the jaw below it. For a turned head, measure along the turned facial axis and shorten the far side.
 
@@ -100,8 +100,8 @@ Attach the nine portraits, the selected reference crop, the registered face and 
 4. Ask a reviewer to describe the expression before seeing its label. If the glasses, nose highlight or jewelry draws attention before the eyes, reduce contrast there. If the intended emotion changes when accessories are hidden, revisit the facial drawing.
 5. Run the [fitting checklist](FIT-CHECKS.md) on all compatible bases, with contrasting skin, hair and fabric palettes. Record visible defects separately from automated results. Hold the batch for artistic review if the portrait loses its expression, looks assembled from unrelated pieces or acquires color artifacts.
 
-### Laboratory study · revision 9
+### Rejected laboratory study · revision 9
 
-Compare [portrait 7, bare face and composite](previews/comparison.png) at equal pupil spacing. The forward Heart study aims for quiet confidence. Poised pupils sit near (427,470) and (603,470), Plane ends near y=573 and the Knowing seam sits near y=621. Preserve the small upward turn at the viewer’s right. Lift should stay relaxed when Wire is removed. Keep the nose shadow with Plane and the lower lip shadow with Knowing. The open shirt belongs to Scholar. The fringe covers the left temple of Wire. Hoops follow Heart’s (341,590) and (680,590) ear anchors.
+[Left is the approved reference. Center and right failed review.](references/rejected-v9.png) Do not use the old workshop coordinates as targets. The assembled study lost the rounded chin, lifted brow contours, mouth character, small extra piercings and space between earlobe and collar. Equal pupil spacing alone concealed the shift in torso proportions. Compare the whole uncut figure before checking facial details.
 
-Use the laboratory preset in studio.template.html for exact colors and the render order there for assembly. Iris controls the blue source pigment, Hair covers Lift and Undercut, Frames controls Wire, and Primary and Secondary control plum and cream. Hoops retain their painted gold. The tighter framing, larger hair mass and higher jacket collar differ from the painting. Review those proportions before extending this study to additional poses.
+Use the [mandatory prompt procedure](PRODUCTION.md) for every request, including corrections. The reusable wording above supplements the complete prompt.

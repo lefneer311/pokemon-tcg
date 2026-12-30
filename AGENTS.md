@@ -1,5 +1,15 @@
-# Painted avatar production and review
+# Mandatory instructions for every avatar artwork prompt
 
-Read [the art direction](https://github.com/lefneer311/pokemon-tcg/blob/feature/story-mode/docs/PTCG-Academy-Art-Style-Guide.md), [the component painting guide](PAINTING.md) and [the full fitting checklist](FIT-CHECKS.md) before drawing or revising any layer. Review existing approved examples first. Keep art and the offline renderer on artwork/avatars until the user approves deployment.
+This applies to every person or agent generating, editing, inpainting, separating or revising artwork anywhere on this branch, including experiments, retries and individual parts of a batch. A new image request starts a new review. Never carry forward a prior sign-off.
 
-Edit studio.template.html and the manifest or source layers. Build with node build.mjs, run node check.mjs and regenerate the fixed sheet with node review.mjs. Inspect the actual renders and report which tests ran, which combinations were inspected and any limitations. Update the checklist and add a regression test when a new defect is found.
+## Before each image call
+
+1. Read the current [Academy guide](references/PTCG-Academy-Art-Style-Guide.md), [painting guide](PAINTING.md), [production rules](PRODUCTION.md) and [entire fitting checklist](FIT-CHECKS.md), including the scoring and rejection criteria. Open the [approved nine](references/nine-portraits.png), the relevant portrait at full size, the [rejected comparison](references/rejected-v9.png) and the current assembled target. Reading filenames or a summary is insufficient.
+2. Follow [the prompt procedure](PRODUCTION.md#one-record-per-image-request). Complete a fresh brief and run `node prepare-prompt.mjs path/to/brief.json` **before** each call. Inspect the resulting prompt. Supply its full text, the approved reference images and current registration artwork to the image tool. Identify any failure example as negative evidence. Never use the revision 9 output as the style target.
+3. If references, registration or instructions are missing or conflict, resolve the discrepancy before generating. For a new master use the full approved portrait as the registration reference. Do not invent unseen anatomy or reuse a rejected fitting. Keep the scope to a single forward study until the user approves the assembled result.
+
+## After each call
+
+Record the actual prompt, references, provenance and verdict, even for a rejection. Compare the full bust and features separately. Run the review in PRODUCTION.md and FIT-CHECKS.md. Save actual studio renders and report failures, omissions and combinations tested. Add every new defect to the checklist with a reproducible visual check and an automated regression where measurable. A passing test suite never grants visual approval.
+
+Keep candidates, studio and tests on artwork/avatars. Do not replace an approved layer, expand production, update TrueNAS or promote a painting to the game without user approval. A documentation or renderer change alone does not authorize image generation.
