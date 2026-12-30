@@ -1,4 +1,4 @@
-import {poster,roundButtons,stages,svgUrl,zoomPoster} from './cup-art.js';
+import {loadPortraits,poster,roundButtons,stages,svgUrl,zoomPoster} from './cup-art.js';
 const $ = id => document.getElementById(id);
 const balances = [...document.querySelectorAll('#tickets input')];
 const setup = $('setup');
@@ -236,7 +236,7 @@ async function watchTournament(version) {
         <table><thead><tr><th>Place</th><th>Trainer</th><th>Wins</th><th>Prizes</th><th>Status</th></tr></thead><tbody></tbody></table>`;
       if(games.length) {
         const img=new Image();
-        img.src=svgUrl(poster(t));
+        loadPortraits().then(()=>{ if(img.isConnected) img.src=svgUrl(poster(t)); });
         img.alt='Live bracket · Click to zoom';
         $('view-bracket').append(img);
         $('view-bracket').after(roundButtons(t));

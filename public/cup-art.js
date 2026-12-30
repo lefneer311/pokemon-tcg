@@ -1,4 +1,14 @@
-import {vectorPortrait} from './trainer-art.js';
+import {headshot,rivalAvatar} from './avatar.js';
+
+// Both the browser and the archive renderer embed raster data. An SVG displayed
+// through <img> cannot load external images, and the archive must survive renames.
+export let portraits={};
+export function setPortraits(images) { portraits=images; }
+let loading;
+export function loadPortraits() {
+  return loading ??= fetch('/api/cup-portraits').then(r=>r.json()).then(setPortraits)
+    .catch(()=>{ loading=undefined; });
+}
 
 const themes={
   Limited:['#173e82','#62e3ff','◆'],
@@ -34,14 +44,17 @@ function rect(x,y,w,h,fill,r=12) {
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
 }
 function portrait(p,i,x,y,size) {
-  const index=p.bot?['Gary','Red','Blue','Jeff','Lass','Ivy','Sam','Rex','Ada','Brock','Misty','Erika','Koga','Sabrina','Blaine','Giovanni'].indexOf(p.label):i+16;
-  const badge=p.bot && ({Brock:'Boulder',Misty:'Cascade',Erika:'Rainbow',Koga:'Soul',Sabrina:'Marsh',Blaine:'Volcano',Giovanni:'Earth'})[p.label];
-  return vectorPortrait({badge},Math.max(index,0)).replace('<svg ',`<svg x="${x}" y="${y}" width="${size}" height="${size}" `);
+  if (p.bot && portraits[p.label]) {
+    return `<use href="#trainer-${i}" transform="translate(${x} ${y}) scale(${size/100})"/>`;
+  }
+  return headshot(p.bot?rivalAvatar(p.label):p.avatar).replace('<svg ',`<svg x="${x}" y="${y}" width="${size}" height="${size}" `);
 }
 function sheet(t,w,h,content,scale) {
   const [color]=themes[t.mode];
+  const images=t.roster.map((p,i)=>p.bot && portraits[p.label] && content.includes(`href="#trainer-${i}"`)
+    ? `<image id="trainer-${i}" width="100" height="100" preserveAspectRatio="xMidYMid meet" href="${portraits[p.label]}"/>` : '').join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w*scale}" height="${h*scale}" viewBox="0 0 ${w} ${h}" font-family="Arial,sans-serif" font-weight="bold">
-    <defs><linearGradient id="sky" x2="1" y2="1"><stop stop-color="${color}"/><stop offset=".75" stop-color="#08152d"/></linearGradient></defs>
+    <defs>${images}<linearGradient id="sky" x2="1" y2="1"><stop stop-color="${color}"/><stop offset=".75" stop-color="#08152d"/></linearGradient></defs>
     ${rect(0,0,w,h,'url(#sky)',18)}
     <g opacity=".08" fill="none" stroke="white" stroke-width="24" transform="translate(${w-55} 10) rotate(-28)">
       <circle r="185"/><circle r="48"/><path d="M-185 0H-48M48 0H185"/></g>

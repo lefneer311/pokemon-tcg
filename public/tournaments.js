@@ -4,7 +4,7 @@ import {deckError} from './kanto.js';
 import {trainerName} from './progression.js';
 
 const minute=60000, modes=['Limited','Unlimited','Draft'];
-const bots=['Gary','Red','Blue','Jeff','Lass','Ivy','Sam','Rex','Ada','Brock','Misty','Erika','Koga','Sabrina','Blaine','Giovanni'];
+export const bots=['Gary','Red','Blue','Jeff','Lass','Ivy','Sam','Rex','Ada','Brock','Misty','Erika','Koga','Sabrina','Blaine','Giovanni'];
 const cpuDecks=['zap','brushfire','overgrowth','blackout','water-blast','lightning-bug','power-reserve'];
 const sets=['base1','base2','base3','base5'];
 const energy=[97,98,99,100,101,102].map(n=>'base1-'+n);
@@ -75,7 +75,7 @@ export function create(mode,end) {
 }
 export function enter(t,name,p,data) {
   check(t.phase==='Registration' && t.players.length<16 && !t.players.some(x=>x.name===name));
-  const player={name,label:trainerName(p,name)};
+  const player={name,label:trainerName(p,name),avatar:p.avatar};
   if(t.mode!=='Draft') {
     const custom=p.custom.find(d=>d.id===data.deck);
     check(p.decks.includes(data.deck) || (t.mode==='Unlimited' && custom),'Choose an eligible deck.');
@@ -227,7 +227,7 @@ export function view(t,name,now) {
   const game=activeGame(t,i);
   const draft=p && ['Study','Draft','Build'].includes(phase);
   return {next,now,id,phase,mode,fee,prizes,end,step,rounds,podium,finished:t.finished,
-    roster:t.players.map(p=>({label:p.label,bot:p.bot})),seat:i,
+    roster:t.players.map(p=>({label:p.label,bot:p.bot,avatar:p.avatar})),seat:i,
     game:game?.id,deck:typeof p?.deck==='string'?DECKS[p.deck].name:p?.deck?.name,
     ...(draft && {starter:p.starter,picks:p.picks,hand:p.hand,chosen:p.choice,
       set:sets[Math.floor(step/11)],pool:phase==='Build'?inventory(p):undefined,

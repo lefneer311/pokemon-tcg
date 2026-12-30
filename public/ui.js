@@ -2,7 +2,9 @@ import { watchNotices } from './notices.js';
 import { equipment, trainerKit } from './playmat.js';
 import { backArt } from './league.js';
 import {headshot} from './avatar.js';
-import { deckBox, portrait } from './story-art.js';
+import { route } from './kanto.js';
+import { expeditions } from './exchanges.js';
+import { deckBox, portrait, environment } from './story-art.js';
 import { findMatch } from './multiplayer.js';
 import { matchAudio, cue, openAudio, refreshMusicSettings } from './audio.js';
 import { DECKS, CARDS, CARD_BACK, PRIZES, DECK_GROUPS, MODERN_GROUPS, loadDeck } from './cards.js';
@@ -38,9 +40,11 @@ const lastDamage = new Map(); // mon id → damage at last render, to roll the d
 const icon = (name) => `<i class="ic ic-${name}"></i>`;
 const energyIcon = (type) => (type?.includes('|') ? type.split('|').map((x) => energyIcon(x)).join('')
   : `<span class="ei ei-${type}" style="--c:var(--${type})" title="${esc(t('type.' + type))}"><i></i></span>`);
-let battleBack = CARD_BACK;
-function battleStyle(styles) {
-  battleBack = backArt(styles?.back) || CARD_BACK;
+const defaultBack = backArt('') || CARD_BACK;
+let battleBack = defaultBack, rivalBack=defaultBack;
+function battleStyle(styles, rival) {
+  battleBack = backArt(styles?.back) || defaultBack;
+  rivalBack = backArt(rival?.back || rival?.badge) || defaultBack;
 }
 let kits=[];
 function coinFinish(el,kit) {
@@ -59,7 +63,7 @@ function equipTable(items) {
     coinFinish(holder,kit);
   }
 }
-const backImg = () => `<img src="${battleBack}" alt="" draggable="false">`;
+const backImg = (side=0) => `<img src="${side ? rivalBack : battleBack}" alt="" draggable="false">`;
 
 // ---------------- Static text ----------------
 // Per-turn markers kept in a Pokémon's effects for card rules, not shown as tags.
@@ -83,7 +87,7 @@ function applyStaticText() {
 
 // ---------------- Board rendering ----------------
 function monTile(m, { active = false, owner }) {
-  if (game.phase === 'setup' && owner.idx === 1) return `<div class="mon facedown ${active ? 'active' : ''}">${backImg()}</div>`;
+  if (game.phase === 'setup' && owner.idx === 1) return `<div class="mon facedown ${active ? 'active' : ''}">${backImg(1)}</div>`;
   inspectables.set('m' + m.id, m.card);
   const ratio = m.hpLeft / m.maxHp;
   const tags = [
@@ -1187,7 +1191,7 @@ function callCoinStage() {
 }
 
 function prizesHtml(p) {
-  const slots = Array.from({ length: PRIZES }, (_, i) => (i < p.prizes.length ? backImg() : '<div class="slot"></div>')).join('');
+  const slots = Array.from({ length: PRIZES }, (_, i) => (i < p.prizes.length ? backImg(p.idx) : '<div class="slot"></div>')).join('');
   return `${slots}<div class="cap">${esc(t('ui.prizes'))}: ${p.prizes.length}</div>`;
 }
 
@@ -1249,6 +1253,7 @@ $('#board').addEventListener('click', e => {
 });
 
 function pilesHtml(p) {
+  const sleeve=p.idx ? rivalBack : battleBack;
   const top = p.discard.at(-1);
   if (top) inspectables.set('d' + p.idx, top);
   // Seen from above: the top card back, a few slightly misaligned cards peeking out from under it,
@@ -1257,7 +1262,7 @@ function pilesHtml(p) {
   const jitter = (i, k) => (Math.sin((p.idx + 1) * 12.9898 + i * 78.233 + k * 37.719) * 43758.5453) % 1;
   const deck = p.deck.length
     ? `<div class="stack deck" style="--sh:${(2 + p.deck.length / 6).toFixed(1)}">${Array.from({ length: under }, (_, i) =>
-        `<img class="under" src="${battleBack}" alt="" draggable="false" style="transform: translate(${(jitter(i, 1) * 2.2).toFixed(2)}px, ${(jitter(i, 2) * 2.2).toFixed(2)}px) rotate(${(jitter(i, 3) * 2.6).toFixed(2)}deg)">`).join('')}<img class="top" src="${battleBack}" alt="" draggable="false"></div>`
+        `<img class="under" src="${sleeve}" alt="" draggable="false" style="transform: translate(${(jitter(i, 1) * 2.2).toFixed(2)}px, ${(jitter(i, 2) * 2.2).toFixed(2)}px) rotate(${(jitter(i, 3) * 2.6).toFixed(2)}deg)">`).join('')}<img class="top" src="${sleeve}" alt="" draggable="false"></div>`
     : '<div class="empty"></div>';
   const tilt = (c) => ((c.uid * 37) % 15) - 7;
   const discard = top
@@ -1333,7 +1338,7 @@ function fly(from, to, { front = null, delay = 0, rot = 0, offsetY = 0, faceUp =
   const el = document.createElement('div');
   el.className = 'fly';
   Object.assign(el.style, { left: '0px', top: '0px', width: `${w}px`, height: `${h}px`, transformOrigin: '50% 50%', visibility: 'hidden' });
-  el.innerHTML = `<div class="fly-inner ${front ? '' : 'back-only'}">${front ? `<img class="ff" src="${front}" alt="">` : ''}<img class="fb" src="${battleBack}" alt=""></div>`;
+  el.innerHTML = `<div class="fly-inner ${front ? '' : 'back-only'}">${front ? `<img class="ff" src="${front}" alt="">` : ''}<img class="fb" src="${from.closest('#opp-piles,#opp-prizes,#opp-hand,.mat.opp') ? rivalBack : battleBack}" alt=""></div>`;
   document.body.append(el);
   const inner = el.firstChild;
   const D = 760, s0 = a.width / w;
@@ -1443,7 +1448,7 @@ function render() {
   // the opponent's hand: card backs held upside down along the top edge, fanned like a real hand seen from across the table.
   const n = opp.hand.length, mid = (n - 1) / 2;
   put($('#opp-hand'), `<div class="ofan">${opp.hand.map((_, i) =>
-    `<div class="ocard ${oppArriving.has(i + 1) ? 'arriving' : ''}" style="--r:${((i - mid) * Math.min(4, 24 / Math.max(n, 1))).toFixed(2)}deg;--y:${(Math.abs(i - mid) * 1.5).toFixed(1)}px">${backImg()}</div>`).join('')}</div>
+    `<div class="ocard ${oppArriving.has(i + 1) ? 'arriving' : ''}" style="--r:${((i - mid) * Math.min(4, 24 / Math.max(n, 1))).toFixed(2)}deg;--y:${(Math.abs(i - mid) * 1.5).toFixed(1)}px">${backImg(1)}</div>`).join('')}</div>
     <span class="ocount" title="${esc(t('ui.handCount'))}">${n}</span>`);
 
   const newCards = you.hand.filter((c) => !seenHand.has(c.uid));
@@ -2449,7 +2454,10 @@ function loadSave() {
   try { return JSON.parse(localStorage.getItem(SAVE_KEY)); } catch { return null; }
 }
 
-function resetTable() {
+function resetTable(scene) {
+  const bg=scene && environment(scene);
+  $('#board').classList.toggle('with-art',!!bg);
+  $('#board').style.setProperty('--scene',bg?`url("${bg}")`:'none');
   $('#battle-avatar').hidden=true;
   matchAudio(true);
   lastDamage.clear();
@@ -2767,12 +2775,13 @@ if (!inApp) {
 // Multiplayer decisions return to the server instead of advancing a local game.
 const networkTable = {
   enter(close, myId, opponent, [own,other], intro) {
+    const scene=route[other.index] || expeditions.find(q=>q.index===other.index);
     if (other.index!==undefined) {
       other=trainerKit(other.index,opponent);
     } else if (intro) {
       other={...other,key:intro[1].deckKey,title:intro[1].deckName};
     }
-    battleStyle(own);
+    battleStyle(own,other);
     equipTable([own,other]);
     const id = ++gameId;
     leaveMatch = close;
@@ -2787,7 +2796,7 @@ const networkTable = {
     renderLog();
     clearActions();
     $('#tips').innerHTML = '';
-    resetTable();
+    resetTable(scene);
     animateDraws = true;
     const ready=intro && versus([myId,opponent],intro);
     return { ready, human: new HumanController(id), hooks: gameHooks(id) };

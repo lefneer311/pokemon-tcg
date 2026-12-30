@@ -80,10 +80,14 @@ Caddy serves HTTP and HTTPS by default. Use HTTPS for passwords. Use a unique pa
    The mounted directory should directly contain `base1` through `base5`,
    `gym1`, `gym2` and `basep`. For example, use `base1/4.png` and
    `base1/4_hires.png`. The suffixes `_high_res` and `_highres` also work.
-   PNG, JPEG and WebP files are indexed on startup. Restart after adding files.
+   PNG, JPEG and WebP files are indexed at startup, every minute and
+   when a browser requests the artwork index. Reload the game after adding,
+   replacing or removing files. The server can stay running.
    The startup log shows the count and `/api/card-art` lists available sizes.
    Select a card image in Collection, Decks, pack results or Promos to enlarge it.
    The Black Star album tracks all 53 challenge rewards even without a mount.
+   See the [artwork filename catalog](docs/artwork.csv) for all eight folders
+   and the [artwork guide](docs/artwork.md) for sizing, aliases and poster behavior.
    Optional artwork overrides use the same mount. For example, place
    `trainers/bug-catcher-sam.png`, `trainers/brock.png`, `trainers/lt-surge.png`,
    `decks/gym-brock.png` or `packs/base1.png` under the assets directory.

@@ -1,3 +1,5 @@
+import {setPortraits} from '../public/cup-art.js';
+const mountedGary='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVQI12P8z/CfgYGBiYGBgYGBAQAYEgICZji7GAAAAABJRU5ErkJggg==';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {once} from 'node:events';
@@ -82,6 +84,7 @@ try {
   const {users}=await operator('login',{username:'admin',password:process.env.TCG_ADMIN_PASSWORD});
   for(const original of users) await operator('update',{original,name:original.name,username:original.name,password:'',coins:1000,suspended:false,
     tickets:{single:0,five:0,ten:0,deck:0,challenger:1}});
+  setPortraits({Gary:mountedGary});
   await operator('startCup',{mode:'Draft'});
   await operator('startCup',{mode:'Limited'},400);
   const event=state().id;
@@ -141,10 +144,12 @@ try {
   const archive=(await a('cupHistory')).items[0];
   assert.deepEqual(archive.placements.map(p=>p.place),[1,2,3,4,5,5,5,5,9,9,9,9,9,9,9,9]);
   assert.match(archive.small,/Podium/);
+  setPortraits({}); // The original mount is no longer available.
   const {hires}=await a('cupImage',{id:event});
   assert.match(hires,/width="3040"/);
   assert.match(hires,/CHAMPIONSHIP/);
   assert.match(hires,/BRONZE/);
+  assert.ok(hires.includes(mountedGary));
   await a('postOffer',{deckId:deck.id,want});
   const listing=async()=> (await a('profile',{board:true})).board.offers[0];
   await a('cancelOffer',{id:(await listing()).id});

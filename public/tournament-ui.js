@@ -1,4 +1,4 @@
-import {poster,roundButtons,svgUrl,zoomPoster,stages as rounds} from './cup-art.js';
+import {loadPortraits,poster,roundButtons,svgUrl,zoomPoster,stages as rounds} from './cup-art.js';
 import {CARDS,DECKS} from './cards.js';
 import {stock,deckError} from './kanto.js';
 
@@ -83,7 +83,7 @@ export function showCup(root,p,{art,esc,send,confirm,status,play,history}) {
     const button=document.createElement('button');
     button.className='cup-poster';
     const img=new Image();
-    img.src=svgUrl(poster(t));
+    loadPortraits().then(()=>{ if(img.isConnected) img.src=svgUrl(poster(t)); });
     img.alt='View '+t.mode+' tournament bracket · Zoom in';
     button.append(img);
     button.onclick=()=>zoomPoster(poster(t,2));

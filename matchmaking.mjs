@@ -124,7 +124,7 @@ function pair(a, b, campaign) {
         }));
         views[i].equipment=[
           {...own,box:seat.style?.box,coin:seat.style?.coin,back:seat.style?.back},
-          campaign && !a.cup ? {index:campaign.index} : {cover:other.deck.cover || 'halo',box:other.style?.box,coin:other.style?.coin},
+          campaign && !a.cup ? {index:campaign.index} : {cover:other.deck.cover || 'halo',box:other.style?.box,coin:other.style?.coin,back:other.style?.back},
         ];
       }
       views[i].opponent = seat.opponent;

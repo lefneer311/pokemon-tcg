@@ -439,7 +439,7 @@ try {
   assert.equal(opening.equipment[0].back,look.back);
   assert.equal(opening.equipment[0].coin,look.coin);
   const remote = await match('poll', { token: b.token, wait: true });
-  assert.deepEqual(remote.equipment[1], { cover: opening.equipment[0].cover || 'halo', coin: look.coin });
+  assert.deepEqual(remote.equipment[1], { cover: opening.equipment[0].cover || 'halo', coin: look.coin, back:look.back });
   assert.equal(remote.equipment[0].key,'zap');
   assert.deepEqual(remote.intro,[...opening.intro].reverse());
   assert.deepEqual(remote.intro[1],{avatar,deckName:'Promo deck',npc:false});

@@ -5,12 +5,12 @@ import { milestones, regions, setRank, trainerName } from './progression.js';
 import { tradeViews } from './trade-board.js';
 import { openAudio, watchStoryMenu } from './audio.js';
 import { t } from './i18n.js';
-import { accessories, premium, premiumCost, rematchLimit, rotation, tracks, tokens, label, monthlyPrize, skins, backArt, baseCoins, winnerCoins } from './league.js';
+import { accessories, premium, premiumCost, rematchLimit, rotation, tracks, tokens, label, monthlyPrize, skins, backArt, coinArt, baseCoins, winnerCoins } from './league.js';
 import { available, price, values, surplus, trades, expeditions } from './exchanges.js';
 import { promoFace } from './promos.js';
 import { covers, theme, coverImage } from './deck-covers.js';
 import { face } from './classic.js';
-import { badgeIcon, illustration, portrait, product, deckBox } from './story-art.js';
+import { badgeIcon, illustration, portrait, product, deckBox, environment } from './story-art.js';
 import { CARDS, DECKS, promos } from './cards.js';
 import { regionMap } from './kanto-map.js';
 import { finish, setSizes, slotsFor } from './boosters.js';
@@ -198,8 +198,9 @@ export function openStory(explainCard, start, online) {
     let step=0;
     function show() {
       const [title,image,text]=pages[step];
+      const lab=environment({place:'Laboratory'}) || environment({place:'Professor Oak Lab'});
       intro.innerHTML=`<small>PALLET TOWN · PROFESSOR’S LAB · ${step+1} / ${pages.length}</small>
-        <div class="kt-scene">${image}</div>
+        <div class="kt-scene" ${lab?`style="background:center/cover url('${lab}')"`:''}>${image}</div>
         <div aria-live="polite"><h2 id="kt-welcome-title">${title}</h2><p>${text}</p></div>
         <div class="kt-controls"><button data-skip>Skip</button>
         <button data-prev ${step?'':'disabled'}>Back</button>
@@ -440,6 +441,12 @@ export function openStory(explainCard, start, online) {
       <div class="kt-encounter"></div></div>`;
     if (!hard) el('.kt-switch').insertAdjacentHTML('beforeend',
       '<small class="kt-key">Optional · ⇄ Trainer trade · ★ Legendary battle · Gray = locked</small>');
+    function scenery(encounter) {
+      const url=environment(encounter);
+      const panel=el('.kt-encounter');
+      panel.classList.toggle('with-art',!!url);
+      panel.style.setProperty('--scene',url?`url("${url}")`:'none');
+    }
     function focus(i) {
       all('.kt-side-pin').forEach(b=>b.setAttribute('aria-pressed',false));
       index = i;
@@ -449,6 +456,7 @@ export function openStory(explainCard, start, online) {
         all(selector).forEach((b, n) => b.setAttribute('aria-pressed', n === i));
       }
       const featured = r.featured || DECKS[r.deck]?.featured || (i === 0 ? ['base1-45','base2-33','base1-69'] : ['base1-57','base1-27','base1-48']);
+      scenery(r);
       el('.kt-encounter').innerHTML = `
         <small>${progress === route.length ? (hard?'Kanto Master • ':'Kanto Champion • ') : ''}${r.place} • ${r.badge ? r.badge + ' Badge' : 'Classic'}</small>
         <h2 class="kt-opponent">${portrait(r,i)}${r.name}</h2><div class="kt-fan">${featured.map(id=>art(id)).join('')}</div>
@@ -493,6 +501,7 @@ export function openStory(explainCard, start, online) {
       const q = [...trades,...expeditions].find(item=>item.id===pin.dataset.side);
       all('.kt-side-pin, .kt-pin, .kt-stops button').forEach(b=>b.setAttribute('aria-pressed',b===pin));
       const panel = el('.kt-encounter');
+      scenery(q);
       panel.innerHTML = `<small>Optional · ${q.place}</small>
         ${q.want ? tradePanel(q,available(p)) : `<label>Battle deck <select id="kt-expedition">${options()}</select></label>${legendPanel(q)}`}`;
       bindQuests();
@@ -628,10 +637,10 @@ export function openStory(explainCard, start, online) {
     const item=skins[id];
     if (!item) return '';
     if (item.kind==='back') return `<img src="${backArt(id)}" width="48" alt="">`;
-    if (item.kind==='box') return deckBox(undefined,item.cover,item.title);
+    if (item.kind==='box') return deckBox(undefined,item.cover,item.title,id);
     const [dark,light]=item.colors;
     return `<span class="kt-medal" style="color:#${dark};background:radial-gradient(#${light} 35%,#${dark})">
-      ${item.face || (item.badge ? badgeIcon(item.badge) : item.mark || '★')}</span>`;
+      ${coinArt(id) || item.face || (item.badge ? badgeIcon(item.badge) : item.mark || '★')}</span>`;
   }
 
   function gallery() {

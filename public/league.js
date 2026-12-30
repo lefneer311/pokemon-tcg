@@ -1,3 +1,5 @@
+import {storyImages} from './cards.js';
+import {slug} from './artwork.js';
 import { designs } from './atelier.js';
 import { covers } from './deck-covers.js';
 import { badgeIcon } from './story-art.js';
@@ -32,7 +34,8 @@ const trainers = {
 export function trainerKit(index, name) {
   const trainer=route[index];
   const [cover,mark]=trainers[name] || ['halo','★'];
-  return { cover, title:name, badge:trainer?.badge, mark, trainer:true };
+  const id=slug(trainer?.badge || name);
+  return { cover, title:name, badge:trainer?.badge, mark, trainer:true, coin:id+'-coin', box:slug(name)+'-box' };
 }
 
 export const accessories = [];
@@ -129,8 +132,16 @@ export function award(p, result, month) {
   return { pvp:result, coins, bonuses };
 }
 
+export function coinArt(id) {
+  const image=storyImages['coins-'+(id || 'default')];
+  return image ? `<img class="coin-art" src="${image}" alt="">` : '';
+}
+
 export function backArt(id) {
+  if (!id) return storyImages['sleeves-default'] || '';
   if (skins[id]?.kind!=='back') return '';
+  const mounted=storyImages['sleeves-'+slug(id)];
+  if (mounted) return mounted;
   if (skins[id].art) return skins[id].art;
   const {colors:[dark,light],symbol,badge}=skins[id];
   const rays=Array.from({length:24},(_,i)=>`<path transform="rotate(${i*15} 100 140)" d="M100 140L85 -44H115Z"/>`).join('');

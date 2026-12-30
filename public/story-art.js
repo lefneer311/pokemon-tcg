@@ -1,13 +1,14 @@
 import {headshot,rivalAvatar} from './avatar.js';
 import { theme, coverImage } from './deck-covers.js';
-import { storyImages, DECKS } from './cards.js';
+import {trainerImage,slug} from './artwork.js';
+import { storyImages, DECKS, CARDS } from './cards.js';
 // Unmodified OpenMoji SVGs. See vendor/openmoji for attribution and license.
 export function illustration(code) {
   return `<img class="kt-icon" src="vendor/openmoji/${code}.svg" alt="">`;
 }
 
 export function portrait(r) {
-  const mounted = storyImages['trainers-'+r.name.toLowerCase().replaceAll('.','').replaceAll(' ','-')];
+  const mounted = trainerImage(storyImages,r.name);
   if (mounted) return `<img class="kt-icon kt-portrait" src="${mounted}" alt="">`;
   // Legendary encounters use the existing card illustration instead of a human trainer.
   const lead={Zapdos:'base3-15',Articuno:'base3-2',Moltres:'base3-12',Mewtwo:'base1-10'}[r.name];
@@ -15,14 +16,21 @@ export function portrait(r) {
   return headshot(rivalAvatar(r.name)).replace('class="trainer-face"', 'class="kt-icon kt-portrait trainer-face"');
 }
 
+export function environment({place,name,badge}) {
+  const location=slug(place);
+  const gym=badge && (storyImages['gyms-'+slug(name)] || storyImages['gyms-'+location] || storyImages['gyms-'+slug(badge)]);
+  return gym || storyImages['buildings-'+location] || storyImages['routes-'+location] ||
+    (location==='viridian-forest-exit' && storyImages['routes-viridian-forest']) || '';
+}
+
 const symbols = {
   base1: '2B50', base2: '1F334', base3: '1F9B4', base4: '1F48E',
   base5: '1F680', gym1: '1F3C5', gym2: '1F3C6',
 };
 
-export function deckBox(key, cover, name) {
+export function deckBox(key, cover, name, reward) {
   const d = DECKS[key];
-  const image = storyImages['decks-'+key];
+  const image = reward ? storyImages['decks-'+reward] : key && storyImages['decks-'+key];
   if (image) return `<img class="kt-retail" src="${image}" loading="lazy" alt="">`;
   const src = coverImage(cover || theme(key,d?.types?.[0]), name || d?.name, d ? key : cover || 'halo');
   return `<span class="deck-case"><img src="${src}" alt="" loading="lazy"></span>`;

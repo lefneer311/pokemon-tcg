@@ -259,43 +259,80 @@ async function setEngine(req, res) {
 }
 
 // Index numbered cards and optional story illustrations. Never serve arbitrary mount paths.
-const artwork = {}, files = new Map();
+import {folders,trainerImage} from './public/artwork.js';
+import {bots} from './public/tournaments.js';
+import {portraits,setPortraits} from './public/cup-art.js';
 const root = process.env.CARD_ASSETS || '/assets';
-for (const folder of await readdir(root, { withFileTypes: true }).catch(() => [])) {
-  if (!folder.isDirectory() || !/^(base[1-5p]|gym[12]|trainers|decks|packs)$/i.test(folder.name)) continue;
-  const dir = join(root, folder.name);
-  for (const file of await readdir(dir, { withFileTypes: true }).catch(() => [])) {
+let artwork, files, pending, portraitCache=new Map();
+async function scanArt() {
+  const artwork={}, files=new Map();
+  for (const folder of await readdir(root, { withFileTypes: true }).catch(() => [])) {
     const folderKey = folder.name.toLowerCase();
-    const path = '/card-art/' + folder.name + '/' + file.name;
-    if (['trainers','decks','packs'].includes(folderKey)) {
-      const image = /^([a-z0-9-]+)\.(png|jpeg|jpg|webp)$/i.exec(file.name);
-      if (image && file.isFile()) {
-        artwork[folderKey+'-'+image[1].toLowerCase()] = {small:path};
-        files.set(path, join(dir, file.name));
+    if (!folder.isDirectory() || !(folders.includes(folderKey) || /^(base[1-5p]|gym[12])$/.test(folderKey))) continue;
+    const dir = join(root, folder.name);
+    for (const file of await readdir(dir, { withFileTypes: true }).catch(() => [])) {
+      const path = '/card-art/' + folder.name + '/' + file.name;
+      if (folders.includes(folderKey)) {
+        const image = /^([a-z0-9-]+)\.(png|jpeg|jpg|webp)$/i.exec(file.name);
+        if (image && file.isFile()) {
+          artwork[folderKey+'-'+image[1].toLowerCase()] = {small:path};
+          files.set(path, join(dir, file.name));
+        }
+        continue;
       }
-      continue;
+      const match = /^(\d{1,3})(_hires|_high_res|_highres)?\.(png|jpg|jpeg|webp)$/i.exec(file.name);
+      if (!file.isFile() || !match) continue;
+      const id = folderKey + '-' + Number(match[1]);
+      (artwork[id] ??= {})[match[2] ? 'large' : 'small'] = path;
+      files.set(path, join(dir, file.name));
     }
-    const match = /^(\d{1,3})(_hires|_high_res|_highres)?\.(png|jpg|jpeg|webp)$/i.exec(file.name);
-    if (!file.isFile() || !match) continue;
-    const id = folderKey + '-' + Number(match[1]);
-    (artwork[id] ??= {})[match[2] ? 'large' : 'small'] = path;
-    files.set(path, join(dir, file.name));
   }
+  const cache=new Map(), images={};
+  for (const name of bots) {
+    const path=files.get(trainerImage(artwork,name)?.small);
+    if (!path) continue;
+    try {
+      const {mtimeMs,size}=await stat(path);
+      const key=JSON.stringify([path,mtimeMs,size]);
+      let data=portraitCache.get(key) || cache.get(key);
+      if (!data) {
+        const mime=extname(path).slice(1).toLowerCase().replace(/^jpg$/,'jpeg');
+        data='data:image/'+mime+';base64,'+(await readFile(path)).toString('base64');
+      }
+      cache.set(key,data);
+      images[name]=data;
+    } catch { /* A file may move during a scan. Retry next time. */ }
+  }
+  return {artwork,files,cache,images};
 }
+function refreshArt() {
+  return pending ??= scanArt().then(next=>{
+    artwork=next.artwork;
+    files=next.files;
+    portraitCache=next.cache;
+    setPortraits(next.images);
+  }).finally(()=>{pending=undefined;});
+}
+await refreshArt();
+setInterval(refreshArt,60000).unref();
 console.log('Mounted artwork for', Object.keys(artwork).length, 'items');
 
 const standalone = process.env.TCG_STANDALONE === '1';
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
-  if (url.pathname === '/api/card-art') return send(res, 200, artwork);
+  if (url.pathname === '/api/card-art' || url.pathname === '/api/cup-portraits') {
+    await refreshArt();
+    res.setHeader('Cache-Control','no-store');
+    return send(res,200,url.pathname==='/api/card-art'?artwork:portraits);
+  }
   if (url.pathname.startsWith('/card-art/')) {
     const file = files.get(url.pathname);
     if (file) try {
       const data = await readFile(file);
       const type = extname(file).slice(1).toLowerCase().replace(/^jpg$/, 'jpeg');
-      res.writeHead(200, { 'Content-Type': 'image/' + type, 'Cache-Control': 'public, max-age=3600', 'X-Content-Type-Options': 'nosniff' });
+      res.writeHead(200, { 'Content-Type': 'image/' + type, 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
       return res.end(data);
-    } catch { /* removed since startup */ }
+    } catch { /* removed since indexing */ }
     return send(res, 404, 'Missing artwork', 'text/plain');
   }
   if (url.pathname === '/api/admin') return admin(req, res);
