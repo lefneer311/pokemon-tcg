@@ -11,9 +11,21 @@ try {
   await page.setContent(readFileSync('previews/studio.html','utf8'));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=390));
   await page.evaluate(async()=>{
-    if(view.value!=='study')throw Error('Missing master preview');
+    if(view.value!=='painted')throw Error('Missing painted editor');
     await render();
     const original=canvas.toDataURL();
+    await choose({...laboratory,view:"study"});
+    if(canvas.toDataURL()!==original)throw Error("Reassembled pixels differ from the master");
+    for(const [k,el] of Object.entries(picks)){
+      for(const item of [...el.options].slice(1)){
+        await preset11({[k]:item.value});
+        if(canvas.toDataURL()===original)throw Error('Unchanged painted part '+k+' '+item.value);
+      }
+    }
+    await preset11({mirrored:true});
+    if(canvas.toDataURL()===original)throw Error('Painted mirror');
+    await preset11();
+    if(canvas.toDataURL()!==original)throw Error('Painted reset');
     const sampleStudy=(x,y)=>output.getImageData(x,y,1,1).data.join();
     const corner=sampleStudy(10,10),curl=sampleStudy(293,300);
     await choose({...laboratory,view:'study',mirrored:true});

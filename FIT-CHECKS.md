@@ -68,3 +68,10 @@ Read [the production and scoring requirements](PRODUCTION.md) before prompting. 
 ## 5. Full figure transparency
 
 Inspect solid hair and clothing on bright and dark backgrounds. Near-opaque pixels inside a painted mass can admit scenery even when the outline looks correct. Sample the same interior point before and after a scene change and at its reflected coordinate after mirroring. The pixel must stay unchanged. Preserve antialiasing on the contour. Run `node study.mjs` for the laboratory master after the normal checks.
+
+## 6. Laboratory layer extraction
+
+- Rebuild with `node separate.mjs` after trace or underpainting changes. Then run the regular checks and `node assembled.mjs`. Require zero differing RGBA pixels between the master and the default assembly. Compare with the master file on disk too. Confirm no master image is used to draw the editable mode.
+- A match alone misses artifacts under removable parts. Inspect the hinge at the left temple, the upper left lid and brow where the fringe crosses, the exposed ear rim, and gaps in the nape behind both hoops at 100%. Remove frames, hoops, and additional piercings independently. Repeat with no hair and contrasting skin. Watch for rectangular patches, cut strokes and leftover metal.
+- Check the Varsity opening separately. The deep linen V of the plum coat leaves a gap under the knit collar unless the longer neck plate is used. Check both sides and center of the ribbing down to the pale shirt. Review opposite colors and the mirror.
+- Toggle reference and back with a non-default expression and palette. Confirm edits survive. Restore painting should bring back the exact master.

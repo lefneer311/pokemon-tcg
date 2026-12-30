@@ -1,5 +1,7 @@
 # Painted player avatars
 
+[Revision 11 · painted layers](studies/lab-11/README.md) · [Nine studio renders](studies/lab-11/sheet.png)
+
 [Review the new laboratory painting](studies/lab-10/README.md) · [Compare with the approved portrait](studies/lab-10/comparison.png)
 
 **Start with [mandatory prompt instructions](AGENTS.md) and [production requirements](PRODUCTION.md) before every generation or edit.** Revision 9 failed visual review. The left panel below is the reference. The center and right are rejected studies.
@@ -16,11 +18,11 @@ Run `node lab.mjs` after building to refresh the [laboratory portrait](previews/
 
 ![Sixteen portraits composited in the workshop](previews/forward.png)
 
-The workshop opens with [study 10](studies/lab-10/README.md), a complete painted figure with scene selection and mirroring. Switch View to Layer editor for the previous prototype. The Revision 9 study button restores it. Mirror image reverses the trainer in both preview and export while keeping the scene fixed. Read [the fitting checklist](FIT-CHECKS.md) before producing new artwork. The columns show Artist, Cap, Spruce and Bow. Rows show Angular, Broad, Heart and Round. Use Hat in the paint palette to recolor any of the four. Cap replaces Honey and Poppy. Both hair layers follow the hat band and temple boundaries. Bow sits on top of the hairstyle.
+The workshop opens with editable [revision 11](studies/lab-11/README.md). Switch View to Master painting for the approved reference. Switch View to Layer editor for the previous prototype. The Revision 9 study button restores it. Mirror image reverses the trainer in both preview and export while keeping the scene fixed. Read [the fitting checklist](FIT-CHECKS.md) before producing new artwork. The columns show Artist, Cap, Spruce and Bow. Rows show Angular, Broad, Heart and Round. Use Hat in the paint palette to recolor any of the four. Cap replaces Honey and Poppy. Both hair layers follow the hat band and temple boundaries. Bow sits on top of the hairstyle.
 
 [Inspect the Broad and Summit neckline at full resolution](previews/broad-summit.png).
 
-The prototype uses 66 painted layers including nine scenes. It tests one forward pose. No game update or TrueNAS installation is needed. The story-mode client does not yet read this library.
+The prototype includes 66 legacy layers and scenes plus the new laboratory parts. It tests one forward pose. No game update or TrueNAS installation is needed. The story-mode client does not yet read this library.
 
 Run `node build.mjs` to embed the manifest and WebP layers in the standalone workshop. Edit `studio.template.html` to change placement logic, paint controls or render order. Run `node check.mjs` with Playwright installed and CHROMIUM set to the browser executable. Color channels use the painted palette to identify tints, so extreme shifts can also tint adjacent details. The glasses and hair overlaps remain experimental.
 

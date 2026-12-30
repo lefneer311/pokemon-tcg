@@ -1,0 +1,12 @@
+{
+"attempt":"11-hidden-01",
+"references":["studies/lab-10/master.png","studies/lab-10/registration.png","references/nine-portraits.png"],
+"target":"ONE UNDERPAINTING COMPONENT ONLY. Edit image 1, the approved full female character cel, in place. This one part is her blank face, ears and bald scalp for a layered character creator. Retain the exact pose, canvas, jaw, neck and entire clothed body to ensure alignment. Other references depict the assembled goal ONLY.",
+"observation":"Her head tilts very slightly with viewer right ear higher and the chin slightly to the right. Follow image 1 exactly. Her painted face needs an uninterrupted blank surface so we can composite the original painted facial features over it.",
+"change":"Erase ALL hair including buzzcut, sideburns, fringe and rear hair. Paint through to a completely smooth bald scalp, both intact bare ears and an entirely featureless smooth face. Completely remove eyes, brows, lashes, nose, lips, nose shadow, smile, glasses, earrings and piercings. Keep the exact outer head contour beneath the hair. Leave an empty warm honey-tan skin oval with soft grain and edge shading, no facial marks. Keep her plum coat and shirt unchanged.",
+"registration":"Square same as first reference, untouched shoulders fill the lower edge. Bald crown about 10% below top, ear bottoms at 50%, softly rounded chin at 62%, full shoulders and upper chest. No cropping, zoom, changes to clothing or shift of pose.",
+"overlap":"This is just the underdrawing behind the existing face parts. Reconstruct what the hair covered. The two ears and whole skull should be visible. No accessories. No features.",
+"palette":"Match the cel-painted warm skin of image one with fine even pigment grain, delicate charcoal contour, distinct single cast shadow under jaw, upper left sun. Real transparent background.",
+"reject":"Return one isolated clothed bald faceless bust only. No reference sheet, panels, labels, eyes, mouth, eyebrows, nose, piercings, hair or glasses on this base layer. Preserve the coat and shirt.",
+"evaluation":"The user's finished original features must register directly over this blank underpainting. Leave the entire smooth featureless face open."
+}

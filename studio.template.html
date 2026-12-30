@@ -5,9 +5,9 @@
 [hidden]{display:none!important}#view{margin-bottom:14px}#note{margin:0 0 18px;line-height:1.5}
 </style>
 <main><section><canvas width="1024" height="1024" aria-label="Your portrait"></canvas><footer><button id="mix">Surprise me</button><button id="save">Save PNG</button></footer></section>
-<div><small>TRAINER STUDIO &nbsp; / &nbsp; 10</small><h1>Portrait workshop</h1>
-<label>View<select id="view"><option value="study">Laboratory painting</option><option value="editor">Layer editor · revision 9</option></select></label>
-<p id="note">Single painted figure for review. Change the scene or mirror the portrait. Switch to the layer editor to compare the previous study.</p><label><input id="mirror" type="checkbox"> Mirror image</label><article id="parts"></article><h2>Paint palette</h2><article id="colors"></article><button id="reset">Revision 9 study</button></div></main>
+<div><small>TRAINER STUDIO &nbsp; / &nbsp; 11</small><h1>Portrait workshop</h1>
+<label>View<select id="view"><option value="painted">Laboratory · painted layers</option><option value="study">Master painting · reference</option><option value="editor">Layer editor · revision 9</option></select></label>
+<p id="note">Single painted figure for review. Change the scene or mirror the portrait. Switch to painted layers to customize this portrait.</p><label><input id="mirror" type="checkbox"> Mirror image</label><article id="parts"></article><article id="painted" hidden></article><h2>Paint palette</h2><article id="colors"></article><button id="reset">Revision 9 study</button></div></main>
 <script>
 const library=/*library*/;
 const controls={},images={},initial={eyes:'Focus',mouths:'Grin',backgrounds:'Academy',faces:'Broad',glasses:'Round',headwear:'Cap',clothing:'Summit',earrings:'Star','hair-back':'Waves',eyebrows:'Soft'};
@@ -320,20 +320,30 @@ function tint(key){
 const view=document.querySelector('#view');
 const painting=new Image();
 painting.src=/*painting*/;
-view.onchange=()=>render();
+/*paintedEditor*/
+let savedPalette={...defaults11};
+view.onchange=()=>{
+ if(!paper.hidden)savedPalette=Object.fromEntries(Object.keys(palette).map(k=>[k,controls[k].value]));
+ if(view.value==='editor')return choose({...laboratory,backgrounds:controls.backgrounds.value,mirrored:mirror.checked});
+ if(view.value==='painted')return choose({...laboratory,...savedPalette,view:'painted',backgrounds:controls.backgrounds.value,mirrored:mirror.checked});
+ return render();
+};
 let revision=0;
 async function render(){
  const id=++revision;
  const order=['backgrounds','hair-back','clothing','faces','eyes','eyebrows','noses','mouths','earrings','glasses','hair-front','headwear'];
- const study=view.value==='study';
+ const study=view.value==='study',painted=view.value==='painted';
+ paper.hidden=!painted;
+ reset.textContent=painted?'Restore painting':'Revision 9 study';
  document.querySelector('#note').hidden=!study;
- for(const [key,el] of Object.entries(controls))el.parentElement.hidden=study&&key!=='backgrounds';
+ for(const [key,el] of Object.entries(controls))el.parentElement.hidden=key!=='backgrounds'&&(study||painted&&(!!el.options||key==='Hat'&&picks.headwear.value==='None'));
  for(const el of document.querySelectorAll('h2,#colors,#reset'))el.hidden=study;
- const selected=study?['backgrounds']:order.filter(k=>controls[k].value!=='None');
+ const selected=study||painted?['backgrounds']:order.filter(k=>controls[k].value!=='None');
  const loaded=await Promise.all(selected.map(k=>{
    const name=controls[k].value;
    return images[k+name]??=(async()=>{const img=new Image();img.src=library[k][name];await img.decode();return img})();
  }));
+ const assembly=painted?await prepare11():null;
  if(study)await painting.decode();
  if(id!==revision)return;
  // Keep registration and clipping in native coordinates. Flip only the completed figure.
@@ -361,6 +371,7 @@ async function render(){
    if(!['backgrounds','earrings','headwear','mouths'].includes(k))tint(k);
    place(k,fits[controls.faces.value]);
  });
+ if(assembly)paint11(assembly);
  if(study){
    ctx.save();
    ctx.imageSmoothingQuality='high';
@@ -382,11 +393,12 @@ function choose(values={}){
  return render();
 }
 const laboratory={faces:'Heart',backgrounds:'Study',eyes:'Poised',eyebrows:'Lift',noses:'Plane',mouths:'Knowing','hair-front':'Undercut','hair-back':'None',headwear:'None',clothing:'Scholar',glasses:'Wire',earrings:'Hoops',Hair:'#382e33',Frames:'#885730',Iris:'#553b29',Primary:'#633b4a',Secondary:'#ead7b5'};
-reset.onclick=()=>choose(laboratory);
+reset.onclick=()=>view.value==='painted'?preset11():choose(laboratory);
 mix.onclick=()=>{
+ if(view.value==='painted')for(const el of Object.values(picks))el.selectedIndex=Math.floor(Math.random()*el.options.length);
  for(const el of Object.values(controls))if(el.options&&!el.parentElement.hidden)el.selectedIndex=Math.floor(Math.random()*el.options.length);
  render();
 };
 save.onclick=async()=>{await render();const a=document.createElement('a');a.href=canvas.toDataURL();a.download='trainer.png';a.click()};
-choose({...laboratory,view:'study'});
+preset11();
 </script></html>
