@@ -37,6 +37,14 @@ try {
           if(sample(432,718)!==jaw)throw Error("Field covers jaw "+faces);
           await choose({faces,clothing});
         }
+        if(clothing==='Summit'&&['Broad','Round'].includes(faces)){
+          const [x,y]=faces==='Broad'?[648,686]:[602,718];
+          const corner=ctx.getImageData(x-3,y-3,6,6).data;
+          await choose({faces,clothing:'Varsity'});
+          const reference=ctx.getImageData(x-3,y-3,6,6).data;
+          if(corner.some((v,i)=>Math.abs(v-reference[i])>5))throw Error('Summit jaw corner '+faces);
+          await choose({faces,clothing});
+        }
         const leftArm=sample(45,1000),rightArm=sample(979,1000);
         const front=sample(405,827),neck=sample(512,785);
         await choose({faces,clothing,Skin:'#704136'});
@@ -53,14 +61,39 @@ try {
       for(const headwear of ['Cap','Spruce','Artist']){
         const portrait={faces,headwear};
         await choose({...portrait,'hair-front':'None','hair-back':'None'});
-        const crown=()=>ctx.getImageData(0,0,1024,heads[faces][2]-2).data;
+        const crown=()=>ctx.getImageData(0,0,1024,heads[faces][2]+hats[headwear].drop-2).data;
+        // Measure rendered clearance against the source scalp, independent of hatTransform.
+        const measure=canvas.cloneNode(),m=measure.getContext('2d');
+        const top=()=>{
+          const data=m.getImageData(0,0,1024,200).data;
+          for(let i=3;i<data.length;i+=4)if(data[i]>127)return Math.floor(i/4096);
+          throw Error('Missing crown');
+        };
+        m.drawImage(await images['faces'+faces],0,0);
+        const scalp=top();
+        m.clearRect(0,0,1024,1024);
+        m.setTransform(ctx.getTransform());
+        ctx.save();
+        hatTransform(headwear);
+        m.setTransform(ctx.getTransform());
+        ctx.restore();
+        m.drawImage(temp,0,0);
+        const clearance=scalp-top();
+        if(clearance<16||clearance>40)throw Error('Hat height '+faces+headwear+clearance);
+        if(headwear==='Cap'){
+          const cap=m.getImageData(0,0,1024,450).data;
+          for(let i=3;i<cap.length;i+=4){
+            if(cap[i]>127&&Math.abs((i>>2)%1024-heads[faces][0])>heads[faces][1]+13)
+              throw Error('Cap flare '+faces);
+          }
+        }
         const before=crown();
         await choose({...portrait,'hair-front':'Breeze','hair-back':'Waves'});
         const after=crown();
         for(let i=0;i<before.length;i+=4){
           const x=(i/4)%1024;
           if(Math.abs(x-heads[faces][0])<heads[faces][1]+12)continue;
-          if(before[i]!==after[i])throw Error('Exposed hair '+faces+' '+headwear+' '+x+' '+Math.floor(i/4096));
+          if(before[i]!==after[i]||before[i+1]!==after[i+1]||before[i+2]!==after[i+2])throw Error('Exposed hair '+faces+' '+headwear+' '+x+' '+Math.floor(i/4096));
         }
       }
     }

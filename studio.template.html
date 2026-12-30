@@ -3,10 +3,10 @@
 *{box-sizing:border-box}body{margin:0;background:#f6efdf;color:#2e302b;font:16px system-ui}main{max-width:1100px;margin:auto;padding:4vw 20px;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw}section{position:sticky;top:20px;align-self:start}canvas{display:block;width:100%;border-radius:14px;box-shadow:0 6px 20px #48290622}h1{font: bold 38px Georgia;margin:8px 0 24px}small{font-weight:bold;letter-spacing:2px;color:#a04425}article,footer{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:14px;font-weight:600}select,input,button{margin-top:5px;border:1px solid #c7bca7;background:#fffaf0;color:inherit;width:100%;height:38px;border-radius:7px;font:inherit;padding:4px 8px}button{cursor:pointer;font-weight:600}footer{margin-top:14px}#save{background:#244f47;color:white}h2{font:22px Georgia;margin-bottom:12px}@media(max-width:730px){main{display:block;padding:12px}section{top:0;background:#f6efdf;padding:8px 0 15px}canvas{width:min(43vh,100%);margin:auto}h1{font-size:26px;margin:4px 0 12px}}
 </style>
 <main><section><canvas width="1024" height="1024" aria-label="Your portrait"></canvas><footer><button id="mix">Surprise me</button><button id="save">Save PNG</button></footer></section>
-<div><small>TRAINER STUDIO &nbsp; / &nbsp; 06</small><h1>Portrait workshop</h1><article id="parts"></article><h2>Paint palette</h2><article id="colors"></article><button id="reset">Restore original</button></div></main>
+<div><small>TRAINER STUDIO &nbsp; / &nbsp; 07</small><h1>Portrait workshop</h1><article id="parts"></article><h2>Paint palette</h2><article id="colors"></article><button id="reset">Restore original</button></div></main>
 <script>
 const library=/*library*/;
-const controls={},images={},initial={eyes:'Focus',mouths:'Grin',backgrounds:'Academy',faces:'Broad',glasses:'Round',headwear:'Artist',clothing:'Field',earrings:'Star','hair-back':'Waves',eyebrows:'Soft'};
+const controls={},images={},initial={eyes:'Focus',mouths:'Grin',backgrounds:'Academy',faces:'Broad',glasses:'Round',headwear:'Cap',clothing:'Summit',earrings:'Star','hair-back':'Waves',eyebrows:'Soft'};
 function control(key,label,parent,options){
  const field=document.createElement('label');
  field.textContent=label;
@@ -59,6 +59,7 @@ const openings={
  Trail:'M323 640 C340 665 380 690 402 710 Q430 731 441 804 L513 843 L587 801 Q610 724 627 708 Q688 656 700 640',
  Varsity:'M348 705 C379 735 435 736 446 766 L456 805 L514 836 L566 805 Q573 757 594 748 L672 705',
  WideField:'M310 702 Q338 726 424 752 Q433 755 437 801 L518 842 L592 801 Q600 752 606 750 Q690 720 704 702',
+ WideSummit:'M315 672 Q362 717 398 740 L432 802 L512 843 L579 805 Q600 754 631 733 Q665 709 704 672',
  Summit:'M351 665 C353 698 404 746 431 801 L512 843 L579 805 Q603 742 630 703 Q651 673 652 665',
  Field:'M310 640 Q335 673 424 719 Q433 721 437 801 L518 842 L592 801 Q600 725 606 718 Q690 666 704 640'
 };
@@ -113,37 +114,52 @@ function wearFrames(name,fit){
 // In painted layer coordinates, each seat follows the inner edge of the band.
 // The same transform drives the lining, the front edge and both hair masks.
 const hats={
- Artist:{cx:486,half:237,top:44,base:340,height:286,
+ Artist:{cx:486,half:237,top:35,base:340,clearance:34,drop:21,
    seat:'M253 340 C276 285 686 280 717 340'},
- Spruce:{cx:523,half:292,top:18,base:339,height:305,
+ Spruce:{cx:523,half:292,top:20,base:339,clearance:28,drop:24,
    seat:'M239 339 C298 253 754 251 807 339'},
- Cap:{cx:521,half:310,top:24,base:333,height:255,
-   seat:'M250 333 Q521 193 792 333',
-   bill:'M0 400 H309 V352 Q521 232 734 352 V400 H1024'}
+ Cap:{cx:505,half:300,top:269,base:665,clearance:27,drop:13,
+   seat:'M211 665 Q506 549 801 665'}
 };
 const heads={
- Angular:[513,214,347], Broad:[512,227,349],
- Heart:[510,212,352], Round:[510,222,351]
+ Angular:[513,214,347,133], Broad:[512,227,349,130],
+ Heart:[510,212,352,130], Round:[510,222,351,133]
 };
 function hatTransform(name){
- const [x,r,y]=heads[controls.faces.value];
- const {cx,half,base,height,top}=hats[name];
- const ease={Artist:8,Spruce:37,Cap:22}[name];
- ctx.translate(x,y);
+ const [x,r,y,scalp]=heads[controls.faces.value];
+ const {cx,half,base,clearance,drop,top}=hats[name];
+ const ease={Artist:8,Spruce:30,Cap:7}[name];
+ const height=y+drop-scalp+clearance;
+ ctx.translate(x,y+drop);
  ctx.scale((r+ease)/half,height/(base-top));
  ctx.translate(-cx,-base);
 }
 function tuckHair(name){
  const {seat,base}=hats[name];
- const [x,radius,y]=heads[controls.faces.value];
+ const [x,radius,temple]=heads[controls.faces.value];
+ const y=temple+hats[name].drop;
  // Keep the compressed hair inside the temples up to the outer corners.
  ctx.clip(new Path2D(`M${x-radius} 0 H${x+radius} V${y} Q${x+radius+30} ${y+62} 1024 ${y+110} V1024 H0 V${y+110} Q${x-radius-30} ${y+62} ${x-radius} ${y} Z`));
  hatTransform(name);
  // Release strands only below the side seams. The bill hangs over the hair.
- const [l,r]=name==='Cap'?[250,792]:name==='Artist'?[253,717]:[239,807];
+ const [l,r]=name==='Cap'?[211,801]:name==='Artist'?[253,717]:[239,807];
  ctx.clip(new Path2D(seat+` Q${r+10} ${base+85} 1300 ${base+212}
  V1600 H-300 V${base+212} Q${l-10} ${base+85} ${l} ${base} Z`));
  ctx.resetTransform();
+}
+// Curve the bill down around the temples within the fitted crown width.
+// Work at source resolution before placing the cap to avoid subpixel row gaps.
+const billCanvas=canvas.cloneNode();
+function wrapBill(){
+ const g=billCanvas.getContext('2d');
+ g.clearRect(0,0,1024,1024);
+ g.drawImage(temp,0,0);
+ layer.clearRect(0,660,1024,364);
+ for(let y=660;y<765;y++){
+   const t=Math.min(1,(y-660)/85);
+   const scale=1-.165*(1-(1-t)**2);
+   layer.drawImage(billCanvas,0,y,1024,1,505*(1-scale),y,1024*scale,1);
+ }
 }
 function paintHat(name){
  const hatPixels=layer.getImageData(0,0,1024,1024);
@@ -160,6 +176,7 @@ function paintHat(name){
    }
  }
  layer.putImageData(hatPixels,0,0);
+ if(name==="Cap")wrapBill();
 }
 // Bring the ribbing in around the neck while keeping the outer sleeves fixed.
 function varsityInset(fit){
@@ -204,6 +221,7 @@ function place(key,fit){
        }
        centered(1-varsityInset(fit)/210);
      }
+     const hood=style==='Summit'&&(fit===fits.Broad||fit===fits.Round);
      const top=wide?665:580;
      if(key==='clothing'&&top!==580){
        ctx.drawImage(temp,0,580,1024,225,0,top,1024,805-top);
@@ -212,7 +230,7 @@ function place(key,fit){
        return;
      }
      if(key==='faces'){
-       ctx.clip(new Path2D(openings[wide?'WideField':style]+' L1024 620 V0 H0 V620 Z'));
+       ctx.clip(new Path2D(openings[wide?'WideField':hood?'WideSummit':style]+' L1024 620 V0 H0 V620 Z'));
        ctx.resetTransform();
      }
    }
@@ -233,8 +251,8 @@ function place(key,fit){
        ctx.translate(-512,-512);
      }else{
        hatTransform(name);
-       if(key==='headwear'){
-         ctx.clip(new Path2D((hats[name].bill??hats[name].seat)+' L1024 340 V0 H0 V340 Z'));
+       if(key==='headwear'&&name!=='Cap'){
+         ctx.clip(new Path2D(hats[name].seat+' L1024 340 V0 H0 V340 Z'));
        }
      }
    }
