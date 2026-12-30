@@ -100,4 +100,8 @@ Attach the nine portraits, the selected reference crop, the registered face and 
 4. Ask a reviewer to describe the expression before seeing its label. If the glasses, nose highlight or jewelry draws attention before the eyes, reduce contrast there. If the intended emotion changes when accessories are hidden, revisit the facial drawing.
 5. Run the [fitting checklist](FIT-CHECKS.md) on all compatible bases, with contrasting skin, hair and fabric palettes. Record visible defects separately from automated results. Hold the batch for artistic review if the portrait loses its expression, looks assembled from unrelated pieces or acquires color artifacts.
 
-The laboratory sheet is a rendering reference. The current library does not yet provide every illustrated design, including its exact undercut, hoops and open lapels. A new painting pass is needed for those assets.
+### Laboratory study · revision 9
+
+Compare [portrait 7, bare face and composite](previews/comparison.png) at equal pupil spacing. The forward Heart study aims for quiet confidence. Poised pupils sit near (427,470) and (603,470), Plane ends near y=573 and the Knowing seam sits near y=621. Preserve the small upward turn at the viewer’s right. Lift should stay relaxed when Wire is removed. Keep the nose shadow with Plane and the lower lip shadow with Knowing. The open shirt belongs to Scholar. The fringe covers the left temple of Wire. Hoops follow Heart’s (341,590) and (680,590) ear anchors.
+
+Use the laboratory preset in studio.template.html for exact colors and the render order there for assembly. Iris controls the blue source pigment, Hair covers Lift and Undercut, Frames controls Wire, and Primary and Secondary control plum and cream. Hoops retain their painted gold. The tighter framing, larger hair mass and higher jacket collar differ from the painting. Review those proportions before extending this study to additional poses.

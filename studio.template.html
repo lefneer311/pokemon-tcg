@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:#f6efdf;color:#2e302b;font:16px system-ui}main{max-width:1100px;margin:auto;padding:4vw 20px;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw}section{position:sticky;top:20px;align-self:start}canvas{display:block;width:100%;border-radius:14px;box-shadow:0 6px 20px #48290622}h1{font: bold 38px Georgia;margin:8px 0 24px}small{font-weight:bold;letter-spacing:2px;color:#a04425}article,footer{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:14px;font-weight:600}select,input,button{margin-top:5px;border:1px solid #c7bca7;background:#fffaf0;color:inherit;width:100%;height:38px;border-radius:7px;font:inherit;padding:4px 8px}button{cursor:pointer;font-weight:600}footer{margin-top:14px}#save{background:#244f47;color:white}h2{font:22px Georgia;margin-bottom:12px}@media(max-width:730px){main{display:block;padding:12px}section{top:0;background:#f6efdf;padding:8px 0 15px}canvas{width:min(43vh,100%);margin:auto}h1{font-size:26px;margin:4px 0 12px}}
 </style>
 <main><section><canvas width="1024" height="1024" aria-label="Your portrait"></canvas><footer><button id="mix">Surprise me</button><button id="save">Save PNG</button></footer></section>
-<div><small>TRAINER STUDIO &nbsp; / &nbsp; 08</small><h1>Portrait workshop</h1><article id="parts"></article><h2>Paint palette</h2><article id="colors"></article><button id="reset">Restore original</button></div></main>
+<div><small>TRAINER STUDIO &nbsp; / &nbsp; 09</small><h1>Portrait workshop</h1><article id="parts"></article><h2>Paint palette</h2><article id="colors"></article><button id="reset">Laboratory portrait</button></div></main>
 <script>
 const library=/*library*/;
 const controls={},images={},initial={eyes:'Focus',mouths:'Grin',backgrounds:'Academy',faces:'Broad',glasses:'Round',headwear:'Cap',clothing:'Summit',earrings:'Star','hair-back':'Waves',eyebrows:'Soft'};
@@ -56,6 +56,7 @@ const fits={
 };
 // Seams follow the inside edge of each painted collar in jacket coordinates.
 const openings={
+ Scholar:'M343 666 Q394 705 436 783 L513 839 L588 783 Q624 705 681 666',
  Trail:'M323 640 C340 665 380 690 402 710 Q430 731 441 804 L513 843 L587 801 Q610 724 627 708 Q688 656 700 640',
  Varsity:'M348 705 C379 735 435 736 446 766 L456 805 L514 836 L566 805 Q573 757 594 748 L672 705',
  WideField:'M310 702 Q338 726 424 752 Q433 755 437 801 L518 842 L592 801 Q600 752 606 750 Q690 720 704 702',
@@ -212,7 +213,7 @@ function place(key,fit){
  }else{
    if(key==='clothing'||key==='faces'){
      const style=controls.clothing.value;
-     centered(fit.jacket*(style==='Field' ? .84 : 1));
+     if(style!=='Scholar')centered(fit.jacket*(style==='Field' ? .84 : 1));
      // Fit the collar independently so the shoulder seams and armholes stay fixed.
      const wide=style==='Field'&&(fit===fits.Broad||fit===fits.Round);
      if(style==="Varsity"){
@@ -242,7 +243,8 @@ function place(key,fit){
    if(key==='mouths')centered(fit.width,fit.lip-650);
    if(key==='noses')centered(fit.width,fit.nose-579);
    if(key==='eyes'||key==='eyebrows')centered(fit.width,fit.eye-462);
-   if(key==='glasses')wearFrames(name,fit);
+   if(key==='glasses'&&name==='Wire')centered(fit.width,fit.eye-462);
+   else if(key==='glasses')wearFrames(name,fit);
    if(key.startsWith('hair')){
      const hat=controls.headwear.value;
      if(hats[hat])tuckHair(hat);
@@ -273,14 +275,17 @@ function tint(key){
  // The rear sheet uses flat blocks of shadow and bright copper rim light.
  // Match those values to the textured fringe before applying the chosen pigment.
  const pivot=back?77:65;
- if(!hair&&Object.keys(palette).every(k=>controls[k].value===palette[k]))return;
+ const scholar=key==='clothing'&&controls.clothing.value==='Scholar';
+ const wire=key==='glasses'&&controls.glasses.value==='Wire';
+ if(!scholar&&!wire&&!hair&&Object.keys(palette).every(k=>controls[k].value===palette[k]))return;
  const target=Object.fromEntries(Object.keys(palette).map(k=>[k,rgb(controls[k].value)]));
  const pixels=layer.getImageData(0,0,1024,1024),p=pixels.data;
  for(let i=0;i<p.length;i+=4){
    if(!p[i+3])continue;
    const r=p[i],g=p[i+1],b=p[i+2];
    let channel;
-   if(key==='clothing')channel=b>r+6?'Primary':r>g*1.45&&g<b*1.95?'Secondary':null;
+   if(scholar)channel=b>g?'Primary':r>155&&b>115?'Secondary':null;
+   else if(key==='clothing')channel=b>r+6?'Primary':r>g*1.45&&g<b*1.95?'Secondary':null;
    else if(key==='eyes')channel=b>r+10?'Iris':null;
    else if(key==='glasses')channel='Frames';
    else if(key==='faces'||key==='noses')channel='Skin';
@@ -297,7 +302,7 @@ function tint(key){
      continue;
    }
    if(!channel)continue;
-   const base=original[channel],color=target[channel];
+   const base=scholar?(channel==='Primary'?[104,59,69]:[235,205,167]):wire?[171,122,62]:original[channel],color=target[channel];
    for(let c=0;c<3;c++){
      const v=p[i+c],mid=base[c];
      p[i+c]=v<mid?v*color[c]/mid:color[c]+(v-mid)*(255-color[c])/(255-mid);
@@ -333,7 +338,7 @@ async function render(){
    }
    layer.clearRect(0,0,1024,1024);layer.drawImage(loaded[i],0,0);
    if(k==='headwear')paintHat(controls.headwear.value);
-   if(k==="glasses")unfold(controls.glasses.value);
+   if(k==="glasses"&&controls.glasses.value!=="Wire")unfold(controls.glasses.value);
    if(!['backgrounds','earrings','headwear','mouths'].includes(k))tint(k);
    place(k,fits[controls.faces.value]);
  });
@@ -342,11 +347,12 @@ function choose(values={}){
  for(const [k,el] of Object.entries(controls))el.value=values[k]??initial[k]??palette[k]??el.options[0].value;
  return render();
 }
-reset.onclick=()=>choose();
+const laboratory={faces:'Heart',backgrounds:'Study',eyes:'Poised',eyebrows:'Lift',noses:'Plane',mouths:'Knowing','hair-front':'Undercut','hair-back':'None',headwear:'None',clothing:'Scholar',glasses:'Wire',earrings:'Hoops',Hair:'#382e33',Frames:'#885730',Iris:'#553b29',Primary:'#633b4a',Secondary:'#ead7b5'};
+reset.onclick=()=>choose(laboratory);
 mix.onclick=()=>{
  for(const el of Object.values(controls))if(el.options)el.selectedIndex=Math.floor(Math.random()*el.options.length);
  render();
 };
 save.onclick=async()=>{await render();const a=document.createElement('a');a.href=canvas.toDataURL();a.download='trainer.png';a.click()};
-render();
+choose(laboratory);
 </script></html>

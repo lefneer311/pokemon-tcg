@@ -45,3 +45,9 @@ Inspect [the full-resolution Broad and Summit detail](previews/broad-summit.png)
 The checks sample sizes, ear anchors, collar and arm colors, jaw clearance, hat height, cap width, exposed side hair, recoloring, reset, mobile width and offline PNG export. The fixed sheet pairs one jacket with one headwear option per column. It does not cover every combination. Cross-swap the affected options separately and render each new asset on all compatible bases. Check a hat-free Heart portrait with Trail, round glasses, turquoise earrings and a bob as a control.
 
 Save the comparison sheet, a close-up of every reported defect and the settings needed to reproduce it. Confirm that the exported PNG matches the preview and that the standalone HTML opens offline. Keep the production branch and TrueNAS mount unchanged during review.
+
+### Laboratory portrait
+
+- Run `node lab.mjs` and inspect comparison.png and fitting.png in previews. Follow the top arc of each Wire lens under the brow. Reject even a small flat cut from the layer crop. Check the hoops at both ends for the same defect.
+- Trace Scholar from the jaw to the shirt opening on all four faces. Reject a triangular gap of coat lining under the neck or a strip of scenery inside either shoulder at the bottom edge. Switch scenes to catch transparent strips.
+- Hide fringe, earrings and glasses. Compare the mouth height and tilt, gaze and nose shadow with portrait 7 at equal pupil spacing. Review again with the accessories restored.

@@ -6,13 +6,17 @@
 
 **Forward-facing proof of concept** — Download [studio.html](previews/studio.html) using Download raw file and open it in a browser. The file works offline. Use Save PNG to keep the current portrait. Selections last until reload.
 
+![Reference, bare expression and assembled portrait](previews/comparison.png)
+
+Run `node lab.mjs` after building to refresh the [laboratory portrait](previews/laboratory.png), expression study, comparison and [four face fittings](previews/fitting.png). The previous sixteen combinations remain below for regression review.
+
 ![Sixteen portraits composited in the workshop](previews/forward.png)
 
-Revision 8 opens with Broad, Summit and Cap. Read [the fitting checklist](FIT-CHECKS.md) before producing new artwork. The columns show Artist, Cap, Spruce and Bow. Rows show Angular, Broad, Heart and Round. Use Hat in the paint palette to recolor any of the four. Cap replaces Honey and Poppy. Both hair layers follow the hat band and temple boundaries. Bow sits on top of the hairstyle.
+Revision 9 opens with the laboratory portrait. The Laboratory portrait button restores it. Read [the fitting checklist](FIT-CHECKS.md) before producing new artwork. The columns show Artist, Cap, Spruce and Bow. Rows show Angular, Broad, Heart and Round. Use Hat in the paint palette to recolor any of the four. Cap replaces Honey and Poppy. Both hair layers follow the hat band and temple boundaries. Bow sits on top of the hairstyle.
 
 [Inspect the Broad and Summit neckline at full resolution](previews/broad-summit.png).
 
-The prototype uses 58 painted layers including nine scenes. It tests one forward pose. No game update or TrueNAS installation is needed. The story-mode client does not yet read this library.
+The prototype uses 66 painted layers including nine scenes. It tests one forward pose. No game update or TrueNAS installation is needed. The story-mode client does not yet read this library.
 
 Run `node build.mjs` to embed the manifest and WebP layers in the standalone workshop. Edit `studio.template.html` to change placement logic, paint controls or render order. Run `node check.mjs` with Playwright installed and CHROMIUM set to the browser executable. Color channels use the painted palette to identify tints, so extreme shifts can also tint adjacent details. The glasses and hair overlaps remain experimental.
 

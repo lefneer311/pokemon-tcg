@@ -20,6 +20,18 @@ try {
         if(img.width!==1024||img.height!==1024)throw Error(name);
       }
     }
+    await choose(laboratory);
+    const read=(x,y,w,h)=>ctx.getImageData(x,y,w,h).data.join();
+    const rims=[405,610].map(x=>read(x,410,14,22));
+    await choose({...laboratory,glasses:"None"});
+    if([405,610].some((x,i)=>read(x,410,14,22)===rims[i]))throw Error("Missing upper wire rim");
+    for(const faces of Object.keys(fits)){
+      await choose({...laboratory,faces});
+      const edges=[0,1016].map(x=>read(x,980,8,16));
+      if(ctx.getImageData(512,845,1,1).data[0]<135)throw Error("Gap below collar "+faces);
+      await choose({...laboratory,faces,backgrounds:"Pass"});
+      if([0,1016].some((x,i)=>read(x,980,8,16)!==edges[i]))throw Error("Short shoulder "+faces);
+    }
     // Verify both studs end up on skin and the neck cannot cover the jacket front.
     for(const [faces,{ears:[x,y,u,v]}] of Object.entries(fits)){
       await choose({faces,earrings:'None','hair-front':'None'});
