@@ -6,6 +6,8 @@
 
 ![Eight portraits composited in the workshop](previews/forward.png)
 
+Revision 2 opens with the Artist beret, Summit hoodie and star earrings. Switch Face to compare the first row. Each face has independent ear anchors and fit settings for facial features, hair, eyewear, headwear and clothing. The front and rear hair share a color ramp. The fit data and masks live in the studio renderer.
+
 The prototype uses 58 painted layers including nine scenes. It tests one forward pose. No game update or TrueNAS installation is needed. The story-mode client does not yet read this library.
 
 Run `node build.mjs` to embed the manifest and WebP layers in the standalone workshop. Edit `studio.template.html` to change placement logic, paint controls or render order. Run `node check.mjs` with Playwright installed and CHROMIUM set to the browser executable. Color channels use the painted palette to identify tints, so extreme shifts can also tint adjacent details. The glasses and hair overlaps remain experimental.

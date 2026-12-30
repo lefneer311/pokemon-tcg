@@ -20,6 +20,17 @@ try {
         if(img.width!==1024||img.height!==1024)throw Error(name);
       }
     }
+    // Verify both studs end up on skin and the neck cannot cover the jacket front.
+    for(const [faces,{ears:[x,y,u,v]}] of Object.entries(fits)){
+      await choose({faces,earrings:'None','hair-front':'None'});
+      const sample=(x,y)=>ctx.getImageData(x-5,y-5,10,10).data.join();
+      const left=sample(x,y),right=sample(u,v),seam=sample(390,793);
+      await choose({faces,earrings:'Star','hair-front':'None'});
+      if(left===sample(x,y)||right===sample(u,v))throw Error('Stud anchor '+faces);
+      await choose({faces,earrings:'None','hair-front':'None',Skin:'#814530'});
+      if(seam!==sample(390,793))throw Error('Collar '+faces);
+    }
+    await choose();
     const before=canvas.toDataURL();
     await choose({Hair:'#901925',Skin:'#9b5840',Primary:'#462112',Secondary:'#c6a354',Frames:'#426931',Iris:'#457045',glasses:'Reader'});
     if(before===canvas.toDataURL())throw Error('No change');
