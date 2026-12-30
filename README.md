@@ -6,7 +6,7 @@
 
 ![Sixteen portraits composited in the workshop](previews/forward.png)
 
-Revision 4 opens with Field. The comparison shows Trail, Varsity, Summit and Field from left to right. Each row uses a different face and skin tone. Field draws the shoulders from the tinted face texture behind the vest. The renderer fits the neck to the inner seams and lowers the ribbed section of Varsity.
+Revision 5 opens with Broad, Field and Artist. From left to right the comparison shows Trail, Varsity, Summit and Field. Rows show Angular, Broad, Heart and Round. Varsity adjusts the width of its raised collar independently of the sleeves. Field has a lower collar for Broad and Round. Artist, Honey and Poppy sit lower and fit more closely, with a separate adjustment when both hair layers are off.
 
 The prototype uses 58 painted layers including nine scenes. It tests one forward pose. No game update or TrueNAS installation is needed. The story-mode client does not yet read this library.
 

@@ -3,10 +3,10 @@
 *{box-sizing:border-box}body{margin:0;background:#f6efdf;color:#2e302b;font:16px system-ui}main{max-width:1100px;margin:auto;padding:4vw 20px;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw}section{position:sticky;top:20px;align-self:start}canvas{display:block;width:100%;border-radius:14px;box-shadow:0 6px 20px #48290622}h1{font: bold 38px Georgia;margin:8px 0 24px}small{font-weight:bold;letter-spacing:2px;color:#a04425}article,footer{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:14px;font-weight:600}select,input,button{margin-top:5px;border:1px solid #c7bca7;background:#fffaf0;color:inherit;width:100%;height:38px;border-radius:7px;font:inherit;padding:4px 8px}button{cursor:pointer;font-weight:600}footer{margin-top:14px}#save{background:#244f47;color:white}h2{font:22px Georgia;margin-bottom:12px}@media(max-width:730px){main{display:block;padding:12px}section{top:0;background:#f6efdf;padding:8px 0 15px}canvas{width:min(43vh,100%);margin:auto}h1{font-size:26px;margin:4px 0 12px}}
 </style>
 <main><section><canvas width="1024" height="1024" aria-label="Your portrait"></canvas><footer><button id="mix">Surprise me</button><button id="save">Save PNG</button></footer></section>
-<div><small>TRAINER STUDIO &nbsp; / &nbsp; 04</small><h1>Portrait workshop</h1><article id="parts"></article><h2>Paint palette</h2><article id="colors"></article><button id="reset">Restore original</button></div></main>
+<div><small>TRAINER STUDIO &nbsp; / &nbsp; 05</small><h1>Portrait workshop</h1><article id="parts"></article><h2>Paint palette</h2><article id="colors"></article><button id="reset">Restore original</button></div></main>
 <script>
 const library=/*library*/;
-const controls={},images={},initial={eyes:'Focus',mouths:'Grin',backgrounds:'Academy',faces:'Round',glasses:'Round',headwear:'Spruce',clothing:'Field',earrings:'Star','hair-back':'Waves',eyebrows:'Soft'};
+const controls={},images={},initial={eyes:'Focus',mouths:'Grin',backgrounds:'Academy',faces:'Broad',glasses:'Round',headwear:'Artist',clothing:'Field',earrings:'Star','hair-back':'Waves',eyebrows:'Soft'};
 function control(key,label,parent,options){
  const field=document.createElement('label');
  field.textContent=label;
@@ -57,7 +57,8 @@ const fits={
 // Seams follow the inside edge of each painted collar in jacket coordinates.
 const openings={
  Trail:'M323 640 C340 665 380 690 402 710 Q430 731 441 804 L513 843 L587 801 Q610 724 627 708 Q688 656 700 640',
- Varsity:'M326 757 C359 773 446 771 456 805 L514 836 L566 805 C574 771 657 773 674 757',
+ Varsity:'M348 705 C379 735 435 736 446 766 L456 805 L514 836 L566 805 Q573 757 594 748 L672 705',
+ WideField:'M310 702 Q338 726 424 752 Q433 755 437 801 L518 842 L592 801 Q600 752 606 750 Q690 720 704 702',
  Summit:'M351 665 C353 698 404 746 431 801 L512 843 L579 805 Q603 742 630 703 Q651 673 652 665',
  Field:'M310 640 Q335 673 424 719 Q433 721 437 801 L518 842 L592 801 Q600 725 606 718 Q690 666 704 640'
 };
@@ -119,10 +120,30 @@ function wearFrames(name,fit){
 // Keep wisps under the crown and let them spread below the band.
 const hats={
  Spruce:[-11,22,.96,332],
- Artist:[20,13,1,311],
- Honey:[-11,17,1,305],
- Poppy:[14,17,1,305]
+ Artist:[22,27,.93,341],
+ Honey:[-9,31,.94,335],
+ Poppy:[12,31,.96,335]
 };
+// Bring the ribbing in around the neck while keeping the outer sleeves fixed.
+function varsityInset(fit){
+ if(fit===fits.Broad)return 6;
+ if(fit===fits.Angular)return 24;
+ return 39;
+}
+function drawVarsity(fit){
+ const inset=varsityInset(fit);
+ const edges=[0,302,722,1024];
+ const to=[0,302+inset,722-inset,1024];
+ // Join the strips at integer pixels before scaling the whole jacket.
+ const jacket=canvas.cloneNode();
+ const g=jacket.getContext('2d');
+ for(let i=0;i<3;i++){
+   const w=edges[i+1]-edges[i],dest=to[i+1]-to[i];
+   g.drawImage(temp,edges[i],580,w,225,to[i],674,dest,131);
+   g.drawImage(temp,edges[i],805,w,219,to[i],805,dest,219);
+ }
+ ctx.drawImage(jacket,0,0);
+}
 function place(key,fit){
  const name=controls[key==='lining'?'headwear':key].value;
  const centered=(scale,y=0,x=0)=>{ctx.translate(512+x,y);ctx.scale(scale,1);ctx.translate(-512,0)};
@@ -136,15 +157,25 @@ function place(key,fit){
    if(key==='clothing'||key==='faces'){
      const style=controls.clothing.value;
      centered(fit.jacket*(style==='Field' ? .84 : 1));
-     if(key==='clothing'&&style==='Varsity'){
-       // Short ribbed collar below the chin. Keep the torso at its painted scale.
-       ctx.drawImage(temp,0,580,1024,225,0,738,1024,67);
+     // Fit the collar independently so the shoulder seams and armholes stay fixed.
+     const wide=style==='Field'&&(fit===fits.Broad||fit===fits.Round);
+     if(style==="Varsity"){
+       if(key==="clothing"){
+         drawVarsity(fit);
+         ctx.restore();
+         return;
+       }
+       centered(1-varsityInset(fit)/210);
+     }
+     const top=wide?665:580;
+     if(key==='clothing'&&top!==580){
+       ctx.drawImage(temp,0,580,1024,225,0,top,1024,805-top);
        ctx.drawImage(temp,0,805,1024,219,0,805,1024,219);
        ctx.restore();
        return;
      }
      if(key==='faces'){
-       ctx.clip(new Path2D(openings[style]+' L1024 620 V0 H0 V620 Z'));
+       ctx.clip(new Path2D(openings[wide?'WideField':style]+' L1024 620 V0 H0 V620 Z'));
        ctx.resetTransform();
      }
    }
@@ -156,13 +187,16 @@ function place(key,fit){
      centered(fit.crown,(fit.eye-462)*.5);
      const hat=hats[controls.headwear.value];
      if(hat){
-       const y=hat[3], edge=controls.headwear.value==='Spruce'?230:247;
+       if(controls.headwear.value!=='Spruce'&&key==='hair-front')centered(.955,8);
+       const y=hat[3], edge=controls.headwear.value==='Spruce'?230:238;
        ctx.clip(new Path2D(`M0 1024 V${y+133} Q${edge} ${y+100} ${edge} ${y} L320 218 H704 L${1024-edge} ${y} Q${1024-edge} ${y+100} 1024 ${y+133} V1024Z`));
      }
    }
    if(key==='headwear'||key==='lining'){
      const [dx,dy,scale]=hats[name];
-     centered(fit.crown*scale,(fit.eye-462)*.5+dy,dx);
+     const bare=controls['hair-front'].value==='None'&&controls['hair-back'].value==='None';
+     const snug=bare&&name!=='Spruce';
+     centered(fit.crown*scale*(snug ? .91 : 1),(fit.eye-462)*.5+dy+(snug?14:0),dx);
      if(key==='headwear')ctx.clip(new Path2D(brims[name]+' V0 H0 Z'));
    }
    ctx.drawImage(temp,0,0);

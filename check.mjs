@@ -31,6 +31,12 @@ try {
       if(seam!==sample(390,793))throw Error('Collar '+faces);
       for(const clothing of ['Trail','Varsity','Summit','Field']){
         await choose({faces,clothing});
+        if(clothing==="Field" && ["Broad","Round"].includes(faces)){
+          const jaw=sample(432,718);
+          await choose({faces,clothing:"Summit"});
+          if(sample(432,718)!==jaw)throw Error("Field covers jaw "+faces);
+          await choose({faces,clothing});
+        }
         const leftArm=sample(45,1000),rightArm=sample(979,1000);
         const front=sample(405,827),neck=sample(512,785);
         await choose({faces,clothing,Skin:'#704136'});
