@@ -4,9 +4,9 @@
 
 **Forward-facing proof of concept** — Download [studio.html](previews/studio.html) using Download raw file and open it in a browser. The file works offline. Use Save PNG to keep the current portrait. Selections last until reload.
 
-![Eight portraits composited in the workshop](previews/forward.png)
+![Sixteen portraits composited in the workshop](previews/forward.png)
 
-Revision 3 opens with round glasses, a Spruce beanie and copper hair on the Round face. The top row compares all four frame styles. Each frame uses its own bridge anchor, scale and vertical fit. Hat linings render behind the hair and the brim sits above it. Both hair layers use a shared pigment with separate shading calibration.
+Revision 4 opens with Field. The comparison shows Trail, Varsity, Summit and Field from left to right. Each row uses a different face and skin tone. Field draws the shoulders from the tinted face texture behind the vest. The renderer fits the neck to the inner seams and lowers the ribbed section of Varsity.
 
 The prototype uses 58 painted layers including nine scenes. It tests one forward pose. No game update or TrueNAS installation is needed. The story-mode client does not yet read this library.
 

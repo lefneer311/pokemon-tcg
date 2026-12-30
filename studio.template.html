@@ -3,10 +3,10 @@
 *{box-sizing:border-box}body{margin:0;background:#f6efdf;color:#2e302b;font:16px system-ui}main{max-width:1100px;margin:auto;padding:4vw 20px;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw}section{position:sticky;top:20px;align-self:start}canvas{display:block;width:100%;border-radius:14px;box-shadow:0 6px 20px #48290622}h1{font: bold 38px Georgia;margin:8px 0 24px}small{font-weight:bold;letter-spacing:2px;color:#a04425}article,footer{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:14px;font-weight:600}select,input,button{margin-top:5px;border:1px solid #c7bca7;background:#fffaf0;color:inherit;width:100%;height:38px;border-radius:7px;font:inherit;padding:4px 8px}button{cursor:pointer;font-weight:600}footer{margin-top:14px}#save{background:#244f47;color:white}h2{font:22px Georgia;margin-bottom:12px}@media(max-width:730px){main{display:block;padding:12px}section{top:0;background:#f6efdf;padding:8px 0 15px}canvas{width:min(43vh,100%);margin:auto}h1{font-size:26px;margin:4px 0 12px}}
 </style>
 <main><section><canvas width="1024" height="1024" aria-label="Your portrait"></canvas><footer><button id="mix">Surprise me</button><button id="save">Save PNG</button></footer></section>
-<div><small>TRAINER STUDIO &nbsp; / &nbsp; 03</small><h1>Portrait workshop</h1><article id="parts"></article><h2>Paint palette</h2><article id="colors"></article><button id="reset">Restore original</button></div></main>
+<div><small>TRAINER STUDIO &nbsp; / &nbsp; 04</small><h1>Portrait workshop</h1><article id="parts"></article><h2>Paint palette</h2><article id="colors"></article><button id="reset">Restore original</button></div></main>
 <script>
 const library=/*library*/;
-const controls={},images={},initial={eyes:'Focus',mouths:'Grin',backgrounds:'Academy',faces:'Round',glasses:'Round',headwear:'Spruce',clothing:'Summit',earrings:'Star','hair-back':'Waves',eyebrows:'Soft'};
+const controls={},images={},initial={eyes:'Focus',mouths:'Grin',backgrounds:'Academy',faces:'Round',glasses:'Round',headwear:'Spruce',clothing:'Field',earrings:'Star','hair-back':'Waves',eyebrows:'Soft'};
 function control(key,label,parent,options){
  const field=document.createElement('label');
  field.textContent=label;
@@ -54,13 +54,36 @@ const fits={
  Heart:{ears:[341,590,680,590],width:.96,eye:479,nose:587,lip:657,crown:.98,jacket:.94},
  Round:{ears:[313,585,711,585],width:1.045,eye:472,nose:582,lip:650,crown:1.06,jacket:.97}
 };
-// Trace the inner seams so the near collar covers the neck at the sides.
+// Seams follow the inside edge of each painted collar in jacket coordinates.
 const openings={
- Trail:'M292 640 Q425 747 436 779 L443 804 L514 843 L590 800 Q607 729 626 713 L736 640',
- Varsity:'M300 640 Q424 741 437 756 Q452 776 458 805 L514 836 L567 805 Q581 723 624 705 L722 640',
- Summit:'M306 640 Q371 721 409 751 L434 802 L512 843 L579 805 Q605 751 637 722 L720 640',
- Field:'M310 640 Q430 705 432 721 L438 802 L518 842 L594 802 L601 724 Q607 690 724 640'
+ Trail:'M323 640 C340 665 380 690 402 710 Q430 731 441 804 L513 843 L587 801 Q610 724 627 708 Q688 656 700 640',
+ Varsity:'M326 757 C359 773 446 771 456 805 L514 836 L566 805 C574 771 657 773 674 757',
+ Summit:'M351 665 C353 698 404 746 431 801 L512 843 L579 805 Q603 742 630 703 Q651 673 652 665',
+ Field:'M310 640 Q335 673 424 719 Q433 721 437 801 L518 842 L592 801 Q600 725 606 718 Q690 666 704 640'
 };
+// Use the same painted skin texture and tint as the head beneath the vest.
+function fieldArms(face,fit){
+ layer.clearRect(0,0,1024,1024);
+ layer.drawImage(face,0,0);
+ tint('faces');
+ for(const right of [false,true]){
+   ctx.save();
+   if(right){ctx.translate(1024,0);ctx.scale(-1,1)}
+   const inset=512-476*fit.jacket*.84;
+   ctx.translate(inset,0);
+   const shoulder=new Path2D('M55 843 Q-57 867 -83 947 Q-98 997 -104 1040 H134 V842 Z');
+   ctx.strokeStyle='#382329';
+   ctx.lineWidth=7;
+   ctx.stroke(shoulder);
+   ctx.clip(shoulder);
+   ctx.drawImage(temp,393,205,239,199,-104,842,239,199);
+   ctx.fillStyle=right?'#50243652':'#ffde9199';
+   ctx.fill(new Path2D('M-104 1040 L-105 840 H41 Q-62 896 -81 972 L-75 970 L-93 1040 Z'));
+   ctx.fillStyle='#451e325e';
+   ctx.fill(new Path2D('M-32 857 Q-14 925 -19 961 L-11 944 L-4 1040 H136 V830Z'));
+   ctx.restore();
+ }
+}
 // Only the front brim overlaps the forehead. The rear edge belongs behind the head.
 const brims={
  Artist:'M0 340 L248 340 C262 282 691 275 720 338 L1024 338',
@@ -111,9 +134,17 @@ function place(key,fit){
    ctx.drawImage(temp,512,0,512,1024,rx-186,ry-stud,512,1024);
  }else{
    if(key==='clothing'||key==='faces'){
-     centered(fit.jacket);
+     const style=controls.clothing.value;
+     centered(fit.jacket*(style==='Field' ? .84 : 1));
+     if(key==='clothing'&&style==='Varsity'){
+       // Short ribbed collar below the chin. Keep the torso at its painted scale.
+       ctx.drawImage(temp,0,580,1024,225,0,738,1024,67);
+       ctx.drawImage(temp,0,805,1024,219,0,805,1024,219);
+       ctx.restore();
+       return;
+     }
      if(key==='faces'){
-       ctx.clip(new Path2D(openings[controls.clothing.value]+' L1024 640 V0 H0 V640 Z'));
+       ctx.clip(new Path2D(openings[style]+' L1024 620 V0 H0 V620 Z'));
        ctx.resetTransform();
      }
    }
@@ -199,6 +230,9 @@ async function render(){
        place('lining',fits[controls.faces.value]);
      }
      return;
+   }
+   if(k==='clothing'&&controls.clothing.value==='Field'){
+     fieldArms(loaded[selected.indexOf('faces')],fits[controls.faces.value]);
    }
    layer.clearRect(0,0,1024,1024);layer.drawImage(loaded[i],0,0);
    if(k==="glasses")unfold(controls.glasses.value);

@@ -29,6 +29,16 @@ try {
       if(left===sample(x,y)||right===sample(u,v))throw Error('Stud anchor '+faces);
       await choose({faces,earrings:'None','hair-front':'None',Skin:'#814530'});
       if(seam!==sample(390,793))throw Error('Collar '+faces);
+      for(const clothing of ['Trail','Varsity','Summit','Field']){
+        await choose({faces,clothing});
+        const leftArm=sample(45,1000),rightArm=sample(979,1000);
+        const front=sample(405,827),neck=sample(512,785);
+        await choose({faces,clothing,Skin:'#704136'});
+        if(front!==sample(405,827)||neck===sample(512,785))
+          throw Error('Neckline '+faces+' '+clothing);
+        if(clothing==='Field'&&(leftArm===sample(45,1000)||rightArm===sample(979,1000)))
+          throw Error('Field skin tone '+faces);
+      }
     }
     await choose();
     const before=canvas.toDataURL();
