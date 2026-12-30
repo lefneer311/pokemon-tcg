@@ -194,7 +194,9 @@ export function findMatch(deck, format, table, campaign, story) {
     if (!player) {
       dialog.remove();
       myId = view.display || myId;
-      player = table.enter(close, myId, view.opponent, view.equipment);
+      player = table.enter(close, myId, view.opponent, view.equipment, view.intro);
+      await player.ready;
+      if (closed) return;
       if (campaign?.challenges?.length) {
         const rules=restrictions.filter(r=>campaign.challenges.includes(r.id));
         const ids=document.querySelector('#match-ids');

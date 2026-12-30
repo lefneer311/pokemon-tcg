@@ -1,7 +1,8 @@
 import { watchNotices } from './notices.js';
 import { equipment, trainerKit } from './playmat.js';
 import { backArt } from './league.js';
-import { deckBox } from './story-art.js';
+import {headshot} from './avatar.js';
+import { deckBox, portrait } from './story-art.js';
 import { findMatch } from './multiplayer.js';
 import { matchAudio, cue, openAudio, refreshMusicSettings } from './audio.js';
 import { DECKS, CARDS, CARD_BACK, PRIZES, DECK_GROUPS, MODERN_GROUPS, loadDeck } from './cards.js';
@@ -2449,6 +2450,7 @@ function loadSave() {
 }
 
 function resetTable() {
+  $('#battle-avatar').hidden=true;
   matchAudio(true);
   lastDamage.clear();
   arrivingCards.clear();
@@ -2500,6 +2502,37 @@ function gameHooks(myGame) {
   };
 }
 
+// The opening frame is held locally so the first choice cannot cover the matchup.
+function versus(names, intro) {
+  const badge=$('#battle-avatar');
+  badge.innerHTML=headshot(intro[0].avatar);
+  badge.hidden=false;
+  const scene=document.createElement('dialog');
+  scene.className='versus';
+  scene.setAttribute('aria-label','Battle matchup');
+  const side=i=>{
+    const {npc,avatar,deckName}=intro[i];
+    const face=npc ? portrait({name:names[i]}) : headshot(avatar);
+    return `<div class="vs-side">
+      <div class="vs-face">${face}</div>
+      <strong>${esc(names[i])}</strong>
+      <div class="vs-box">${kits[i].box}</div>
+      <span>${esc(deckName)}</span>
+    </div>`;
+  };
+  scene.innerHTML=side(0)+'<div class="vs-bolt"><b>VS</b></div>'+side(1)+'<button>Skip ›</button>';
+  document.body.append(scene);
+  return new Promise(resolve=>{
+    const timer=setTimeout(()=>scene.close(),2800);
+    scene.onclose=()=>{
+      clearTimeout(timer);
+      scene.remove();
+      resolve();
+    };
+    scene.querySelector('button').onclick=()=>scene.close();
+    scene.showModal();
+  });
+}
 async function startGame(deckKey) {
   const myGame = ++gameId;
   const others = Object.keys(DECKS).filter((k) => k !== deckKey && formatOf(k) === formatOf(deckKey));
@@ -2514,6 +2547,8 @@ async function startGame(deckKey) {
   animateDraws = true;
 
   equipTable([{key:deckKey},{key:oppDeck}]);
+  await versus([t('pl.0'),'Gary'],[{avatar:arcadeAvatar,deckName:DECKS[deckKey].name},{npc:true,deckName:DECKS[oppDeck].name}]);
+  if (myGame!==gameId) return;
   game = new Game({ decks: [deckKey, oppDeck], controllers: [new HumanController(myGame), makeAIController(myGame)], hooks: gameHooks(myGame) });
   log({ key: 'log.decks', params: { a: DECKS[deckKey].name, b: DECKS[oppDeck].name }, kind: 'sys' });
   render();
@@ -2724,15 +2759,18 @@ if (!inApp) {
       }
       $('#story-start').hidden = $('#find-match').hidden = false;
       watchNotices();
+      storyRequest('appearance').then(data=>setArcadeAvatar(data.avatar)).catch(()=>{});
     }
   }).catch(() => {});
 }
 // Both modes use the same table, controller, choice stages and animation hooks.
 // Multiplayer decisions return to the server instead of advancing a local game.
 const networkTable = {
-  enter(close, myId, opponent, [own,other]) {
+  enter(close, myId, opponent, [own,other], intro) {
     if (other.index!==undefined) {
       other=trainerKit(other.index,opponent);
+    } else if (intro) {
+      other={...other,key:intro[1].deckKey,title:intro[1].deckName};
     }
     battleStyle(own);
     equipTable([own,other]);
@@ -2751,7 +2789,8 @@ const networkTable = {
     $('#tips').innerHTML = '';
     resetTable();
     animateDraws = true;
-    return { human: new HumanController(id), hooks: gameHooks(id) };
+    const ready=intro && versus([myId,opponent],intro);
+    return { ready, human: new HumanController(id), hooks: gameHooks(id) };
   },
   move({ p, label }) {
     log({ key: 'mp.move', params: { P: { $pl: p }, move: { $t: label } }, kind: p ? 'opp' : 'you' });
@@ -2770,7 +2809,7 @@ const networkTable = {
   },
   exit: abandonGame,
 };
-import { openStory, openBugReport } from './story.js';
+import { openStory, openBugReport, arcadeAvatar, setArcadeAvatar, storyRequest } from './story.js';
 let returnToStory;
 $('#story-start').onclick = () => openStory(explainCard, (deck, campaign, resume) => {
   let reward;
@@ -2819,6 +2858,7 @@ $('#btn-new').onclick = () => {
 
 // Cancel the current game: its async turn loop goes stale, overlays close and the saved state is deleted.
 function abandonGame() {
+  document.querySelector('.versus')?.close();
   battleStyle();
   if (leaveMatch) {
     leaveMatch();

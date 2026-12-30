@@ -1,3 +1,4 @@
+import {validAvatar,rivalAvatar} from '../public/avatar.js';
 import {Game,Mon} from '../public/engine.js';
 import {restrictions} from '../public/battle-challenges.js';
 // Use an isolated in-memory database. Rewards are never accepted from HTTP.
@@ -15,7 +16,9 @@ import { route, catalog, stock, deckError } from '../public/kanto.js';
 
 import { trainerKit, equipment } from '../public/playmat.js';
 
+assert.equal(new Set(route.map(r=>rivalAvatar(r.name).join(','))).size,route.length);
 for (const [index, trainer] of route.entries()) {
+  assert.ok(validAvatar(rivalAvatar(trainer.name)));
   const kit = trainerKit(index, trainer.name);
   assert.equal(kit.badge, trainer.badge);
   assert.ok(kit.badge || (kit.mark && kit.mark !== '★'), trainer.name);
@@ -401,6 +404,12 @@ try {
   assert.equal((await challenge(0)).back,'Boulder');
   await account('deckStyle',{id:'ash',back:null,coin:null});
   assert.equal((await challenge(0)).back,'');
+  const avatar=[1,2,0,2,3,1,4,3,2,5];
+  for (const bad of [null,[],[99,...avatar.slice(1)],['1',...avatar.slice(1)]])
+    await account('avatar',{avatar:bad},400);
+  await account('avatar',{avatar});
+  assert.deepEqual((await account('profile')).avatar,avatar);
+  assert.deepEqual((await challenge(0)).avatar,avatar);
   const champion=await account('title',{id:'kanto'});
   assert.deepEqual(champion.unlockedRegions,['kanto','johto']);
   assert.ok(champion.regions.kanto.champion);
@@ -420,6 +429,8 @@ try {
   assert.equal(wait.lobby.players[0].allow, true);
   assert.deepEqual(wait.lobby.players,[{id:a.lobby.id,format:'classic',allow:true,invited:false}]);
   assert.ok(!JSON.stringify(wait).includes(deck));
+  assert.ok(!JSON.stringify(wait).includes('Promo deck'));
+  assert.ok(!JSON.stringify(wait).includes('avatar'));
   await match('preferences', { token: b.token, allow: true });
   await match('select', { token: b.token, target: '*' });
   const opening = await match('poll', { token: a.token, wait: true });
@@ -430,6 +441,9 @@ try {
   const remote = await match('poll', { token: b.token, wait: true });
   assert.deepEqual(remote.equipment[1], { cover: opening.equipment[0].cover || 'halo', coin: look.coin });
   assert.equal(remote.equipment[0].key,'zap');
+  assert.deepEqual(remote.intro,[...opening.intro].reverse());
+  assert.deepEqual(remote.intro[1],{avatar,deckName:'Promo deck',npc:false});
+  assert.equal(remote.intro[0].deckName,DECKS.zap.name);
   assert.equal(opening.display,'Trainer the Kanto Champion');
   assert.equal(remote.opponent,opening.display);
   await account('title',{id:''});

@@ -1,3 +1,4 @@
+import {headshot,editAvatar} from './avatar.js';
 import {restrictions,bonuses,challengeReward} from './battle-challenges.js';
 import {showCup,cupRecords} from './tournament-ui.js';
 import { milestones, regions, setRank, trainerName } from './progression.js';
@@ -15,6 +16,8 @@ import { regionMap } from './kanto-map.js';
 import { finish, setSizes, slotsFor } from './boosters.js';
 import { route, rewardSet, winCoins, catalog, stock, prices, bundles, deckError } from './kanto.js';
 
+export let arcadeAvatar;
+export function setArcadeAvatar(avatar) { arcadeAvatar=avatar; }
 export async function storyRequest(op, fields = {}) {
   const res = await fetch('/api/story', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -148,6 +151,7 @@ export function openStory(explainCard, start, online) {
     dialog.setAttribute('aria-busy', 'true');
     try {
       p = await storyRequest(op, { ...fields, cup:page===10, board:page===8, demand:page===2 });
+      setArcadeAvatar(p.avatar);
       if (['register','login','logout'].includes(op)) window.dispatchEvent(new Event('trainer-session'));
       if (op === 'delete' || op === 'logout') editingDeck = false;
       if (op === 'save') {
@@ -225,10 +229,11 @@ export function openStory(explainCard, start, online) {
       <div class="kt-bar"><strong>Kanto League</strong>
         ${p?.name ? `<span>${esc(trainerName(p,p.name))}</span><b>● ${p.coins} coins</b>
           <button id="kt-notices" ${p.tradeNotices?.length?'':'hidden'}>Trade receipts · ${p.tradeNotices?.length||0}</button>` : ''}
+        ${p?.name ? `<button id="kt-avatar" aria-label="Edit trainer avatar" title="Edit trainer avatar">${headshot(p.avatar)}</button>` : ''}
         <details class="kt-more"><summary aria-label="Story options">•••</summary><div>
           <button id="kt-back">Arcade</button>
           <button id="kt-audio">${esc(t('ui.audio'))}</button>
-          ${p?.name ? `<button id="kt-theme">Dark mode</button><button id="kt-online">Multiplayer</button>
+          ${p?.name ? `<button id="kt-studio">Avatar</button><button id="kt-theme">Dark mode</button><button id="kt-online">Multiplayer</button>
           <button id="kt-intro">Replay introduction</button><button id="kt-report">Report bug</button><hr><button id="kt-out">Sign out</button>` : ''}
         </div></details></div>
       ${p?.name ? `<nav aria-label="Story Mode">${[0,1,2,8,5,6,10,9].map(i=>tab(i,tabs[i],i===2?collection:page===i)).join('')}
@@ -269,6 +274,8 @@ export function openStory(explainCard, start, online) {
         notices.textContent='Trade receipts · '+p.tradeNotices.length;
       } catch (err) { el('[role=alert]').textContent=err.message; }
     });
+    el('#kt-avatar').onclick=el('#kt-studio').onclick=()=>
+      editAvatar(dialog,p.avatar,avatar=>refresh('avatar',{avatar}));
     el('#kt-report').onclick = openBugReport;
     el('#kt-intro').onclick = introduction;
     el('#kt-theme').onclick=()=>refresh('theme',{dark:!p.dark});

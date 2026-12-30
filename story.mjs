@@ -1,3 +1,4 @@
+import { validAvatar } from './public/avatar.js';
 import {restrictions,challengeReward} from './public/battle-challenges.js';
 import {poster,preview,standings} from './public/cup-art.js';
 import * as cup from './public/tournaments.js';
@@ -117,7 +118,7 @@ function settle(name,p,event,delta,cards) {
 }
 function deckStyle(p,key) {
   const {box,coin,back}=p.styles;
-  return {box,coin,back,...p.deckStyles?.[key]};
+  return {avatar:p.avatar,box,coin,back,...p.deckStyles?.[key]};
 }
 
 // Resolve the session once at join and verify that it is still valid at settlement.
@@ -127,7 +128,7 @@ export async function entrant(req, story, deck) {
   const name=current(req);
   const profile=name && read(name);
   if (story) check(profile?.decks.includes(deck),'Select an unlocked deck.');
-  if (profile) return { name, display:profile.title ? trainerName(profile,name) : undefined, token:cookie(req), story, ...(story ? deckStyle(profile,deck) : {box:profile.styles.box,coin:profile.styles.coin}) };
+  if (profile) return { name, avatar:profile.avatar, display:profile.title ? trainerName(profile,name) : undefined, token:cookie(req), story, ...(story ? deckStyle(profile,deck) : {box:profile.styles.box,coin:profile.styles.coin}) };
 }
 
 // Only called on a worker's terminal frame. Commit both accounts together.
@@ -240,7 +241,10 @@ export async function battle(req, key, index, challenges=[]) {
   save(name, p);
   if (quest) return { ...style,challenges,deck,enemy:quest.enemy,label:CARDS[quest.id].name,name,id,index};
   const enemy=opponent(route[index].deck);
-  return { ...style, deck, hard, challenges, enemy: hard ? enhancedDeck(enemy) : enemy, label: route[index].name, name, id, index };
+  const enemyTitle=DECKS[route[index].deck]?.name || ({
+    bugs:'Forest Swarm',birds:'High Flyers',lorelei:'Glacial Tide',bruno:'Iron Fist',agatha:'Midnight Haunt',lance:'Dragon Flight'
+  })[route[index].deck] || route[index].name+' League';
+  return { ...style, deck, hard, challenges, enemyTitle, enemy: hard ? enhancedDeck(enemy) : enemy, label: route[index].name, name, id, index };
 }
 
 // Only called from a completed server worker. A newer battle supersedes an old one.
@@ -486,6 +490,11 @@ function payAccessory(p, ticket, cost, name) {
 }
 function edit(p, data, account) {
   const { op, id, list, name } = data;
+  if (op==='avatar') {
+    check(validAvatar(data.avatar),'Invalid trainer appearance.');
+    p.avatar=data.avatar;
+    return;
+  }
   if (op==='difficulty') {
     check(p.regions.kanto.champion && typeof data.hard==='boolean','Finish Kanto first.');
     p.regions.kanto.hard=data.hard;
@@ -658,6 +667,7 @@ export async function story(req, res) {
     check(data && typeof data.op === 'string');
     await connect();
     let name = current(req), reward;
+    if (data.op==='appearance') return res.end(JSON.stringify({avatar:name ? read(name).avatar : undefined}));
     if (data.op==='reportBug') {
       const body=typeof data.body==='string' ? data.body.trim() : '';
       check(body && Array.from(body).length<=300,'Enter a report of 1–300 characters.');
@@ -964,7 +974,12 @@ export async function cupSeat(req,id) {
     game.joined.push(i);
     storeCup(t);
   }
-  return {id,i,end:t.end,ids:game.seats,players:game.seats.map(k=>t.players[k])};
+  return {id,i,end:t.end,ids:game.seats,players:game.seats.map(k=>{
+    const player=t.players[k];
+    if (player.bot) return player;
+    const profile=read(player.name);
+    return {...player,style:deckStyle(profile,player.deck.id || player.deck)};
+  })};
 }
 export function withdrawCheckIn({id,i}) {
   const t=bracket();

@@ -317,6 +317,12 @@ Sessions expire after 30 days. Battles run on the server with the Classic CPU
 rules. Progress saves between battles. Leaving a battle forfeits it. Starting
 another story battle on the same account supersedes the previous battle.
 
+* **Trainer studio** opens from your portrait in the top right or **••• → Avatar**.
+  Choose Boy or Girl, then adjust skin, eyes, brows, glasses, hair, headwear
+  and colors. **Save avatar** updates your account across devices.
+  Before a battle, the skippable VS screen shows both portraits, display names,
+  deck boxes and deck names. Your portrait stays in the battle header.
+  Mounted trainer images take precedence over the built-in illustrations.
 * **Journey** begins with Ash and runs through 35 battles. After Victory
   Road, defeat Lorelei, Bruno, Agatha and Lance in order before challenging
   Gary. Each victory saves your progress. Existing champions can rematch
@@ -439,7 +445,7 @@ Static hosting and the desktop build omit Story Mode.
 Each side of the playmat displays a deck box and coin beside the draw and discard piles.
 Arcade Gary uses his deck’s standard box and the gold coin. Kanto trainers use themed
 boxes and coins, with gym badges on leaders’ coins. In multiplayer, opponents see
-your coin and a decorative box without your deck title or deck ID.
+your coin, deck box and deck name after pairing. Custom deck IDs and lists stay private.
 
 ### Multiplayer on the same server
 
@@ -472,7 +478,7 @@ view it again without changing progress.
 In Story Mode the **Dark mode** toggle in the top bar saves your theme to
 your account. Choose **Multiplayer** and use **Match format** to select
 **Limited** (preconstructed only) or **Unlimited** (custom or preconstructed).
-Your deck is visible only in your private picker. Limited starts with your
+Deck selections are private while waiting. Limited starts with your
 selected preconstructed deck or Ash. Unlimited can use your saved decks. Multiplayer games return to Kanto without advancing the campaign.
 
 Arcade locks in the selected preconstructed deck even when signed in.
@@ -534,8 +540,7 @@ clears pending invitations. Modern remains preconstructed only.
    top of the lobby. Rejoining assigns a new ID.
 2. The lobby lists waiting player IDs and their formats. Classic players can
    only battle Classic players, and Modern players can only battle Modern
-   players. Deck selections stay private. As in a tabletop game, cards revealed
-   during play may give clues about the deck.
+   players. Deck names and avatars are revealed once the match starts.
 3. Choose **Invite** next to a compatible ID. The other player clicks **Accept**
    next to yours. You can cancel a pending invitation. **Quick match** automatically accepts pending and incoming invitations in your format and also pairs you with other compatible Quick match players.
 4. The inviter (or first Quick match player) calls the opening toss. Both IDs

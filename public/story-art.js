@@ -1,4 +1,4 @@
-import {vectorPortrait} from './trainer-art.js';
+import {headshot,rivalAvatar} from './avatar.js';
 import { theme, coverImage } from './deck-covers.js';
 import { storyImages, DECKS } from './cards.js';
 // Unmodified OpenMoji SVGs. See vendor/openmoji for attribution and license.
@@ -6,10 +6,13 @@ export function illustration(code) {
   return `<img class="kt-icon" src="vendor/openmoji/${code}.svg" alt="">`;
 }
 
-export function portrait(r,i) {
+export function portrait(r) {
   const mounted = storyImages['trainers-'+r.name.toLowerCase().replaceAll('.','').replaceAll(' ','-')];
   if (mounted) return `<img class="kt-icon kt-portrait" src="${mounted}" alt="">`;
-  return vectorPortrait(r,i);
+  // Legendary encounters use the existing card illustration instead of a human trainer.
+  const lead={Zapdos:'base3-15',Articuno:'base3-2',Moltres:'base3-12',Mewtwo:'base1-10'}[r.name];
+  if (lead && CARDS[lead]) return `<img class="vs-legend" src="${CARDS[lead].img}" alt="">`;
+  return headshot(rivalAvatar(r.name)).replace('class="trainer-face"', 'class="kt-icon kt-portrait trainer-face"');
 }
 
 const symbols = {

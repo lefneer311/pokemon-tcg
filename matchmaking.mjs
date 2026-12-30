@@ -111,11 +111,17 @@ function pair(a, b, campaign) {
     // Keep intermediate moves until each browser has fetched them. A slow
     // animation or a background tab must not swallow the next attack.
     for (const [i, seat] of seats.entries()) {
-      // Only the owner receives the deck key or title. Shared covers carry no list or ID.
+      // Public names and portraits first appear after pairing. Never send the rival’s list or custom ID.
       if (views[i].seq===1) {
         views[i].display=seat.entry?.display;
         const own=typeof seat.deck==='string' ? {key:seat.deck} : {cover:seat.deck.cover,title:seat.deck.name};
         const other=seats[1-i] || b;
+        views[i].intro=[seat,other].map(s=>({
+          avatar:s.style?.avatar,
+          npc:!!s.bot || (s===other && !!campaign && !a.cup),
+          deckName:(s===other && campaign?.enemyTitle) || DECKS[s.deck]?.name || s.deck.name || s.id+' Challenge',
+          deckKey:typeof s.deck==='string' ? s.deck : undefined
+        }));
         views[i].equipment=[
           {...own,box:seat.style?.box,coin:seat.style?.coin,back:seat.style?.back},
           campaign && !a.cup ? {index:campaign.index} : {cover:other.deck.cover || 'halo',box:other.style?.box,coin:other.style?.coin},
@@ -160,7 +166,7 @@ export async function matchmaking(req, res) {
     try { c=await cupSeat(req,data.game); } catch { return reply(409); }
     const active=[...sessions.values()].filter(s=>s.cup?.id===c.id && !s.view?.result);
     if(active.some(s=>s.cup.i===c.i)) return reply(409);
-    const seatFor=p=>({id:p.label,deck:p.deck,format:'classic',frames:[],seen:Date.now()});
+    const seatFor=p=>({id:p.label,style:p.style,bot:p.bot,deck:p.deck,format:'classic',frames:[],seen:Date.now()});
     const me=c.ids.indexOf(c.i), opponent=c.players[1-me];
     const seat={...seatFor(c.players[me]),cup:c,token:randomUUID()};
     sessions.set(seat.token,seat);
