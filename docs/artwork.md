@@ -63,7 +63,7 @@ and check mounted artwork behavior with `node tests/artwork.mjs`.
 See the [VS screen](artwork/versus-review.jpg) with a sample mounted Ranger May
 portrait and the [badge and sticker proof sheet](artwork/collection-review.jpg).
 The [four additional venues](artwork/venues.jpg) and pavilion each have a 20% chance per human vs human introduction. Each client draws independently and repeats are possible. The enamel pins adapt the supplied badge reference. The scenes, pins and fox, owl and otter stickers are AI-generated
-illustrations exported as WebP in `public/art`. All 77 ship with the app.
+illustrations exported as WebP in `public/art`. All 85 ship with the app.
 Replace any one through the mount using its matching filename stem. Keep lettering,
 player portraits, deck boxes and sticker captions out of the images. Check the
 center of the pavilion at phone width and check the pins at 27 px.
@@ -102,3 +102,11 @@ Use `routes/seafoam-islands-frozen-chamber.webp` and
 that share a map location with a trainer. The ordinary Seafoam Islands and
 Victory Road files apply only to the trainers. The other two legendary slots
 are `buildings/power-plant.webp` and `routes/cerulean-cave.webp`.
+
+## Trainer portraits
+
+The [first portrait set](artwork/trainers-1.jpg) covers Sam, Ivy, Ben, Cal,
+Lou, June, Gus and Finn. These AI-generated portraits use location backgrounds
+and the repository character sheets for Sam, Ivy and Cal. Mounted files take
+priority over bundled WebP portraits. Tournament bots Sam, Ivy and Lass use
+the corresponding portraits when new posters are generated.

@@ -7,6 +7,15 @@ export const aliases={
   'champion-gary':'gary',gary:'champion-gary',
   sam:'bug-catcher-sam',ivy:'lass-ivy',lass:'lass-ivy',rex:'biker-rex',ada:'scientist-ada'
 };
+const paintedTrainers = new Set([
+  'bug-catcher-sam','lass-ivy','youngster-ben','fossil-hunter-cal',
+  'gambler-lou','picnicker-june','sailor-gus','hiker-finn'
+]);
+export function bundledTrainer(name) {
+  const id=slug(name);
+  const key=paintedTrainers.has(id) ? id : aliases[id];
+  return paintedTrainers.has(key) ? `art/trainers/${key}.webp` : undefined;
+}
 export function trainerImage(images,name) {
   const id=slug(name);
   return images['trainers-'+id] || (aliases[id] && images['trainers-'+aliases[id]]);

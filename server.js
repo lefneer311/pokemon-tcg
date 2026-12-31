@@ -259,7 +259,7 @@ async function setEngine(req, res) {
 }
 
 // Index numbered cards and optional story illustrations. Never serve arbitrary mount paths.
-import {folders,trainerImage} from './public/artwork.js';
+import {folders,trainerImage,bundledTrainer} from './public/artwork.js';
 import {bots} from './public/tournaments.js';
 import {portraits,setPortraits} from './public/cup-art.js';
 const root = process.env.CARD_ASSETS || '/assets';
@@ -289,7 +289,8 @@ async function scanArt() {
   }
   const cache=new Map(), images={};
   for (const name of bots) {
-    const path=files.get(trainerImage(artwork,name)?.small);
+    const bundled=bundledTrainer(name);
+    const path=files.get(trainerImage(artwork,name)?.small) || (bundled && join(PUBLIC,bundled));
     if (!path) continue;
     try {
       const {mtimeMs,size}=await stat(path);

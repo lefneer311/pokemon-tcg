@@ -1,6 +1,6 @@
 import {rivalHeadshot} from './rival-avatar.js';
 import { theme, coverImage } from './deck-covers.js';
-import {trainerImage,slug,gameArt,versusArt} from './artwork.js';
+import {bundledTrainer,trainerImage,slug,gameArt,versusArt} from './artwork.js';
 import { storyImages, DECKS, CARDS } from './cards.js';
 // Unmodified OpenMoji SVGs. See vendor/openmoji for attribution and license.
 export function illustration(code) {
@@ -8,8 +8,8 @@ export function illustration(code) {
 }
 
 export function portrait(r) {
-  const mounted = trainerImage(storyImages,r.name);
-  if (mounted) return `<img class="kt-icon kt-portrait" src="${mounted}" alt="">`;
+  const image = trainerImage(storyImages,r.name) || bundledTrainer(r.name);
+  if (image) return `<img class="kt-icon kt-portrait" src="${image}" alt="">`;
   // Legendary encounters use the existing card illustration instead of a human trainer.
   const lead={Zapdos:'base3-15',Articuno:'base3-2',Moltres:'base3-12',Mewtwo:'base1-10'}[r.name];
   if (lead && CARDS[lead]) return `<img class="vs-legend" src="${CARDS[lead].img}" alt="">`;

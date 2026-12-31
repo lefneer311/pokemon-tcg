@@ -41,6 +41,10 @@ for(const q of expeditions.filter(q=>q.chamber)) {
   assert.notEqual(environment(route.find(r=>r.place===q.place)),storyImages[key]);
   delete storyImages[key];
 }
+const painted=route.map(portrait).filter(html=>html.includes('art/trainers/'));
+assert.equal(painted.length,8);
+for (const html of painted) await access('public/'+html.match(/src="([^"]+)"/)[1]);
+assert.equal(portrait({name:'Sam'}),portrait({name:'Bug Catcher Sam'}));
 assert.equal(stickerIds.length,18);
 assert.equal(new Set(Array.from({length:5}, (_,i)=>versusArt(()=>(i+.5)/5))).size,5);
 for(const [group,ids] of Object.entries({badges,stickers:stickerIds,scenes:versusScenes})) {
@@ -130,6 +134,9 @@ try {
   assert.match(backArt('Boulder'),/boulder.png/);
   const bots=await (await get('/api/cup-portraits')).json();
   assert.equal(bots.Gary,'data:image/png;base64,'+png.toString('base64'));
+  assert.equal(bots.Sam,'data:image/png;base64,'+png.toString('base64'));
+  assert.match(bots.Ivy,/^data:image\/webp;base64,/);
+  assert.equal(bots.Lass,bots.Ivy);
   setPortraits(bots);
   const t={mode:'Limited',phase:'Finished',roster:[{label:'Gary',bot:true},{label:'Gary'}],
     podium:[0,1],rounds:[[{joined:[],score:[6,1],seats:[0,1],winner:0}]]};
