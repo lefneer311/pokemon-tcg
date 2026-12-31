@@ -57,3 +57,7 @@ The common extended underlay serves eight alternate jackets. Plum keeps its own 
 ## 22D–E rejected · 88d808d
 
 Left pose, unmirrored, default colors, Foundation plus finish and hair. The original workshop fails node studies/22E/check.cjs on protected eye pixels at y304. See studies/22D/README.md for reproduction, measurements and proof paths. The replacement diagnostic checks all 32 combinations of collar and jacket together, both eyes independently, nose and smile. The active render preserves the jaw shadow and open collar. Hair-only, complete brows, dye and fitted swaps remain pending. No artistic submission.
+
+## Near eyebrow 01 · Component review only
+
+See studies/22D/brow/README.md for source, registration, removal evidence and remaining limitations. The 64 combinations cover the previous five controls plus the independent near brow. Far brow, rear hair, sweep, braid and wrap stay withheld. No assembly decision.

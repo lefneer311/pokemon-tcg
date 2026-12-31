@@ -1,0 +1,25 @@
+{
+  "stage": "component",
+  "trainer": "woodland",
+  "category": "brows",
+  "attempt": "near-01",
+  "target": "Only ONE isolated Woodland near eyebrow (viewer right) transparent sprite. All portraits for style only. Last rejected-v9 is negative.",
+  "references": [
+    "references/nine-portraits.png",
+    "references/approved-11/assembled.png",
+    "references/approved-11/plain.png",
+    "references/approved-11/bare.png",
+    "trainers/woodland/master/portrait.webp",
+    "trainers/woodland/calibration/overlay.png",
+    "trainers/woodland/foundation/anatomy.png",
+    "studies/22E/active.png",
+    "references/rejected-v9.png"
+  ],
+  "observation": "The visible inner start at lower LEFT of the mark rises diagonally right, touching the fringe at the crest. Hidden tail must be finished.",
+  "change": "Paint just the single COMPLETE eyebrow alone at enlarged working scale floating centered filling 80% of transparent canvas width. One cohesive dark warm chestnut brown painterly shape. A few fine upward strokes at soft inner LEFT edge, rising gently up RIGHT into a rounded arch before a long elegant tapered outer RIGHT point turning slightly down. No other objects.",
+  "registration": "Final 1024 pose anchors after registration: inner left (432,263), through (469,241), arch (507,229), finish fine point (545,238). Width 114 height 43. Body about 16 thick. Do not print guides.",
+  "overlap": "Continue beyond where fringe would hide the tail. ONLY EYEBROW. No head or surrounding features.",
+  "palette": "Deep warm dark umber brown, restrained chestnut dry brush streaks, dark ink edge, soft matte grain.",
+  "reject": "NO eyes, no skin, no shadow outside the brow, no hair locks, no background, no portrait, no diagram, no second brow, no letters. No clipped tips. No photoreal strand texture.",
+  "evaluation": "Single complete isolated eyebrow only. Rise from low left to high right as in the Woodland master. Keep fully transparent beyond its edges."
+}

@@ -2,7 +2,7 @@
 
 The [offline workshop](../../previews/woodland-22DE.html) loads the same approved 22C anatomy and garment every time. Restore enables the available parts. Foundation clears them. Inspect layers isolates or omits a plate. Disable the scene to export transparent RGBA.
 
-The eyes, nose and smile are retained legacy samples from 88d808d for diagnosis. They demonstrate the requested combinations and do not establish independently authored provenance. Rear hair, both brows, sweep, braid and wrap are withheld. Do not promote this build or start F.
+The eyes, nose and smile are retained legacy samples from 88d808d for diagnosis. They demonstrate the requested combinations and do not establish independently authored provenance. The [near brow](brow/sheet.png) is pending review. Rear hair, the far brow, sweep, braid and wrap are withheld. Do not promote this build or start F.
 
 ## Reproduction from the branch root
 

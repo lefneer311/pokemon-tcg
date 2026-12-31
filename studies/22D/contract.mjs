@@ -4,7 +4,7 @@ export const slots={
  collar:'studies/22C/rear.png',
  anatomy:'trainers/woodland/foundation/anatomy.png',
  jacket:'studies/22C/front.png',
- 'far-brow':null,'near-brow':null,
+ 'far-brow':null,'near-brow':'studies/22D/layers/near-brow.png',
  'far-eye':'studies/22D/layers/far-eye.png',
  'near-eye':'studies/22D/layers/near-eye.png',
  nose:'studies/22D/layers/nose.png',

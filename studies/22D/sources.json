@@ -33,5 +33,11 @@
     "path": "studies/22D/layers/smile.png",
     "origin": "legacy diagnostic 88d808d",
     "sha256": "841cd9795d3a2ab661d9136469be645d6ffd770222ad80fe106713f86ea2e808"
+  },
+  "near-brow": {
+    "path": "studies/22D/layers/near-brow.png",
+    "origin": "independent",
+    "evidence": "studies/22D/brow/01.prompt.txt",
+    "sha256": "db6d2a5e21dbec7d377072255905a40bed689e208c1f9be5a3711036d7c66c51"
   }
 }
