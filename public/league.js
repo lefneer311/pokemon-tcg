@@ -45,7 +45,7 @@ for (const [index, {name,badge}] of route.entries()) {
   const colors = [covers[cover][1], covers[cover][3]];
   const id = (badge || name).toLowerCase().replace(/[^a-z]+/g,'-');
   const coin = id+'-coin';
-  skins[coin] = { kind:'coin', name:name+' coin', colors, badge, mark };
+  skins[coin] = { kind:'coin', name:name+' coin', colors, badge, mark, paintedCoin:true };
   if (badge) {
     leaders.push(coin);
     skins[badge] = {kind:'back', name:name+' · '+badge+' card back', colors, badge};
@@ -132,7 +132,7 @@ export function award(p, result, month) {
 }
 
 export function coinArt(id) {
-  const image=skins[id]?.kind==='coin' && skins[id].badge ? gameArt('coins',id) : storyImages['coins-'+(id || 'default')];
+  const image=skins[id]?.paintedCoin ? gameArt('coins',id) : storyImages['coins-'+(id || 'default')];
   return image ? `<img class="coin-art" src="${image}" alt="">` : '';
 }
 

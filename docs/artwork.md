@@ -63,7 +63,9 @@ and check mounted artwork behavior with `node tests/artwork.mjs`.
 See the [VS screen](artwork/versus-review.jpg) with a sample mounted Ranger May
 portrait and the [badge and sticker proof sheet](artwork/collection-review.jpg).
 The [four additional venues](artwork/venues.jpg) and pavilion each have a 20% chance per human vs human introduction. Each client draws independently and repeats are possible. The enamel pins adapt the supplied badge reference. The scenes, pins and fox, owl and otter stickers are AI-generated
-illustrations exported as WebP in `public/art`. All 288 ship with the app.
+illustrations exported as WebP in `public/art`. All 315 ship with the app.
+
+The [27 trainer coins](artwork/trainer-coins.jpg) use AI-generated enamel designs. Each trainer and their matching shop reward share a coin image. A mounted file such as `coins/bug-catcher-sam-coin.png` overrides both.
 
 The [gym leader card backs and coins](artwork/gym-accessories.jpg) pair gold-bordered illustrations with enamel motifs. The bundled WebP files use the same names as the optional mounted sleeves and coins. Mounted images take priority for both the leader and players who equip the reward. The calendar continues to use Journey badges.
 

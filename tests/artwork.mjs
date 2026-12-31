@@ -40,8 +40,12 @@ assert.match(equipment({key:'ash',shortName:'Storm'}).box,/mounted.webp.*STORM/s
 delete storyImages['decks-ash'];
 
 for (const [i,r] of route.entries()) {
+  const kit = trainerKit(i,r.name);
+  const coin = "art/coins/"+kit.coin+".webp";
+  await access("public/"+coin);
+  assert.ok(equipment(kit).face.includes(coin));
+  assert.equal(equipment({coin:kit.coin}).face,equipment(kit).face);
   if (!r.badge) {
-    const kit = trainerKit(i,r.name);
     const src = "art/decks/"+kit.box+".webp";
     await access("public/"+src);
     assert.ok(equipment(kit).box.includes(src),kit.box);
@@ -51,14 +55,9 @@ for (const [i,r] of route.entries()) {
   const path = 'art/decks/'+r.deck+'.webp';
   await access('public/'+path);
   assert.ok(product(r.deck).includes(path));
-  const kit = trainerKit(i,r.name);
   const sleeve = backArt(r.badge);
-  const coin = "art/coins/"+kit.coin+".webp";
   assert.equal(sleeve,"art/sleeves/"+r.badge.toLowerCase()+".webp");
   await access("public/"+sleeve);
-  await access("public/"+coin);
-  assert.ok(equipment(kit).face.includes(coin));
-  assert.equal(equipment({coin:kit.coin}).face,equipment(kit).face);
   assert.ok(equipment(kit).box.includes(path));
   for (const id of [r.deck,kit.box]) {
     storyImages['decks-'+id] = '/mounted.webp';
