@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" stroke-linejoin="round" stroke-linecap="round">
+<g id="collar">
+<path  fill="#287977" stroke="#302638" stroke-width="9" d="M34 1040Q60 849 132 831L354 737L525 946L649 727L891 813Q962 843 997 1040Z" />
+<path id="shadow" fill="#184752" stroke="none" stroke-width="0" d="M523 956L648 739L793 802L707 828L738 866L554 977L560 1040H528ZM141 851Q211 910 222 1034H191Z" />
+<path  fill="#51a59a" stroke="#302638" stroke-width="8" d="M272 654L366 688Q410 819 531 962L283 866L311 815L207 807ZM705 647L631 699L527 951L707 842L676 804L785 786Z" />
+<path  fill="none" stroke="#302638" stroke-width="5" d="M146 867Q192 927 193 1040M875 846Q828 926 822 1040M529 950L540 1040M383 918L256 889" />
+<path  fill="#f6af42" stroke="#302638" stroke-width="4" d="M738 911a15 15 0 1 0 1 0" />
+<path id="stitch" fill="none" stroke="#302638" stroke-width="3" d="M230 796L328 803L301 859L488 931M755 779L656 795L688 838L573 909" stroke-dasharray="9 10"/>
+</g></svg>

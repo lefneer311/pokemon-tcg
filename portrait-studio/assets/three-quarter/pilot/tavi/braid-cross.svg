@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" stroke-linejoin="round" stroke-linecap="round">
+<g id="braid-cross">
+<path  fill="#513344" stroke="#302638" stroke-width="9" d="M251 652Q266 685 210 734Q170 756 193 803Q157 845 187 881Q158 923 204 958L168 1016L269 1017L242 960Q300 931 272 891Q318 855 295 811Q339 775 300 728L277 661Z" />
+<path  fill="#302638" stroke="none" stroke-width="0" d="M204 752Q318 807 241 862Q258 804 204 752M184 828Q271 876 225 920Q234 870 184 828M294 740Q257 758 254 781L271 797Z" />
+<path  fill="none" stroke="#302638" stroke-width="4" d="M193 803Q236 824 249 862M187 881L232 922L272 891M295 811L255 857" />
+<path  fill="#925357" stroke="none" stroke-width="0" d="M200 784L204 761L223 791L210 784L214 800ZM191 866L190 839L211 871Z" />
+<path  fill="#f6af42" stroke="#302638" stroke-width="6" d="M188 938L257 946L249 976L187 969Z" />
+</g></svg>

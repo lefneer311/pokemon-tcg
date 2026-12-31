@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" stroke-linejoin="round" stroke-linecap="round">
+<g id="head">
+<path  fill="#efac7d" stroke="#302638" stroke-width="7" d="M701 453Q779 396 749 493Q736 543 696 548Z" />
+<path  fill="#efac7d" stroke="#302638" stroke-width="9" d="M293 462C205 24 769 81 727 420L719 510Q713 579 675 615Q588 711 552 710Q526 713 498 697Q355 628 313 549C268 581 197 434 252 429Q276 423 293 462Z" />
+<path id="shadow" fill="#bb6961" stroke="none" stroke-width="0" d="M698 304Q739 511 669 601L594 683Q710 594 712 527L722 413Z" />
+<path  fill="#bb6961" stroke="none" stroke-width="0" d="M257 460Q282 452 300 526L282 512Q288 479 257 460Z" />
+<path  fill="none" stroke="#302638" stroke-width="4" d="M248 464Q266 432 300 501L287 505M314 549L324 539" />
+</g></svg>

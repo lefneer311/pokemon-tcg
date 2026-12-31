@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" stroke-linejoin="round" stroke-linecap="round">
+<g id="body">
+<path  fill="#ffedca" stroke="#302638" stroke-width="9" d="M48 1040Q60 866 142 837L388 736L609 722L876 815Q958 846 989 1040Z" />
+<path  fill="#efac7d" stroke="#302638" stroke-width="8" d="M400 578L389 708Q379 740 321 757Q507 940 681 746L619 724L596 577Z" />
+<path id="jaw-shadow" fill="#bb6961" stroke="none" stroke-width="0" d="M402 610L603 655L612 715L457 799L489 741L398 700Z" />
+<path  fill="none" stroke="#302638" stroke-width="4" d="M401 769L487 803M551 803L609 765M324 785Q520 966 683 771M125 852Q192 921 185 1040M872 836L819 1032" />
+</g></svg>

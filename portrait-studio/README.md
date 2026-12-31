@@ -4,7 +4,7 @@ This is a new production line for original player artwork. The working Story Mod
 
 ## Start here
 
-**Current milestone · 01 / construction.** No production artwork has been created or approved. The asset registry starts empty. When handing off a milestone, update this paragraph with the accepted evidence, unresolved issues and next task. Keep proposed work distinct from accepted work.
+**Current milestone · 01 / construction review pending.** [Tavi evidence and open issues](reviews/01.md) includes the second sweep and braid tip. Nothing accepted yet. Review the brow overlap and circular braid crop before any paint.
 
 From the repository root with the project's Node version, run
 

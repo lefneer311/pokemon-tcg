@@ -1,1 +1,635 @@
-[]
+[
+  {
+    "id": "tavi-front-zone",
+    "path": "assets/three-quarter/pilot/tavi/front-zone.svg",
+    "origin": "new",
+    "inputs": [],
+    "sha256": "54a43a9e81e37e85d5dac9311fce76f087ac39bbd5f97ab954d1c373ef84f52e",
+    "status": "draft",
+    "notes": "Original blank canvas path study, no image inputs"
+  },
+  {
+    "id": "tavi-braid-zone",
+    "path": "assets/three-quarter/pilot/tavi/braid-zone.svg",
+    "origin": "new",
+    "inputs": [],
+    "sha256": "b59cf42496c8b83b5a0776db6e9d76faf5b04146572258022a990c91590d37d1",
+    "status": "draft",
+    "notes": "Original blank canvas path study, no image inputs"
+  },
+  {
+    "id": "tavi-brow-zone",
+    "path": "assets/three-quarter/pilot/tavi/brow-zone.svg",
+    "origin": "new",
+    "inputs": [],
+    "sha256": "482bae31e451aa8a78bc55639de8ea9b1a618d0f1474f9180dd006c4a9341e5c",
+    "status": "draft",
+    "notes": "Original blank canvas path study, no image inputs"
+  },
+  {
+    "id": "tavi-protect",
+    "path": "assets/three-quarter/pilot/tavi/protect.svg",
+    "origin": "new",
+    "inputs": [],
+    "sha256": "879e55c336e7f7a4a8538135db12280da425e6077b02495b50726f3e2de3fa8d",
+    "status": "draft",
+    "notes": "Original blank canvas path study, no image inputs"
+  },
+  {
+    "id": "tavi-guide",
+    "path": "assets/three-quarter/pilot/tavi/guide.svg",
+    "origin": "new",
+    "inputs": [],
+    "sha256": "520295116481e761d9f37840791354ccf87302a6d14375cf92bbe94770a5e52e",
+    "status": "draft",
+    "notes": "Original blank canvas path study, no image inputs"
+  },
+  {
+    "id": "tavi-collar-back",
+    "path": "assets/three-quarter/pilot/tavi/collar-back.svg",
+    "origin": "new",
+    "inputs": [],
+    "sha256": "392ca7efb54fd3f1541caa0a6286019603cd0111f82ccca2548c56c194cbccca",
+    "status": "draft",
+    "notes": "Original blank canvas path study, no image inputs"
+  },
+  {
+    "id": "tavi-body",
+    "path": "assets/three-quarter/pilot/tavi/body.svg",
+    "origin": "new",
+    "inputs": [],
+    "sha256": "a576cc6eaac968826cbf713189c9151f08e6810aa0d9b7d7e9d6fe95257cdcc3",
+    "status": "draft",
+    "notes": "Original blank canvas path study, no image inputs"
+  },
+  {
+    "id": "tavi-head",
+    "path": "assets/three-quarter/pilot/tavi/head.svg",
+    "origin": "new",
+    "inputs": [],
+    "sha256": "e42ce3d7266aebb4b8922ea5c1fb007c899dcfa33959f0169433f4890a644fa4",
+    "status": "draft",
+    "notes": "Original blank canvas path study, no image inputs"
+  },
+  {
+    "id": "tavi-collar",
+    "path": "assets/three-quarter/pilot/tavi/collar.svg",
+    "origin": "new",
+    "inputs": [],
+    "sha256": "156705617b108a3b3bb79d6d1845763f1068c6e01a6897100b546c17578db9bc",
+    "status": "draft",
+    "notes": "Original blank canvas path study, no image inputs"
+  },
+  {
+    "id": "tavi-face",
+    "path": "assets/three-quarter/pilot/tavi/face.svg",
+    "origin": "new",
+    "inputs": [],
+    "sha256": "1a952f16be7fd55cd2b85f8c7ccf4bd58848ec8a1242bfa06cb417d09e7fa3cb",
+    "status": "draft",
+    "notes": "Original blank canvas path study, no image inputs"
+  },
+  {
+    "id": "tavi-brows",
+    "path": "assets/three-quarter/pilot/tavi/brows.svg",
+    "origin": "new",
+    "inputs": [],
+    "sha256": "d294e23b079003412d243a2e6b7e5c68cedef1fd644ae49ac253335571144163",
+    "status": "draft",
+    "notes": "Original blank canvas path study, no image inputs"
+  },
+  {
+    "id": "tavi-braid-root",
+    "path": "assets/three-quarter/pilot/tavi/braid-root.svg",
+    "origin": "new",
+    "inputs": [],
+    "sha256": "dc8acccdbeaa0875bce74a2d5e9d3ee04b0b30d358aa00fc5907760fda1a624e",
+    "status": "draft",
+    "notes": "Original blank canvas path study, no image inputs"
+  },
+  {
+    "id": "tavi-braid-cross",
+    "path": "assets/three-quarter/pilot/tavi/braid-cross.svg",
+    "origin": "new",
+    "inputs": [],
+    "sha256": "ab39b9bdcb33e6e4d9bb8a8015204d489f65f1ee2d633a6d611410006678e28b",
+    "status": "draft",
+    "notes": "Original blank canvas path study, no image inputs"
+  },
+  {
+    "id": "tavi-short",
+    "path": "assets/three-quarter/pilot/tavi/short.svg",
+    "origin": "new",
+    "inputs": [],
+    "sha256": "c430f1c15575e5503a122cd0a2cfd81e691b15849039c9985efd2f6ad163d684",
+    "status": "draft",
+    "notes": "Original blank canvas path study, no image inputs"
+  },
+  {
+    "id": "tavi-sweep",
+    "path": "assets/three-quarter/pilot/tavi/sweep.svg",
+    "origin": "new",
+    "inputs": [],
+    "sha256": "04bf613aaa6ba9271431e71f76d79a3df6aee328ad5282c3c271e4c57d66533a",
+    "status": "draft",
+    "notes": "Original blank canvas path study, no image inputs"
+  },
+  {
+    "id": "tavi-front-zone-rgba",
+    "path": "assets/three-quarter/pilot/tavi/front-zone.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-front-zone"
+    ],
+    "sha256": "2e71517f77ef1e286dee27e2c1e8571401f33f96399e16996607ccf5f80951f5",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-braid-zone-rgba",
+    "path": "assets/three-quarter/pilot/tavi/braid-zone.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-braid-zone"
+    ],
+    "sha256": "7e15cc59552efdd536ea69204cee5e04ffaaead2d6dd30792323a6f3e42c44dd",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-brow-zone-rgba",
+    "path": "assets/three-quarter/pilot/tavi/brow-zone.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-brow-zone"
+    ],
+    "sha256": "58e736fc89d91dcf26686074ff3ec4ccf43b8acb899d76daa58589e63033fc55",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-protect-rgba",
+    "path": "assets/three-quarter/pilot/tavi/protect.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-protect"
+    ],
+    "sha256": "43d53b84f5bf8442d492bb14022ec9ac17ce0535c5ee46a54f12f145ff542dd4",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-guide-rgba",
+    "path": "assets/three-quarter/pilot/tavi/guide.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-guide"
+    ],
+    "sha256": "05bf59703194803d1510dfacd8c83590cecbe1bc8b954342d63f652a97f55c31",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-collar-back-rgba",
+    "path": "assets/three-quarter/pilot/tavi/collar-back.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-collar-back"
+    ],
+    "sha256": "20153a0a61ce0d808d2f61f80ee6b989517f7f1e96fa2bfbd1baccabc4e1e9bd",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-body-rgba",
+    "path": "assets/three-quarter/pilot/tavi/body.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-body"
+    ],
+    "sha256": "0e45d96529ffd4c4bbdbb01738fe9f23c7f026b42aeb0b80a4dd00110906353f",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-head-rgba",
+    "path": "assets/three-quarter/pilot/tavi/head.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-head"
+    ],
+    "sha256": "33fa8a018b7d29b57dae24d6be6277eb36d7d495044c88bb56d512f6d4e25a64",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-collar-rgba",
+    "path": "assets/three-quarter/pilot/tavi/collar.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-collar"
+    ],
+    "sha256": "d367058defac7ab07c7563743698a369dcada9addefba572d29beb445a63edda",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-face-rgba",
+    "path": "assets/three-quarter/pilot/tavi/face.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-face"
+    ],
+    "sha256": "dc56aa054ef615038877617aebdf730db82ca0d3579bf921e4959e92f457eeae",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-brows-rgba",
+    "path": "assets/three-quarter/pilot/tavi/brows.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-brows"
+    ],
+    "sha256": "a3abbf51ed7cc0590926b9f4d6a7300b7a473cb8bf96c77f3ae2b048a3c49147",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-braid-root-rgba",
+    "path": "assets/three-quarter/pilot/tavi/braid-root.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-braid-root"
+    ],
+    "sha256": "5a9cf9370687d6502266ac80b08bf76eda87d79e982eebd31de33db2f099d653",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-braid-cross-rgba",
+    "path": "assets/three-quarter/pilot/tavi/braid-cross.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-braid-cross"
+    ],
+    "sha256": "89f9235d3ba2f8e1640f760226ff95695a49b622dabfe8316fed8c9104b79906",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-short-rgba",
+    "path": "assets/three-quarter/pilot/tavi/short.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-short"
+    ],
+    "sha256": "9dde4372ae456f51aedda912c84b0ff79e913395d9f82cb9d8cffbd8a078429b",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-sweep-rgba",
+    "path": "assets/three-quarter/pilot/tavi/sweep.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-sweep"
+    ],
+    "sha256": "38f03f867a6152eacfc1d6d7b1584c3d586bc700e504c15ec79e41117dfa7103",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-bare",
+    "path": "assets/three-quarter/pilot/tavi/bare.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-collar-back-rgba",
+      "tavi-body-rgba",
+      "tavi-head-rgba"
+    ],
+    "sha256": "66910995c21578d3d983e3614ed7588fd91e4c53d9344f83c094491e3fa4aa0b",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-exposed",
+    "path": "assets/three-quarter/pilot/tavi/exposed.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-collar-back-rgba",
+      "tavi-body-rgba",
+      "tavi-head-rgba",
+      "tavi-collar-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba"
+    ],
+    "sha256": "5c996573dacd2d03859cdd18c0015bc940df098f6ab796e0639f647858aef0dc",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-crop",
+    "path": "assets/three-quarter/pilot/tavi/crop.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-braid-root-rgba",
+      "tavi-collar-back-rgba",
+      "tavi-body-rgba",
+      "tavi-head-rgba",
+      "tavi-collar-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba",
+      "tavi-short-rgba",
+      "tavi-braid-cross-rgba"
+    ],
+    "sha256": "aa24e17fe2dc8bc9706814da220a7e053a073668430a5a222abbb0ce64a668a8",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-hero",
+    "path": "assets/three-quarter/pilot/tavi/hero.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-braid-root-rgba",
+      "tavi-collar-back-rgba",
+      "tavi-body-rgba",
+      "tavi-head-rgba",
+      "tavi-collar-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba",
+      "tavi-sweep-rgba",
+      "tavi-braid-cross-rgba"
+    ],
+    "sha256": "84f012e381593eabfbb58131b43a6e88eda00d0e01b442e441af82d87a847dc4",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-loose",
+    "path": "assets/three-quarter/pilot/tavi/loose.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-collar-back-rgba",
+      "tavi-body-rgba",
+      "tavi-head-rgba",
+      "tavi-collar-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba",
+      "tavi-sweep-rgba"
+    ],
+    "sha256": "0a06cd23063b03966d83b86e53de029a7c665a068720119b200e135e378ef75c",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-map",
+    "path": "assets/three-quarter/pilot/tavi/map.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-braid-root-rgba",
+      "tavi-collar-back-rgba",
+      "tavi-body-rgba",
+      "tavi-head-rgba",
+      "tavi-collar-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba",
+      "tavi-sweep-rgba",
+      "tavi-braid-cross-rgba",
+      "tavi-guide-rgba"
+    ],
+    "sha256": "2f713a8ba1e6a7299da8cd86cf8124f5aed37590da920fbeb274ac4907faf54b",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-bob",
+    "path": "assets/three-quarter/pilot/tavi/bob.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-collar-back-rgba",
+      "tavi-body-rgba",
+      "tavi-head-rgba",
+      "tavi-collar-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba",
+      "tavi-short-rgba"
+    ],
+    "sha256": "29c014af346f1252bde7d8053c2908ae0946218150d29b6971aa8ebb71819301",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-review",
+    "path": "assets/three-quarter/pilot/tavi/review.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-bare",
+      "tavi-exposed",
+      "tavi-map",
+      "tavi-crop",
+      "tavi-hero",
+      "tavi-loose"
+    ],
+    "sha256": "52b1aaab7cc7674c478d90441a548658cc2cbed58bb9b31355f8ae55cbea308d",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-parts",
+    "path": "assets/three-quarter/pilot/tavi/parts.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-body-rgba",
+      "tavi-head-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba",
+      "tavi-collar-back-rgba",
+      "tavi-collar-rgba",
+      "tavi-short-rgba",
+      "tavi-sweep-rgba",
+      "tavi-braid-root-rgba",
+      "tavi-braid-cross-rgba"
+    ],
+    "sha256": "ec996e093ae8a47cb7f942b55d64cb89eabf4636ef0db860a9d905a49066c6a8",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-sweep-v2",
+    "path": "assets/three-quarter/pilot/tavi/sweep-v2.svg",
+    "origin": "derived",
+    "inputs": [
+      "tavi-sweep"
+    ],
+    "sha256": "ffac98a445955bc06017a67b7742eec5d36b797fbdcd2215370e46e0956ee53b",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-sweep-v2-rgba",
+    "path": "assets/three-quarter/pilot/tavi/sweep-v2.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-sweep-v2"
+    ],
+    "sha256": "817e126b48da2b964cb473ec35b4c0085f0d70ae2fffafc20e9ed41979f433b1",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-braid-cross-v2",
+    "path": "assets/three-quarter/pilot/tavi/braid-cross-v2.svg",
+    "origin": "derived",
+    "inputs": [
+      "tavi-braid-cross"
+    ],
+    "sha256": "22c0a90efea90f0014bfe564ee7ec1e300dfbaf92f19032572dc66476ac0790d",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-braid-cross-v2-rgba",
+    "path": "assets/three-quarter/pilot/tavi/braid-cross-v2.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-braid-cross-v2"
+    ],
+    "sha256": "075959e4842ea4844b698c031d22c63646876895104bcf6c512a9c2fc7a8e287",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-hero-v2",
+    "path": "assets/three-quarter/pilot/tavi/hero-v2.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-braid-root-rgba",
+      "tavi-collar-back-rgba",
+      "tavi-body-rgba",
+      "tavi-head-rgba",
+      "tavi-collar-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba",
+      "tavi-sweep-v2-rgba",
+      "tavi-braid-cross-v2-rgba"
+    ],
+    "sha256": "fbdb8c1f0d0d7756eff1ccec229aba682d898e40e200361e3c46672757377776",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-map-v2",
+    "path": "assets/three-quarter/pilot/tavi/map-v2.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-braid-root-rgba",
+      "tavi-collar-back-rgba",
+      "tavi-body-rgba",
+      "tavi-head-rgba",
+      "tavi-collar-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba",
+      "tavi-sweep-v2-rgba",
+      "tavi-braid-cross-v2-rgba",
+      "tavi-guide-rgba"
+    ],
+    "sha256": "4d2a065129b7d3c98f2f30129f171bac308a7aab3dd49efe60212e07646aa389",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-loose-v2",
+    "path": "assets/three-quarter/pilot/tavi/loose-v2.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-collar-back-rgba",
+      "tavi-body-rgba",
+      "tavi-head-rgba",
+      "tavi-collar-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba",
+      "tavi-sweep-v2-rgba"
+    ],
+    "sha256": "fe5f78f86932dac31efb2e952be4e45d02900d93928eee898c566527c41d026a",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-crop-v2",
+    "path": "assets/three-quarter/pilot/tavi/crop-v2.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-braid-root-rgba",
+      "tavi-collar-back-rgba",
+      "tavi-body-rgba",
+      "tavi-head-rgba",
+      "tavi-collar-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba",
+      "tavi-short-rgba",
+      "tavi-braid-cross-v2-rgba"
+    ],
+    "sha256": "383d27a02fbdb0b4dd28726b91393591d760973eceed2845270adda810165784",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-proof",
+    "path": "assets/three-quarter/pilot/tavi/proof.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-bare",
+      "tavi-exposed",
+      "tavi-map-v2",
+      "tavi-crop-v2",
+      "tavi-hero-v2",
+      "tavi-loose-v2"
+    ],
+    "sha256": "9ffdd5aef8a2defcc3229d4443a90825c18fa6a90bb7185bcea05e7e3e4b1574",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-edges",
+    "path": "assets/three-quarter/pilot/tavi/edges.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-sweep-v2-rgba",
+      "tavi-braid-cross-v2-rgba"
+    ],
+    "sha256": "2dbe98430f31158a54bb8035003848ce23d598d173b2a483d84279842945c57e",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-samples",
+    "path": "assets/three-quarter/pilot/tavi/samples.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-head-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba",
+      "tavi-short-rgba",
+      "tavi-body-rgba",
+      "tavi-collar-rgba"
+    ],
+    "sha256": "c360c7e69210cd73ab9bfafb25cf1641e82b2300e9eecc323d0427d581843044",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-circles",
+    "path": "assets/three-quarter/pilot/tavi/circles.png",
+    "origin": "derived",
+    "inputs": [
+      "tavi-crop-v2",
+      "tavi-hero-v2",
+      "tavi-loose-v2"
+    ],
+    "sha256": "183301c7fac8e4ccc8ba493de9362655f15ed204d5350f65a7930a941dedf106",
+    "status": "draft",
+    "notes": "Registered rough study export"
+  }
+]
