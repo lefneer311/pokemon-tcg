@@ -24,7 +24,13 @@ assert.equal(new Set(Array.from({length:5}, (_,i)=>versusArt(()=>(i+.5)/5))).siz
 for(const [group,ids] of Object.entries({badges,stickers:stickerIds,scenes:versusScenes})) {
   for(const id of ids) await access('public/'+gameArt(group,id));
 }
-assert.match(regionMap(0),/kt-landmark/);
+assert.ok(regionMap(0).includes('art/maps/kanto-terrain.webp'));
+await access('public/art/maps/kanto-terrain.webp');
+for (const place of ['Viridian Forest','Viridian Forest exit','Route 3','Mt. Moon']) {
+  const url=environment({place});
+  assert.ok(url.startsWith('art/routes/'));
+  await access('public/'+url);
+}
 assert.match(badgeIcon('Boulder'), /art\/badges\/boulder.webp/);
 
 // Every face can turn both ways, including the over-the-shoulder views.

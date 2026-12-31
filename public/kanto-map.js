@@ -1,4 +1,4 @@
-import {storyImages} from './artwork.js';
+import {gameArt} from './artwork.js';
 import { route } from './kanto.js';
 
 import { trades, expeditions } from './exchanges.js';
@@ -101,7 +101,7 @@ export function regionMap(progress, completedTrades = [], legends = []) {
         <path d="M296 76l44-55 21 28 27-41 56 68Z M652 162l35-56 24 35 33-64 36 85Z M8 188l29-56 18 25 30-42 28 73Z"/>
       </g>
       <path fill="#fffae4" d="M326 41l14-18 14 19-14-6ZM371 38l17-28 22 28-21-8ZM731 107l13-27 12 27-12-7Z"/>
-      ${storyImages['maps-kanto-terrain'] ? `<image href="${storyImages['maps-kanto-terrain']}" width="800" height="600" preserveAspectRatio="none"/>` : ''}
+      <image href="${gameArt('maps','kanto-terrain')}" width="800" height="600" preserveAspectRatio="none"/>
       <use href="#roads" stroke="#be935b" stroke-width="16" fill="none" stroke-linejoin="round"/>
       <use href="#roads" stroke="#fff2bc" stroke-width="10" fill="none" stroke-linejoin="round"/>
       <path d="M200 408V550H458V482M610 377H713" fill="none" stroke="#edfcff" stroke-width="6" stroke-dasharray="10 7"/>
@@ -109,10 +109,7 @@ export function regionMap(progress, completedTrades = [], legends = []) {
       <g text-anchor="middle" font-size="15" font-weight="800" fill="#173c4b" stroke="#fffde9" stroke-width="4" paint-order="stroke" stroke-linejoin="round">
         <text x="139" y="413">Pallet Town</text>${labels}
       </g>
-      <text x="598" y="569" fill="#216185" font-size="24" font-weight="900" letter-spacing="6">KANTO</text>
+      <text x="598" y="569" fill="#ffefbf" stroke="#123e54" stroke-width="4" paint-order="stroke" font-size="24" font-weight="900" letter-spacing="6">KANTO</text>
     </svg>
-    ${storyImages['maps-kanto-terrain'] ? '' : `<img class="kt-landmark" style="left:46%;top:6%" src="vendor/openmoji/1F3D4.svg" alt="">
-    <img class="kt-landmark" style="left:19%;top:34%" src="vendor/openmoji/1F332.svg" alt="">
-    <img class="kt-landmark" style="left:43%;top:83%" src="vendor/openmoji/1F3DD.svg" alt="">`}
     ${pins}${optional}</div></div>`;
 }

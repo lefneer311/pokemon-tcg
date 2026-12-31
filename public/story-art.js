@@ -16,11 +16,13 @@ export function portrait(r) {
   return rivalHeadshot(r.name).replace('class="trainer-face"', 'class="kt-icon kt-portrait trainer-face"');
 }
 
+const paintedRoutes = new Set(['viridian-forest','viridian-forest-exit','route-3','mt-moon']);
 export function environment({place,name,badge}) {
   const location=slug(place);
   const gym=badge && (storyImages['gyms-'+slug(name)] || storyImages['gyms-'+location] || storyImages['gyms-'+slug(badge)]);
   return gym || storyImages['buildings-'+location] || storyImages['routes-'+location] ||
-    (location==='viridian-forest-exit' && storyImages['routes-viridian-forest']) || '';
+    (location==='viridian-forest-exit' && storyImages['routes-viridian-forest']) ||
+    (paintedRoutes.has(location) ? gameArt('routes',location) : '');
 }
 
 const symbols = {

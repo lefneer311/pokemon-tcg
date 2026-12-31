@@ -1513,7 +1513,6 @@ dialog.kanto { width: 100%; height: 100dvh; max-width: none; max-height: none; m
 .kt-opponent { display: flex; align-items: center; justify-content: center; gap: 10px; }
 .kt-opponent img { width: 72px; }
 .kt-stops .kt-icon { float: left; width: 40px; margin-right: 8px; }
-.kt-landmark { position: absolute; width: 6%; transform: translate(-50%, -50%); pointer-events: none; }
 #kt-hide-basic { width: 18px; height: 18px; vertical-align: middle; accent-color: var(--navy); }
 @media(min-width: 900px) {
   .kt-encounter { min-height: min(650px, calc(100dvh - 246px)); display: grid; align-content: center; justify-items: center; }
