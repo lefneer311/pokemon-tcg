@@ -10,7 +10,7 @@ import {gameArt,versusArt,versusScenes} from '../public/artwork.js';
 import {stickerIds} from '../public/stickers.js';
 import {regionMap} from '../public/kanto-map.js';
 import {expeditions,trades} from '../public/exchanges.js';
-import {route} from '../public/kanto.js';
+import {route,stock} from '../public/kanto.js';
 import {matchupArt,badgeIcon,portrait,environment,deckBox,product} from '../public/story-art.js';
 import {CARDS,storyImages} from '../public/cards.js';
 import {equipment,trainerKit} from '../public/playmat.js';
@@ -20,6 +20,20 @@ import {preview,poster,setPortraits} from '../public/cup-art.js';
 import {covers,coverImage} from '../public/deck-covers.js';
 import {DECKS} from '../public/cards.js';
 
+for (const {id,name} of stock) {
+  const pack = product(id,true);
+  assert.ok(pack.includes('art/packs/'+id+'.webp') && pack.includes(name.toUpperCase()));
+  await access('public/art/packs/'+id+'.webp');
+}
+for (const [coin,back] of [['mint','ocean'],['iris','nova'],['','']]) {
+  const file = 'art/coins/'+(coin || 'default')+'.webp';
+  assert.ok(coinArt(coin).includes(file));
+  await access('public/'+file);
+  await access('public/'+backArt(back));
+}
+for (const scene of ['pallet-town','lab-interior']) await access('public/'+gameArt('scenes',scene));
+assert.match(portrait({name:'Professor'}),/professor.webp/);
+await access('public/art/trainers/professor.webp');
 for (const {coin,back} of premium) {
   const src = 'art/coins/'+coin+'.webp';
   assert.equal(backArt(back),'art/sleeves/'+back+'.webp');
@@ -201,6 +215,7 @@ try {
   assert.match(backArt('print-spire'),/print-spire.png/);
   assert.match(backArt('Boulder'),/boulder.png/);
   const bots=await (await get('/api/cup-portraits')).json();
+  for (const name of ['Red','Blue','Jeff']) assert.ok(bots[name].startsWith('data:image/webp;base64,'));
   assert.equal(bots.Gary,'data:image/png;base64,'+png.toString('base64'));
   assert.equal(bots.Sam,'data:image/png;base64,'+png.toString('base64'));
   assert.match(bots.Ivy,/^data:image\/webp;base64,/);

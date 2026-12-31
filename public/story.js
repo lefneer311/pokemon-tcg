@@ -1,3 +1,4 @@
+import {gameArt} from './artwork.js';
 import { equipment } from './playmat.js';
 import {headshot,editAvatar} from './avatar.js';
 import {restrictions,bonuses,challengeReward} from './battle-challenges.js';
@@ -195,7 +196,7 @@ export function openStory(explainCard, start, online) {
     intro.className='kt-confirm kt-welcome';
     intro.setAttribute('aria-labelledby','kt-welcome-title');
     const pages=[
-      ['A deck of your own',deckBox('ash'),
+      ['A deck of your own',portrait({name:'Professor'})+deckBox('ash'),
         `Welcome to the Academy, ${esc(p.name)}! I’m the professor here in Pallet Town. I’ve set aside Ash’s deck for you. Take a look through it. Which Pokémon would you like to send into battle first?`],
       ['Into Viridian Forest',portrait(route[0],0),
         `That’s ${route[0].name}. He knows every shortcut through the forest, but he’ll want a battle before he shows you the way. Find him on your Journey map or in the battle list. Your first win earns a booster pack and coins.`],
@@ -207,7 +208,7 @@ export function openStory(explainCard, start, online) {
     let step=0;
     function show() {
       const [title,image,text]=pages[step];
-      const lab=environment({place:'Laboratory'});
+      const lab=step===0 ? gameArt('scenes','pallet-town') : step===2 ? gameArt('scenes','lab-interior') : environment({place:'Laboratory'});
       intro.innerHTML=`<small>PALLET TOWN · PROFESSOR’S LAB · ${step+1} / ${pages.length}</small>
         <div class="kt-scene" ${lab?`style="background:center/cover url('${lab}')"`:''}>${image}</div>
         <div aria-live="polite"><h2 id="kt-welcome-title">${title}</h2><p>${text}</p></div>

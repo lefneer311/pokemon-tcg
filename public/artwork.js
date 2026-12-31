@@ -8,6 +8,7 @@ export const aliases={
   sam:'bug-catcher-sam',ivy:'lass-ivy',lass:'lass-ivy',rex:'biker-rex',ada:'scientist-ada'
 };
 const paintedTrainers = new Set([
+  'red','blue','jeff','professor',
   'ace-trainer-lee','agatha','articuno','beauty-kim','biker-rex',
   'bird-keeper-finn','black-belt-jin','blaine','brock','bruno',
   'bug-catcher-sam','champion-gary','channeler-eve','collector-reed','engineer-max',

@@ -63,7 +63,9 @@ and check mounted artwork behavior with `node tests/artwork.mjs`.
 See the [VS screen](artwork/versus-review.jpg) with a sample mounted Ranger May
 portrait and the [badge and sticker proof sheet](artwork/collection-review.jpg).
 The [four additional venues](artwork/venues.jpg) and pavilion each have a 20% chance per human vs human introduction. Each client draws independently and repeats are possible. The enamel pins adapt the supplied badge reference. The scenes, pins and fox, owl and otter stickers are AI-generated
-illustrations exported as WebP in `public/art`. All 395 ship with the app.
+illustrations exported as WebP in `public/art`. All 414 ship with the app.
+
+See the [seven foil packs, tournament portraits and accessory designs](artwork/boosters.jpg), [welcome screen](artwork/welcome.jpg) and [Journey markers](artwork/gym-map.jpg). Mounted pack images replace the complete wrapper including its title. The introductory scenes use `scenes/pallet-town`, `scenes/lab-interior` and `trainers/professor`. All new illustrations are AI-generated.
 
 The 40 premium Atelier pairs use AI-generated enamel coins and illustrated card backs. See [Spire through Rainfall](artwork/atelier-1.jpg) and [Caldera through Hare](artwork/atelier-2.jpg). Mounted files such as `coins/mint-spire.png` and `sleeves/print-spire.png` take priority independently.
 The [27 trainer coins](artwork/trainer-coins.jpg) use AI-generated enamel designs. Each trainer and their matching shop reward share a coin image. A mounted file such as `coins/bug-catcher-sam-coin.png` overrides both.

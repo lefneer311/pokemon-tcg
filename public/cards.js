@@ -17,7 +17,7 @@ export const TYPES = {
   Dragon: { color: '#b0912f' },
 };
 
-export const CARD_BACK = 'img/card-back.jpg';
+export const CARD_BACK = 'art/sleeves/default.webp';
 export const POKEMON_LOGO = 'img/pokemon-logo.svg';
 export const SET_LOGO = 'img/set-logo.png';
 export const SET_SYMBOL = 'img/set-symbol.png';

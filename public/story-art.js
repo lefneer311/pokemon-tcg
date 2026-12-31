@@ -1,5 +1,5 @@
 import {rivalHeadshot} from './rival-avatar.js';
-import { route } from './kanto.js';
+import { route, stock } from './kanto.js';
 import { covers, theme, coverImage, boxText } from './deck-covers.js';
 import {bundledTrainer,trainerImage,slug,gameArt,versusArt} from './artwork.js';
 import { storyImages, DECKS, CARDS } from './cards.js';
@@ -44,11 +44,6 @@ export function environment({place,name,badge,chamber}) {
     (paintedRoutes.has(location) ? gameArt('routes',location) : '');
 }
 
-const symbols = {
-  base1: '2B50', base2: '1F334', base3: '1F9B4', base4: '1F48E',
-  base5: '1F680', gym1: '1F3C5', gym2: '1F3C6',
-};
-
 // Leaders share their gym deck. Other trainers have a separate shop reward.
 const trainerBoxes = new Map(route.map(({name,badge,deck}) => {
   const id = slug(name)+'-box';
@@ -79,15 +74,14 @@ export function product(key, pack = false) {
   if (!pack) return deckBox(key);
   const mounted = storyImages['packs-'+key];
   if (mounted) return `<img class="kt-retail" src="${mounted}" loading="lazy" alt="">`;
-  const symbol = Object.hasOwn(symbols, key) ? symbols[key] : '1F48E';
-  const hue = [...key].reduce((h,c)=>(h*31+c.charCodeAt(0))%360,0);
-  const rays = Array.from({length:16},(_,i)=>`<path transform="rotate(${i*22.5} 50 50)" d="M50 50L42 -25H58Z"/>`).join('');
-  return `<span class="kt-package foil" style="--hue:${hue}">
-    <svg class="kt-rays" viewBox="0 0 100 100" aria-hidden="true" preserveAspectRatio="none">${rays}</svg>
-    <small>KANTO</small>
-    ${illustration(symbol)}
-    <small>11 CARDS</small>
-  </span>`;
+  const set = stock.find(s=>s.id===key);
+  if (!set) return illustration('1F48E');
+  return `<span class="kt-wrapper ${key}">
+    <img src="${gameArt('packs',key)}" alt="" loading="lazy">
+    <svg viewBox="0 0 180 270" text-anchor="middle" aria-hidden="true">
+      <text x="90" y="221" fill="currentColor" font-weight="900" font-size="${Math.min(30,230/set.name.length)}">${set.name.toUpperCase()}</text>
+      <text x="90" y="246" font-size="13" font-weight="800" letter-spacing="3" fill="white">11 CARDS</text>
+    </svg></span>`;
 }
 
 const insignia = {

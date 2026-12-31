@@ -8,9 +8,9 @@ export const baseCoins = winCoins({}, false);
 export const winnerCoins = winCoins({badge:true}, true);
 export const tokens = { single:'1× booster', five:'5× boosters', ten:'10× boosters', deck:'Preconstructed deck' };
 export const skins = {
-  ocean: { kind:'back', name:'Midnight Current', colors:['102153','20d7ce'], symbol:'✦' },
+  ocean: { kind:'back', name:'Midnight Current', colors:['102153','20d7ce'] },
   mint: { kind:'coin', name:'Jade coin', colors:['16735a','88ffce'] },
-  nova: { kind:'back', name:'Supernova', colors:['471556','ff974b'], symbol:'☀' },
+  nova: { kind:'back', name:'Supernova', colors:['471556','ff974b'] },
   iris: { kind:'coin', name:'Amethyst coin', colors:['62329e','efbaff'] },
 };
 // Cover and mint mark. Leaders share their badge ID across coins and sleeves.
@@ -45,7 +45,7 @@ for (const [index, {name,badge}] of route.entries()) {
   const colors = [covers[cover][1], covers[cover][3]];
   const id = (badge || name).toLowerCase().replace(/[^a-z]+/g,'-');
   const coin = id+'-coin';
-  skins[coin] = { kind:'coin', name:name+' coin', colors, badge, mark, paintedCoin:true };
+  skins[coin] = { kind:'coin', name:name+' coin', colors, badge, mark };
   if (badge) {
     leaders.push(coin);
     skins[badge] = {kind:'back', name:name+' · '+badge+' card back', colors, badge};
@@ -60,8 +60,8 @@ export const premium = [];
 export const premiumCost = 1500;
 for (const {id,name,colors} of designs) {
   const coin='mint-'+id, back='print-'+id;
-  skins[coin]={kind:'coin', name:name+' coin', colors, paintedCoin:true};
-  skins[back]={kind:'back', name:name+' card back', colors, paintedBack:true};
+  skins[coin]={kind:'coin', name:name+' coin', colors};
+  skins[back]={kind:'back', name:name+' card back', colors};
   premium.push({coin,back});
 }
 
@@ -132,22 +132,11 @@ export function award(p, result, month) {
 }
 
 export function coinArt(id) {
-  const image=skins[id]?.paintedCoin ? gameArt('coins',id) : storyImages['coins-'+(id || 'default')];
+  const image = !id || skins[id]?.kind==='coin' ? gameArt('coins',id || 'default') : storyImages['coins-'+id];
   return image ? `<img class="coin-art" src="${image}" alt="">` : '';
 }
 
 export function backArt(id) {
-  if (!id) return storyImages['sleeves-default'] || '';
-  if (skins[id]?.kind!=='back') return '';
-  if (skins[id].badge || skins[id].paintedBack) return gameArt('sleeves',slug(id));
-  const mounted=storyImages['sleeves-'+slug(id)];
-  if (mounted) return mounted;
-  const {colors:[dark,light],symbol}=skins[id];
-  const rays=Array.from({length:24},(_,i)=>`<path transform="rotate(${i*15} 100 140)" d="M100 140L85 -44H115Z"/>`).join('');
-  return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280">
-    <rect width="200" height="280" rx="12" fill="#${dark}"/>
-    <g fill="#${light}" opacity=".22">${rays}</g>
-    <g stroke="#${light}" stroke-width="4" fill="none"><rect x="9" y="9" width="182" height="262" rx="9"/>
-    <circle cx="100" cy="140" r="78"/><circle cx="100" cy="140" r="68" fill="#${dark}"/></g>
-    <text x="100"  y="171" font-size="95" text-anchor="middle" fill="#${light}">${symbol}</text></svg>`);
+  if (id && skins[id]?.kind!=='back') return '';
+  return gameArt('sleeves',slug(id || 'default'));
 }

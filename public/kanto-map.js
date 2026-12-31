@@ -62,7 +62,7 @@ const gyms = {
   Earth: ['Ground','#69301f','#e79551','<path d="M2 16 12 21l10-5M2 11l10 5 10-5" fill="none" stroke-width="2.6"/><path d="m2 7 10-5 10 5-10 5Z"/><path d="m10 4 4 2-4 2 3 2" stroke="#753916" fill="none"/>'],
 };
 
-function gymEmblem([,ground,ink,shape]) {
+function emblem([,ground,ink,shape]) {
   return `<svg viewBox="-4 -4 32 32" aria-hidden="true">
     <circle cx="12" cy="12" r="15" fill="${ground}" stroke="#ffce72" stroke-width="1.6"/>
     <g fill="${ink}" stroke="#ffe8a8" stroke-linejoin="round" stroke-linecap="round">${shape}</g>
@@ -70,8 +70,10 @@ function gymEmblem([,ground,ink,shape]) {
 }
 
 const icons = {
-  trainer: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0ZM5 7h14v2H5Z"/>',
-  league: '<path d="M6 3h12v3h5q0 9-7 9l-3 2v3h5v2H6v-2h5v-3l-3-2Q1 15 1 6h5Zm0 5H3q0 4 4 5Zm12 0-1 5q4-1 4-5Z" fill-rule="evenodd"/>',
+  trainer: ['Trainer','#07534e','#ffdf94','<path d="M3 20q1-6 9-6t9 6Z"/><circle cx="12" cy="9" r="4"/><path fill="#f86345" d="M6 9a6 6 0 0 1 12 0H3Z"/>'],
+  league: ['Champion','#782441','#ffbf37','<path d="M3 7l5 4 4-8 4 8 5-4-3 11H6Z"/><path d="M6 21h12" stroke-width="2"/><circle cx="12" cy="14" r="2" fill="#c32c48"/>'],
+  trade: ['Trade','#932558','#ffe6af','<path d="M2 7h13V3l7 6H2Zm20 10H9v4l-7-6h20Z" stroke-width="2"/>'],
+  legendary: ['Legendary','#422487','#fff0aa','<path d="m12 1 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z"/><path fill="#fc8130" d="m12 7 3 5-3 4-3-4Z"/>'],
 };
 
 export function regionMap(progress, completedTrades = [], legends = []) {
@@ -86,7 +88,9 @@ export function regionMap(progress, completedTrades = [], legends = []) {
     const title = `${i+1}. ${r.place} · ${r.name}${gym ? " · "+gym[0]+" Gym" : ""} · ${state}`;
     return `<button class="kt-pin ${kind} ${state}" style="left:${x/8}%;top:${y/6}%"
       title="${title}" aria-label="${title}" ${i > progress ? 'disabled' : ''}>
-      ${gym ? gymEmblem(gym) : `<svg viewBox="0 0 24 24" aria-hidden="true">${r.featured ? `<text x="12" y="18" text-anchor="middle" font-size="16" font-weight="bold">${r.place.split(" ").at(-1)}</text>` : icons[kind]}</svg>`}</button>`;
+      ${emblem(gym || (r.featured
+        ? ['Elite','#28346e','#ffe69c',`<text x="12" y="18" text-anchor="middle" font-size="16" font-weight="bold">${r.place.split(" ").at(-1)}</text>`]
+        : icons[kind]))}</button>`;
   }).join('');
   const optional = [...trades, ...expeditions].map(q => {
     const [x,y] = optionalPlaces[q.place];
@@ -94,7 +98,7 @@ export function regionMap(progress, completedTrades = [], legends = []) {
     const state = done ? 'Complete' : progress < q.unlock ? 'Locked' : 'Open';
     const title = `Optional · ${q.place} · ${q.trainer || 'Legendary battle'} · ${done && !q.want?'Rematch':state}`;
     return `<button class="kt-side-pin ${state}" data-side="${q.id}" style="left:${x/8}%;top:${y/6}%"
-      title="${title}" aria-label="${title}" aria-pressed="false">${q.want ? '⇄' : '★'}</button>`;
+      title="${title}" aria-label="${title}" aria-pressed="false">${emblem(q.want ? icons.trade : icons.legendary)}</button>`;
   }).join('');
   return `<div class="kt-atlas" role="group" aria-label="Kanto battle map">
     <div class="kt-terrain">
