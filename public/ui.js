@@ -2461,7 +2461,7 @@ function resetTable(scene) {
   $('#board').classList.toggle('with-art',!!bg);
   $('#board').style.setProperty('--scene',bg?`url("${bg}")`:'none');
   $('#battle-avatar').hidden=true;
-  matchAudio(true);
+  matchAudio(true, scene);
   lastDamage.clear();
   arrivingCards.clear();
   seenHand = new Set();

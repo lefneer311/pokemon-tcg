@@ -5,7 +5,25 @@ export const tunes = {
   relay: 'Rocket Relay', grove: 'Hidden Grove', tide: 'Turning Tide', finale: 'Final Round',
   fern: 'Fernlight Café', ferry: 'Island Ferry', starlit: 'Starlit Waltz',
   voltage: 'Voltage Rush', sparring: 'Sparring Partners', pursuit: 'Prism Pursuit',
+  faultline: 'Faultline March', ripples: 'Racing Ripples', breaker: 'Circuit Breaker',
+  petals: 'Petal Dance', smoke: 'Smoke and Shadows', parallax: 'Parallax',
+  caldera: 'Caldera Run', bedrock: 'Bedrock Crown', thunderhead: 'Thunderhead',
+  whiteout: 'Whiteout', sunfall: 'Sunfall', singularity: 'Singularity',
 };
+
+const gymThemes = new Map([
+  ['Brock','faultline'], ['Misty','ripples'], ['Lt. Surge','breaker'], ['Erika','petals'],
+  ['Koga','smoke'], ['Sabrina','parallax'], ['Blaine','caldera'], ['Giovanni','bedrock'],
+]);
+// Expeditions identify their opponent by lead card, independent of the unlock trainer.
+const legendaryThemes = new Map([
+  ['base3-15','thunderhead'], ['base3-2','whiteout'], ['base3-12','sunfall'], ['base1-10','singularity'],
+]);
+
+export function battleTheme(scene) {
+  const theme = scene?.badge ? gymThemes.get(scene.name) : legendaryThemes.get(scene?.enemy?.lead);
+  return theme ?? 'table';
+}
 
 export function playlist(saved) {
   const ids = Object.keys(tunes);

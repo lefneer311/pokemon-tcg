@@ -492,11 +492,11 @@ playing audio. Menu music initially follows your saved match music preference. T
 panel previews the track until the panel closes. Saved browser preferences,
 including mute, take precedence.
 
-Each music selector offers **Default**, **Shuffle** or any of 19 tracks. Try Fernlight Café, Island Ferry or Starlit Waltz for menus,
+Each music selector offers **Default**, **Shuffle** or any of 31 tracks. Try Fernlight Café, Island Ferry or Starlit Waltz for menus,
 or Voltage Rush, Sparring Partners or Prism Pursuit for battles. Both selectors
-include all six. Supported browsers decode tracks for continuous looping.
+include all 31. Supported browsers decode tracks for continuous looping.
 Default uses the Arcade and Story themes in their respective menus and
-Battle Table during matches. Choose Shuffle to open a separate checklist
+a unique theme for each of the eight gym leaders and four legendary encounters. Other matches use Battle Table. Choose Shuffle to open a separate checklist
 for each selector. Keep at least one song selected. Each list plays through
 its selections before repeating. You can also change these choices in
 match settings.

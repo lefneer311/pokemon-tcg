@@ -1,4 +1,5 @@
-"""Render the six original seamless themes. Run from root with numpy and ffmpeg."""
+"""Render the original seamless themes. Run from root with numpy and ffmpeg."""
+from encounters import charts, score as encounter_score
 from pathlib import Path
 import subprocess
 import numpy as np
@@ -58,7 +59,7 @@ def render(name, score):
     length=round(rate*len(chords)*beats*4*tick)
     bus=np.zeros((2,length))
     rng=np.random.default_rng(sum(map(ord,name)))
-    fight=voice in ('brass','pulse','glass')
+    fight=name in charts or voice in ('brass','pulse','glass')
     def play(step, key, duration, kind, vol, pan=0):
         if key=='-': return
         d=duration*tick
@@ -77,6 +78,17 @@ def render(name, score):
             a={'keys':.9,'mallet':1.65,'glass':1.2}[kind]
             y=np.sin(x+a*np.exp(-12*t)*np.sin(x*(3.01 if kind=='mallet' else 2)))+.22*np.sin(2*x)
             env*=np.exp(-t*(7 if kind=='mallet' else 3))
+        elif kind in ("reed","strings","spark","bell","void"):
+            v=x+.22*np.sin(tau*5*t)
+            if kind=="reed": y=np.sin(v)+.38*np.sin(3*v)+.14*np.sin(5*v)
+            if kind=="strings":
+                y=sum((np.sin(v*n)+np.sin(v*n*1.005))/(2*n) for n in range(1,7))
+                env*=np.minimum(1,t/.06)
+            if kind=="spark": y=np.sin(x+1.7*np.exp(-9*t)*np.sin(3*x))+.25*np.sin(2*x)
+            if kind=="bell":
+                y=np.sin(x)+.38*np.sin(2.01*x)+.15*np.sin(4.17*x)
+                env*=np.exp(-2*t)
+            if kind=="void": y=np.sin(v+1.2*np.sin(x*.5)*np.exp(-4*t))
         elif kind=='flute':
             y=np.sin(x+.14*np.sin(tau*5*t))+.21*np.sin(2*x)+.06*np.sin(3*x)
             env*=np.minimum(1,t/.045)
@@ -107,8 +119,14 @@ def render(name, score):
             if fight or i in (0,2):
                 play(pos,bass+(7 if i==2 else 0),2.7 if fight else 5,'bass',.32)
             if fight: play(pos+2,bass+12,1.2,'bass',.16)
-            if i==0 or (fight and (i==2 or voice=='pulse')): play(pos,0,2,'kick',.54 if fight else .25)
+            if name not in charts and (i==0 or (fight and (i==2 or voice=="pulse"))): play(pos,0,2,'kick',.54 if fight else .25)
             if i%2 and voice!='flute': play(pos,0,1.6,'snare',.25 if fight else .09,-.13)
+        if name in charts:
+            for hit in charts[name][3]:
+                play(start+hit,0,2,"kick",.52)
+            if name in ("whiteout","singularity","sunfall","thunderhead"):
+                play(start,bass+12,15,"strings",.17,-.3)
+                play(start+8,notes[1]+12,7,"bell",.16,.42)
         if bar%4==3 and fight:
             for j in (12,14,15): play(start+j,0,.7,'snare',.17)
         if bar%2==0:
@@ -129,3 +147,4 @@ def render(name, score):
 
 if __name__=='__main__':
     for track,score in scores.items(): render(track,score)
+    for track in charts: render(track,encounter_score(track, roots))

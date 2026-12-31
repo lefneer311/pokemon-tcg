@@ -1,5 +1,5 @@
 import { musicTrack } from './music-player.js';
-import { tunes, playlist, advance } from './soundtrack.js';
+import { tunes, playlist, battleTheme, advance } from './soundtrack.js';
 import { t } from './i18n.js';
 
 // Keep playback independent of animation speed and game state transitions.
@@ -36,13 +36,14 @@ function loop(name) {
 }
 const clips = new Map();
 let playing = false;
+let matchTheme = 'table';
 let previewing = false;
 
 function syncMusic() {
   let track;
   if (!document.hidden) {
     if (playing || previewing) {
-      if (music.checked) track = choose(lists.match, 'table');
+      if (music.checked) track = choose(lists.match, matchTheme);
     } else if (menu.checked && !document.querySelector('#start').hidden) {
       track = choose(lists.menu, document.querySelector('dialog.kanto[open], dialog[data-campaign][open]') ? 'story' : 'arcade');
     }
@@ -60,7 +61,8 @@ function syncMusic() {
   }
 }
 
-export function matchAudio(active) {
+export function matchAudio(active, scene) {
+  matchTheme = battleTheme(scene);
   if (active && !playing && lists.match.mode === 'shuffle') advance(lists.match);
   playing = active;
   syncMusic();
