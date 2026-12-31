@@ -5,6 +5,6 @@ Object.assign(assets,require("../19/register.cjs")(root,JSON.parse(fs.readFileSy
 add("original",root+"master/portrait.webp");
 add('clean',root+'foundation/uncovered.png');
 for(const n of ['woodland','study','coast'])add(n,'avatars/backgrounds/'+n+'.webp');
-for(const n of ['Curls','Spruce','Grin','Calm','Quiet smile','Brass','Bow','FocusL','FocusR','Coast','Feather','GentleL','GentleR','SoftL','SoftR','ArchedL','ArchedR','Crop'])add(n,n==='Bow'?'avatars/poses/forward/headwear/bow.webp':'avatars/kit/'+n+'.webp');
+for(const n of ['BoldR','Curls','Spruce','Grin','Calm','Quiet smile','Brass','Bow','FocusL','FocusR','Coast','Feather','GentleL','GentleR','SoftL','SoftR','ArchedL','ArchedR','Crop'])add(n,n==='Bow'?'avatars/poses/forward/headwear/bow.webp':'avatars/kit/'+n+'.webp');
 assets.points=require('../../trainers/woodland/landmarks.json').points;
 fs.writeFileSync(process.argv[2]||'previews/woodland-22.html',fs.readFileSync('studies/22/editor.html','utf8').replace('/*ASSETS*/',()=>JSON.stringify(assets)));

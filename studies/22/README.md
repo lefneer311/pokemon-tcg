@@ -25,4 +25,10 @@ node .agents/skills/avatar-review/check.mjs review woodland
 
 Omitting --check writes the candidate plates, mask and registration index. Extend the index in register.cjs before regenerating. Check reports/matrix.json for gaps. The final command must block until coverage is complete.
 
-Next separate Part and Braid at the scalp, neck and shoulder. Preserve behind-head and over-coat depth, independent wrap pigment and the exact default. Validate with each layer removed and with both orientations before registering. Continue the remaining options under the artwork skills. No production promotion or artistic acceptance of variants.
+### Hair fitting pass
+
+[Six workshop renders](hair.webp) show Part with and without Braid, Braid alone, and three other front styles. The final panel mirrors the subject and changes both hair layers and the wrap independently.
+
+Run `node studies/22/hair.cjs` for the Revision 21 negative control and current checks. Run `node studies/22/hair-proof.cjs` for the contact sheet. Use the HTML workshop for live comparisons. The exported PNGs document single-option coverage against the uncovered pose. Preserve the renderer's rear and foreground passes for combinations. Flattening the two hair PNGs together would lose the ear occlusion and exact master path.
+
+The sweep uses the original occluded arch. With the sweep removed the renderer uses the painted BoldR taper for the exposed arch. The exported Arched registration shows that exposed variant. Confirm the change in brow appearance during art review. Check nape, ear, fringe, hat fit and hair pigment at native size. No variant promotion.

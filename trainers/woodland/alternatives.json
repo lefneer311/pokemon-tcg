@@ -1,4 +1,13 @@
 {
+  "hair": {
+    "Part": "layers/22-Part.png",
+    "Crop": "layers/22-Crop.png",
+    "Feather": "layers/22-Feather.png",
+    "Curls": "layers/22-Curls.png"
+  },
+  "length": {
+    "Braid": "layers/22-Braid.png"
+  },
   "eyes": {
     "Gentle": "layers/22-Gentle.png",
     "Focus": "layers/22-Focus.png"

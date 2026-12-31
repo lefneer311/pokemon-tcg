@@ -1,6 +1,8 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright');
 const root='trainers/woodland/';
 const choices={
+ hair:{Part:'Side sweep',Crop:'Crop',Feather:'Feather',Curls:'Curls'},
+ length:{Braid:'Braid'},
  eyes:{Gentle:'Original',Focus:'Focus'},
  brows:{Arched:'Original',Soft:'Soft'},
  nose:{Sculpted:'Original'},
@@ -15,7 +17,7 @@ const choices={
  await page.setContent(fs.readFileSync(process.argv[2]||'previews/woodland-22.html','utf8'));
  const files=await page.evaluate(async choices=>{
    await ready;
-   const files={},controls={eyes:'Eyes',brows:'Brows',nose:'Nose',mouth:'Mouth',glasses:'Frames',headwear:'Hat'};
+   const files={},controls={hair:'Hair',length:'Back',eyes:'Eyes',brows:'Brows',nose:'Nose',mouth:'Mouth',glasses:'Frames',headwear:'Hat'};
    const blank={...bald,Eyes:'None',Brows:'None',Nose:'None',Mouth:'None'};
    for(const [category,opts] of Object.entries(choices))for(const [name,value] of Object.entries(opts)){
      preset({...blank,[controls[category]]:value});

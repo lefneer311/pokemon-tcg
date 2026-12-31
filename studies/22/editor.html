@@ -115,6 +115,10 @@ function sprite(name,channel,mid){
  const pixels=tmp.getImageData(0,0,w,h),d=pixels.data,color=rgb($(channel).value);
  for(let i=0;i<d.length;i+=4){
    if(!d[i+3])continue;
+   if(channel==='hair'){
+     tint(d,i,channel,color,rgb(palette.hair));
+     continue
+   }
    const v=.28*d[i]+.58*d[i+1]+.14*d[i+2];
    if(v<25||channel==='iris'&&(v>114||d[i]>d[i+2]*1.9))continue;
    for(let c=0;c<3;c++)d[i+c]=v<mid?color[c]*v/mid:color[c]+(255-color[c])*(v-mid)/(255-mid)
@@ -123,14 +127,14 @@ function sprite(name,channel,mid){
 }
 // All paths are in the unmirrored Woodland master frame. The short stroke
 // on the neck belongs to the sweep. The braid starts behind the ear.
-function drawPlait(sweep,hat){
+// Isolated rear locks use the same occlusion as the dressed studio view.
+function hideBehindHead(){
+ g.save();g.globalCompositeOperation='destination-out';
+ g.drawImage(images.clean,0,0);g.restore()
+}
+function drawPlait(sweep,hat,isolate){
  const plait=plate('back-hair',['hair','accessory','skin']);
  if(sweep){g.drawImage(plait,0,0);return}
- g.save();
- // Keep the shoulder crossing in front of the outfit and the neck unobscured.
- g.clip(new Path2D('M717 405L902 412V1024H600V615L635 605Q646 526 655 455Q708 439 717 405Z'));
- g.drawImage(plait,0,0);
- g.restore();
  g.save();
  g.globalCompositeOperation='destination-over';
  // Continue the plait with the locks above it from the same painting.
@@ -139,6 +143,13 @@ function drawPlait(sweep,hat){
  g.drawImage(plait,0,0);
  g.drawImage(plate('front-hair',['hair','skin']),0,0);
  g.restore();
+ if(isolate)hideBehindHead();
+ g.save();
+ // Keep the shoulder crossing in front of the outfit and the neck unobscured.
+ g.clip(new Path2D('M717 405L902 412V1024H600V615L635 605Q646 526 655 455Q708 439 717 405Z'));
+ g.drawImage(plate('back-hair',['hair','accessory','skin']),0,0);
+ g.restore();
+
 }
 // Source-space boundaries between painted brows and lid creases.
 // Register the exposed eyes by pupil, independent of the sprite margins.
@@ -155,23 +166,29 @@ function fittedEye(name,far){
  g.clip(new Path2D(edge+'V140H0Z'));
  g.drawImage(sprite(name,'iris',85),0,0)
 }
-function styleHair(name){
+function styleHair(name,isolate){
  const hair=sprite(name,'hair',87);
  if(name==='Feather'){g.save();g.globalCompositeOperation='destination-over';g.clip(new Path2D('M281 161H391V330H283Z'));g.drawImage(hair,262,28,570,455);g.restore()}
  const [x,y,w,h]={
-   Curls:[159,7,670,482],
+   Curls:[135,7,670,462],
    Feather:[209,17,585,487],
    Crop:[284,48,491,426]
  }[name];
  g.save();
  g.globalCompositeOperation='destination-over';
  g.drawImage(hair,x,y,w,h);
+ if(name==='Curls'){
+   // A rear lock closes the opening between the far temple and the fringe.
+   g.clip(new Path2D('M265 166H365V304H276Z'));
+   g.drawImage(hair,x+55,y+80,w,h)
+ }
  if(name==='Crop'){
    // Close the exposed socket behind the ear, underneath both ink contours.
    g.clip(new Path2D('M655 303H741V401L704 422H655Z'));
    g.drawImage(hair,x,y+90,w,h)
  }
  g.restore();
+ if(isolate)hideBehindHead();
  // Place fringe and temples above the skin, leaving the ear uncovered.
  g.save();
  g.clip(new Path2D('M0 0H1024V319L722 364Q672 293 629 364Q596 310 594 295L414 291L326 308L294 455H0Z'));
@@ -246,7 +263,11 @@ function render(isolate=false){
    const opt=eye?v.Eyes:brow?v.Brows:k==='nose'?v.Nose:v.Mouth;
    if(hide||opt==='None')continue;
    g.save();g.translate(x,y);
-   if(opt==='Original')g.drawImage(plate(k,[eye?'iris':brow?'brows':'skin']),0,0);
+   // The original arch terminates at the sweep. Complete the exposed
+   // arch with the painted taper when that lock is absent.
+   if(k==='near-brow'&&opt==='Original'&&!sweep){
+     g.drawImage(sprite('BoldR','brows',68),430,224,112,42);
+   }else if(opt==='Original')g.drawImage(plate(k,[eye?'iris':brow?'brows':'skin']),0,0);
    else if(eye)fittedEye(opt+(far?'L':'R'),far);
    else if(brow){
     const [cx,cy,w,h]=far?[362,280,65,31]:[486,245,107,33];
@@ -257,14 +278,14 @@ function render(isolate=false){
    }
    g.restore()
  }
- if(braid)drawPlait(sweep,v.Hat);
+ if(braid)drawPlait(sweep,v.Hat,isolate);
  g.save();
  if(v.Hat==='Spruce'){
    g.clip(new Path2D('M309 237Q430 171 714 207L749 372L783 439L812 600V1024H0V570L294 320Z'))
  }
  if(sweep&&!braid){
    g.save();
-   g.clip(new Path2D('M0 0H1024V540H761Q742 521 742 484Q738 526 674 550Q702 528 697 514L637 527H0Z'));
+   g.clip(new Path2D('M0 0H1024V528H803Q791 532 779 541L783 525Q771 527 750 520L743 529Q744 501 709 480Q688 463 654 462L646 495Q664 498 678 485Q671 501 642 503H0Z'));
    g.drawImage(plate('back-hair',['hair','accessory','skin']),0,0);g.restore()
  }
  if(sweep&&v.Frames==='Brass'&&!adj.frames[2]){
@@ -276,7 +297,7 @@ function render(isolate=false){
  if(sweep){
    if(v.Outfit==='Coast')g.clip(new Path2D('M0 0H1024V1024H450V565H380V1024H0Z'));
    g.drawImage(plate('front-hair',['hair','skin']),0,0);
- }else if(v.Hair!=='None')styleHair(v.Hair);
+ }else if(v.Hair!=='None')styleHair(v.Hair,isolate);
  g.restore();
  if(v.Hat==='Bow')g.drawImage(images.Bow,263,-224,762,762);
  if(v.Hat==='Spruce')g.drawImage(images.Spruce,286,34,480,271);
