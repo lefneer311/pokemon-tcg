@@ -7,7 +7,7 @@ import {once} from 'node:events';
 import {createServer} from 'node:net';
 import {access} from 'node:fs/promises';
 import {gameArt,versusArt,versusScenes} from '../public/artwork.js';
-import {brockSources, cast, pewterPaintings} from '../public/brock.js';
+import {brockSources, ceruleanPaintings, ceruleanCast, cast, pewterPaintings} from '../public/brock.js';
 import {stickerIds} from '../public/stickers.js';
 import {regionMap} from '../public/kanto-map.js';
 import {expeditions,trades} from '../public/exchanges.js';
@@ -274,6 +274,15 @@ for (const scene of [...route,...expeditions]) {
 assert.equal(entrance(),undefined);
 console.log('All 13 league introductions have valid deck members and layers');
 
+const pool = entrance(route.find(r=>r.name==='Misty'));
+assert.deepEqual(new Set(ceruleanCast.map(c=>c.id)),new Set(pool.cards.map(c=>c.id)));
+for (const src of brockSources(pool.cards,ceruleanPaintings,ceruleanCast)) await access("public/"+src.url);
+const scans = pool.cards.map(({id})=>({id,imgLarge:'/card-art/'+id+'.png'}));
+assert.deepEqual(brockSources(scans, {'entrances-gym1-53':'custom.webp'}, ceruleanCast), [
+  {url:'/card-art/gym1-56.png',painting:false},
+  {url:'custom.webp',painting:true},
+  {url:'/card-art/gym1-10.png',painting:false}
+]);
 const pewter = entrance(route.find(r=>r.name==='Brock'));
 assert.deepEqual(new Set(cast.map(c=>c.id)),new Set(pewter.cards.map(c=>c.id)));
 for (const src of brockSources(pewter.cards,pewterPaintings)) {

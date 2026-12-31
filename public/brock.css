@@ -83,3 +83,28 @@
   .pw-caption .pw-badge { width:8.2cqh }
   .pw-roster { font-size:1.3cqh; bottom:3.3% }
 }
+
+/* Cerulean pool light and waterline. */
+.pewter[data-pool]::before {background:linear-gradient(105deg,#00294361,transparent 60%)}
+.pewter[data-pool]::after {background:linear-gradient(0deg,#001932ed,transparent 32%),radial-gradient(ellipse 66% 48% at 0 100%,#041526 20%,transparent)}
+[data-pool] .pw-light {background:linear-gradient(116deg,transparent 15%,#bcffff38 22%,transparent 35%)}
+[data-pool] .pw-caption small,[data-pool] .pw-roster b {color:#93f6ff}
+[data-pool] .pw-cutout {transform:none}
+[data-pool] .pw-roster {border-color:#84eaf785}
+.pewter[data-pool] .pw-rear {left:1%;top:0;width:37%;height:43%}
+.pewter[data-pool] .pw-middle {left:32%;bottom:7%;width:27%;height:39%}
+.pewter[data-pool] .pw-front {right:1%;bottom:4%;width:35%;height:55%}
+@container (max-aspect-ratio:1/1) {
+  .pewter[data-pool] .pw-rear {width:55%;height:29%;top:0}
+  .pewter[data-pool] .pw-middle {width:42%;height:24%;left:0;bottom:19%}
+  .pewter[data-pool] .pw-front {width:50%;height:28%;bottom:17%}
+}
+.pewter[data-pool] .pw-rear:has(.pw-cutout) {top:2%;height:40%}
+.pewter[data-pool] .pw-middle:has(.pw-cutout)::before {
+  bottom:-6%;left:2%;width:96%;height:19%;
+  background:radial-gradient(ellipse,#103449b0 23%,#48e7ed69 49%,#b6fff0bd 51%,transparent 54% 61%,#78e7e6b0 63%,transparent 66%);
+}
+@container (max-aspect-ratio:1/1) {
+  .pewter[data-pool] .pw-rear:has(.pw-cutout) {height:26%}
+  .pewter[data-pool] .pw-middle:has(.pw-cutout) {left:2%;bottom:20%}
+}

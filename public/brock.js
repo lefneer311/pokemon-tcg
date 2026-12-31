@@ -5,15 +5,22 @@ export const cast = [
   { id:'gym1-2', name:'Rhydon', role:'front' },
 ];
 
+export const ceruleanCast = [
+  { id:'gym1-56', name:'Starmie', role:'rear' },
+  { id:'gym1-53', name:'Poliwhirl', role:'middle' },
+  { id:'gym1-10', name:'Tentacruel', role:'front' },
+];
+
 // A mounted replacement can override each bundled painting independently.
+export const ceruleanPaintings = Object.fromEntries(ceruleanCast.map(({id}) => ['entrances-'+id, 'art/entrances/'+id+'.webp']));
 export const pewterPaintings = {
   'entrances-gym1-69':'art/entrances/gym1-69.webp',
   'entrances-gym1-40':'art/entrances/gym1-40.webp',
   'entrances-gym1-2':'art/entrances/gym1-2.webp',
 };
 
-export function brockSources(cards, paintings) {
-  return cast.map(({id}) => {
+export function brockSources(cards, paintings, members=cast) {
+  return members.map(({id}) => {
     const painting = paintings['entrances-' + id];
     if (painting) return {url:painting, painting:true};
     const card = cards.find(c=>c.id===id);
@@ -23,15 +30,17 @@ export function brockSources(cards, paintings) {
   });
 }
 
-export function pewterScene(art, sources, failed) {
+export function pewterScene(art, sources, failed, members=cast) {
+  const pool = members === ceruleanCast;
   const panel = document.createElement('section');
   panel.className = 'pewter';
+  if (pool) panel.dataset.pool = '';
   panel.innerHTML = `
     <div class="pw-light"></div>
     <div class="pw-caption">
-      <div><small>Pewter City Gym</small><strong>Brock</strong></div>
+      <div><small>${pool ? 'Cerulean' : 'Pewter'} City Gym</small><strong>${pool ? 'Misty' : 'Brock'}</strong></div>
     </div>
-    <div class="pw-roster">Rhydon <b>✦</b> Graveler <b>✦</b> Onix</div>`;
+    <div class="pw-roster">${members.map(m=>m.name).reverse().join(' <b>✦</b> ')}</div>`;
   function image(parent, cls, path, alt='') {
     const img = new Image();
     img.className = cls;
@@ -43,9 +52,9 @@ export function pewterScene(art, sources, failed) {
   image(panel,'pw-venue',art.background);
   image(panel,'pw-fans',art.fans);
   image(panel,'pw-leader',art.trainer);
-  if (sources.some(s=>s?.painting)) image(panel,'pw-ledge','art/entrances/pewter-rock.webp');
+  if (!pool && sources.some(s=>s?.painting)) image(panel,'pw-ledge','art/entrances/pewter-rock.webp');
   image(panel.querySelector('.pw-caption'),'pw-badge',art.badge);
-  cast.forEach(({name,role},i)=>{
+  members.forEach(({name,role},i)=>{
     const layer = document.createElement('div');
     layer.className = 'pw-member pw-' + role;
     panel.append(layer);
