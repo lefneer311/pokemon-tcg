@@ -1,0 +1,12 @@
+[
+ ["AV-001","Embedded eyebrows","Focus and Gentle with Brows None","No residual brow pixels","studies/20/check.cjs","19"],
+ ["AV-002","Ear gap","Crop without rear hair, all hats","Opaque socket behind ear","studies/20/check.cjs","19"],
+ ["AV-003","Floating temple","Brass with all eyes","Hinge and ear contact, clear far pupil","studies/20/check.cjs","19"],
+ ["AV-004","Neck clipping","Broad and Round with Summit, contrasting shirt","Continuous collar lining","FIT-CHECKS.md","manual"],
+ ["AV-005","Pigment spill","Braid, change tie to teal","Tie alone changes and neck stays intact","FIT-CHECKS.md","manual"],
+ ["AV-006","Duplicate features","Side sweep, disable far brow","No ghost brow","FIT-CHECKS.md","manual"],
+ ["AV-007","Squared shoulders","Compare each mirrored jacket with master","Retain asymmetrical shoulder line","FIT-CHECKS.md","manual"],
+ ["AV-008","Hair through hat","All hair with Spruce and Artist","Hair emerges only below rim","FIT-CHECKS.md","manual"],
+ ["AV-009","Recolor halo","High contrast skin with alternate smiles","No rectangular skin patch","FIT-CHECKS.md","manual"],
+ ["AV-010","Floating jewelry","Mirror each face with earrings","Jewelry seated on visible lobes","FIT-CHECKS.md","manual"]
+]

@@ -1,10 +1,12 @@
+import {pack} from '../quality/package.mjs';
+import {zones,checkLayer,checkMask,materials} from "../quality/contracts.mjs";
 import {readFileSync,existsSync,lstatSync,mkdirSync,copyFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {catalog} from '../catalog.mjs';
 
 const [, ,id,mode='--audit']=process.argv;
-if(!/^[a-z][a-z0-9-]*$/.test(id||'')||!['--audit','--review','--release','--promote'].includes(mode))throw Error('Expected trainer ID and audit, review, release or promote flag');
+if(!/^[a-z][a-z0-9-]*$/.test(id||'')||!['--ci','--audit','--review','--release','--package','--promote'].includes(mode))throw Error('Expected trainer ID and audit, review, release package or promote flag');
 const root='trainers/'+id+'/';
 if(!lstatSync(root).isDirectory())throw Error(root);
 const files=new Set(),issues=[];
@@ -75,13 +77,20 @@ if(Array.isArray(stack)&&stack.length&&files.has(master)&&required.every(n=>stac
  if(!rgba(stack.map(path).concat(['-background','none','-layers','flatten'])).equals(rgba([path(master)])))issues.push('RGBA mismatch');
 }else issues.push('missing reconstruction inputs');
 stage('E Exact reassembly');
-for(const n of ['skin','hair','brows','iris','frames','metal','primary','secondary','accessory'])image('masks/'+n+'.png');
+let regions;try{regions=zones({points,pose})}catch(e){issues.push(e.message)}
+for(const n of materials){
+ const fileName="masks/"+n+".png";
+ if(image(fileName)&&regions){
+   const bad=checkMask(path(fileName),n,regions);
+   if(bad.length)issues.push(fileName+" overlaps "+bad.join(","));
+ }
+}
 const alternatives=json('alternatives.json');
 for(const [k,[,...choices]] of Object.entries(catalog))for(const v of choices){
  if(v==='None')continue;
  const n=alternatives[k]?.[v];
  if(typeof n!=='string'||!n.startsWith('layers/')||!n.endsWith('.png'))issues.push(k+'/'+v);
- else image(n);
+ else if(image(n)&&regions){const bad=checkLayer(path(n),k,regions);if(bad.length)issues.push(k+'/'+v+' overlaps '+bad.join(','));}
 }
 stage('F Alternate artwork and masks');
 for(const n of ['assembly','clear','mirror','stress','reverse','removals','hair','outfit','hat','glasses','npc','versus','thumbnail'])image('validation/'+n+'.png',false,n==='thumbnail'?96:n==='removals'?1200:1024);
@@ -89,16 +98,19 @@ file('validation/review.md');
 stage('Review evidence');
 const digest=sha(JSON.stringify([...files].sort().map(n=>[n,sha(readFileSync(path(n)))])));
 const reviewable=!blocked;
+if(mode==='--ci'&&issues.some(s=>/RGBA mismatch|master digest|invalid dimensions|eye order|registration frame| overlaps |Invalid anchor/.test(s)))process.exitCode=1;
 if(reviewable)console.log('Candidate '+digest);
 if(!sign(record.visualReview,digest))issues.push('visual review');
 stage('Visual acceptance');
 if(!sign(record.userApproval,digest))issues.push('user approval');
 stage('User approval');
-if(mode==='--review'&&!reviewable||['--release','--promote'].includes(mode)&&blocked)process.exitCode=1;
+if(mode==='--review'&&!reviewable||['--release','--package','--promote'].includes(mode)&&blocked)process.exitCode=1;
 if(!blocked){
  console.log('Production ready');
+ if(mode==='--package')pack(id,digest,[...files,'approval.json'].filter(n=>!/^(validation|master|calibration)\//.test(n)),root,'reports/packages');
  if(mode==='--promote'){
    const out='avatars/approved/'+id+'/'+digest+'/';
+   if(existsSync(out))throw Error("Release path already exists");
    for(const n of [...files,'approval.json']){
      if(n.startsWith('validation/')||n.startsWith('master/')||n.startsWith('calibration/'))continue;
      mkdirSync(out+n.slice(0,n.lastIndexOf('/')+1),{recursive:true});

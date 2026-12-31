@@ -4,6 +4,10 @@
 For avatar tasks read the relevant SKILL.md files below even if automatic discovery is unavailable. Follow each applicable step in order. Start at fitting for renderer-only work or review for an evaluation. Repeat the artwork skill before every image request.
 
 - [$avatar-artwork](.agents/skills/avatar-artwork/SKILL.md) prepares references and a fresh prompt.
+- [$avatar-registration](.agents/skills/avatar-registration/SKILL.md) Use for anatomical mapping, calibration, anchor review and pose registration.
+- [$avatar-regression](.agents/skills/avatar-regression/SKILL.md) Use for avatar defects, component swaps, regression testing or changes to the registry.
+- [$avatar-inspection](.agents/skills/avatar-inspection/SKILL.md) Use for inspection studio, proof sheets, layer comparisons and visual evidence.
+- [$avatar-release](.agents/skills/avatar-release/SKILL.md) Use for verifying, packaging or checking rollback of an approved avatar library.
 - [$avatar-fitting](.agents/skills/avatar-fitting/SKILL.md) registers components and tests combinations.
 - [$avatar-review](.agents/skills/avatar-review/SKILL.md) checks evidence, artistic quality and release eligibility.
 

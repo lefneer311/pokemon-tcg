@@ -1,0 +1,13 @@
+{
+ "hair":{"anchors":["Crown","Hairline"],"materials":["hair"],"exclude":["brows"]},
+ "length":{"anchors":["Crown","Neck L"],"materials":["hair","accessory"],"exclude":["mouth"]},
+ "eyes":{"anchors":["Pupil L","Pupil R","Inner L","Inner R"],"materials":["iris"],"exclude":["brows","mouth"]},
+ "brows":{"anchors":["Brow L","Brow R"],"materials":["brows"],"exclude":["eyes"]},
+ "nose":{"anchors":["Bridge","Nose tip"],"materials":["skin"],"exclude":["eyes","mouth"]},
+ "mouth":{"anchors":["Mouth","Lip L","Lip R"],"materials":["skin"],"exclude":["eyes","brows"]},
+ "glasses":{"anchors":["Pupil L","Pupil R","Bridge","Ear top *"],"materials":["frames"],"exclude":["pupils","mouth"]},
+ "earrings":{"anchors":["Lobe *"],"materials":["metal","accessory"],"exclude":["eyes","mouth"]},
+ "piercings":{"anchors":["Piercing *"],"materials":["metal"],"exclude":["eyes","mouth"]},
+ "jacket":{"anchors":["Clavicle","Shoulder L","Shoulder R"],"materials":["primary","secondary","metal"],"exclude":["eyes","mouth","brows"]},
+ "headwear":{"anchors":["Crown","Brim L","Brim R"],"materials":["accessory"],"exclude":["eyes","mouth"]}
+}
