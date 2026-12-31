@@ -1,0 +1,24 @@
+{
+  "stage": "foundation",
+  "attempt": "woodland-22C-01",
+  "trainer": "woodland",
+  "category": "foundation",
+  "references": [
+    "trainers/woodland/foundation/uncovered.png",
+    "trainers/woodland/calibration/overlay.png",
+    "trainers/woodland/master/portrait.webp",
+    "references/nine-portraits.png",
+    "references/approved-11/assembled.png",
+    "references/approved-11/plain.png",
+    "references/approved-11/bare.png",
+    "references/rejected-v9.png"
+  ],
+  "target": "Woodland adult expedition guide, left pose. Single transparent square foundation only. Edit reference 1.",
+  "observation": "Reference 1 is the exact desired bald faceless head and long neck but has the wrong torso layers. Image 2 is a reference board with overlay upper left, approved master upper right, approved nine lower left, rejected comparison lower right. Images 3-5 style only. Output only the single edited image 1.",
+  "change": "Preserve reference 1 from scalp down to jaw and neck exactly. Replace the bulky outfit below with a simple fitted opaque muted slate-blue sleeveless studio base top, smooth matte unadorned fabric without seams or collar. Full modest torso coverage starting just below the clavicles, natural shoulders and upper arms. No vest, backpack, hair, eyes, nose, mouth, eyebrows or markings except freckles. No dots, lettering, background or props.",
+  "registration": "1024 square. Crown of bald head y94, chin 445 565, neck left x456 right x629. Clavicles at 592 755. Shoulder caps just INSIDE original clothes at (210,758) and (855,785). Arm edges stay inside original sleeves. Screen-left shoulder closer, screen-right recedes. Do not square up. Keep exact scale.",
+  "overlap": "One uninterrupted painted mannequin foundation. Shoulders slope from long neck. Maintain jaw shadow. All selectable parts omitted.",
+  "palette": "Exact warm peach paper grain, russet ink and cel shadows of image 1.",
+  "reject": "Any face details, guide marks, outerwear, symmetry, bare torso, split panels or scene.",
+  "evaluation": "Single transparent full-canvas registered layer only. Specific layer constraints supersede all complete portrait defaults."
+}

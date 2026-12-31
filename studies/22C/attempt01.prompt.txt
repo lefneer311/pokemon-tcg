@@ -1,0 +1,61 @@
+# Pose before parts
+
+Work at 1024 square in the unmirrored master camera. Keep the full canvas. Compare the overlay and uncovered painting at zero offsets before planning the silhouette. Guides are invisible in the output. Preserve the key light, tapered ink, paper grain and unequal shoulder heights.
+
+1. Establish the visible planes in the brief. Trace the skull, far and near temples, hairline, ear seats, bridge ridge, jaw, neck and shoulders. Distinguish inferred anchors from visible surfaces. State which edges disappear from this viewpoint. Fit at native scale before painting details. Reject a sketch that needs stretching to fit.
+2. Paint one continuous neck and upper chest for the pose extending behind the jaw and below the deepest opening. Include clavicles and jaw shadow. Put rear collars behind skin, front fabric and its contact shadow over skin. Test the widest shirt and tightest collar first. Never bake skin into a jacket or tile a skin strip.
+3. Paint front and back locks against the same scalp and ear contours. Extend roots under their neighbors. Compare shadow, body and highlight swatches with the braid before dyeing. Separate the tie. Fit hat bands to the bare skull first, then paint compressed locks emerging below the band. For Woodland show the underside of the bill only. Omit the crown interior.
+4. Register far and near lenses independently. Hide the far cushion and a short inner rim segment behind the nose ridge while leaving the near pad visible. Seat arms behind hair at the ears. Keep complete frames for the nose-off control. Check jewelry against visible ear seats.
+5. Remove each neighbor separately, mirror the assembled subject, stress extreme dyes and inspect at native and thumbnail scale. Correct the earliest failing contour or material. Recheck the same settings against the previous render. Save evidence before extending the catalog.
+
+woodland
+Left
+{"anchors":["Crown","Hairline","Crown","Neck L","Pupil L","Pupil R","Inner L","Inner R","Brow L","Brow R","Bridge","Nose tip","Mouth","Lip L","Lip R","Pupil L","Pupil R","Bridge","Ear top *","Lobe *","Piercing *","Clavicle","Shoulder L","Shoulder R","Crown","Brim L","Brim R"]}
+Map SHA256 5e84b533fff7348d00426d51c0ca1b7f451bbe596c208f33a9ac43396a8817dd
+Inferred ["Lobe L","Crown","Brim L","Brim R","Piercing R","Brow end R"]
+Native coordinates {"Pupil L":[358,328],"Outer L":[335,307],"Inner L":[393,329],"Pupil R":[485,300],"Outer R":[555,290],"Inner R":[463,300],"Brow L":[350,268],"Brow R":[469,241],"Bridge":[404,340],"Nose tip":[381,371],"Lip L":[396,432],"Lip R":[507,422],"Mouth":[452,437],"Crown":[483,64],"Hairline":[392,165],"Temple L":[325,280],"Temple R":[613,307],"Lobe L":[333,392],"Lobe R":[662,451],"Jaw L":[360,451],"Jaw R":[601,493],"Chin":[445,565],"Neck L":[456,587],"Neck R":[629,589],"Clavicle":[592,755],"Shoulder L":[165,741],"Shoulder R":[888,765],"Ear top R":[674,360],"Lip top":[454,418],"Lip bottom":[449,481],"Lid top L":[358,305],"Lid bottom L":[360,352],"Lid top R":[488,275],"Lid bottom R":[492,326],"Brow start L":[375,282],"Brow end L":[328,276],"Brow start R":[432,263],"Brow end R":[507,229],"Nostril L":[391,391],"Nostril R":[418,386],"Chin edge L":[425,556],"Chin edge R":[476,560],"Neck base L":[452,631],"Neck base R":[623,700],"Brim L":[331,234],"Brim R":[601,242],"Helix R":[700,379],"Tragus R":[655,408],"Piercing R":[662,444]}
+
+# One brief per attempt
+
+Copy brief.example.json to a fresh path. Identify trainer, pose, stage and one requested component in target. In observation describe the current full-size evidence. In change specify exactly which surfaces may change. In registration name landmarks and coordinates. In overlap describe what passes above and below. In palette list protected pigments. In reject include previous failures. In evaluation name the proof images and acceptance test.
+
+Attach the required four references plus the actual target, registration and any relevant rejection clearly labelled. Run node prepare-prompt.mjs with the new JSON path and review the complete result. Archive the exact sent prompt and verdict. Repeat for every retry.
+
+
+Create original artwork for a nostalgic collectible-card adventure set in a warm, believable late-20th-century analog world. Use a hand-drawn 2D animated-film visual language: crisp expressive cel-painted characters with natural human proportions, carefully shaped flat shadows, delicate dark-local-color linework, and richly hand-painted watercolor/gouache-like backgrounds where applicable. Convey warmth, discovery, and understated cinematic storytelling. Use coherent directional lighting, warm sun and cooler shadow, restrained material texture, carefully controlled color, and a clear focal point. Render at the level of a finished animation production illustration, not photorealism or modern glossy game art. Use the supplied style references for rendering, palette, and atmosphere only; invent the scene and design rather than reproducing their composition or existing game assets.
+
+Build one interchangeable part at a time for a complete, featureless painted base. Fit every item to every face and pose, including turned foreshortening, shoulder angle, occlusion, and separately tintable materials. Exclude skin patches around eyes and mouths. Paint a separate view whenever a turn changes the silhouette or exposes a hidden surface. For each new outfit, hairstyle, hat, eye, brow, nose, mouth or accessory, supply matching art for every supported view, then check it on each face and in the mirror. Preserve uninterrupted straps over pocket flaps and the upright zip collar. Separate the braid tie from hair pigment.
+Give every portrait a relaxed, slightly turned torso even with a forward gaze. Establish unequal shoulder heights and visible widths, then register each garment to those shoulders, neck and clavicle. Keep the fastening aligned with the torso. Mirror the entire pose together. Never restore squared shoulders on a clothing swap.
+Use the approved Revision 11 top row as the benchmark. Inspect the uncovered eyes, brow arcs, nose planes and mouth corners before fitting glasses. Preserve the master’s expression, brushwork, light and anatomy across swaps.
+
+Paint one coherent person in Sunlit Analog Adventure. Keep the approved NPC’s head scale, bust depth, silhouette, gaze, expression, ink pressure, restrained cel shadows, paper texture and warm upper-left light. Study the full square first. Preserve the distance from ear to shoulder and the space between jaw and collar. Inspect at equal pupil spacing separately. A tight face crop can hide a missing neck.
+
+Design Boy and Girl as separately painted anatomical bases. For each record scalp, jaw corners, chin width and curvature, ear roots, nose bridge height and projection, neck length and girth, clavicle plane, shoulder span, slope and torso depth. Follow the individual references. Avoid assuming a single proportion for either group. Keep hair, clothes and accessories freely selectable where compatible. A label, lashes, tint or scale change cannot supply a different skeleton.
+
+For the laboratory portrait use the lower-left original, number 7. Preserve the softly rounded chin base, attentive uneven brow arcs, clear nose plane, quiet short smile with a subtle lifted end, wire frames, swept undercut and delicate hoops. On the exposed ear include the small separate piercings along the rim and above the hoop. Leave clear space below the ear. Rest the rear plum collar at mid-neck and open the shirt and lapels across the clavicles. Reject the pointed chin, uniform brow wedges, generic smile, heavy paired rings and ear-height coat in revision 9. Other characters follow their own approved design.
+
+Paint the requested pose directly. Preserve attachment points and overlapping shadows. For a part, isolate only that component on the registered transparent square. For a master, show the full head, neck, shoulders and upper chest. Judge the result beside the approved NPC with and without styling, at full size and in a small circular crop.
+
+stage — foundation
+
+trainer — woodland
+
+category — foundation
+
+target — Woodland adult expedition guide, left pose. Single transparent square foundation only. Edit reference 1.
+
+observation — Reference 1 is the exact desired bald faceless head and long neck but has the wrong torso layers. Image 2 is a reference board with overlay upper left, approved master upper right, approved nine lower left, rejected comparison lower right. Images 3-5 style only. Output only the single edited image 1.
+
+change — Preserve reference 1 from scalp down to jaw and neck exactly. Replace the bulky outfit below with a simple fitted opaque muted slate-blue sleeveless studio base top, smooth matte unadorned fabric without seams or collar. Full modest torso coverage starting just below the clavicles, natural shoulders and upper arms. No vest, backpack, hair, eyes, nose, mouth, eyebrows or markings except freckles. No dots, lettering, background or props.
+
+registration — 1024 square. Crown of bald head y94, chin 445 565, neck left x456 right x629. Clavicles at 592 755. Shoulder caps just INSIDE original clothes at (210,758) and (855,785). Arm edges stay inside original sleeves. Screen-left shoulder closer, screen-right recedes. Do not square up. Keep exact scale.
+
+overlap — One uninterrupted painted mannequin foundation. Shoulders slope from long neck. Maintain jaw shadow. All selectable parts omitted.
+
+palette — Exact warm peach paper grain, russet ink and cel shadows of image 1.
+
+reject — Any face details, guide marks, outerwear, symmetry, bare torso, split panels or scene.
+
+evaluation — Single transparent full-canvas registered layer only. Specific layer constraints supersede all complete portrait defaults.
+
+No photorealistic or 3D rendering, plastic skin, excessive gradients on figures, chibi proportions, thick uniform comic outlines, generic vector avatar look, pixel art, modern mobile-game gloss, esports graphics, heavy bloom, artificial VHS/sepia filters, excessive noise, watermarks, unintended lettering, protected logos or recognizable existing game-character/package designs. Avoid copied reference composition, duplicated background objects, inconsistent anatomy, broken perspective and abrupt style changes. Preserve any approved character features exactly; do not add unnecessary props, borders or UI.

@@ -138,3 +138,9 @@ Run `node studies/21/check.cjs` against a fresh workshop build. Preserve Revisio
 - AV-021. Compare bare and curly heads under Cap. Only the bill shows an underside. Inspect the temple for exposed background at full size.
 - AV-022. Set hair to #1d6ad0 and compare each opaque hair midtone with the painted braid. Toggle the tie independently. Repeat visually with red and pale dye. Never flatten the highlight or ink to force matching colors.
 - AV-023. Compare the same neck patch under Coast and Varsity. Inspect the silhouette and clavicle under each shirt. Matching samples cannot establish that the collar shape is convincing.
+
+### Stage C · garment removal
+
+- Hide all wardrobe plates. Check the complete skull, continuous jaw shadow, neck, clavicles, actual shoulder caps, arm depth and neutral coverage. Keep clothing anchors on a separate map.
+- Place the original rear collar behind the body and front fabric above it. Inspect both shoulder outlines and every opening at 200%. Verify the outfit leaves the exposed neck unchanged. Toggle it off and compare the clean render byte for byte.
+- Compare three equal-scale views as specified in production/UNDERPAINTING.md. Preserve the decision against the anatomy digest before painting any interchangeable component.

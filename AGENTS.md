@@ -28,3 +28,7 @@ This applies to every person or agent generating, editing, inpainting, separatin
 Record the actual prompt, references, provenance and verdict, even for a rejection. Compare the full bust and features separately. Run the review in PRODUCTION.md and FIT-CHECKS.md. Save actual studio renders and report failures, omissions and combinations tested. Add every new defect to the checklist with a reproducible visual check and an automated regression where measurable. A passing test suite never grants visual approval.
 
 Keep candidates, studio and tests on artwork/avatars. Do not replace an approved layer, expand production, update TrueNAS or promote a painting to the game without user approval. A documentation or renderer change alone does not authorize image generation.
+
+## Mandatory foundation review for every pose
+
+Apply production/UNDERPAINTING.md before commissioning any interchangeable component. Follow the three-image review in studies/22C/README.md. Master approval, a passing historical stack and approval of a color treatment are separate from foundation approval. No cross-pose painted substitutes in any category.

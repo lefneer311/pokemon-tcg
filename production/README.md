@@ -4,7 +4,7 @@ Read all eight guides before each artwork call, including retries. Complete the 
 
 1. [A · Master painting](MASTER-PAINTING.md). Record the master and its approval separately.
 2. [B · Anatomical registration](ANATOMICAL-REGISTRATION.md). Check the overlay against the actual painting.
-3. [C · Underpainting](UNDERPAINTING.md). Show the missing surfaces uncovered.
+3. [C · Underpainting](UNDERPAINTING.md). Require the three views and separate foundation approval before component generation. Historical validation of a dressed base does not satisfy this decision.
 4. [D · Original layers and E · Exact reassembly](FEATURE-SEPARATION.md). Compare the full RGBA stack.
 5. [F · Alternate artwork](INTERCHANGEABLE-ARTWORK.md) and [material masks](MATERIAL-MASKS.md). Fit every catalog ID.
 6. [Visual acceptance](VISUAL-ACCEPTANCE.md). Complete the review evidence, human inspection, explicit user approval and production release in order.

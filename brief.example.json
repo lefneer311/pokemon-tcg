@@ -2,7 +2,7 @@
   "stage": "component", "trainer": "woodland", "category": "jacket",
   "attempt": "example-only",
   "target": "Woodland, left, Plum coat study",
-  "references": ["references/nine-portraits.png", "references/approved-11/assembled.png", "references/approved-11/plain.png", "references/approved-11/bare.png", "trainers/woodland/master/portrait.webp", "trainers/woodland/calibration/overlay.png", "trainers/woodland/foundation/uncovered.png"],
+  "references": ["references/nine-portraits.png", "references/approved-11/assembled.png", "references/approved-11/plain.png", "references/approved-11/bare.png", "trainers/woodland/master/portrait.webp", "trainers/woodland/calibration/overlay.png", "trainers/woodland/foundation/anatomy.png"],
   "observation": "The ear ends well above the rear collar. The neck remains visible below the jaw shadow.",
   "change": "Paint the jacket alone against the uncovered pose.",
   "registration": "1024 square. Use the Woodland overlay for shoulder span, clavicles, jaw arc, pupils and mouth corners.",

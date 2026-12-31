@@ -61,3 +61,7 @@ Record each Academy §10 score with a visible reason. Require at least 14/16, no
 Start every face with a complete painted scalp, ears, jaw and neck. Inspect it without hair, eyes, eyebrows, glasses, nose or mouth. Keep the original master for comparison. Register every new style on every supported face, shoulder angle and turn before offering it. Paint the far-side perspective, hairline, cuff and neckline for the pose. Use a reflected counterpart only where the design permits it. No missing options, borrowed mouth cutouts, painted-in skin rectangles or unsupported silent substitutions. A new item requires an explicit fit and mirrored render for every profile, including Laboratory.
 
 Keep short nape hair separate from the front sweep. Split the long Woodland braid at the shoulder so it crosses the clothing, with an independent tie pigment. Trace skin independently of all hair, cloth, eye whites, metal, tooth bands and tongue. Verify the ranger straps pass continuously over both pockets and the quarter zip has an upright collar on both sides.
+
+## Foundation decision
+
+For every pose follow [Stage C](production/UNDERPAINTING.md) and the [Woodland example](studies/22C/README.md). Share catalog names and calibrated colors only. Every category requires artwork painted for that pose. The separate foundation decision precedes interchangeable artwork.

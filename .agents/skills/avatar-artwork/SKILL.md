@@ -11,3 +11,7 @@ Before step 3 follow production/ANATOMICAL-REGISTRATION.md and production/POSE-F
 3. Copy brief.example.json to a unique attempt file. Follow production/PROMPT-TEMPLATE.md and PRODUCTION.md. Record landmarks, owned pixels, forbidden inclusions, occlusion, materials, compatible IDs, one negative example and a measurable acceptance test. Run `node prepare-prompt.mjs PATH_TO_BRIEF`. Inspect the generated text. Stop on missing inputs or conflicts.
 4. Supply that complete prompt and the required images from AGENTS.md, including the approved master and untrimmed base for layers. Preserve the pose and asymmetric shoulders. Save the actual prompt, inputs, provenance, output and verdict even on failure. Compare the full bust and close-ups. Start again at step 1 for another call.
 5. Follow $avatar-fitting for component work and $avatar-review before presenting results. A master requiring a decision may be shown as a master only. Keep experiments separate from production.
+
+### Stage C for every pose
+
+Read production/UNDERPAINTING.md. Distinguish garment edges from body landmarks. Use the actual pose's foundation/anatomy.png and anatomy.json. Require the three matching views in studies/22C/README.md and a digest-bound user decision before alternate art. Inspect rear collar, body and front fabric separately. Reject imported pose parts, skin in clothing, baked equipment, tiled fills or per-outfit neck changes. A legacy validator pass cannot approve this stage.

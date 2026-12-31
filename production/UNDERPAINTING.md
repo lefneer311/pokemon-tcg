@@ -1,5 +1,9 @@
-# C · Underpainting
+# C · Pose anatomy before wardrobe
 
-Paint a continuous bald head, ears, jaw, neck and exposed chest. Follow visible skull curvature and maintain the cast shadow from the jaw. Keep freckles and identifying marks. Remove the shadows belonging to removable parts. Rebuild the shirt, vest, pocket and strap below the full path of the braid. Save foundation/head.png and foundation/outfit.png as transparent registered plates.
+For every pose lock the approved master and its map first. Paint one transparent 1024 square foundation. Keep a freckled or plain bald head as appropriate, ears, jaw shadow, full neck, clavicle planes, asymmetric shoulders, upper arms and torso rotation. Keep the torso modestly covered with opaque neutral studio cloth below the largest opening. Preserve the blank featureless face. Exclude hair, facial features, jewelry, selectable clothing, straps, collar and removable cast shadows.
 
-Inspect the bald head against light and dark fields, then the clothed bust without any hair or facial parts. At 200% look for repeated patches, line fragments, temporary fills, gaps or abrupt pigment changes. A cleared face with hair still attached cannot pass this stage.
+Check this foundation alone with the map visible, then hide guides and add only the original outfit. Deliver the master, landmark foundation and dressed foundation at identical scale. Inspect the silhouette in both orientations and neck at 200%. Reject tiled skin, stray paint, exposed base edges or corrected anatomy per outfit. Obtain explicit approval for this foundation before alternate components. Preserve historical dressed foundations as comparisons only.
+
+Keep the registered outfit-free PNG at foundation/anatomy.png. Save pose, points and inferred in foundation/anatomy.json. Record left and right Shoulder, Clavicle and Upper arm points independently of the dressed silhouette. These coordinates override the dressed map for component work. Separate rear collar, anatomy, contact shadow and front fabric in depth order. Keep skin outside all clothing plates. Never register another pose's painted parts, even temporarily.
+
+The component prompt gate prints the required digest. After explicit approval only, record foundationApproval in approval.json with approved true, digest and evidence quoting the decision. A new master, map or anatomy invalidates that decision. The historical A–F validator still tests the earlier stack. Run the separate foundation review before advancing.
