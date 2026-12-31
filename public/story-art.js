@@ -8,7 +8,9 @@ export function illustration(code) {
 }
 
 export function portrait(r) {
-  const image = trainerImage(storyImages,r.name) || bundledTrainer(r.name);
+  // Move bundled portraits off the old week-long cache key once.
+  const bundled = bundledTrainer(r.name);
+  const image = trainerImage(storyImages,r.name) || (bundled && bundled+'?v=2');
   if (image) return `<img class="kt-icon kt-portrait" src="${image}" alt="">`;
   // Legendary encounters use the existing card illustration instead of a human trainer.
   const lead={Zapdos:'base3-15',Articuno:'base3-2',Moltres:'base3-12',Mewtwo:'base1-10'}[r.name];

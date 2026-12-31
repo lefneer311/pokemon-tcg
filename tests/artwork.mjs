@@ -45,7 +45,7 @@ const people=[...route,...trades.map(t=>({name:t.trainer})),...expeditions.map(q
 const painted=people.map(portrait);
 assert.equal(new Set(painted).size,43);
 assert.ok(painted.every(html=>html.includes('art/trainers/')));
-for (const html of painted) await access('public/'+html.match(/src="([^"]+)"/)[1]);
+for (const html of painted) await access('public/'+html.match(/src="([^"]+)"/)[1].split("?")[0]);
 assert.equal(portrait({name:'Sam'}),portrait({name:'Bug Catcher Sam'}));
 assert.equal(stickerIds.length,18);
 assert.equal(new Set(Array.from({length:5}, (_,i)=>versusArt(()=>(i+.5)/5))).size,5);
@@ -92,7 +92,7 @@ const port=probe.address().port;
 probe.close();
 await once(probe,'close');
 const server=spawn(process.execPath,['server.js'],{env:{...process.env,PORT:port,CARD_ASSETS:tmp,STORY_DB:':memory:',TCG_STANDALONE:'1'},stdio:['ignore','pipe','inherit']});
-const get=path=>fetch('http://127.0.0.1:'+port+path);
+const get=(path,options)=>fetch('http://127.0.0.1:'+port+path,options);
 const index=async()=> (await get('/api/card-art')).json();
 const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=','base64');
 try {
@@ -100,6 +100,15 @@ try {
     if (chunk.toString().includes('http://localhost:')) break;
   }
   assert.deepEqual(await index(),{});
+  const misty='/play/'+portrait({name:'Misty'}).match(/src="([^"]+)"/)[1];
+  assert.match(misty,/misty.webp\?v=/);
+  const first=await get(misty);
+  assert.equal(first.status,200);
+  assert.equal(first.headers.get('cache-control'),'no-cache');
+  const tag=first.headers.get('etag');
+  assert.ok(tag);
+  assert.equal((await get(misty,{headers:{'If-None-Match':tag}})).status,304);
+  assert.equal((await get(misty,{headers:{'If-None-Match':'"old"'}})).status,200);
   for (const key of ['badges/boulder','stickers/hello','scenes/versus','maps/kanto-terrain',
     'base1/4','base1/4_high_res','trainers/champion-gary','trainers/bug-catcher-sam','routes/route-3',
     'buildings/laboratory','gyms/brock','coins/bug-catcher-sam-coin','decks/bug-catcher-sam-box','coins/mint-spire',

@@ -7,6 +7,7 @@
 //           (Kev via its own repo, Laya via uvx). Weights download on first start.
 import { story, admin } from './story.mjs';
 import { matchmaking, tournamentClock } from './matchmaking.mjs';
+import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { spawn, execFile } from 'node:child_process';
 import { readFile, writeFile, readdir, stat } from 'node:fs/promises';
@@ -376,7 +377,17 @@ const server = createServer(async (req, res) => {
       }
       res.setHeader('Content-Length', body.length);
     }
-    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', ...(CACHED.has(ext) && { 'Cache-Control': 'public, max-age=604800' }) });
+    // Bundled art can change at the same URL between TrueNAS releases.
+    if (url.pathname.startsWith('/art/')) {
+      const tag = '"'+createHash('sha256').update(body).digest('hex')+'"';
+      res.setHeader('ETag', tag);
+      res.setHeader('Cache-Control', 'no-cache');
+      if (req.headers['if-none-match'] === tag && ['GET','HEAD'].includes(req.method)) {
+        res.writeHead(304);
+        return res.end();
+      }
+    } else if (CACHED.has(ext)) res.setHeader('Cache-Control', 'public, max-age=604800');
+    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
     res.end(body);
   } catch {
     send(res, 404, 'Not found', 'text/plain');
