@@ -4166,9 +4166,10 @@
       "mira-shirt-wash-01"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "27ce9a84b7018dbb7e0ab9ddcdafa45c3b5d788df7114a458e60b6b553653aa3",
-    "notes": "See reviews/raster.md torso and lining."
+    "notes": "See reviews/raster.md torso and lining.",
+    "approval": "User selected this exact torso at 99c8c8a as anatomically correct. Anatomy only."
   },
   {
     "id": "mira-lining-wash-01",
@@ -4284,5 +4285,197 @@
     "status": "draft",
     "sha256": "a460daac4a69e042d0b85de3caf3e8b97b469112c75cb52e8af0bf19c900ce25",
     "notes": "See reviews/raster.md torso and lining."
+  },
+  {
+    "id": "mira-linen-wash-01",
+    "path": "assets/front/mira/wash/linen.png",
+    "inputs": [
+      "mira-torso-wash-01",
+      "mira-shirt-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "8672d6b1511b2d69115566dcdd45b112611e197cc6043ee4b3221af9f5042c9f",
+    "notes": "Fixed torso refit in reviews/raster.md"
+  },
+  {
+    "id": "mira-cotton-wash-01",
+    "path": "assets/front/mira/wash/cotton.png",
+    "inputs": [
+      "mira-torso-wash-01",
+      "mira-shirt-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "ce2e3e6dca2414141e9780c0cc5ba22a1f4a0a546133e019521ac53658902818",
+    "notes": "Fixed torso refit in reviews/raster.md"
+  },
+  {
+    "id": "mira-poplin-wash-01",
+    "path": "assets/front/mira/wash/poplin.png",
+    "inputs": [
+      "mira-torso-wash-01",
+      "mira-shirt-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "5f24351dcdcbae7736497170d083273ee5c487a65aca97b110b426c00fc18e11",
+    "notes": "Fixed torso refit in reviews/raster.md"
+  },
+  {
+    "id": "mira-stand-wash-01",
+    "path": "assets/front/mira/wash/stand.png",
+    "inputs": [
+      "mira-torso-wash-01",
+      "mira-shirt-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "99869da3c9e759dc21607a411c5f6e117f96da0901273a3d340b842ce14339e2",
+    "notes": "Fixed torso refit in reviews/raster.md"
+  },
+  {
+    "id": "mira-fold-wash-01",
+    "path": "assets/front/mira/wash/fold.png",
+    "inputs": [
+      "mira-torso-wash-01",
+      "mira-shirt-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "e000853c2fd4db2fdca097000a3f7dae98dda1b93e123469d1ee9cc65e9357f1",
+    "notes": "Fixed torso refit in reviews/raster.md"
+  },
+  {
+    "id": "mira-inside-wash-01",
+    "path": "assets/front/mira/wash/inside.png",
+    "inputs": [
+      "mira-torso-wash-01",
+      "mira-shirt-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "3cf40fcc6c44bc6714f92f8691173269efdb76eb7ec23c60c64dca1542e6f9ad",
+    "notes": "Fixed torso refit in reviews/raster.md"
+  },
+  {
+    "id": "mira-wool-wash-01",
+    "path": "assets/front/mira/wash/wool.png",
+    "inputs": [
+      "mira-torso-wash-01",
+      "mira-rib-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "1394916cf644b433f6a09c0222937b5b6462c9cf80249d94ff8de426b86e5b00",
+    "notes": "Fixed torso refit in reviews/raster.md"
+  },
+  {
+    "id": "mira-under-wash-01",
+    "path": "assets/front/mira/wash/under.png",
+    "inputs": [
+      "mira-fold-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "9ad2c00a2dc76c9200a0076a2a2aa80285fd3de90132ae7add628078fc43cf75",
+    "notes": "Fixed torso refit in reviews/raster.md"
+  },
+  {
+    "id": "mira-plain-wash-01",
+    "path": "assets/front/mira/wash/plain.png",
+    "inputs": [
+      "mira-under-wash-01",
+      "mira-torso-wash-01",
+      "mira-linen-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "ea82b0ad9ad76e3842ac6b7f3b68f3a3dfcd1b5f1f49498b57f89b395075036f",
+    "notes": "Fixed torso refit in reviews/raster.md"
+  },
+  {
+    "id": "mira-plum-wash-01",
+    "path": "assets/front/mira/wash/plum.png",
+    "inputs": [
+      "mira-coat-wash-01",
+      "mira-torso-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "ca6696743f2b6b5f2336f90009a6a94148fc64989b08cc13e4f6a38386a7c97b",
+    "notes": "Fixed torso refit in reviews/raster.md"
+  },
+  {
+    "id": "mira-pullover-wash-01",
+    "path": "assets/front/mira/wash/pullover.png",
+    "inputs": [
+      "mira-wool-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "2b9ff1e892732f0e6a936bf3db7ea1401e50af7e5c39ad7f602b76e946815606",
+    "notes": "Fixed torso refit in reviews/raster.md"
+  },
+  {
+    "id": "mira-overcoat-wash-01",
+    "path": "assets/front/mira/wash/overcoat.png",
+    "inputs": [
+      "mira-plum-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "839e4eb37ea290bf1457fe7c6e192d1186322c34ef7232a63670a57051e998aa",
+    "notes": "Fixed torso refit in reviews/raster.md"
+  },
+  {
+    "id": "mira-bridge-wash-01",
+    "path": "assets/front/mira/wash/bridge.png",
+    "inputs": [
+      "mira-lining-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "a6770247a4a15e136fd49ed93539c979abb22d30264352e2c10dc2f10bfdb30c",
+    "notes": "Fixed torso refit in reviews/raster.md"
+  },
+  {
+    "id": "mira-casual-wash-01",
+    "path": "assets/front/mira/wash/casual.png",
+    "inputs": [
+      "mira-plain-wash-01",
+      "mira-pullover-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "abf88490f055760ad8737b3f6db603204a601602579a995df1c249043c9cd303",
+    "notes": "Fixed torso refit in reviews/raster.md"
+  },
+  {
+    "id": "mira-formal-wash-01",
+    "path": "assets/front/mira/wash/formal.png",
+    "inputs": [
+      "mira-bridge-wash-01",
+      "mira-plain-wash-01",
+      "mira-overcoat-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "6bfd7073a84723a2a906309190f6edb45200a6d2a425a4662d6fec18fcb759b6",
+    "notes": "Fixed torso refit in reviews/raster.md"
+  },
+  {
+    "id": "mira-winter-wash-01",
+    "path": "assets/front/mira/wash/winter.png",
+    "inputs": [
+      "mira-bridge-wash-01",
+      "mira-plain-wash-01",
+      "mira-pullover-wash-01",
+      "mira-overcoat-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "20c6edfe2a95feab3a5585d057dcf3d2fa7d7c38583ca5be0744cc3dc3035484",
+    "notes": "Fixed torso refit in reviews/raster.md"
   }
 ]

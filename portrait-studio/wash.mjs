@@ -73,3 +73,22 @@ for(const [name,layers] of Object.entries({
   }
 }
 console.log('Four torso assemblies, depth mask, sleeve edges and opening coverage passed.');
+const anatomy=alpha('mira-torso-wash-01','approved');
+const linen=alpha('mira-linen-wash-01','draft');
+const shell=alpha('mira-overcoat-wash-01','draft');
+for(const [name,stack] of Object.entries({
+  plain:['under','torso','linen'],casual:['plain','pullover'],
+  formal:['bridge','plain','overcoat'],winter:['bridge','plain','pullover','overcoat']
+})){
+  const frame=alpha('mira-'+name+'-wash-01','draft');
+  const coated=stack.includes('overcoat');
+  for(let y=coated?738:805;y<width;y++){
+    const row=frame(y);
+    assert(row.subarray(near(row),far(row)).every(v=>v>=128),name+' opening at '+y);
+    if(y<850)continue;
+    assert(near(linen(y))<near(anatomy(y))&&far(linen(y))>far(anatomy(y)),'arm at '+y);
+    if(coated)for(const edge of [near,far])assert.equal(edge(row),edge(shell(y)),name+' sleeve '+y);
+  }
+  assert(pixels(...stack).equals(pixels(name)),name+' stack mismatch');
+}
+console.log('Fixed torso, sleeve clearance and four refit stacks passed.');

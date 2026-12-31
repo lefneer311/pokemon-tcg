@@ -88,3 +88,72 @@ Each name below denotes mira-NAME-wash-01 in assets.json with exact input digest
 | [All](../assets/front/mira/wash/complete.png) | facing, body, shirt, rib, front |
 
 The shoulder line follows the approved clothing. Check the offset collarbone hollow and raised left rim. The curved neck top is an overlap for the future jaw. No head fit or production approval implied.
+
+## Fixed torso refit
+
+User selected mira-torso-wash-01 at 99c8c8a and rejected the narrow arm, vest fit and collar junctions. Keep this torso unchanged. Paint a new ivory shirt around that arm with neck clearance from mira-torso-wash-01 and mira-shirt-wash-01. Fit dark green knit to the new shirt with the coat absent. Test an uninterrupted rear stand on mira-coat-wash-01 behind the neck. No adjacent skin or garments in paint. Compare shirt alone, sweater, jacket and all. ImageGen transparent, seed and model unknown.
+First shirt leaves a gap at right. Retry with same inputs and a straight inner collar edge.
+Second shirt crosses arm. Repeat same inputs with more sleeve ease.
+
+Use linen with an independent warm tan rear shirt stand behind the neck to complete the inside turn. Input mira-torso-wash-01 and mira-shirt-wash-01. Poplin left shoulder misses. For vest use mira-torso-wash-01 and mira-rib-wash-01 with measured linen seams.
+Stand too shallow. Same inputs for deeper inner fold.
+Fold corners exposed. Repeat same inputs with a taller swatch.
+Coat refit using mira-coat-wash-01 and mira-torso-wash-01. Broaden outer sleeves and lower far wing over shoulder.
+
+### Refit evidence
+
+The torso is the user's first painting selection, unchanged. The previous approval of garment appearance does not establish fit. Exclude the second body and old assemblies from new work. The vest is now higher at both straps. The new coat is broader and its lapels partly cover the knit. Review that change against Mira before proceeding. No head or hair in this test.
+
+All names expand to mira-NAME-wash-01. See assets.json for the direct ordered inputs, hashes and original PNGs. Use ImageMagick convert with virtual pixels transparent and -distort SRT on these separate raster sources. The parameters are source anchor, uniform scale, rotation in degrees and destination anchor. The viewport for fold is 1254x1254+0+0 with +repage. Torso and linen remain at native coordinates.
+
+| Source | Export | Parameters |
+|---|---|---|
+| fold | under | 990,670 1 30 823,840 |
+| wool | pullover | 460,815 1.18 3.96 455,777 |
+| lining | bridge | 425,640 0.78 6.8 496,635 |
+| plum | overcoat | 730,702 1.07 5 757,730 |
+
+Use source-over on transparency, PNG32. The registered fold is the inside of the shirt behind the neck. The earlier stand and inside samples are unused. The rear coat stand moves with the coat. No exposure mask on the torso.
+
+| Native view | Back to front |
+|---|---|
+| [Plain](../assets/front/mira/wash/plain.png) | under, torso, linen |
+| [Casual](../assets/front/mira/wash/casual.png) | plain, pullover |
+| [Formal](../assets/front/mira/wash/formal.png) | bridge, plain, overcoat |
+| [Winter](../assets/front/mira/wash/winter.png) | bridge, plain, pullover, overcoat |
+
+wash.mjs checks the four exports, half-opacity continuity between outer edges from row 805 without coat and 738 with coat, sleeve clearance from row 850 and coat edges. Fit and watercolor character need human review.
+
+### Literal prompts
+
+#### linen
+
+Paint only a replacement ivory cotton open-neck shirt on transparency as a registered wardrobe layer. Image 1 fixed anatomy for fit. Image 2 shirt for watercolor texture, lighting and EXACT placement, but correct the fit. Keep square framing top 57% completely empty. NO BODY OR SKIN, no neck. Tailor wider loose sleeves especially viewer LEFT so the shirt fully covers image 1's entire arm. Left shoulder from x39% y61% down to x21% y65% and x10% y73%, reaches x2% by y90%. Right sleeve to x94% at bottom. Keep elegant slim flat chest. Redraw collar naturally wrapping around base of neck, left back edge x40% y59%, right back edge x59% y62%, open V to x65% y85%, first button x66% y91%. Small neat pointed collar lying flat, no sharp stubs sticking out at back. Transparent opening, absolutely NO fabric bridging the gap at back of neck. Restrained natural folds, delicate fine warm brown hand ink, Japanese anime watercolor with glowing peach sunlight on left. Cropped at bottom as in ref 2. No other garments, text, guides or background.
+
+#### cotton
+
+Paint only a replacement ivory cotton open-neck shirt on transparency as a registered wardrobe layer. Image 1 fixed anatomy for fit. Image 2 shirt for watercolor texture, lighting and EXACT placement, but correct the fit. Keep square framing top 57% completely empty. NO BODY OR SKIN, no neck. Tailor wider loose sleeves especially viewer LEFT so the shirt fully covers image 1's entire arm. Left shoulder from x39% y61% down to x21% y65% and x10% y73%, reaches x5% by y90%. Right sleeve to x94% at bottom. Keep elegant slim flat chest. Redraw collar naturally wrapping around base of neck, left back edge x40% y59%, right back edge x58% y61%, open V to x65% y85%, first button x66% y91%. Small neat pointed collar lying flat, no sharp stubs sticking out at back. Transparent opening, absolutely NO fabric bridging the gap at back of neck. Restrained natural folds, delicate fine warm brown hand ink, Japanese anime watercolor with glowing peach sunlight on left. Cropped at bottom as in ref 2. No other garments, text, guides or background. Critical: the RIGHT inner collar must descend almost VERTICALLY along the neck, edge from (730,765) to (736,862) to (780,940). Generous solid dark tan inner collar facing here, with no outward scoop, no gap. Leftmost sleeve reaches x4% at bottom.
+
+#### poplin
+
+Paint only a replacement ivory cotton open-neck shirt on transparency as a registered wardrobe layer. Image 1 fixed anatomy for fit. Image 2 shirt for watercolor texture, lighting and EXACT placement, but correct the fit. Keep square framing top 57% completely empty. NO BODY OR SKIN, no neck. Tailor wider loose sleeves especially viewer LEFT so the shirt fully covers image 1's entire arm. Left shoulder from x39% y61% down to x19% y64% and x8% y72%, reaches x2% by y90%. Right sleeve to x94% at bottom. Keep elegant slim flat chest. Redraw collar naturally wrapping around base of neck, left back edge x40% y59%, right back edge x58% y61%, open V to x65% y85%, first button x66% y91%. Small neat pointed collar lying flat, no sharp stubs sticking out at back. Transparent opening, absolutely NO fabric bridging the gap at back of neck. Restrained natural folds, delicate fine warm brown hand ink, Japanese anime watercolor with glowing peach sunlight on left. Cropped at bottom as in ref 2. No other garments, text, guides or background. Critical: the RIGHT inner collar must descend almost VERTICALLY along the neck, edge from (730,765) to (736,862) to (780,940). Generous solid dark tan inner collar facing here, with no outward scoop, no gap. Generous roomy billowing sleeves wide over left shoulder. High shoulder at x20%,y64%. Left edge at bottom x1%. Left collar begins x38% y57%.
+
+#### stand
+
+Single tiny separate back-of-neck shirt lining for a watercolor paper doll. Transparent square canvas. ONLY a solid short band of warm tan ochre shadowed cotton fabric running BEHIND the absent neck at the height of the open collar. Use references ONLY for registration and color. Entire band contained between x43% and x65%, y64% and y74% of canvas. Left end at x43%, y64%, right end x65% y66%, bottom edge at y74%. Small solid horizontal strip with slight curve, plain warm medium caramel cotton in deep shadow with delicate fine brown ink and soft granulation. No holes. No shirt front, no sleeves, no collar points, no neck or body. Everything else completely transparent. Over 97% of canvas empty.
+
+#### fold
+
+Single tiny separate back-of-neck shirt lining for a watercolor paper doll. Transparent square canvas. ONLY a solid deep band of warm tan ochre shadowed cotton fabric running BEHIND the absent neck at the height of the open collar. Use references ONLY for registration and color. Entire band contained between x43% and x65%, y61% and y77% of canvas. Left end at x43%, y61%, right end x65% y62%, bottom edge at y77%. Small solid horizontal strip with slight curve, plain warm medium caramel cotton in deep shadow with delicate fine brown ink and soft granulation. No holes. No shirt front, no sleeves, no collar points, no neck or body. Everything else completely transparent. Over 95% of canvas empty. Make it deep, 290 pixels across by 190 pixels high. Solid shadow brown.
+
+#### inside
+
+Square transparent animation cel. Paint ONLY the small ochre brown inner fabric facing behind the absent shirt collar of image 2. One solid block of warm biscuit shadow watercolor pigment, fine ink. Almost square, 250px wide and 220px high, centered at x51%, y70% of the 1254 square. Top slopes down toward right. No skin, no person or neck or shirt or sleeves, no text, nothing else. Entire rest empty transparent.
+
+#### wool
+
+Repaint image 2, a single transparent hand painted watercolor anime dark forest green sleeveless V neck wool sweater vest layer, to fit shoulders in image 1 in EXACT SAME square frame. Correct the badly dropped shoulder straps of image 2! Raise both to sit right atop shoulders. Viewer LEFT broad strap starts (x20% y68%) and reaches (x36% y62%) along shoulder slope. Flat armhole with NO visible inside or dark aperture, the entire viewer left arm area is transparent. Low V from x36% y62% through x41% y75% to x66% y97%. Viewer RIGHT strap begins much HIGHER at x71% y69%, ends at x81% y73%, ribbing curves outside right collar to x74% y78%, descends to point x66% y97%. Both straps wide and solid to tops of shoulders! Sleeveless. No holes within fabric. Natural folds over flat torso. Fine ribbed trim, rich dark granulating pigment with upper left ochre sunlight, soft shadows. No shirt, skin, person, background or text. Upper 61% of frame entirely transparent. Bottom cropped.
+
+#### plum
+
+Repaint ONLY the two halves of this loose plum watercolor coat as in image 1, same square placement, colors, lighting and exact details, but slightly roomier to fit heavy sweater. CRITICAL extend both shoulders outward and UP. Right collar must join directly to shoulder WITHOUT any notch or dip, continuous fabric. Far shoulder on viewer RIGHT from collar tip at (82%,62%) rises to cover the underlayer at (90%,66%), sleeve extends off right edge by y84%. Left shoulder high at (18%,64%), billowing left sleeve exits left edge by y80%. Keep same lapels and brass hardware, iridescent ochre glints and painterly soft watercolor fabric. Left inner collar starts at x39% y51%, right inner collar at x60% y56%. Entire center is cut away transparent from top through bottom. No neck, no shirt, no vest, no skin, no back band. Transparent square with top 50 percent EMPTY. No text.
