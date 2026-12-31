@@ -115,7 +115,7 @@ The complete [route trainer](artwork/portraits-routes.jpg),
 [League](artwork/portraits-leaders.jpg) and [optional encounter](artwork/portraits-quests.jpg)
 sheets show the default circular crops. Nine portraits come from
 `trainer-assignments.zip`. The remaining additions are AI-generated original
-role and elemental designs. The storm owl, ice swan, volcanic vulture and
-psychic panther represent the four legendary battles. Reward cards remain
+role and elemental designs. The golden crane, blue-and-white condor, volcanic vulture and
+gray panther represent the four legendary battles. Reward cards remain
 visible separately. Use the trainer filenames in the catalog to substitute
 your own artwork. Trade portraits use the full trainer name, including the role.
