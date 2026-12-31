@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { story, entrant, settleMatch } from '../story.mjs';
 import { matchmaking } from '../matchmaking.mjs';
-import { award, season, tracks, rotation, skins, premium, backArt } from '../public/league.js';
+import { award, season, tracks, rotation, skins, premium, coinArt, backArt } from '../public/league.js';
 
 process.env.STORY_DB=':memory:';
 const server=createServer((req,res)=>(req.url==='/story'?story:matchmaking)(req,res));
@@ -144,7 +144,7 @@ try {
   assert.deepEqual(award(sample,'loss','2029-01').bonuses,['60 coins']);
   assert.equal(sample.tickets.single,1);
   assert.equal(sample.styles.unlocked.length,5);
-  assert.equal(new Set(premium.map(x=>skins[x.coin].face)).size,40);
+  assert.equal(new Set(premium.map(x=>coinArt(x.coin))).size,40);
   assert.equal(new Set(premium.map(x=>backArt(x.back))).size,40);
   const mids=[], tops=[], coinIds=new Set(), backs=new Set();
   for(let i=0;i<60;i++) {
@@ -152,7 +152,7 @@ try {
     const {mid,top,early,late}=rotation(month);
     backs.add(early).add(late);
     if(i%3===2) {
-      assert.ok([mid,top].every(id=>skins[id].face));
+      assert.ok([mid,top].every(id=>coinArt(id)));
       coinIds.add(mid).add(top);
     } else if(i<12) {
       assert.notEqual(mid,top);

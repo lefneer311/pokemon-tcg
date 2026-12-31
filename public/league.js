@@ -58,10 +58,10 @@ for (const [index, {name,badge}] of route.entries()) {
 
 export const premium = [];
 export const premiumCost = 1500;
-for (const {id,name,colors,face,art} of designs) {
+for (const {id,name,colors} of designs) {
   const coin='mint-'+id, back='print-'+id;
-  skins[coin]={kind:'coin', name:name+' coin', colors, face};
-  skins[back]={kind:'back', name:name+' card back', colors, art};
+  skins[coin]={kind:'coin', name:name+' coin', colors, paintedCoin:true};
+  skins[back]={kind:'back', name:name+' card back', colors, paintedBack:true};
   premium.push({coin,back});
 }
 
@@ -139,10 +139,9 @@ export function coinArt(id) {
 export function backArt(id) {
   if (!id) return storyImages['sleeves-default'] || '';
   if (skins[id]?.kind!=='back') return '';
-  if (skins[id].badge) return gameArt('sleeves',slug(id));
+  if (skins[id].badge || skins[id].paintedBack) return gameArt('sleeves',slug(id));
   const mounted=storyImages['sleeves-'+slug(id)];
   if (mounted) return mounted;
-  if (skins[id].art) return skins[id].art;
   const {colors:[dark,light],symbol}=skins[id];
   const rays=Array.from({length:24},(_,i)=>`<path transform="rotate(${i*15} 100 140)" d="M100 140L85 -44H115Z"/>`).join('');
   return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280">

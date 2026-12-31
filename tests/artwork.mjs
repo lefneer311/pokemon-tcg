@@ -14,12 +14,20 @@ import {route} from '../public/kanto.js';
 import {matchupArt,badgeIcon,portrait,environment,deckBox,product} from '../public/story-art.js';
 import {CARDS,storyImages} from '../public/cards.js';
 import {equipment,trainerKit} from '../public/playmat.js';
-import {backArt,coinArt} from '../public/league.js';
+import {backArt,coinArt,premium} from '../public/league.js';
 import {appearance,headshot,validAvatar} from '../public/avatar.js';
 import {preview,poster,setPortraits} from '../public/cup-art.js';
 import {covers,coverImage} from '../public/deck-covers.js';
 import {DECKS} from '../public/cards.js';
 
+for (const {coin,back} of premium) {
+  const src = 'art/coins/'+coin+'.webp';
+  assert.equal(backArt(back),'art/sleeves/'+back+'.webp');
+  assert.ok(coinArt(coin).includes(src),coin);
+  assert.equal(equipment({coin}).face,coinArt(coin));
+  await access('public/'+src);
+  await access('public/'+backArt(back));
+}
 for (const key of Object.keys(DECKS)) {
   const src = 'art/decks/'+key+'.webp';
   await access('public/'+src);
