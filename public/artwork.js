@@ -8,8 +8,15 @@ export const aliases={
   sam:'bug-catcher-sam',ivy:'lass-ivy',lass:'lass-ivy',rex:'biker-rex',ada:'scientist-ada'
 };
 const paintedTrainers = new Set([
-  'bug-catcher-sam','lass-ivy','youngster-ben','fossil-hunter-cal',
-  'gambler-lou','picnicker-june','sailor-gus','hiker-finn'
+  'ace-trainer-lee','agatha','articuno','beauty-kim','biker-rex',
+  'bird-keeper-finn','black-belt-jin','blaine','brock','bruno',
+  'bug-catcher-sam','champion-gary','channeler-eve','collector-reed','engineer-max',
+  'erika','explorer-sol','fisher-ned','fossil-hunter-cal','gambler-lou',
+  'giovanni','hiker-finn','koga','lance','lass-ivy',
+  'lorelei','lt-surge','mewtwo','misty','moltres',
+  'picnicker-june','ranger-may','rocker-ray','rocket-grunt','sabrina',
+  'sailor-gus','scientist-ada','swimmer-jan','swimmer-kai','swimmer-tess',
+  'tamer-vic','youngster-ben','zapdos'
 ]);
 export function bundledTrainer(name) {
   const id=slug(name);

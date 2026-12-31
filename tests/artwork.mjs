@@ -41,8 +41,10 @@ for(const q of expeditions.filter(q=>q.chamber)) {
   assert.notEqual(environment(route.find(r=>r.place===q.place)),storyImages[key]);
   delete storyImages[key];
 }
-const painted=route.map(portrait).filter(html=>html.includes('art/trainers/'));
-assert.equal(painted.length,8);
+const people=[...route,...trades.map(t=>({name:t.trainer})),...expeditions.map(q=>CARDS[q.id])];
+const painted=people.map(portrait);
+assert.equal(new Set(painted).size,43);
+assert.ok(painted.every(html=>html.includes('art/trainers/')));
 for (const html of painted) await access('public/'+html.match(/src="([^"]+)"/)[1]);
 assert.equal(portrait({name:'Sam'}),portrait({name:'Bug Catcher Sam'}));
 assert.equal(stickerIds.length,18);
@@ -80,7 +82,8 @@ assert.equal(appearance('harbor').background,4);
 assert.equal(appearance([1,2,0,2,3,1,4,3,2,5]).hair,4);
 
 for (const [name,id] of Object.entries({Zapdos:'base3-15',Moltres:'base3-12',Articuno:'base3-2',Mewtwo:'base1-10'})) {
-  assert.ok(portrait({name}).includes(CARDS[id].img));
+  assert.equal(CARDS[id].name,name);
+  assert.ok(portrait({name}).includes('art/trainers/'+name.toLowerCase()+'.webp'));
 }
 const tmp=await mkdtemp(join(tmpdir(),'art-test-'));
 const probe=createServer().listen(0,'127.0.0.1');

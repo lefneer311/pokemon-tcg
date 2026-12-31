@@ -34,8 +34,8 @@ items and retain their ownership and reward rules.
 - Exact trainer names win. Gary and Champion Gary share either
   `trainers/gary.png` or `trainers/champion-gary.png` when only one exists.
   Short tournament names can use the corresponding story portrait. For
-  example, Sam uses Bug Catcher Sam. A missing legendary portrait falls
-  back to its card illustration.
+  example, Sam uses Bug Catcher Sam. Legendary encounters use bundled elemental portraits
+  unless a mounted trainer portrait overrides them.
 - Gym backgrounds can use leader, location or badge in that order, such as
   `gyms/brock.png`, `gyms/pewter-city.png` or `gyms/boulder.png`. Otherwise
   buildings take precedence over routes with the same location name.
@@ -63,7 +63,7 @@ and check mounted artwork behavior with `node tests/artwork.mjs`.
 See the [VS screen](artwork/versus-review.jpg) with a sample mounted Ranger May
 portrait and the [badge and sticker proof sheet](artwork/collection-review.jpg).
 The [four additional venues](artwork/venues.jpg) and pavilion each have a 20% chance per human vs human introduction. Each client draws independently and repeats are possible. The enamel pins adapt the supplied badge reference. The scenes, pins and fox, owl and otter stickers are AI-generated
-illustrations exported as WebP in `public/art`. All 85 ship with the app.
+illustrations exported as WebP in `public/art`. All 120 ship with the app.
 Replace any one through the mount using its matching filename stem. Keep lettering,
 player portraits, deck boxes and sticker captions out of the images. Check the
 center of the pavilion at phone width and check the pins at 27 px.
@@ -110,3 +110,12 @@ Lou, June, Gus and Finn. These AI-generated portraits use location backgrounds
 and the repository character sheets for Sam, Ivy and Cal. Mounted files take
 priority over bundled WebP portraits. Tournament bots Sam, Ivy and Lass use
 the corresponding portraits when new posters are generated.
+
+The complete [route trainer](artwork/portraits-routes.jpg),
+[League](artwork/portraits-leaders.jpg) and [optional encounter](artwork/portraits-quests.jpg)
+sheets show the default circular crops. Nine portraits come from
+`trainer-assignments.zip`. The remaining additions are AI-generated original
+role and elemental designs. The storm owl, ice swan, volcanic vulture and
+psychic panther represent the four legendary battles. Reward cards remain
+visible separately. Use the trainer filenames in the catalog to substitute
+your own artwork. Trade portraits use the full trainer name, including the role.

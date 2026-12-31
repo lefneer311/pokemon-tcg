@@ -584,8 +584,8 @@ export function openStory(explainCard, start, online) {
 
   function legendPanel(q) {
     const done = p.legends.includes(q.id), locked = p.progress < q.unlock;
-    return `<div class="kt-side">${art(q.id,true)}
-      <b>${CARDS[q.id].name} · ${q.place}</b><small>${q.story}</small>
+    return `<div class="kt-side"><b class="kt-quest-name">${portrait(CARDS[q.id])}${CARDS[q.id].name} · ${q.place}</b>
+      ${art(q.id,true)}<small>${q.story}</small>
       <small>${done?'✓ Holo claimed · '+winCoins({},true)+' coins per win':'Win one holo · Retry losses freely'}</small>
       ${done?challengePicker(winCoins({},true),false):''}
       <button data-quest="${q.index}" ${locked?'disabled':''}>
@@ -602,7 +602,7 @@ export function openStory(explainCard, start, online) {
     const eligible = printings.filter(id=>free[id]>0);
     const locked = p.progress<t.unlock, done = p.trades.includes(t.id);
     const preview = eligible[0] || printings.find(id=>p.owned[id]) || printings[0];
-    return `<div class="kt-side"><b>${t.trainer} · ${t.place}</b>
+    return `<div class="kt-side"><b class="kt-quest-name">${portrait({name:t.trainer})}${t.trainer} · ${t.place}</b>
       <small>“${done?'Thanks for the trade!':lines[t.id]}”</small>
       <div class="kt-pair">
         <div>You give${art(preview,true)}<b>${t.want}</b></div>

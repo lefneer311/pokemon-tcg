@@ -33,6 +33,7 @@ for(const r of [...route,...trades,...expeditions]) {
   const indoor=/Lab|Silph|Gym|Elite Four|Anne|Power Plant/.test(r.place);
   add(indoor?'buildings':'routes',r.place,r.place);
 }
+for(const {trainer} of trades) add('trainers',trainer,trainer);
 for(const {id} of expeditions) {
   const name=CARDS[id].name;
   add('trainers',name,name);
