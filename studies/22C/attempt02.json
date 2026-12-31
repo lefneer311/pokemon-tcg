@@ -1,0 +1,26 @@
+{
+  "stage": "foundation",
+  "attempt": "woodland-22C-02",
+  "trainer": "woodland",
+  "category": "foundation",
+  "references": [
+    "trainers/woodland/foundation/uncovered.png",
+    "trainers/woodland/calibration/overlay.png",
+    "trainers/woodland/master/portrait.webp",
+    "references/nine-portraits.png",
+    "references/approved-11/assembled.png",
+    "references/approved-11/plain.png",
+    "references/approved-11/bare.png",
+    "references/rejected-v9.png",
+    "trainers/woodland/foundation/anatomy.png", "studies/22C/source.png",
+    "studies/22C/context.png"
+  ],
+  "target": "Woodland adult expedition guide, left pose. Single transparent square foundation only. Edit reference 1.",
+  "observation": "Image 1 is the exact target with a blank freckled head and a slate sleeveless base top. Image 2 reference board shows pose top left, master top right, approved nine lower left and negative example lower right. Remaining images are style only.",
+  "change": "ONLY EDIT THE SLATE SHIRT CUT in image 1. Retain all its slate blue color and plain fabric. Narrow BOTH shoulder straps to about one fifth their current width. Replace the shallow high neck with a significantly lower V neckline coming to a point near bottom edge at 96 percent of canvas height. This is a neutral opaque modestly covered studio underlayer for an adult mannequin. Extend the warm natural peach skin tone and paper texture into the old strap space. Preserve all existing contours, shoulder silhouette, neck, ear, asymmetry, and blank freckled head EXACTLY. No hair, eyes, nose, mouth, brows, equipment, dots, overlay or text.",
+  "registration": "Edit in place. No crop, no zoom. Leave every pixel above the shirt intact. Both narrow straps follow the shoulder slope. V bottom x=61%, y=96%.",
+  "overlap": "One uninterrupted painted mannequin foundation. Shoulders slope from long neck. Maintain jaw shadow. All selectable parts omitted.",
+  "palette": "Exact warm peach paper grain, russet ink and cel shadows of image 1.",
+  "reject": "Any face details, guide marks, outerwear, symmetry, bare torso, split panels or scene.",
+  "evaluation": "Only deliver the single transparent square portrait from image 1 with narrow straps and lowered V neckline. Ignore full portrait defaults for this foundation."
+}

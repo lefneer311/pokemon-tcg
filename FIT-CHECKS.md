@@ -144,3 +144,4 @@ Run `node studies/21/check.cjs` against a fresh workshop build. Preserve Revisio
 - Hide all wardrobe plates. Check the complete skull, continuous jaw shadow, neck, clavicles, actual shoulder caps, arm depth and neutral coverage. Keep clothing anchors on a separate map.
 - Place the original rear collar behind the body and front fabric above it. Inspect both shoulder outlines and every opening at 200%. Verify the outfit leaves the exposed neck unchanged. Toggle it off and compare the clean render byte for byte.
 - Compare three equal-scale views as specified in production/UNDERPAINTING.md. Preserve the decision against the anatomy digest before painting any interchangeable component.
+- Woodland 22C second fitting. Run `node studies/22C/render.cjs`. Inspect detail.png and repeat mirrored. Check both seats including (449,621), the right lining below the neck and the outside rim. Inspect the narrow straps with the outer garment removed.

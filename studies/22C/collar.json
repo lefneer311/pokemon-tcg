@@ -1,0 +1,5 @@
+{
+  "pose": "Left",
+  "left": {"neck":"Neck L","seat":[444,619],"back":[350,562,642]},
+  "right":{"neck":"Neck R","seat":[627,649],"back":[730,573,690]}
+}
