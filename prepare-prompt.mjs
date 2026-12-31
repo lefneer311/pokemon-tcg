@@ -10,8 +10,8 @@ for(const key of fields){
   if(typeof brief[key]!=='string'||!brief[key].trim()) throw Error('Missing review field '+key);
 }
 if(brief.attempt===example.attempt) throw Error('Create a fresh attempt before generation');
-if(!Array.isArray(brief.references)||!brief.references.includes('references/nine-portraits.png'))
-  throw Error('Include the approved portrait sheet');
+if(!Array.isArray(brief.references)||!example.references.every(path=>brief.references.includes(path)))
+  throw Error('Include the approved nine and all three Revision 11 references');
 for(const path of brief.references){
   if(!statSync(path).isFile()||!statSync(path).size)throw Error('Missing reference '+path);
 }

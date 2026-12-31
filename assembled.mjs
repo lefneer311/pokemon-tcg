@@ -38,7 +38,8 @@ try{
   return result;
  });
  console.log(files.comparison);
+ for(const k of ['assembled','plain','bare'])if(!readFileSync('references/approved-11/'+k+'.png').equals(Buffer.from(files[k].split(',')[1],'base64')))throw Error('Changed approved portrait '+k);
  if(files.comparison.count)throw Error("Master pixel regression");
  if(!readFileSync("studies/lab-10/portrait.png").equals(Buffer.from(files.assembled.split(",")[1],"base64")))throw Error("Saved master mismatch");
- for(const [file,url] of Object.entries(files))if(file!=='comparison')writeFileSync('studies/lab-11/'+file+'.png',Buffer.from(url.split(',')[1],'base64'));
+ for(const [file,url] of Object.entries(files))if(file==='sheet')writeFileSync('studies/lab-12/'+file+'.png',Buffer.from(url.split(',')[1],'base64'));
 }finally{await browser.close()}

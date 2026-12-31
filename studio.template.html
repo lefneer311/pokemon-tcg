@@ -3,11 +3,12 @@
 *{box-sizing:border-box}body{margin:0;background:#f6efdf;color:#2e302b;font:16px system-ui}main{max-width:1100px;margin:auto;padding:4vw 20px;display:grid;grid-template-columns:1.25fr 1fr;gap:4vw}section{position:sticky;top:20px;align-self:start}canvas{display:block;width:100%;border-radius:14px;box-shadow:0 6px 20px #48290622}h1{font: bold 38px Georgia;margin:8px 0 24px}small{font-weight:bold;letter-spacing:2px;color:#a04425}article,footer{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:14px;font-weight:600}select,input,button{margin-top:5px;border:1px solid #c7bca7;background:#fffaf0;color:inherit;width:100%;height:38px;border-radius:7px;font:inherit;padding:4px 8px}button{cursor:pointer;font-weight:600}footer{margin-top:14px}#save{background:#244f47;color:white}h2{font:22px Georgia;margin-bottom:12px}@media(max-width:730px){main{display:block;padding:12px}section{top:0;background:#f6efdf;padding:8px 0 15px}canvas{width:min(43vh,100%);margin:auto}h1{font-size:26px;margin:4px 0 12px}}
 #mirror{width:20px;height:20px;vertical-align:middle;margin:0 4px 12px 0}
 [hidden]{display:none!important}#view{margin-bottom:14px}#note{margin:0 0 18px;line-height:1.5}
+#stage{position:relative}#marks{position:absolute;inset:0;touch-action:none;cursor:crosshair;box-shadow:none}#cal{padding:14px;background:#ece1cb;border-radius:12px;margin-bottom:16px}summary{cursor:pointer;font-weight:bold;color:#244f47}#tools article{margin-top:10px;gap:8px}#tools input[type=checkbox]{width:18px;height:18px;vertical-align:middle}#tools output{display:block;margin-top:8px;font-size:14px}#tools button{font-size:14px}#tools input{min-width:0}#tools label,#tools article>*{min-width:0}section{z-index:1}
 </style>
-<main><section><canvas width="1024" height="1024" aria-label="Your portrait"></canvas><footer><button id="mix">Surprise me</button><button id="save">Save PNG</button></footer></section>
-<div><small>TRAINER STUDIO &nbsp; / &nbsp; 11</small><h1>Portrait workshop</h1>
+<main><section><div id="stage"><canvas width="1024" height="1024" aria-label="Your portrait"></canvas><canvas id="marks" width="1024" height="1024" hidden></canvas></div><footer><button id="mix">Surprise me</button><button id="save">Save PNG</button></footer></section>
+<div><small>TRAINER STUDIO &nbsp; / &nbsp; 12</small><h1>Portrait workshop</h1>
 <label>View<select id="view"><option value="painted">Laboratory · painted layers</option><option value="study">Master painting · reference</option><option value="editor">Layer editor · revision 9</option></select></label>
-<p id="note">Single painted figure for review. Change the scene or mirror the portrait. Switch to painted layers to customize this portrait.</p><label><input id="mirror" type="checkbox"> Mirror image</label><article id="parts"></article><article id="painted" hidden></article><h2>Paint palette</h2><article id="colors"></article><button id="reset">Revision 9 study</button></div></main>
+<details id="cal"><summary>Artist calibration</summary><div id="tools"></div></details><p id="note">Single painted figure for review. Change the scene or mirror the portrait. Switch to painted layers to customize this portrait.</p><label><input id="mirror" type="checkbox"> Mirror image</label><article id="parts"></article><article id="painted" hidden></article><h2>Paint palette</h2><article id="colors"></article><button id="reset">Revision 9 study</button></div></main>
 <script>
 const library=/*library*/;
 const controls={},images={},initial={eyes:'Focus',mouths:'Grin',backgrounds:'Academy',faces:'Broad',glasses:'Round',headwear:'Cap',clothing:'Summit',earrings:'Star','hair-back':'Waves',eyebrows:'Soft'};
@@ -321,6 +322,7 @@ const view=document.querySelector('#view');
 const painting=new Image();
 painting.src=/*painting*/;
 /*paintedEditor*/
+/*calibration*/
 let savedPalette={...defaults11};
 view.onchange=()=>{
  if(!paper.hidden)savedPalette=Object.fromEntries(Object.keys(palette).map(k=>[k,controls[k].value]));
@@ -333,6 +335,7 @@ async function render(){
  const id=++revision;
  const order=['backgrounds','hair-back','clothing','faces','eyes','eyebrows','noses','mouths','earrings','glasses','hair-front','headwear'];
  const study=view.value==='study',painted=view.value==='painted';
+ panel.hidden=!painted;
  paper.hidden=!painted;
  reset.textContent=painted?'Restore painting':'Revision 9 study';
  document.querySelector('#note').hidden=!study;
@@ -371,6 +374,7 @@ async function render(){
    if(!['backgrounds','earrings','headwear','mouths'].includes(k))tint(k);
    place(k,fits[controls.faces.value]);
  });
+ warnings.clear();
  if(assembly)paint11(assembly);
  if(study){
    ctx.save();
@@ -385,6 +389,7 @@ async function render(){
    output.restore();
    ctx=output;
  }
+ overlay();
 }
 function choose(values={}){
  view.value=values.view??'editor';
@@ -393,7 +398,7 @@ function choose(values={}){
  return render();
 }
 const laboratory={faces:'Heart',backgrounds:'Study',eyes:'Poised',eyebrows:'Lift',noses:'Plane',mouths:'Knowing','hair-front':'Undercut','hair-back':'None',headwear:'None',clothing:'Scholar',glasses:'Wire',earrings:'Hoops',Hair:'#382e33',Frames:'#885730',Iris:'#553b29',Primary:'#633b4a',Secondary:'#ead7b5'};
-reset.onclick=()=>view.value==='painted'?preset11():choose(laboratory);
+reset.onclick=()=>{if(view.value==='painted'){data=fresh();sync();preset11()}else choose(laboratory)};
 mix.onclick=()=>{
  if(view.value==='painted')for(const el of Object.values(picks))el.selectedIndex=Math.floor(Math.random()*el.options.length);
  for(const el of Object.values(controls))if(el.options&&!el.parentElement.hidden)el.selectedIndex=Math.floor(Math.random()*el.options.length);

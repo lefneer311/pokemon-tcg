@@ -1,5 +1,7 @@
 # Painted player avatars
 
+[Revision 12 · interactive calibration](studies/lab-12/README.md) · [Studio HTML](previews/studio.html) · [Fitting sheet](studies/lab-12/sheet.png)
+
 [Revision 11 · painted layers](studies/lab-11/README.md) · [Nine studio renders](studies/lab-11/sheet.png)
 
 [Review the new laboratory painting](studies/lab-10/README.md) · [Compare with the approved portrait](studies/lab-10/comparison.png)

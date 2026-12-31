@@ -1,5 +1,7 @@
 # Painted portrait production
 
+Before every artwork request, open all three frozen Revision 11 portraits at full size in [approved-11](references/approved-11/). Attach assembled.png, plain.png and bare.png to every prompt alongside the approved nine. Preserve the painted expression and spacing. Follow [Revision 12 calibration](studies/lab-12/README.md) for registration. Never overwrite these originals.
+
 **Release status** · The workshop demonstrates compositing. The laboratory reconstruction in revision 9 failed art review. Its face, garment and accessories are test fixtures. The approved [nine portraits](references/nine-portraits.png) determine the finish. First demonstrate one fully customizable forward bust beside an approved NPC at equal display size.
 
 ## One record per image request
@@ -10,6 +12,7 @@
 4. Keep each brief, exact submitted prompt, source images or durable IDs, generation settings when known, source rights, date, master, export path, checks and verdict together in the production record. Record any edits to the emitted prompt. Follow Academy §10 for provenance. Keep private working files outside the runtime library. Record the failed criterion and proposed fix before a retry.
 
 ## Required direction for each prompt
+Use the approved Revision 11 top row as the benchmark. Inspect the uncovered eyes, brow arcs, nose planes and mouth corners before fitting glasses. Preserve the master’s expression, brushwork, light and anatomy across swaps.
 
 Paint one coherent person in Sunlit Analog Adventure. Keep the approved NPC’s head scale, bust depth, silhouette, gaze, expression, ink pressure, restrained cel shadows, paper texture and warm upper-left light. Study the full square first. Preserve the distance from ear to shoulder and the space between jaw and collar. Inspect at equal pupil spacing separately. A tight face crop can hide a missing neck.
 

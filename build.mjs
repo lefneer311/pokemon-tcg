@@ -7,4 +7,5 @@ const assets=Object.fromEntries(JSON.parse(read(path+'parts.json')).map(k=>[k,em
 const editor=read('painted.js','utf8').replace('/*paintedAssets*/',JSON.stringify(assets));
 writeFileSync('previews/studio.html',read('studio.template.html','utf8')
   .replace('/*library*/',JSON.stringify(layers)).replace('/*paintedEditor*/',()=>editor)
+  .replace('/*calibration*/',()=>read('calibration.js','utf8').replace('/*guide*/',read(path+'landmarks.json','utf8')))
   .replace('/*painting*/',JSON.stringify(embed('studies/lab-10/figure.webp'))));

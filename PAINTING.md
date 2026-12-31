@@ -1,5 +1,7 @@
 # Painting the trainer portraits
 
+Before every artwork request, open all three frozen Revision 11 portraits at full size in [approved-11](references/approved-11/). Attach assembled.png, plain.png and bare.png to every prompt alongside the approved nine. Preserve the painted expression and spacing. Follow [Revision 12 calibration](studies/lab-12/README.md) for registration. Never overwrite these originals.
+
 **Trainer Studio · Portrait Workshop · Player avatars**
 
 The nine portraits below set the finish for every interchangeable part. Begin with the person and their expression. A successful layer keeps that expression alive when the player swaps a haircut, skin tone or pair of glasses.

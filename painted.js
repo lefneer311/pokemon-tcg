@@ -82,44 +82,56 @@ function paint11({config:q,p,swaps:s}){
    else if(!['earrings','mouths'].includes(name))tint(name);
  };
  function draw(name){
-   plate(name);ctx.drawImage(temp,0,0);
+   plate(name);position(({coat:"jacket",nape:"length",uncovered:"length",smile:"mouth",sweep:"hair",wire:"glasses",hoops:"earrings",piercings:"piercings"})[name]||name,()=>ctx.drawImage(temp,0,0));
  }
  // Registration is specific to this slightly tilted head. Transform the
  // interchangeable artwork around its own attachment point, never the bust.
  function fit(key,group,x,y,cx,cy,sx,sy,angle=-.077){
-   plate(group,s[key]);ctx.save();ctx.translate(x,y);ctx.rotate(angle);
-   ctx.scale(sx,sy);ctx.drawImage(temp,-cx,-cy);ctx.restore();
+   plate(group,s[key]);position(key,()=>{ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+   ctx.scale(sx,sy);ctx.drawImage(temp,-cx,-cy);ctx.restore()});
  }
  if(s.length)fit('length','hair-back',540,390,512,450,.85,.88);
  if(s.jacket){
    fit('jacket','clothing',558,822,512,804,1.14,1.04,0);
    // Continue the painted neck behind the taller knit neckline, following
    // the two inside seams and the linen V on the alternate garment.
-   plate('knitNeck');
+   plate('knitNeck');position('skin',()=>{
    ctx.save();
    ctx.clip(new Path2D('M0 0H1024V697H688Q630 729 624 776L618 823L560 853L497 823Q494 752 464 730L397 697H0Z'));
    ctx.drawImage(temp,0,0);
-   ctx.restore();
+   ctx.restore()});
  }else{draw('coat');draw('skin')}
  if(q.hair==='Undercut')draw(q.earrings==='Hoops'?'nape':'uncovered');
- if(s.eyes)fit('eyes','eyes',542,371,q.eyes==='Gentle'?501:512,q.eyes==='Poised'?450:465,.83,.77);
+ if(s.eyes){
+   plate('eyes',s.eyes);
+   const a=guide.eyes[q.eyes];
+   position('eyes',side=>{
+     const [x,y]=guide.points[side?'Pupil R':'Pupil L'];
+     ctx.translate(x,y);ctx.rotate(-.081);ctx.scale(.82,.78);
+     ctx.drawImage(temp,-a[2*side],-a[2*side+1]);
+   });
+ }
  else draw('eyes');
  if(s.brows)fit('brows','eyebrows',541,318,512,396,.79,.72);
  else draw('brows');
- if(s.nose)fit('nose','noses',550,475,512,572,.89,.87);
+ if(s.nose)fit('nose','noses',...guide.points['Nose tip'],...guide.nose[q.nose],.86,.86,-.057);
  else draw('nose');
  if(s.mouth)fit('mouth','mouths',562,524,512,650,.76,.75);
  else draw('smile');
  if(q.hair==='Undercut')draw('sweep');
  if(s.earrings){
    plate('earrings',s.earrings);
-   for(const [x,y,origin] of [[391,506,326],[721,480,698]]){
+   position('earrings',side=>{
+     const [x,y]=guide.points[side?'Lobe R':'Lobe L'], origin=side?698:326;
      const left=origin<512?0:512;
      ctx.drawImage(temp,left,0,512,1024,x-(origin-left)*.78,y-563*.78,512*.78,1024*.78);
-   }
+   });
  }else if(q.earrings==='Hoops')draw('hoops');
  if(q.piercings!=='None')draw('piercings');
- if(s.glasses)fit('glasses','glasses',540,379,512,470,.91,.91);
+ if(s.glasses){
+   const [x,y,spacing]=guide.glasses[q.glasses],scale=distance(guide.points,...guide.bindings.eyes)/spacing;
+   fit('glasses','glasses',...guide.points.Bridge,x,y,scale,scale,-.081);
+ }
  else if(q.glasses==='Brass')draw('wire');
  if(s.hair)fit('hair','hair-front',541,355,512,409,.81,.81);
  if(s.headwear)fit('headwear','headwear',685,139,512,512,.8,.8,.4);

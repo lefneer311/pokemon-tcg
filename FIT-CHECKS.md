@@ -75,3 +75,9 @@ Inspect solid hair and clothing on bright and dark backgrounds. Near-opaque pixe
 - A match alone misses artifacts under removable parts. Inspect the hinge at the left temple, the upper left lid and brow where the fringe crosses, the exposed ear rim, and gaps in the nape behind both hoops at 100%. Remove frames, hoops, and additional piercings independently. Repeat with no hair and contrasting skin. Watch for rectangular patches, cut strokes and leftover metal.
 - Check the Varsity opening separately. The deep linen V of the plum coat leaves a gap under the knit collar unless the longer neck plate is used. Check both sides and center of the ribbing down to the pale shirt. Review opposite colors and the mirror.
 - Toggle reference and back with a non-default expression and palette. Confirm edits survive. Restore painting should bring back the exact master.
+
+## Revision 12 registration gate
+
+- Verify the immutable references with `(cd references/approved-11 && sha256sum -c SHA256SUMS)`. Run `node build.mjs && node assembled.mjs && node calibration-test.mjs` with Playwright and Chromium. Reject any changed default top-row PNG. Never regenerate the baselines to pass.
+- Follow the [calibration sequence](studies/lab-12/README.md) for every new profile. Inspect each eye uncovered and through every frame, normal and mirrored. Check pupil centers, inner and outer corners, lid clearance, bridge contact, nose planes and mouth corners against the three originals. Check ear heights, jewelry, crown, jaw and collar independently.
+- Save a comparison and fitting JSON for each candidate. Inspect at full size and navigation size. Resolve transform warnings and visually check clipping, seams and expression even when no warning appears.

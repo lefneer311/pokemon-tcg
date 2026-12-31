@@ -1,0 +1,22 @@
+{
+ "profile":"forward/girl/laboratory","size":1024,
+ "points":{
+ "Crown":[541,117],"Hairline":[551,210],"Temple L":[371,376],"Temple R":[711,352],"Bow":[685,139],
+ "Ear top L":[347,393],"Ear top R":[740,361],"Lobe L":[391,506],"Lobe R":[721,480],"Helix":[764,397],
+ "Pupil L":[457,377],"Pupil R":[629,363],"Outer L":[390,374],"Inner L":[497,382],"Inner R":[583,370],"Outer R":[685,347],
+ "Lid L":[455,358],"Lid R":[627,345],"Brow L":[439,316],"Brow R":[643,295],"Bridge":[540,368],"Nose tip":[550,475],
+ "Lip L":[505,521],"Lip R":[618,507],"Mouth":[562,516],
+ "Jaw L":[445,571],"Jaw R":[670,565],"Chin":[568,632],"Neck L":[455,646],"Neck R":[664,646],
+ "Shoulder L":[91,812],"Shoulder R":[936,815],"Clavicle":[614,830]
+ },
+ "bindings":{
+ "eyes":["Pupil L","Pupil R"],"brows":["Brow L","Brow R"],"nose":["Nose tip","Bridge"],"mouth":["Lip L","Lip R","Mouth"],
+ "glasses":["Pupil L","Pupil R","Bridge"],"earrings":["Lobe L","Lobe R"],"piercings":["Helix","Lobe R"],
+ "hair":["Temple L","Temple R","Hairline"],"length":["Temple L","Temple R","Crown"],"headwear":["Temple L","Temple R","Bow"],
+ "jacket":["Shoulder L","Shoulder R","Clavicle"],"skin":["Neck L","Neck R"]
+ },
+ "eyes":{"Gentle":[423,473,602,473],"Focus":[424,467,609,467],"Poised":[424,451,608,451]},
+ "nose":{"Button":[512,574],"Fine":[512,575],"Rounded":[512,572]},
+ "glasses":{"Wire":[512,449,214]},
+ "limits":{"scale":[0.83,1.18],"degrees":12,"offset":35}
+}

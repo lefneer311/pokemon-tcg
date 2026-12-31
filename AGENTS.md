@@ -1,5 +1,7 @@
 # Mandatory instructions for every avatar artwork prompt
 
+Before every artwork request, open all three frozen Revision 11 portraits at full size in [approved-11](references/approved-11/). Attach assembled.png, plain.png and bare.png to every prompt alongside the approved nine. Preserve the painted expression and spacing. Follow [Revision 12 calibration](studies/lab-12/README.md) for registration. Never overwrite these originals.
+
 This applies to every person or agent generating, editing, inpainting, separating or revising artwork anywhere on this branch, including experiments, retries and individual parts of a batch. A new image request starts a new review. Never carry forward a prior sign-off.
 
 ## Before each image call
