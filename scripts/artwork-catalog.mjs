@@ -1,6 +1,6 @@
 // Run from the repository root with node scripts/artwork-catalog.mjs.
 import {writeFile} from 'node:fs/promises';
-import {slug,aliases} from '../public/artwork.js';
+import {slug,aliases,versusScenes} from '../public/artwork.js';
 import {CARDS,DECKS} from '../public/cards.js';
 import {route,stock} from '../public/kanto.js';
 import {trades,expeditions} from '../public/exchanges.js';
@@ -14,7 +14,7 @@ function add(folder,key,label) {
   const name=folder+'/'+slug(key)+'.png';
   if (!rows.has(name)) rows.set(name,label);
 }
-add('scenes','versus','Battle introduction');
+for(const scene of versusScenes) add('scenes',scene,'Battle introduction');
 add('maps','kanto-terrain','Kanto terrain beneath live routes');
 for(const id of stickerIds) add('stickers',id,'Chat · '+id);
 add('buildings','laboratory','Professor’s lab introduction');

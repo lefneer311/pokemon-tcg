@@ -6,7 +6,7 @@ import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {createServer} from 'node:net';
 import {access} from 'node:fs/promises';
-import {gameArt} from '../public/artwork.js';
+import {gameArt,versusArt,versusScenes} from '../public/artwork.js';
 import {stickerIds} from '../public/stickers.js';
 import {regionMap} from '../public/kanto-map.js';
 import {route} from '../public/kanto.js';
@@ -20,7 +20,8 @@ import {preview,poster,setPortraits} from '../public/cup-art.js';
 const badges=route.filter(r=>r.badge).map(r=>r.badge.toLowerCase());
 assert.equal(badges.length,8);
 assert.equal(stickerIds.length,18);
-for(const [group,ids] of Object.entries({badges,stickers:stickerIds,scenes:['versus']})) {
+assert.equal(new Set(Array.from({length:5}, (_,i)=>versusArt(()=>(i+.5)/5))).size,5);
+for(const [group,ids] of Object.entries({badges,stickers:stickerIds,scenes:versusScenes})) {
   for(const id of ids) await access('public/'+gameArt(group,id));
 }
 assert.match(regionMap(0),/kt-landmark/);
@@ -77,7 +78,7 @@ try {
   assert.doesNotMatch(badgeIcon('Boulder',true),/<image/);
   assert.equal(gameArt('stickers','hello'),'/card-art/stickers/hello.png');
   assert.equal(gameArt('stickers','gg'),'art/stickers/gg.webp');
-  assert.equal(gameArt('scenes','versus'),'/card-art/scenes/versus.png');
+  assert.equal(versusArt(()=>0),'/card-art/scenes/versus.png');
   assert.match(regionMap(0),/kanto-terrain.png/);
   assert.doesNotMatch(regionMap(0),/kt-landmark/);
   assert.match(portrait({name:'Gary'}),/champion-gary.png/);

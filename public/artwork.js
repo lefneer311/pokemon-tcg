@@ -11,3 +11,8 @@ export function trainerImage(images,name) {
   const id=slug(name);
   return images['trainers-'+id] || (aliases[id] && images['trainers-'+aliases[id]]);
 }
+
+export const versusScenes = ['versus','versus-woodland','versus-summit','versus-harbor','versus-conservatory'];
+export function versusArt(random = Math.random) {
+  return gameArt('scenes', versusScenes[Math.floor(random() * versusScenes.length)]);
+}

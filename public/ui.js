@@ -1,4 +1,4 @@
-import {gameArt} from './artwork.js';
+import {versusArt} from './artwork.js';
 import { watchNotices } from './notices.js';
 import { equipment, trainerKit } from './playmat.js';
 import { backArt } from './league.js';
@@ -2520,7 +2520,7 @@ function versus(names, intro) {
   badge.hidden=false;
   const scene=document.createElement('dialog');
   scene.className='versus';
-  scene.style.backgroundImage=`url("${gameArt('scenes','versus')}")`;
+  scene.style.backgroundImage=`url("${versusArt()}")`;
   scene.setAttribute('aria-label','Battle matchup');
   const side=i=>{
     const {npc,avatar,deckName}=intro[i];
