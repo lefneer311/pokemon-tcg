@@ -31,6 +31,13 @@ for (const [i,r] of route.entries()) {
   await access('public/'+path);
   assert.ok(product(r.deck).includes(path));
   const kit = trainerKit(i,r.name);
+  const sleeve = backArt(r.badge);
+  const coin = "art/coins/"+kit.coin+".webp";
+  assert.equal(sleeve,"art/sleeves/"+r.badge.toLowerCase()+".webp");
+  await access("public/"+sleeve);
+  await access("public/"+coin);
+  assert.ok(equipment(kit).face.includes(coin));
+  assert.equal(equipment({coin:kit.coin}).face,equipment(kit).face);
   assert.ok(equipment(kit).box.includes(path));
   for (const id of [r.deck,kit.box]) {
     storyImages['decks-'+id] = '/mounted.webp';
@@ -131,7 +138,7 @@ try {
   assert.equal((await get(misty,{headers:{'If-None-Match':'"old"'}})).status,200);
   for (const key of ['badges/boulder','stickers/hello','scenes/versus','maps/kanto-terrain',
     'base1/4','base1/4_high_res','trainers/champion-gary','trainers/bug-catcher-sam','routes/route-3',
-    'buildings/laboratory','gyms/brock','coins/bug-catcher-sam-coin','decks/bug-catcher-sam-box','coins/mint-spire',
+    'buildings/laboratory','gyms/brock','coins/bug-catcher-sam-coin','decks/bug-catcher-sam-box','coins/mint-spire','coins/boulder-coin',
     'sleeves/print-spire','sleeves/boulder','decks/ash','packs/base1']) {
     await mkdir(join(tmp,key.split('/')[0]),{recursive:true});
     await writeFile(join(tmp,key+'.png'),png);
@@ -162,6 +169,7 @@ try {
     assert.match(box,/bug-catcher-sam-box.png/);
   }
   assert.match(coinArt('mint-spire'),/mint-spire.png/);
+  assert.match(coinArt('boulder-coin'),/boulder-coin.png/);
   assert.match(backArt('print-spire'),/print-spire.png/);
   assert.match(backArt('Boulder'),/boulder.png/);
   const bots=await (await get('/api/cup-portraits')).json();

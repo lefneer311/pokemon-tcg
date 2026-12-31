@@ -1,8 +1,7 @@
 import {storyImages} from './cards.js';
-import {slug} from './artwork.js';
+import {gameArt,slug} from './artwork.js';
 import { designs } from './atelier.js';
 import { covers } from './deck-covers.js';
-import { badgeIcon } from './story-art.js';
 import { route, winCoins } from './kanto.js';
 
 export const baseCoins = winCoins({}, false);
@@ -14,7 +13,7 @@ export const skins = {
   nova: { kind:'back', name:'Supernova', colors:['471556','ff974b'], symbol:'☀' },
   iris: { kind:'coin', name:'Amethyst coin', colors:['62329e','efbaff'] },
 };
-// Cover and mint mark. Leaders stamp their actual Journey badge.
+// Cover and mint mark. Leaders share their badge ID across coins and sleeves.
 const trainers = {
   'Bug Catcher Sam':['grove','✤'], 'Lass Ivy':['rose','✿'],
   Brock:['dune'], 'Youngster Ben':['summit','➤'], 'Fossil Hunter Cal':['jadepeak','◎'],
@@ -133,22 +132,23 @@ export function award(p, result, month) {
 }
 
 export function coinArt(id) {
-  const image=storyImages['coins-'+(id || 'default')];
+  const image=skins[id]?.kind==='coin' && skins[id].badge ? gameArt('coins',id) : storyImages['coins-'+(id || 'default')];
   return image ? `<img class="coin-art" src="${image}" alt="">` : '';
 }
 
 export function backArt(id) {
   if (!id) return storyImages['sleeves-default'] || '';
   if (skins[id]?.kind!=='back') return '';
+  if (skins[id].badge) return gameArt('sleeves',slug(id));
   const mounted=storyImages['sleeves-'+slug(id)];
   if (mounted) return mounted;
   if (skins[id].art) return skins[id].art;
-  const {colors:[dark,light],symbol,badge}=skins[id];
+  const {colors:[dark,light],symbol}=skins[id];
   const rays=Array.from({length:24},(_,i)=>`<path transform="rotate(${i*15} 100 140)" d="M100 140L85 -44H115Z"/>`).join('');
   return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280">
     <rect width="200" height="280" rx="12" fill="#${dark}"/>
     <g fill="#${light}" opacity=".22">${rays}</g>
     <g stroke="#${light}" stroke-width="4" fill="none"><rect x="9" y="9" width="182" height="262" rx="9"/>
     <circle cx="100" cy="140" r="78"/><circle cx="100" cy="140" r="68" fill="#${dark}"/></g>
-    ${badge ? `<g transform="translate(46 86) scale(4)">${badgeIcon(badge,true)}</g>` : `<text x="100"  y="171" font-size="95" text-anchor="middle" fill="#${light}">${symbol}</text>`}</svg>`);
+    <text x="100"  y="171" font-size="95" text-anchor="middle" fill="#${light}">${symbol}</text></svg>`);
 }
