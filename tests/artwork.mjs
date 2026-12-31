@@ -17,6 +17,20 @@ import {equipment,trainerKit} from '../public/playmat.js';
 import {backArt,coinArt} from '../public/league.js';
 import {appearance,headshot,validAvatar} from '../public/avatar.js';
 import {preview,poster,setPortraits} from '../public/cup-art.js';
+import {covers,coverImage} from '../public/deck-covers.js';
+import {DECKS} from '../public/cards.js';
+
+for (const key of Object.keys(DECKS)) {
+  const src = 'art/decks/'+key+'.webp';
+  await access('public/'+src);
+  assert.ok(product(key).includes(src),key);
+  assert.ok(equipment({key,shortName:'Test'}).box.includes(src),key);
+}
+for (const cover of Object.keys(covers)) {
+  const src = coverImage(cover);
+  await access('public/'+src);
+  assert.ok(equipment({cover,title:'Personal'}).box.includes(src),cover);
+}
 for (const kit of [{key:'gym-misty'}, {key:'ash'}, {cover:'halo',title:'Long custom deck name'}, {box:'bug-catcher-sam-box'}]) {
   const html=decodeURIComponent(equipment({...kit,shortName:'A & <B>'}).box);
   assert.ok(html.includes('A &amp; &lt;B&gt;'));
@@ -26,7 +40,14 @@ assert.match(equipment({key:'ash',shortName:'Storm'}).box,/mounted.webp.*STORM/s
 delete storyImages['decks-ash'];
 
 for (const [i,r] of route.entries()) {
-  if (!r.badge) continue;
+  if (!r.badge) {
+    const kit = trainerKit(i,r.name);
+    const src = "art/decks/"+kit.box+".webp";
+    await access("public/"+src);
+    assert.ok(equipment(kit).box.includes(src),kit.box);
+    assert.ok(equipment({box:kit.box}).box.includes(src),kit.box);
+    continue;
+  }
   const path = 'art/decks/'+r.deck+'.webp';
   await access('public/'+path);
   assert.ok(product(r.deck).includes(path));

@@ -1,5 +1,6 @@
 import {rivalHeadshot} from './rival-avatar.js';
-import { theme, coverImage, boxText } from './deck-covers.js';
+import { route } from './kanto.js';
+import { covers, theme, coverImage, boxText } from './deck-covers.js';
 import {bundledTrainer,trainerImage,slug,gameArt,versusArt} from './artwork.js';
 import { storyImages, DECKS, CARDS } from './cards.js';
 // Unmodified OpenMoji SVGs. See vendor/openmoji for attribution and license.
@@ -48,9 +49,11 @@ const symbols = {
   base5: '1F680', gym1: '1F3C5', gym2: '1F3C6',
 };
 
-const gymBoxes = new Map(['gym-brock','gym-misty','lt-surge','erika','koga','sabrina','blaine','giovanni']
-  .map(key => [key.replace(/^gym-/, '')+'-box', key]));
-const gymDecks = new Set(gymBoxes.values());
+// Leaders share their gym deck. Other trainers have a separate shop reward.
+const trainerBoxes = new Map(route.map(({name,badge,deck}) => {
+  const id = slug(name)+'-box';
+  return [id, badge ? deck : id];
+}));
 
 function paintedBox(src, title) {
   return `<span class="deck-case painted-box"><img src="${src}" alt="" loading="lazy">
@@ -66,10 +69,10 @@ export function deckBox(key, cover, name, reward, shortName) {
   const image = reward ? storyImages['decks-'+reward] : key && storyImages['decks-'+key];
   if (image && shortName) return paintedBox(image, shortName);
   if (image) return `<img class="kt-retail" src="${image}" loading="lazy" alt="">`;
-  const gym = reward ? gymBoxes.get(reward) : key;
-  if (gymDecks.has(gym)) return paintedBox(`art/decks/${gym}.webp`,shortName || DECKS[gym].name);
-  const src = coverImage(cover || theme(key,d?.types?.[0]), shortName || name || d?.name, d ? key : cover || 'halo');
-  return `<span class="deck-case"><img src="${src}" alt="" loading="lazy"></span>`;
+  const art = reward ? trainerBoxes.get(reward) : Object.hasOwn(DECKS,key) && key;
+  if (art) return paintedBox(`art/decks/${art}.webp`,shortName || DECKS[art]?.name || name || 'League');
+  const design = Object.hasOwn(covers,cover) ? cover : theme(key,d?.types?.[0]);
+  return paintedBox(coverImage(design),shortName || name || covers[design][0]);
 }
 
 export function product(key, pack = false) {

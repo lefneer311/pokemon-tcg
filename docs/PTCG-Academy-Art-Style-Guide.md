@@ -319,3 +319,9 @@ Compare line weight, shadow edges, eye treatment, grain and silhouette at VS
 and quest sizes. Check each animal against its design brief. Record any
 remaining concerns with the submission. File and browser tests verify delivery
 and cropping. Artistic approval requires separate visual review by the user.
+
+### Regional gym maps and deck collections
+
+Use the [Kanto map](artwork/gym-map.jpg) as the reference for future regions. Give each gym a gold-rimmed enamel emblem with a single bold silhouette for its regional specialty. Keep the 40 px rounded square target, gray locked state, gold next border, cleared check, selection outline and keyboard focus. Include the specialty in both tooltip and accessible name. Check the markers together at map scale against the actual terrain in both themes.
+
+Use the [gym boxes](artwork/gym-decks.jpg) for lighting and composition. Paint a vertical 3:4 illustration with one distinct focal point, a shadowed lower fifth and no lettering. The game supplies the border, perspective and editable label. Check each crop for neighboring panels, then inspect the longest names and a 20-character player label at selection and battle sizes. Add the WebP under public/art/decks using the deck ID, trainer reward ID or cover- followed by the custom design ID. Run node tests/artwork.mjs after adding decks.
