@@ -58,7 +58,7 @@ export function pewterScene(art, sources, failed, members=cast) {
     <div class="pw-caption">
       <div><small>${garden ? 'Celadon' : electric ? 'Vermilion' : pool ? 'Cerulean' : 'Pewter'} City Gym</small><strong>${garden ? 'Erika' : electric ? 'Lt. Surge' : pool ? 'Misty' : 'Brock'}</strong></div>
     </div>
-    <div class="pw-roster">${members.map(m=>m.name).reverse().join(' <b>✦</b> ')}</div>`;
+    ${members.length ? `<div class="pw-roster">${members.map(m=>m.name).reverse().join(' <b>✦</b> ')}</div>` : ''}`;
   function image(parent, cls, path, alt='') {
     const img = new Image();
     img.className = cls;
