@@ -4294,7 +4294,7 @@
       "mira-shirt-wash-01"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "8672d6b1511b2d69115566dcdd45b112611e197cc6043ee4b3221af9f5042c9f",
     "notes": "Fixed torso refit in reviews/raster.md"
   },
@@ -4377,7 +4377,7 @@
       "mira-fold-wash-01"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "9ad2c00a2dc76c9200a0076a2a2aa80285fd3de90132ae7add628078fc43cf75",
     "notes": "Fixed torso refit in reviews/raster.md"
   },
@@ -4390,7 +4390,7 @@
       "mira-linen-wash-01"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "ea82b0ad9ad76e3842ac6b7f3b68f3a3dfcd1b5f1f49498b57f89b395075036f",
     "notes": "Fixed torso refit in reviews/raster.md"
   },
@@ -4402,7 +4402,7 @@
       "mira-torso-wash-01"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "ca6696743f2b6b5f2336f90009a6a94148fc64989b08cc13e4f6a38386a7c97b",
     "notes": "Fixed torso refit in reviews/raster.md"
   },
@@ -4424,7 +4424,7 @@
       "mira-plum-wash-01"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "839e4eb37ea290bf1457fe7c6e192d1186322c34ef7232a63670a57051e998aa",
     "notes": "Fixed torso refit in reviews/raster.md"
   },
@@ -4435,7 +4435,7 @@
       "mira-lining-wash-01"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "a6770247a4a15e136fd49ed93539c979abb22d30264352e2c10dc2f10bfdb30c",
     "notes": "Fixed torso refit in reviews/raster.md"
   },
@@ -4447,7 +4447,7 @@
       "mira-pullover-wash-01"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "abf88490f055760ad8737b3f6db603204a601602579a995df1c249043c9cd303",
     "notes": "Fixed torso refit in reviews/raster.md"
   },
@@ -4460,7 +4460,7 @@
       "mira-overcoat-wash-01"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "6bfd7073a84723a2a906309190f6edb45200a6d2a425a4662d6fec18fcb759b6",
     "notes": "Fixed torso refit in reviews/raster.md"
   },
@@ -4474,8 +4474,118 @@
       "mira-overcoat-wash-01"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "20c6edfe2a95feab3a5585d057dcf3d2fa7d7c38583ca5be0744cc3dc3035484",
     "notes": "Fixed torso refit in reviews/raster.md"
+  },
+  {
+    "id": "mira-fixed-blouse",
+    "path": "assets/front/mira/fixed/blouse.png",
+    "inputs": [
+      "mira-forward-01",
+      "mira-torso-wash-01"
+    ],
+    "origin": "derived",
+    "status": "rejected",
+    "sha256": "39a7941faefe4e4b3bbb0e45b6019f8b96e3a8fbbe7009a73db7643017e52ffd",
+    "notes": "See reviews/shirt.md"
+  },
+  {
+    "id": "mira-fixed-ivory",
+    "path": "assets/front/mira/fixed/ivory.png",
+    "inputs": [
+      "mira-forward-01",
+      "mira-torso-wash-01"
+    ],
+    "origin": "derived",
+    "status": "rejected",
+    "sha256": "729e9426ba2d0c2986e128595c6bc80d2db28bed487223bd0598a53db21a61c8",
+    "notes": "See reviews/shirt.md"
+  },
+  {
+    "id": "mira-fixed-cambric",
+    "path": "assets/front/mira/fixed/cambric.png",
+    "inputs": [
+      "mira-forward-01",
+      "mira-torso-wash-01",
+      "mira-shirt-wash-01"
+    ],
+    "origin": "derived",
+    "status": "rejected",
+    "sha256": "bc696add7c94e692da333c856a4e0bde201e8bd0cdf66e77dff0452342444b4e",
+    "notes": "See reviews/shirt.md"
+  },
+  {
+    "id": "mira-fixed-batiste",
+    "path": "assets/front/mira/fixed/batiste.png",
+    "inputs": [
+      "mira-forward-01",
+      "mira-torso-wash-01",
+      "mira-shirt-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "86b9c101d2e7c4f9fe609f5ed23a66128e98b66c5417cafac98516da7da4b37d",
+    "notes": "See reviews/shirt.md"
+  },
+  {
+    "id": "mira-fixed-lawn",
+    "path": "assets/front/mira/fixed/lawn.png",
+    "inputs": [
+      "mira-forward-01",
+      "mira-torso-wash-01",
+      "mira-shirt-wash-01"
+    ],
+    "origin": "derived",
+    "status": "rejected",
+    "sha256": "0c8f23b6e813513c6b9b6bafce6c913c09d453e1df0e24cddaf688aa381c2699",
+    "notes": "See reviews/shirt.md"
+  },
+  {
+    "id": "mira-fixed-sleeve",
+    "path": "assets/front/mira/fixed/sleeve.png",
+    "inputs": [
+      "mira-fixed-batiste"
+    ],
+    "origin": "derived",
+    "status": "rejected",
+    "sha256": "147042121a2a877b829812fd7280dccb1fd09a573054507b190a88d198f5b583",
+    "notes": "See reviews/shirt.md"
+  },
+  {
+    "id": "mira-fixed-far",
+    "path": "assets/front/mira/fixed/far.png",
+    "inputs": [
+      "mira-fixed-batiste"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "d2348c3fb9f9478d382b0d414b174a45b769569f80170c7bc6b79178d4739145",
+    "notes": "See reviews/shirt.md"
+  },
+  {
+    "id": "mira-fixed-depth",
+    "path": "assets/front/mira/fixed/depth.png",
+    "inputs": [
+      "mira-fixed-batiste"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "3d13c89e3f3997640de3acef34fa8e81d44db8c996e7f6a516d51e281013c8b3",
+    "notes": "See reviews/shirt.md"
+  },
+  {
+    "id": "mira-fixed-review",
+    "path": "assets/front/mira/fixed/review.png",
+    "inputs": [
+      "mira-fixed-batiste",
+      "mira-fixed-depth",
+      "mira-torso-wash-01",
+      "mira-fixed-far"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "bf31017aaccca02d688fb89d662d3ad75d9372f3d110c4e73317e36c0cd8efa0",
+    "notes": "See reviews/shirt.md"
   }
 ]

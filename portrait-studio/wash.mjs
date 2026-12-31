@@ -7,6 +7,12 @@ import {checkRegistry} from './check.mjs';
 const cwd=fileURLToPath(new URL('.',import.meta.url));
 const rows=JSON.parse(readFileSync(cwd+'assets.json'));
 checkRegistry(cwd,rows);
+// Do not render rejected wardrobe combinations during the shirt review.
+if(rows.find(row=>row.id==="mira-winter-wash-01")?.status==="rejected"){
+  console.log("Historical wardrobe rejected. Running the fixed registration check.");
+  await import("./shirt.mjs");
+  process.exit(0);
+}
 const width=1254;
 function alpha(id,status){
   const row=rows.find(r=>r.id===id);

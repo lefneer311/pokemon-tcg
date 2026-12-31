@@ -15,3 +15,5 @@ Read AGENTS.md and portrait-studio/README.md, then PLAN.md. Start with an empty 
 3. Draw watercolor raster parts in separate editable groups. Test both fringe extremes, bald head, over-shoulder hair and uncovered shoulder. Complete hidden shapes before detailing. Check circle and square crops.
 4. Independently mark expected change areas and protected regions for the pilot. Base permissions on reviewed anatomy before testing candidate layers.
 5. Submit the editable source, painted fit study, overlay, palette and swap views with input IDs. Follow portrait-review. If perspective fails, correct construction and rerun swaps before requesting paint.
+
+Follow portrait-studio/REVIEW.md § Fixed registration and the current README approval gate. Work in native raster coordinates. Never transform parts to fit. Preserve approved pixels and proportions. Only layering and reversible occlusion masks may change after approval. Use separate depth pieces for changing overlaps and verify the approved assembly returns when the neighbor is removed.

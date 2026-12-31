@@ -57,3 +57,11 @@ Copy this list into a review entry for the milestone.
 - Technical status, visual recommendation, actual reviewer decision and date, remaining work
 
 The technical result and artistic decision are separate. Stop expansion where a defect would be multiplied across poses. Do not mark an unrendered asset complete.
+
+## Fixed registration
+
+1. Verify the illustration, anatomy and approved garments against the recorded approval commits and registration.json. Mira uses mira-forward-01 (9139e28), mira-torso-wash-01 (99c8c8a) and mira-coat-wash-01 (12a42a5). The portrait governs posture and apparent volume. The torso and original coat remain fixed. Pins also identify draft paintings for reproducibility. A pin does not grant approval. Never refresh pins to clear a failed check.
+2. Paint one component in raster at exact native coordinates. If a seam misses, correct only the unapproved piece in place. Discard a drifting result. Never fit by scaling, rotation, translation, stretching, warping, cropping, tracing or changing anatomy. Never broaden another garment to hide a mismatch.
+3. Plan depth before painting. A single choice may own multiple full-canvas paintings and masks. Examples include a rear shirt stand, front collar and far sleeve, coat lining behind hair and lapels above clothing, rear hair and fringe, and glasses arms behind ears with rims in front. Keep each mask local to actual overlap. Never mask away a protruding arm or change an approved silhouette. Verify split pieces reconstruct the source when occluders are off.
+4. Show the isolated part and native assembly with outer layers absent. Compare the shoulder pitch, neck, relative chest depth, arm width, drape and ink to the portrait at equal scale. Inspect exposed joins on light and dark. Pixel coverage cannot prove artistic fit. Stop at each requested approval. Record the exact accepted files and assembly before proceeding.
+5. After approval only depth order and reversible occlusion masks may change. No repaint, regeneration, retouching, recoloring, proportion changes or substitutes. Preserve source bytes and demonstrate return to the approved view with the new neighbor hidden. If masking alone cannot solve an overlap, report it and wait for explicit reopening of the affected piece.
