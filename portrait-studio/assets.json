@@ -4792,5 +4792,44 @@
     "status": "draft",
     "sha256": "40005b1426ee1572cf9e359cedc3eba3e3cd52fbb6179a88f2942fb542dc754a",
     "notes": "See reviews/coat.md"
+  },
+  {
+    "id": "mira-fixed-stand",
+    "path": "assets/front/mira/fixed/stand.png",
+    "inputs": [
+      "mira-coat-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "49040fbc30587068a4269bab41a98bab44576767144f383b58dd40aac9f9a3a9",
+    "notes": "See reviews/coat.md"
+  },
+  {
+    "id": "mira-fixed-coat-shirt-02",
+    "path": "assets/front/mira/fixed/coat-shirt-02.png",
+    "inputs": [
+      "mira-fixed-stand",
+      "mira-facing-wash-01",
+      "mira-fixed-review-02",
+      "mira-coat-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "521c2b22d9f12ebc459bfb94f4a88b5362ac98d61c21b81f22027f51a860539b",
+    "notes": "See reviews/coat.md"
+  },
+  {
+    "id": "mira-fixed-coat-vest-02",
+    "path": "assets/front/mira/fixed/coat-vest-02.png",
+    "inputs": [
+      "mira-fixed-stand",
+      "mira-facing-wash-01",
+      "mira-fixed-vest-review-02",
+      "mira-coat-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "e399427bdb363d58e16c3205e9070aca82e25a9786adddb8457dcf8462fb2b0e",
+    "notes": "See reviews/coat.md"
   }
 ]

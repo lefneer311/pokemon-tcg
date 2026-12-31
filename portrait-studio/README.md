@@ -4,7 +4,7 @@ This is a new production line for original player artwork. The working Story Mod
 
 ## Start here
 
-**01B · Coat fit pending.** Shirt approved at 31e5e14 and vest approved at 51b78e4 for layering and masking only. Review [both coat fits](reviews/coat.md) using the [batch workflow](FIT.md#native-batch). Stop for fit approval before another component or 02.
+**01B · Coat fit pending.** Shirt approved at 31e5e14 and vest approved at 51b78e4 for layering and masking only. Review [both revised coat fits](reviews/coat.md#far-collar-correction) using the [batch workflow](FIT.md#native-batch). Stop for fit approval before another component or 02.
 
 From the repository root with the project's Node version, run
 
