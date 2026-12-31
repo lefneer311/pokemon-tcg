@@ -16,3 +16,5 @@ Read AGENTS.md, portrait-studio/PLAN.md and REVIEW.md. Run the registry check. L
 4. Return the raw RGBA frame and input trace alongside the preview. Verify a second independent stack from the same default-color exports. Test click-order independence, local changes and exposed surfaces with portrait-review.
 
 Follow portrait-studio/REVIEW.md § Fixed registration and the current README approval gate. Work in native raster coordinates. Never transform parts to fit. Preserve approved pixels and proportions. Only layering and reversible occlusion masks may change after approval. Use separate depth pieces for changing overlaps and verify the approved assembly returns when the neighbor is removed.
+
+Follow portrait-studio/FIT.md. Assign one visible owner per contour. Inspect both sides of the collar contact and the complete arm with neighbors toggled. Test internal RGB edges as well as coverage.

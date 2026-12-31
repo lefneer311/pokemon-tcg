@@ -4,17 +4,17 @@ This is a new production line for original player artwork. The working Story Mod
 
 ## Start here
 
-**01B · Shirt approval pending.** [Full-size shirt on the original torso](assets/front/mira/fixed/review.png) and [fit record](reviews/shirt.md). The refit at 12dfc7c failed review. No vest work before explicit shirt approval. Hold 02.
+**01B · Shirt approval pending.** [Full-size shirt on the original torso](assets/front/mira/fixed/review-02.png) and [fit record](reviews/shirt.md). The previous shirt at 58f93ea failed review. See [fit checks and tooling](FIT.md). No vest work before explicit shirt approval. Hold 02.
 
 From the repository root with the project's Node version, run
 
 ```sh
 node portrait-studio/check.mjs
-node --test portrait-studio/check.test.mjs
+node --test portrait-studio/check.test.mjs portrait-studio/fit.test.mjs
 node portrait-studio/shirt.mjs
 ```
 
-The first checks catalog structure, registered file integrity and declared lineage. The second exercises synthetic failure cases. Neither command draws a portrait. Review [the production plan](PLAN.md), [the review instructions](REVIEW.md) and [the Academy text guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written style and scoring guidance. Begin with fresh studio examples, without importing any images from the guide or game.
+The first checks catalog structure, registered file integrity and declared lineage. The second exercises registry and shirt regressions. Neither command draws a portrait. Review [the production plan](PLAN.md), [the review instructions](REVIEW.md) and [the Academy text guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written style and scoring guidance. Begin with fresh studio examples, without importing any images from the guide or game.
 
 ### Current work order
 

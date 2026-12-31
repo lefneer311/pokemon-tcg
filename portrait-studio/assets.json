@@ -4584,8 +4584,34 @@
       "mira-fixed-far"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "bf31017aaccca02d688fb89d662d3ad75d9372f3d110c4e73317e36c0cd8efa0",
     "notes": "See reviews/shirt.md"
+  },
+  {
+    "id": "mira-fixed-insert",
+    "path": "assets/front/mira/fixed/insert.png",
+    "inputs": [
+      "mira-fixed-batiste"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "6f4783f30fe8a0ae97235d09c801b89b9e7e994068f4c63219b3ccb935a36753",
+    "notes": "Second shirt review in reviews/shirt.md"
+  },
+  {
+    "id": "mira-fixed-review-02",
+    "path": "assets/front/mira/fixed/review-02.png",
+    "inputs": [
+      "mira-fixed-batiste",
+      "mira-fixed-depth",
+      "mira-fixed-insert",
+      "mira-torso-wash-01",
+      "mira-fixed-far"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "9ce1e4d8ce5562569e30f9682a90840061b094535961ebc050ea8c0fc79361b8",
+    "notes": "Second shirt review in reviews/shirt.md"
   }
 ]

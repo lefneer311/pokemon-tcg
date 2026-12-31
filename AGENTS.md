@@ -17,3 +17,5 @@ These instructions apply to the new painted player avatar project. Other Story M
 ## Fixed anatomy and approval gates
 
 Follow [fixed registration](portrait-studio/REVIEW.md#fixed-registration) on every portrait turn. Paint each component precisely on the native raster grid. Keep approved anatomy, proportions and paintings immutable. Only layering and reversible occlusion masks may change after approval. Plan separate depth pieces where needed. Never transform parts to make them fit. Pass the current visual gate in the studio README before touching the next component. Run the native assembly check alongside registry checks. Historical studies are never fallbacks.
+
+For component fits follow [the catalog fit procedure](portrait-studio/FIT.md). Test exposed anatomy, lining and internal contours as well as coverage. Run all README checks and retain a failing regression fixture for each reported defect. Keep rejected renders out of artwork inputs.

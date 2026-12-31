@@ -8,7 +8,7 @@ Batiste loses right sleeve clearance at bottom. Repeat three approved inputs. Mo
 Lawn loses near shoulder. Use only mira-fixed-batiste for a localized sleeve correction.
 Sleeve edit drifted left. Discard. Paint independent far sleeve behind front from mira-fixed-batiste, full length to shoulder.
 
-## Current review
+## First review (rejected)
 
 [Assembly](../assets/front/mira/fixed/review.png) • [Shirt painting](../assets/front/mira/fixed/batiste.png) • [Far sleeve](../assets/front/mira/fixed/far.png) • [Depth mask](../assets/front/mira/fixed/depth.png)
 
@@ -47,3 +47,16 @@ Edit only the viewer RIGHT sleeve of this existing raster watercolor shirt. Add 
 ### far
 
 Paint ONLY the little far sleeve on viewer RIGHT as an independent watercolor cel at exact position. Remove entire rest of the shirt. Vast empty transparent square, tiny vertical cream sleeve ONLY in BOTTOM RIGHT CORNER BETWEEN x=76% AND x=90%, from y=78% down to y=100% cut off by bottom edge. Matching warm biscuit shadow and golden ivory folds, fine brown ink. A little more room at the bottom of this sleeve, outer edge at x=90% at bottom. Soft longitudinal folds. Rounded sleeve cap at (80%,78%). Absolutely nothing else, no torso, background, buttons or collar. Maintain registration.
+
+## Second shirt review
+
+User rejected the assembly at 58f93ea. Diagnose the old output as a negative fixture only. Keep mira-fixed-batiste, mira-fixed-far and mira-torso-wash-01 at their native coordinates. Mask the hidden rear collar, keep the trapezius in front until the collar turns, and give the far sleeve sole ownership of the outer arm. Compare isolated layers and exposed assembly without a jacket or knit. No new garment painting or anatomy changes.
+Paint a single inside facing for the far collar, separate from the locked batiste front. Input mira-fixed-batiste only. Cream cotton in biscuit shadow behind skin, no anatomy, no other garment parts. Limit visibility to the collar opening. ImageGen transparent, seed and model unknown.
+
+[Second native assembly](../assets/front/mira/fixed/review-02.png) • [Inner facing](../assets/front/mira/fixed/insert.png)
+
+mira-fixed-review-02 uses the original depth split, a hidden rear rim and a separate mira-fixed-insert behind skin. The front turns behind the trapezius and yields the outside arm to the existing far sleeve. The masks in shirt.mjs operate only on alpha at native coordinates. No source moved. The dark triangular opening is now tan and one exterior sleeve edge remains. Inspect the small transition where the fold meets the chest and the far sleeve cap at full size. No approval inferred. The rejected first assembly is retained only for fit.test.mjs.
+
+### Insert prompt
+
+Create one tiny independent piece for a hand painted watercolor animation cel. Match the attached shirt. Only paint a small inside collar facing behind the RIGHT collar fold. One simple solid softly shaded warm medium camel tan cotton fabric swatch, the exact color and fine granulation of the underside of the ivory collar lit by reflected light. Large enough to fully cover the small area from x=57% to 68% and y=61% to 75% in this square frame. Entire tiny swatch is approximately 17% of the width and 20% of height, centered at x=62%, y=68% of the canvas. Gentle slope down to right. Smooth unbroken pigment through center, no dark lines or seams in the middle. Nothing else, no shirt, collar points, skin, no background, no text. Almost entirely empty transparent 1254 square. Maintain original registration.

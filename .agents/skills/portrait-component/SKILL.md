@@ -17,3 +17,5 @@ Read AGENTS.md, the handoff and the relevant row of portrait-studio/PLAN.md. Che
 5. Register each result and its actual inputs. Use portrait-assembly for preview and portrait-review for the verdict. On retry, repair the owning layer. Never compensate by touching an unrelated asset.
 
 Follow portrait-studio/REVIEW.md § Fixed registration and the current README approval gate. Work in native raster coordinates. Never transform parts to fit. Preserve approved pixels and proportions. Only layering and reversible occlusion masks may change after approval. Use separate depth pieces for changing overlaps and verify the approved assembly returns when the neighbor is removed.
+
+Follow portrait-studio/FIT.md. Assign one visible owner per contour. Inspect both sides of the collar contact and the complete arm with neighbors toggled. Test internal RGB edges as well as coverage.
