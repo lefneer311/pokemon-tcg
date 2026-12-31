@@ -4,15 +4,16 @@ import {execFileSync} from 'node:child_process';
 import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
-import {layers} from './vest.mjs';
-import {size,review,rgba,path,convert,frame} from './shirt.mjs';
+import {planes} from './coat.mjs';
+const layers=planes(true,true);
+import {size,rgba,path,convert,frame} from './shirt.mjs';
 
 const cwd=fileURLToPath(new URL('.',import.meta.url));
 const [dest,mode]=process.argv.slice(2);
 assert(dest && (!mode || mode==='--krita'),'usage: node batch.mjs NEW_DIRECTORY [--krita]');
 const dir=resolve(dest);
 mkdirSync(dir);
-const names=Object.keys(layers).map((name,i)=>i+'-'+name);
+const names=Object.keys(layers).map((name,i)=>(i-1)+'-'+name);
 const files=names.map(n=>join(dir,n+'.bgra'));
 for(const [i,plane] of Object.values(layers).entries()){
   assert.equal(plane.length,size*size*4);
@@ -23,10 +24,15 @@ if(mode){
   for(const [i,name] of names.entries()){
     assert(readFileSync(join(dir,name+'.check')).equals(readFileSync(files[i])),name+' pixel drift');
   }
-  console.log('Krita verified all six native layers.');
+  console.log('Krita verified all eight native layers.');
 }
-for(const [name,count,expected] of [['shirt',5,review],['vest',6,rgba(path('mira-fixed-vest-review-02'))]]){
-  const raw=Buffer.concat(names.slice(0,count).map(n=>readFileSync(join(dir,n+(mode?'.check':'.bgra')))));
+for(const [name,knit,outer,id] of [
+  ['shirt',false,false,'review-02'],['vest',true,false,'vest-review-02'],
+  ['coat-shirt',false,true,'coat-shirt'],['coat-vest',true,true,'coat-vest']
+]){
+  const expected=rgba(path('mira-fixed-'+id));
+  const active=Object.keys(planes(knit,outer)).map(key=>names[Object.keys(layers).indexOf(key)]);
+  const raw=Buffer.concat(active.map(n=>readFileSync(join(dir,n+(mode?'.check':'.bgra')))));
   const out=join(dir,name+'.png');
   convert([...frame,'bgra:-','-background','none','-flatten','PNG32:'+out],raw);
   assert(rgba(out).equals(expected),name+' round trip');

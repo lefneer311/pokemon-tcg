@@ -4,7 +4,7 @@ This is a new production line for original player artwork. The working Story Mod
 
 ## Start here
 
-**01B · Vest fit pending.** Shirt approved at 31e5e14 for layering and masking only. See the [second vest fit](reviews/vest.md#second-fit) and [batch workflow](FIT.md#native-batch). Stop before coat assembly or 02.
+**01B · Coat fit pending.** Shirt approved at 31e5e14 and vest approved at 51b78e4 for layering and masking only. Review [both coat fits](reviews/coat.md) using the [batch workflow](FIT.md#native-batch). Stop for fit approval before another component or 02.
 
 From the repository root with the project's Node version, run
 
@@ -13,6 +13,7 @@ node portrait-studio/check.mjs
 node --test portrait-studio/check.test.mjs portrait-studio/fit.test.mjs portrait-studio/vest-fit.test.mjs
 node portrait-studio/shirt.mjs
 node portrait-studio/vest.mjs
+node portrait-studio/coat.mjs
 ```
 
 The first checks catalog structure, registered file integrity and declared lineage. The second exercises registry and shirt regressions. Neither command draws a portrait. Review [the production plan](PLAN.md), [the review instructions](REVIEW.md) and [the Academy text guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written style and scoring guidance. Begin with fresh studio examples, without importing any images from the guide or game.

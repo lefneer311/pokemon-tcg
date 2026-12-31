@@ -4736,9 +4736,10 @@
       "mira-fixed-review-02"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "a47a933c1e948e5a2416ead81dab7c8254503f88f6e2fb01d1a6403edd36b6d0",
-    "notes": "See reviews/vest.md"
+    "notes": "See reviews/vest.md",
+    "approval": "User approved vest fit at 51b78e4. Preserve the knit as worn for layering and masking only."
   },
   {
     "id": "mira-fixed-vest-review-02",
@@ -4748,9 +4749,10 @@
       "mira-fixed-knit08"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "308a55b4705dbe990a8e801e3e75777a41f9e893129ca6156eba818f3cdda3bc",
-    "notes": "See reviews/vest.md"
+    "notes": "See reviews/vest.md",
+    "approval": "User approved vest fit at 51b78e4. Preserve the knit as worn for layering and masking only."
   },
   {
     "id": "mira-fixed-vest-02",
@@ -4764,5 +4766,31 @@
     "status": "draft",
     "sha256": "0dd8a6a515d6044fc89c2fa0df511fc6cafdb8c20588df1421fe718464634c43",
     "notes": "See reviews/vest.md"
+  },
+  {
+    "id": "mira-fixed-coat-shirt",
+    "path": "assets/front/mira/fixed/coat-shirt.png",
+    "inputs": [
+      "mira-facing-wash-01",
+      "mira-fixed-review-02",
+      "mira-coat-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "b8b1e0484c7dfd948eb67fd84026cb7e279a63385a19829701f57a17653c6e57",
+    "notes": "See reviews/coat.md"
+  },
+  {
+    "id": "mira-fixed-coat-vest",
+    "path": "assets/front/mira/fixed/coat-vest.png",
+    "inputs": [
+      "mira-facing-wash-01",
+      "mira-fixed-vest-review-02",
+      "mira-coat-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "40005b1426ee1572cf9e359cedc3eba3e3cd52fbb6179a88f2942fb542dc754a",
+    "notes": "See reviews/coat.md"
   }
 ]
