@@ -10,4 +10,8 @@ Follow [pose before parts](POSE-FIRST.md) before commissioning a foundation or c
 
 For every male and female profile derive the shoulder slope, neck width, ribcage depth, upper arm overlap and fabric drape from the individual painting. Observe the torso independently of the head turn. Mark Sternum upper, Sternum mid and Sternum lower along the projected front centerline, then Armhole L and Armhole R across the garment plane. Mark strap contacts where applicable. Record hidden or estimated positions as inferred. Keep anatomical depth natural and coverage opaque. Avoid exaggerated proportions and identical templates.
 
-Before painting, draw the shoulder and armhole guides across the pose. Check how the centerline intersects each. Seat a centered V on that projected line and foreshorten the receding side. Review at full size with and without guides, then restore the original outfit.
+Before painting, draw the shoulder and armhole guides across the pose. Check how the centerline intersects each. Use the projected line to judge the garment offset and foreshorten the receding side. Review at full size with and without guides, then restore the original outfit.
+
+### Separate body and garment landmarks
+
+End the sternum guide on the body. Record the lower torso slopes separately on each side, including their direction and depth. Give the neckline its own garment anchor. Trace the projected body axis before fitting the garment and compare its apex with the reference independently. Never use the shirt tip to infer the lower sternum.

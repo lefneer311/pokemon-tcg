@@ -34,6 +34,23 @@ const paths={previous:dir+"narrow.png",turned:dir+"turned.png",base:dir+'source.
      const scale=1-shift/188;
      joint.drawImage(lower.canvas,0,y,1024,1,628*(1-scale)+2.5*ease,y,1024*scale,1);
    }
+   // Register the V separately from the sternum. Only sample inside the
+   // undershirt opening and taper to zero at both fixed armholes.
+   const [target,tipY]=points['Neckline apex'];
+   const sourceX=710;
+   const pixels=lower.getImageData(0,0,1024,1024).data;
+   const patch=joint.getImageData(420,880,360,144);
+   for(let y=880;y<1024;y++){
+     const t=Math.min(1,(y-880)/(tipY-880));
+     const offset=(sourceX-target)*t*t*(3-2*t);
+     for(let x=420;x<780;x++){
+       const weight=Math.min(1,(x-420)/220,(780-x)/75);
+       const u=x+offset*weight,lo=Math.floor(u),frac=u-lo;
+       const i=4*(1024*y+lo),j=4*((y-880)*360+x-420);
+       for(let c=0;c<4;c++)patch.data[j+c]=pixels[i+c]*(1-frac)+pixels[i+c+4]*frac;
+     }
+   }
+   joint.putImageData(patch,420,880);
    const old=base.getImageData(0,622,1024,402),next=joint.getImageData(0,622,1024,402);
    for(let i=0;i<old.data.length;i++){
      const t=Math.min(1,(i>>12)/12);
@@ -69,7 +86,7 @@ const paths={previous:dir+"narrow.png",turned:dir+"turned.png",base:dir+'source.
      const g=surface();g.drawImage(images.scene,0,0,1024,1024);
      for(const layer of layers)g.drawImage(layer.canvas||layer,0,0);
      if(guide){
-       for(const line of [['Shoulder L','Shoulder R'],['Sternum upper','Sternum mid','Sternum lower'],['Armhole L','Armhole R']]){
+       for(const line of [['Shoulder L','Shoulder R'],['Sternum upper','Sternum mid','Sternum lower'],['Armhole L','Armhole R'],['Lower plane L','Lower plane L end'],['Lower plane R','Lower plane R end']]){
          g.save();g.beginPath();g.setLineDash([7,5]);
          for(const name of line)g.lineTo(...points[name]);
          g.lineWidth=2;g.strokeStyle=line[0]==='Sternum upper'?'#99502a':'#116374';g.stroke();g.restore()
@@ -106,15 +123,15 @@ const paths={previous:dir+"narrow.png",turned:dir+"turned.png",base:dir+'source.
    const v=base.getImageData(points["Sternum lower"][0],935,1,1).data;
    check(v[0]>v[2]&&v[3]>240,'base neckline too high');
    // Locate the deepest remaining skin between the two slate fabric edges.
-   function tracksTorso(ctx){
-     const [cx,cy]=points['Sternum lower'];
+   function fitsNeckline(ctx){
+     const [cx,cy]=points['Neckline apex'];
      const data=ctx.getImageData(500,cy-12,260,1).data;
      const skin=[];
      for(let x=0;x<260;x++)if(data[4*x]>data[4*x+2]+40)skin.push(x+500);
      return skin.length>0&&Math.abs((skin[0]+skin.at(-1))/2-cx)<16
    }
    const previous=surface();previous.drawImage(images.previous,0,0,1024,1024);
-   check(!tracksTorso(previous)&&tracksTorso(base),'neckline misses torso axis');
+   check(!fitsNeckline(previous)&&!fitsNeckline(lower)&&fitsNeckline(base),'neckline misses its independent anchor');
    const clean=render([base]),dressed=render([rear,base,front]);
    check(clean!==dressed&&render([base])===clean,'outfit removal');
    return {'04-foundation':clean,detail:detail.canvas.toDataURL(),anatomy:base.canvas.toDataURL(),front:front.canvas.toDataURL(),rear:rear.canvas.toDataURL(),

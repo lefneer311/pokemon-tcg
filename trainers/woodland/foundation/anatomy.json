@@ -43,15 +43,15 @@
     ],
     "Sternum upper": [
       615,
-      763
+      776
     ],
     "Sternum mid": [
-      655,
-      871
+      636,
+      865
     ],
     "Sternum lower": [
-      710,
-      1005
+      657,
+      954
     ],
     "Armhole L": [
       394,
@@ -68,6 +68,26 @@
     "Strap R": [
       746,
       760
+    ],
+    "Lower plane L": [
+      356,
+      984
+    ],
+    "Lower plane L end": [
+      395,
+      1022
+    ],
+    "Lower plane R": [
+      652,
+      985
+    ],
+    "Lower plane R end": [
+      624,
+      1019
+    ],
+    "Neckline apex": [
+      682,
+      1005
     ]
   },
   "inferred": [
@@ -78,6 +98,10 @@
     "Sternum mid",
     "Sternum lower",
     "Armhole L",
-    "Armhole R"
+    "Armhole R",
+    "Lower plane L",
+    "Lower plane L end",
+    "Lower plane R",
+    "Lower plane R end"
   ]
 }

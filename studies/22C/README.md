@@ -25,3 +25,7 @@ Image generation exec-1d58eb58-840f-44e1-97d4-42f315faa6d9 produced narrow.png f
 The dashed teal lines indicate shoulder and armhole slope. The warm dashed line estimates the front centerline from collarbones to lower crop. The lower points are inferred from the dressed pose. The V now follows this line toward screen right. The previous shirt fails the same centerline test. Shoulder, strap, collar coverage and removal checks pass. The source head remains unchanged above y622. The neck transition ends at y682. The original front and rear outfit files remain unchanged.
 
 Source turned.png came from image generation exec-3fafacc6-ed20-43e6-ae72-b17ab3b7bce0 using narrow.png, context.png and Laboratory assembled, plain and bare. See attempt03.json and attempt03.prompt.txt. This foundation is pending artistic review.
+
+## Torso landmark correction
+
+The annotated review places the sternum from (615,776) to (657,954). The two lower diagonal guides follow the near and far slopes independently. The cyan garment tip at (682,1005) sits 28 pixels left of its previous position. Only the base shirt below y880 receives this local registration adjustment. Both earlier shirts fail the revised tip check. The original outfit, collar detail and master renders remain byte-identical to b1de88c.
