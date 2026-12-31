@@ -11,6 +11,8 @@ const run=(mode,expected)=>{
  assert.equal(r.status,expected,r.stderr+r.stdout);
  return r.stdout;
 };
+// The real master may already be approved. Exercise a missing decision only in the fixture.
+put('approval.json',{...JSON.parse(readFileSync(base+'approval.json')),masterApproval:null});
 assert.match(run('--promote',1),/Master approved · BLOCKED/);
 assert(!existsSync(cwd+'/avatars'));
 const a=JSON.parse(readFileSync(base+'approval.json'));

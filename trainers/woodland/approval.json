@@ -1,6 +1,12 @@
 {
   "masterSHA256": "955cb98db5c3ac05bf21f3ce81e44071138d2a9139b890ea9f57b59f604563a3",
-  "masterApproval": null,
+  "masterApproval": {
+    "approved": true,
+    "by": "Project owner",
+    "date": "2026-12-31",
+    "evidence": "User response to the Revision 21 master review at 5d42dfb27c85ce6216e786b8ecda769a2eb23f58 — “The woodland master looks complete and accurate to me.”",
+    "digest": "955cb98db5c3ac05bf21f3ce81e44071138d2a9139b890ea9f57b59f604563a3"
+  },
   "visualReview": null,
   "userApproval": null
 }

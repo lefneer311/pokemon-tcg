@@ -1,4 +1,6 @@
-# Woodland · Master review
+# Woodland · Approved master
+
+The [Revision 21 comparison](../../studies/21/benchmark.png) establishes the approved reference for Woodland. See [approval history](approval.json). Alternate parts and production release remain pending.
 
 [Revision 18 workshop and evidence](../../studies/18/README.md) · [Master](master/portrait.webp) · [Registration](calibration/overlay.png) · [Review](validation/review.md)
 
