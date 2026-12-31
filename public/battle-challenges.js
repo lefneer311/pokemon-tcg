@@ -7,8 +7,9 @@ export const restrictions = [
 ];
 export const bonuses = [0,5,10,25,30];
 
-export function challengeReward(base,count) {
+export function challengeReward(base,count,hard=false) {
   const percent=bonuses[count];
-  const coins=Math.round(base*(100+percent)/100);
+  const step=hard ? 5 : 1;
+  const coins=Math.round(base*(100+percent)/(100*step))*step;
   return count ? {coins,challenge:{count,percent,base,bonus:coins-base}} : {coins};
 }

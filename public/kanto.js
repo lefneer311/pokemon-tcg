@@ -49,7 +49,7 @@ export const route = [
 
 export function winCoins(encounter, repeat, hard = false) {
   const standard = encounter.badge ? (repeat ? 245 : 350) : (repeat ? 85 : 120);
-  return hard ? Math.round(standard * 1.25) : standard;
+  return hard ? Math.round(standard * 1.25 / 5) * 5 : standard;
 }
 
 // Purchase gates follow story progress, independently of expansion order.

@@ -417,7 +417,7 @@ export function openStory(explainCard, start, online) {
   function challengePicker(base,hard) {
     const progress=hard?p.regions.kanto.hardProgress:p.progress;
     if(progress<route.length) return '';
-    return `<details class="kt-challenges" data-base="${base}">
+    return `<details class="kt-challenges" data-base="${base}" data-hard="${hard}">
       <summary>Battle challenges · <span aria-live="polite">0 selected · +0% · ${base} coins</span></summary>
       <p>${hard?'Hard Mode':'Standard'} · Choose for this battle only. Bonuses for 1–4 challenges are ${bonuses.slice(1).join('%, ')}%.</p>
       ${restrictions.map(r=>`<label><input type="checkbox" value="${r.id}">
@@ -431,7 +431,7 @@ export function openStory(explainCard, start, online) {
     const picker=e.target.closest('.kt-challenges');
     if(!picker) return;
     const count=chosenRules(picker).length;
-    const {coins}=challengeReward(Number(picker.dataset.base),count);
+    const {coins}=challengeReward(Number(picker.dataset.base),count,picker.dataset.hard==="true");
     picker.querySelector('summary span').textContent=`${count} selected · +${bonuses[count]}% · ${coins} coins`;
   });
 
@@ -452,7 +452,7 @@ export function openStory(explainCard, start, online) {
       ${champion?`<span class="earned champion">♛ Kanto Champion</span>
         <b>Hard Mode · ${hardProgress}/${route.length}</b> · Johto unlocked (coming soon)`:''}</div>
       ${badges()}
-      ${hard?'<p class="kt-hard-info">Hard Mode · Start with 5 cards against 8. Face upgraded decks for 25% more coins and a booster per first win. Beat gyms to gild your badges.</p>':''}
+      ${hard?'<p class="kt-hard-info">Hard Mode · Start with 5 cards against 8. Face upgraded decks for 25% more coins (rounded to the nearest 5) and a booster per first win. Beat gyms to gild your badges.</p>':''}
       <p class="kt-key">Choose a trainer or gym. ✓ Cleared · Gold next · Gray locked</p>
       <div class="kt-road ${hard?"kt-hard":""}">${regionMap(progress,p.trades,p.legends)}<div class="kt-stops">${route.map((r, i) =>
         `<button ${i > progress ? 'disabled' : ''}>${portrait(r,i)}${i < progress ? '✓' : i + 1} · ${r.place}${r.badge ? ' ◆' : ''}<small>${r.name}</small></button>`).join('')}</div>

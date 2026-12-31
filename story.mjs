@@ -274,7 +274,7 @@ export function victory({ name, id, index, deck, hard, challenges=[] }, prizesTa
     if (hard) state.hardProgress++;
     else p.progress++;
   }
-  const reward=challengeReward(winCoins(r,!first,hard),challenges.length);
+  const reward=challengeReward(winCoins(r,!first,hard),challenges.length,hard);
   const {coins}=reward;
   p.coins+=coins;
   if (!first && r.badge && deck===r.deck && prizesTaken<=rematchLimit && !p.styles.unlocked.includes(r.badge)) {
