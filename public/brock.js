@@ -71,7 +71,15 @@ export function pewterScene(art, sources, failed, members=cast) {
   image(panel,'pw-fans',art.fans);
   image(panel,'pw-leader',art.trainer);
   if (members === cast && sources.some(s=>s?.painting)) image(panel,'pw-ledge','art/entrances/pewter-rock.webp');
-  image(panel.querySelector('.pw-caption'),'pw-badge',art.badge);
+  if (art.billing) {
+    const [venue,,accent] = art.billing;
+    panel.dataset.league = art.title;
+    panel.style.setProperty('--accent', accent);
+    panel.querySelector('small').textContent = venue;
+    panel.querySelector('strong').textContent = art.title.replace(/^Champion /,'');
+    if (art.flip) panel.querySelector('.pw-fans').style.transform = 'scaleX(-1)';
+  }
+  if (art.badge) image(panel.querySelector('.pw-caption'),'pw-badge',art.badge);
   members.forEach(({name,role},i)=>{
     const layer = document.createElement('div');
     layer.className = 'pw-member pw-' + role;

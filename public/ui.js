@@ -2559,6 +2559,7 @@ function versus(names, intro, encounter) {
     if (art) {
       scene.classList.add('introducing');
       const panel = showEntrance(scene, encounter, art);
+      cue('arena');
       timer = setTimeout(()=>{
         if (!scene.open) return;
         endSplash();

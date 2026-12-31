@@ -122,7 +122,7 @@ for (const [type,name,move,n,sound] of [
 }
 assert.equal(hitSound({n:0,notes:['miss']},'Fire'),'miss');
 await access('public/audio/miss.mp3');
-for (const scene of route.filter(s=>s.badge)) {
+for (const scene of leaders) {
   await access('public/audio/'+battleTheme(scene)+'-intro.mp3');
 }
 const introTrack=musicTrack('petals',()=>{});

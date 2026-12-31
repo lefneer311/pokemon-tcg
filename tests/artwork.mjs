@@ -252,7 +252,7 @@ try {
 }
 
 // Each introduction must depict the actual opponent and three members of its deck.
-const {entrance} = await import('../public/entrance.js');
+const {entrance, leagueLineups} = await import('../public/entrance.js');
 const {eliteDecks} = await import('../public/kanto.js');
 const featuredBattles = route.filter(r=>r.badge || r.featured || r.name==='Champion Gary');
 assert.equal(featuredBattles.length,13);
@@ -296,3 +296,13 @@ for (const src of brockSources(electric.cards,vermilionPaintings,vermilionCast))
 const garden = entrance(route.find(r=>r.name==='Erika'));
 assert.deepEqual(new Set(celadonCast.map(c=>c.id)),new Set(garden.cards.map(c=>c.id)));
 for (const src of brockSources(garden.cards,celadonPaintings,celadonCast)) await access("public/"+src.url);
+
+assert.equal(leagueLineups.size,9);
+for (const [name,[,,accent,ids]] of leagueLineups) {
+  const scene=route.find(s=>s.name===name);
+  const members=ids.split(' ');
+  assert.equal(members.length,3);
+  assert.deepEqual(new Set(members),new Set(entrance(scene).cards.map(card=>card.id)));
+  assert.match(accent,/^#[a-f0-9]{6}$/i);
+  for (const id of members) await access('public/art/entrances/'+id+'.webp');
+}

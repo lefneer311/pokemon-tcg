@@ -136,3 +136,49 @@
   .pewter[data-garden] .pw-middle {left:2%;bottom:20%;width:42%;height:23%}
   .pewter[data-garden] .pw-front {width:51%;bottom:18%;height:26%}
 }
+
+/* League portraits. Leave room for the VS skip control and the supporter row. */
+[data-league] .pw-cutout {transform:none}
+[data-league] .pw-caption strong {font-size:min(5.65cqw,10cqh)}
+[data-league] .pw-caption small,[data-league] .pw-roster b {color:var(--accent)}
+[data-league] .pw-roster {border-color:var(--accent);letter-spacing:.11em}
+.pewter[data-league] .pw-rear {left:1%;top:2%;width:35%;height:40%}
+.pewter[data-league] .pw-middle {left:34%;bottom:7%;width:24%;height:37%}
+.pewter[data-league] .pw-front {right:1%;bottom:6%;width:33%;height:47%}
+[data-league="Champion Gary"] .pw-caption strong {font-size:min(9cqw,15cqh);color:#ffe9a1}
+[data-league="Champion Gary"] .pw-leader {filter:drop-shadow(0 0 2cqh #ffca639e)}
+[data-league="Champion Gary"] .pw-light {box-shadow:inset 0 0 0 .5cqh #ffe396}
+@container (max-aspect-ratio:1/1) {
+  .pewter[data-league] .pw-rear {width:52%;height:27%}
+  .pewter[data-league] .pw-middle {width:43%;height:23%;left:2%;bottom:20%}
+  .pewter[data-league] .pw-front {width:51%;height:26%;bottom:18%}
+  [data-league] .pw-caption strong {font-size:min(11cqw,7.6cqh)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .introducing .pewter .pw-light::after {
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(112deg,transparent 30%,var(--accent,#ffe0a4) 47%,transparent 60%);
+    animation:league-sweep 4.2s both;
+  }
+  .introducing .pewter .pw-caption {animation:league-title .54s .1s both}
+  .introducing .pewter .pw-member {animation:league-rise .42s .25s both}
+  .introducing .pewter .pw-middle {animation-delay:.52s}
+  .introducing .pewter .pw-front {animation-delay:.78s}
+}
+@keyframes league-title {from {translate:-6cqw 0;opacity:0} to {translate:0;opacity:1}}
+@keyframes league-rise {from {translate:0 4cqh;opacity:0} to {translate:0;opacity:1}}
+@keyframes league-sweep {
+  0%,77% {translate:-100% 0;opacity:0}
+  87% {opacity:.36}
+  100% {translate:100% 0;opacity:0}
+}
+.pewter[data-league] .pw-light {
+  background:linear-gradient(121deg,transparent 31%,#ffd69320 37%,transparent 44%),radial-gradient(ellipse at 56% 0,#ffd89a46,transparent 39%);
+}
+.pewter[data-league] .pw-rear {
+  filter:drop-shadow(0 .6cqh .8cqh #160d2ec9) drop-shadow(0 0 1.2cqh #fff0ac44);
+}
+@container (aspect-ratio > 1/1) {
+  .pewter[data-league="Lorelei"] .pw-front {height:42%;right:0}
+  .pewter[data-league="Lance"] .pw-middle {height:40%;width:29%;left:32%}
+}

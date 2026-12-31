@@ -45,3 +45,11 @@ write('shadow', (.6*rumble+tone(42+360*np.exp(-12*t)))*burst(.01,5),.68)
 write('roar', (tone(87+34*tone(23))+.64*rumble+.22*air)*burst(0,4)+punch,.85)
 write('gust', .55*punch+air*(burst(.02,11)+burst(.13,10)),.48)
 write('bubbles', drops*.45+.32*rumble*burst(0,9),.68)
+
+# Short arena swell with a low drum transient, dispersed voices and applause.
+crowd = np.zeros_like(t)
+for i in range(80):
+    pitch = rng.uniform(176,430)*(1+.15*t+.04*np.sin(t*16+i))
+    crowd += (tone(pitch)+.33*tone(2*pitch))*np.sin(t*rng.uniform(3,13)+i)
+crowd = (crowd*.05+air*.42+sand*.12)*np.sin(np.pi*t/.95)**1.4
+write('arena', .72*punch+crowd,.95)

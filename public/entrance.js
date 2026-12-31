@@ -49,13 +49,34 @@ const cinematic = new Map([
   ['Erika', [celadonCast, celadonPaintings, 'rainbow']],
 ]);
 
+// Rear, middle, foreground. IDs stay explicit so deck changes cannot silently
+// pair one creature's name with another creature's painted layer.
+export const leagueLineups = new Map([
+  ['Koga', ['Fuchsia City Gym', 'soul', '#cca2ff', 'gym2-9 gym2-47 gym2-50']],
+  ['Sabrina', ['Saffron City Gym', 'marsh', '#ffa2cb', 'gym2-55 gym2-58 gym2-16']],
+  ['Blaine', ['Cinnabar Island Gym', 'volcano', '#ffad68', 'gym2-32 gym2-31 gym2-1']],
+  ['Giovanni', ['Viridian City Gym', 'earth', '#ffc073', 'gym2-42 gym2-44 gym2-45']],
+  ['Lorelei', ['Elite Four  ·  I', null, '#96efff', 'base3-2 base1-25 base3-10']],
+  ['Bruno', ['Elite Four  ·  II', null, '#ffc492', 'base3-7 base1-7 base1-8']],
+  ['Agatha', ['Elite Four  ·  III', null, '#cdb1ff', 'base3-34 base3-6 base3-5']],
+  ['Lance', ['Elite Four  ·  IV', null, '#ffab98', 'base1-18 base1-6 base3-4']],
+  ['Champion Gary', ['Kanto Champion', null, '#ffdf75', 'base4-19 base4-46 base4-63']],
+]);
+for (const [name, [,badge,,ids]] of leagueLineups) {
+  const members = ids.split(' ').map((id,i)=>({
+    id, role:['rear','middle','front'][i], name:CARDS[id].name.replace(/^.*'s /,''),
+  }));
+  const paintings = Object.fromEntries(members.map(({id})=>['entrances-'+id, 'art/entrances/'+id+'.webp']));
+  cinematic.set(name,[members,paintings,badge]);
+}
+
 export function showEntrance(dialog, scene, art) {
   const lineup = cinematic.get(scene.name);
   if (lineup) {
     const [members, paintings, badge] = lineup;
     const sources = brockSources(art.cards, {...paintings, ...storyImages}, members);
     if (sources.every(Boolean)) {
-      const panel = pewterScene({...art, badge:gameArt('badges',badge)}, sources, () => {
+      const panel = pewterScene({...art, title:scene.name, billing:leagueLineups.get(scene.name), badge:badge && gameArt('badges',badge)}, sources, () => {
         if (panel.parentNode !== dialog || panel.className !== 'pewter') return;
         panel.replaceChildren();
         standardEntrance(panel, scene, art, true);
