@@ -63,7 +63,9 @@ and check mounted artwork behavior with `node tests/artwork.mjs`.
 See the [VS screen](artwork/versus-review.jpg) with a sample mounted Ranger May
 portrait and the [badge and sticker proof sheet](artwork/collection-review.jpg).
 The [four additional venues](artwork/venues.jpg) and pavilion each have a 20% chance per human vs human introduction. Each client draws independently and repeats are possible. The enamel pins adapt the supplied badge reference. The scenes, pins and fox, owl and otter stickers are AI-generated
-illustrations exported as WebP in `public/art`. All 120 ship with the app.
+illustrations exported as WebP in `public/art`. All 128 ship with the app.
+
+The [eight gym deck boxes](artwork/gym-decks.jpg) use AI-generated landscape illustrations with live title overlays. Each leader shares the illustration with their corresponding deck. Mounted deck and trainer box images still override their respective slots independently.
 Replace any one through the mount using its matching filename stem. Keep lettering,
 player portraits, deck boxes and sticker captions out of the images. Check the
 center of the pavilion at phone width and check the pins at 27 px.

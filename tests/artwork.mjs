@@ -18,6 +18,19 @@ import {backArt,coinArt} from '../public/league.js';
 import {appearance,headshot,validAvatar} from '../public/avatar.js';
 import {preview,poster,setPortraits} from '../public/cup-art.js';
 
+for (const [i,r] of route.entries()) {
+  if (!r.badge) continue;
+  const path = 'art/decks/'+r.deck+'.webp';
+  await access('public/'+path);
+  assert.ok(product(r.deck).includes(path));
+  const kit = trainerKit(i,r.name);
+  assert.ok(equipment(kit).box.includes(path));
+  for (const id of [r.deck,kit.box]) {
+    storyImages['decks-'+id] = '/mounted.webp';
+    assert.match(id === r.deck ? product(id) : equipment(kit).box, /mounted.webp/);
+    delete storyImages['decks-'+id];
+  }
+}
 const badges=route.filter(r=>r.badge).map(r=>r.badge.toLowerCase());
 assert.equal(badges.length,8);
 const solo=matchupArt({npc:true});

@@ -48,10 +48,26 @@ const symbols = {
   base5: '1F680', gym1: '1F3C5', gym2: '1F3C6',
 };
 
+const gymBoxes = new Map(['gym-brock','gym-misty','lt-surge','erika','koga','sabrina','blaine','giovanni']
+  .map(key => [key.replace(/^gym-/, '')+'-box', key]));
+const gymDecks = new Set(gymBoxes.values());
+
+function paintedBox(key) {
+  const title = DECKS[key].name.toUpperCase();
+  return `<span class="deck-case painted-box"><img src="art/decks/${key}.webp" alt="" loading="lazy">
+    <svg aria-hidden="true" viewBox="0 0 240 324" preserveAspectRatio="none" text-anchor="middle">
+      <rect x="6" y="6" width="228" height="312" rx="3" stroke="#ffe2a5" stroke-opacity=".65" fill="none"/>
+      <text x="120" y="284" fill="#fff6df" font-size="${Math.min(21,340/title.length)}" font-weight="900">${title}</text>
+      <text x="120" y="306" fill="#ffdc95" font-size="11" letter-spacing="3">60 CARD DECK</text>
+    </svg></span>`;
+}
+
 export function deckBox(key, cover, name, reward) {
   const d = DECKS[key];
   const image = reward ? storyImages['decks-'+reward] : key && storyImages['decks-'+key];
   if (image) return `<img class="kt-retail" src="${image}" loading="lazy" alt="">`;
+  const gym = reward ? gymBoxes.get(reward) : key;
+  if (gymDecks.has(gym)) return paintedBox(gym);
   const src = coverImage(cover || theme(key,d?.types?.[0]), name || d?.name, d ? key : cover || 'halo');
   return `<span class="deck-case"><img src="${src}" alt="" loading="lazy"></span>`;
 }
