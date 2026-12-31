@@ -7,7 +7,7 @@ import {once} from 'node:events';
 import {createServer} from 'node:net';
 import {access} from 'node:fs/promises';
 import {gameArt,versusArt,versusScenes} from '../public/artwork.js';
-import {brockSources, ceruleanPaintings, ceruleanCast, cast, pewterPaintings} from '../public/brock.js';
+import {brockSources, ceruleanPaintings, ceruleanCast, vermilionCast, vermilionPaintings, cast, pewterPaintings} from '../public/brock.js';
 import {stickerIds} from '../public/stickers.js';
 import {regionMap} from '../public/kanto-map.js';
 import {expeditions,trades} from '../public/exchanges.js';
@@ -290,3 +290,6 @@ for (const src of brockSources(pewter.cards,pewterPaintings)) {
   await access('public/'+src.url);
 }
 await access('public/art/entrances/pewter-rock.webp');
+const electric = entrance(route.find(r=>r.name==='Lt. Surge'));
+assert.deepEqual(new Set(vermilionCast.map(c=>c.id)),new Set(electric.cards.map(c=>c.id)));
+for (const src of brockSources(electric.cards,vermilionPaintings,vermilionCast)) await access("public/"+src.url);

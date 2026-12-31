@@ -1,4 +1,4 @@
-import { cast, ceruleanPaintings, ceruleanCast, brockSources, pewterScene, pewterPaintings } from './brock.js';
+import { cast, ceruleanPaintings, ceruleanCast, vermilionCast, vermilionPaintings, brockSources, pewterScene, pewterPaintings } from './brock.js';
 import { CARDS, DECKS, TYPES, storyImages } from './cards.js';
 import { gameArt, slug } from './artwork.js';
 import { environment } from './story-art.js';
@@ -42,14 +42,19 @@ function layer(parent, className, url, fallback) {
   img.src = url;
   return img;
 }
+const cinematic = new Map([
+  ['Brock', [cast, pewterPaintings, 'boulder']],
+  ['Misty', [ceruleanCast, ceruleanPaintings, 'cascade']],
+  ['Lt. Surge', [vermilionCast, vermilionPaintings, 'thunder']],
+]);
 
 export function showEntrance(dialog, scene, art) {
-  const pool = scene.name === 'Misty';
-  if (scene.name === 'Brock' || pool) {
-    const members = pool ? ceruleanCast : cast;
-    const sources = brockSources(art.cards, {...(pool ? ceruleanPaintings : pewterPaintings), ...storyImages}, members);
+  const lineup = cinematic.get(scene.name);
+  if (lineup) {
+    const [members, paintings, badge] = lineup;
+    const sources = brockSources(art.cards, {...paintings, ...storyImages}, members);
     if (sources.every(Boolean)) {
-      const panel = pewterScene({...art, badge:gameArt('badges',pool ? 'cascade' : 'boulder')}, sources, () => {
+      const panel = pewterScene({...art, badge:gameArt('badges',badge)}, sources, () => {
         if (panel.parentNode !== dialog || panel.className !== 'pewter') return;
         panel.replaceChildren();
         standardEntrance(panel, scene, art, true);

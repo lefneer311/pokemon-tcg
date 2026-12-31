@@ -108,3 +108,18 @@
   .pewter[data-pool] .pw-rear:has(.pw-cutout) {height:26%}
   .pewter[data-pool] .pw-middle:has(.pw-cutout) {left:2%;bottom:20%}
 }
+
+/* Vermilion power hall */
+[data-electric] .pw-fans {transform:scaleX(-1)}
+[data-electric] .pw-cutout {transform:none}
+[data-electric] .pw-caption small,[data-electric] .pw-roster b {color:#ffe765}
+[data-electric] .pw-caption strong {font-size:5.2cqw}
+.pewter[data-electric] .pw-rear {left:1%;top:2%;width:35%;height:42%}
+.pewter[data-electric] .pw-middle {left:34%;bottom:6%;width:26%;height:37%}
+.pewter[data-electric] .pw-front {right:1%;bottom:6%;width:34%;height:48%}
+@container (max-aspect-ratio:1/1) {
+  [data-electric] .pw-caption strong {font-size:min(11cqw,7.6cqh)}
+  .pewter[data-electric] .pw-rear {width:51%;height:27%}
+  .pewter[data-electric] .pw-middle {left:2%;bottom:20%;width:43%;height:24%}
+  .pewter[data-electric] .pw-front {width:52%;bottom:18%;height:26%}
+}
