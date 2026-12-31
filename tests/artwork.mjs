@@ -301,6 +301,10 @@ assert.equal(leagueLineups.size,9);
 for (const [name,[,,accent,approved]] of leagueLineups) {
   const scene=route.find(s=>s.name===name);
   assert.ok(entrance(scene).cards.length);
-  assert.deepEqual(approved, [], name + ' is awaiting individual artwork approvals');
+  assert.deepEqual(approved, name === 'Koga' ? [['gym2-9','rear']] : []);
+  for (const [id] of approved) {
+    assert.ok(entrance(scene).cards.some(card => card.id === id));
+    await access('public/art/entrances/' + id + '.webp');
+  }
   assert.match(accent,/^#[a-f0-9]{6}$/i);
 }
