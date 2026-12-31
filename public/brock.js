@@ -16,10 +16,17 @@ export const vermilionCast = [
   { id:'gym1-81', name:'Pikachu', role:'middle' },
   { id:'gym1-51', name:'Raticate', role:'front' },
 ];
+export const celadonCast = [
+  { id:'gym1-44', name:'Exeggutor', role:'rear' },
+  { id:'gym1-46', name:'Gloom', role:'middle' },
+  { id:'gym1-5', name:'Vileplume', role:'front' },
+];
+
 
 // A mounted replacement can override each bundled painting independently.
 export const ceruleanPaintings = Object.fromEntries(ceruleanCast.map(({id}) => ['entrances-'+id, 'art/entrances/'+id+'.webp']));
 export const vermilionPaintings = Object.fromEntries(vermilionCast.map(({id}) => ['entrances-'+id, 'art/entrances/'+id+'.webp']));
+export const celadonPaintings = Object.fromEntries(celadonCast.map(({id}) => ['entrances-'+id, 'art/entrances/'+id+'.webp']));
 export const pewterPaintings = {
   'entrances-gym1-69':'art/entrances/gym1-69.webp',
   'entrances-gym1-40':'art/entrances/gym1-40.webp',
@@ -40,14 +47,16 @@ export function brockSources(cards, paintings, members=cast) {
 export function pewterScene(art, sources, failed, members=cast) {
   const pool = members === ceruleanCast;
   const electric = members === vermilionCast;
+  const garden = members === celadonCast;
   const panel = document.createElement('section');
   panel.className = 'pewter';
   if (pool) panel.dataset.pool = '';
   if (electric) panel.dataset.electric = '';
+  if (garden) panel.dataset.garden = '';
   panel.innerHTML = `
     <div class="pw-light"></div>
     <div class="pw-caption">
-      <div><small>${electric ? 'Vermilion' : pool ? 'Cerulean' : 'Pewter'} City Gym</small><strong>${electric ? 'Lt. Surge' : pool ? 'Misty' : 'Brock'}</strong></div>
+      <div><small>${garden ? 'Celadon' : electric ? 'Vermilion' : pool ? 'Cerulean' : 'Pewter'} City Gym</small><strong>${garden ? 'Erika' : electric ? 'Lt. Surge' : pool ? 'Misty' : 'Brock'}</strong></div>
     </div>
     <div class="pw-roster">${members.map(m=>m.name).reverse().join(' <b>✦</b> ')}</div>`;
   function image(parent, cls, path, alt='') {

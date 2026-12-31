@@ -1,4 +1,4 @@
-import { cast, ceruleanPaintings, ceruleanCast, vermilionCast, vermilionPaintings, brockSources, pewterScene, pewterPaintings } from './brock.js';
+import { cast, ceruleanPaintings, ceruleanCast, celadonCast, celadonPaintings, vermilionCast, vermilionPaintings, brockSources, pewterScene, pewterPaintings } from './brock.js';
 import { CARDS, DECKS, TYPES, storyImages } from './cards.js';
 import { gameArt, slug } from './artwork.js';
 import { environment } from './story-art.js';
@@ -46,6 +46,7 @@ const cinematic = new Map([
   ['Brock', [cast, pewterPaintings, 'boulder']],
   ['Misty', [ceruleanCast, ceruleanPaintings, 'cascade']],
   ['Lt. Surge', [vermilionCast, vermilionPaintings, 'thunder']],
+  ['Erika', [celadonCast, celadonPaintings, 'rainbow']],
 ]);
 
 export function showEntrance(dialog, scene, art) {
