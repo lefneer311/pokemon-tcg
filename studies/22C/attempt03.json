@@ -1,0 +1,28 @@
+{
+  "stage": "foundation",
+  "attempt": "woodland-22C-03",
+  "trainer": "woodland",
+  "category": "foundation",
+  "references": [
+    "trainers/woodland/foundation/uncovered.png",
+    "trainers/woodland/calibration/overlay.png",
+    "trainers/woodland/master/portrait.webp",
+    "references/nine-portraits.png",
+    "references/approved-11/assembled.png",
+    "references/approved-11/plain.png",
+    "references/approved-11/bare.png",
+    "references/rejected-v9.png",
+    "trainers/woodland/foundation/anatomy.png",
+    "studies/22C/source.png",
+    "studies/22C/context.png",
+    "studies/22C/narrow.png"
+  ],
+  "target": "Woodland adult expedition guide, left pose. Single transparent square foundation only. Edit reference 1.",
+  "observation": "Image 1 is the exact target with a blank freckled head and a slate sleeveless base top. Image 2 reference board shows pose top left, master top right, approved nine lower left and negative example lower right. Remaining images are style only.",
+  "change": "Only repaint the cut and drape of the opaque slate-blue undershirt in image 1. The torso turns distinctly towards screen RIGHT while the face looks left. Left shoulder is closer to viewer and visibly broader, right shoulder recedes. Move the bottom of the V neckline substantially to viewer RIGHT to register with the diagonal sternum, and paint cloth wrapping around the ribcage. Long sweeping left neckline edge, much shorter steeper right edge. Subtle fabric folds, natural adult female build, modest coverage, no cleavage or emphasis. Keep slim straps. Preserve shoulders and exact blank bald freckled head. NO hair or facial features.",
+  "registration": "In 1024 coordinates the sternum slopes from (605,765) through (637,863) to (679,1000). V apex should end at x=66 percent of canvas width y=97 percent of height. Straps at (316,706) and (750,750). Same framing. Keep screen-left armhole wider. No visible guide marks.",
+  "overlap": "One uninterrupted painted mannequin foundation. Shoulders slope from long neck. Maintain jaw shadow. All selectable parts omitted.",
+  "palette": "Exact warm peach paper grain, russet ink and cel shadows of image 1.",
+  "reject": "Any face details, guide marks, outerwear, symmetry, bare torso, split panels or scene.",
+  "evaluation": "Single square transparent edit of first image only. Reject a centered or symmetric top. Preserve all silhouette and character details."
+}

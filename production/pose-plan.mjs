@@ -22,7 +22,7 @@ export function posePlan({stage,trainer,category,references}){
   if(stage==='component'){
     const body=json(root+'foundation/anatomy.json');
     if(body.pose!==pose)throw Error('Anatomy pose mismatch');
-    for(const k of ['Clavicle L','Clavicle R','Upper arm L','Upper arm R','Shoulder L','Shoulder R']){
+    for(const k of ['Sternum upper','Sternum mid','Sternum lower','Armhole L','Armhole R','Clavicle L','Clavicle R','Upper arm L','Upper arm R','Shoulder L','Shoulder R']){
       if(!body.points[k])throw Error('Missing body landmark '+k);
     }
     Object.assign(points,body.points);

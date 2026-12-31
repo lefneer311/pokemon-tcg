@@ -5,3 +5,9 @@ Record landmarks.json in native, unmirrored 1024 coordinates, origin upper left.
 Label hidden anatomy as inferred. Overlay points on the full master, then inspect at equal pupil spacing. Save the mirrored comparison and calibration JSON per profile. Move a single pupil and confirm the opposite eye stays fixed. Restore defaults and check the original pixels. Repaint visible perspective changes instead of increasing transform limits.
 
 Follow [pose before parts](POSE-FIRST.md) before commissioning a foundation or component. Use stage master only for the initial full painting. For foundation and component briefs set trainer to the directory ID and attach the master and overlay. For component also attach foundation/anatomy.png and use a category key from quality/contracts.json. The prompt builder includes native coordinates and the map digest. Recheck the overlay and replace the brief whenever the map changes.
+
+### Torso projection
+
+For every male and female profile derive the shoulder slope, neck width, ribcage depth, upper arm overlap and fabric drape from the individual painting. Observe the torso independently of the head turn. Mark Sternum upper, Sternum mid and Sternum lower along the projected front centerline, then Armhole L and Armhole R across the garment plane. Mark strap contacts where applicable. Record hidden or estimated positions as inferred. Keep anatomical depth natural and coverage opaque. Avoid exaggerated proportions and identical templates.
+
+Before painting, draw the shoulder and armhole guides across the pose. Check how the centerline intersects each. Seat a centered V on that projected line and foreshorten the receding side. Review at full size with and without guides, then restore the original outfit.

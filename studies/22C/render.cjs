@@ -3,7 +3,7 @@ const fs=require('node:fs'),{chromium}=require('playwright');
 const root='trainers/woodland/',dir='studies/22C/';
 const map=require('../../trainers/woodland/landmarks.json'),body=require('../../trainers/woodland/foundation/anatomy.json');
 if(map.pose!==body.pose||require("./collar.json").pose!==map.pose)throw Error('pose mismatch');
-const paths={narrow:dir+"narrow.png",base:dir+'source.png',wardrobe:root+'foundation/uncovered.png',master:root+'master/portrait.webp',scene:'avatars/backgrounds/woodland.webp'};
+const paths={previous:dir+"narrow.png",turned:dir+"turned.png",base:dir+'source.png',wardrobe:root+'foundation/uncovered.png',master:root+'master/portrait.webp',scene:'avatars/backgrounds/woodland.webp'};
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium'});
  try{
@@ -21,13 +21,25 @@ const paths={narrow:dir+"narrow.png",base:dir+'source.png',wardrobe:root+'founda
 
    // Keep the original head registration. Blend only on the clear neck.
    const lower=surface();
-   lower.drawImage(images.narrow,0,0,1024,1024);
-   const old=base.getImageData(0,605,1024,419),next=lower.getImageData(0,605,1024,419);
+   lower.drawImage(images.turned,6,4,1024,1024);
+   // Bring the neck edges into register above the collar. The full shoulder
+   // painting is unchanged below the neck and includes both clavicle shadows.
+   const joint=surface();
+   joint.drawImage(lower.canvas,0,0);
+   joint.clearRect(0,622,1024,60);
+   for(let y=622;y<682;y++){
+     const t=Math.max(0,(682-y)/60);
+     const ease=t*t*(3-2*t);
+     const shift=9*ease;
+     const scale=1-shift/188;
+     joint.drawImage(lower.canvas,0,y,1024,1,628*(1-scale)+2.5*ease,y,1024*scale,1);
+   }
+   const old=base.getImageData(0,622,1024,402),next=joint.getImageData(0,622,1024,402);
    for(let i=0;i<old.data.length;i++){
-     const t=Math.min(1,(i>>12)/28);
+     const t=Math.min(1,(i>>12)/12);
      old.data[i]=old.data[i]*(1-t)+next.data[i]*t
    }
-   base.putImageData(old,0,605);
+   base.putImageData(old,0,622);
    // Each collar wing has its own seat and depth switch.
    const {left,right}=collar;
    const [lx,ly]=left.seat,[rx,ry]=right.seat;
@@ -56,6 +68,13 @@ const paths={narrow:dir+"narrow.png",base:dir+'source.png',wardrobe:root+'founda
    const render=(layers,guide=false)=>{
      const g=surface();g.drawImage(images.scene,0,0,1024,1024);
      for(const layer of layers)g.drawImage(layer.canvas||layer,0,0);
+     if(guide){
+       for(const line of [['Shoulder L','Shoulder R'],['Sternum upper','Sternum mid','Sternum lower'],['Armhole L','Armhole R']]){
+         g.save();g.beginPath();g.setLineDash([7,5]);
+         for(const name of line)g.lineTo(...points[name]);
+         g.lineWidth=2;g.strokeStyle=line[0]==='Sternum upper'?'#99502a':'#116374';g.stroke();g.restore()
+       }
+     }
      if(guide)for(const [name,[x,y]] of Object.entries(points)){
        g.beginPath();g.arc(x,y,4.4,0,2*Math.PI);
        g.fillStyle=inferred.includes(name)?'#ffcf50':'#49ffef';g.fill();
@@ -84,11 +103,21 @@ const paths={narrow:dir+"narrow.png",base:dir+'source.png',wardrobe:root+'founda
      for(let i=start*4;i<end*4;i+=4)if(row[i+2]>row[i]&&row[i+3]>240)width++;
      check(width>5&&width<45,'strap width '+width)
    }
-   const v=base.getImageData(590,935,1,1).data;
+   const v=base.getImageData(points["Sternum lower"][0],935,1,1).data;
    check(v[0]>v[2]&&v[3]>240,'base neckline too high');
+   // Locate the deepest remaining skin between the two slate fabric edges.
+   function tracksTorso(ctx){
+     const [cx,cy]=points['Sternum lower'];
+     const data=ctx.getImageData(500,cy-12,260,1).data;
+     const skin=[];
+     for(let x=0;x<260;x++)if(data[4*x]>data[4*x+2]+40)skin.push(x+500);
+     return skin.length>0&&Math.abs((skin[0]+skin.at(-1))/2-cx)<16
+   }
+   const previous=surface();previous.drawImage(images.previous,0,0,1024,1024);
+   check(!tracksTorso(previous)&&tracksTorso(base),'neckline misses torso axis');
    const clean=render([base]),dressed=render([rear,base,front]);
    check(clean!==dressed&&render([base])===clean,'outfit removal');
-   return {detail:detail.canvas.toDataURL(),anatomy:base.canvas.toDataURL(),front:front.canvas.toDataURL(),rear:rear.canvas.toDataURL(),
+   return {'04-foundation':clean,detail:detail.canvas.toDataURL(),anatomy:base.canvas.toDataURL(),front:front.canvas.toDataURL(),rear:rear.canvas.toDataURL(),
      '01-master':render([images.master]),'02-landmarks':render([base],true),'03-outfit':dressed}
  },{images:Object.fromEntries(Object.entries(paths).map(([k,v])=>[k,'data:image/'+v.split('.').pop()+';base64,'+fs.readFileSync(v,'base64')])),points:{...map.points,...body.points},inferred:body.inferred,collar:require("./collar.json")});
  for(const [name,url] of Object.entries(result))fs.writeFileSync((name==='anatomy'?root+'foundation/':dir)+name+'.png',Buffer.from(url.split(',')[1],'base64'));

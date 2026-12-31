@@ -17,3 +17,11 @@ The project owner approved the process with “The process itself is now approve
 [Inspect both collar contacts at 200%](detail.png). Each wing in collar.json has an independent seat and a rear boundary tied to its own neck landmark. The front opening reveals the foundation. The lining underlaps the seat so an antialiased edge cannot expose the scene. A first trial shifted the whole lining and broke the outer rim. The revision confines the adjustment to the inner right lining. The opacity test caught an additional seam at (449,621) on the left.
 
 Image generation exec-1d58eb58-840f-44e1-97d4-42f315faa6d9 produced narrow.png from source.png, context.png and Laboratory assembled, plain and bare, in that order. See attempt02.json and attempt02.prompt.txt. Preserve the previous registration above y605 and transition to the new painting over 28 pixels of clear neck. The slate straps and V are checked at y760 and y935. Beauty Kim supplied the opening reference only. A fitted Kim outfit has not been tested.
+
+## Third fitting
+
+[Clean base](04-foundation.png) · [Torso guides](02-landmarks.png) · [Outfit](03-outfit.png) · [Collar](detail.png)
+
+The dashed teal lines indicate shoulder and armhole slope. The warm dashed line estimates the front centerline from collarbones to lower crop. The lower points are inferred from the dressed pose. The V now follows this line toward screen right. The previous shirt fails the same centerline test. Shoulder, strap, collar coverage and removal checks pass. The source head remains unchanged above y622. The neck transition ends at y682. The original front and rear outfit files remain unchanged.
+
+Source turned.png came from image generation exec-3fafacc6-ed20-43e6-ae72-b17ab3b7bce0 using narrow.png, context.png and Laboratory assembled, plain and bare. See attempt03.json and attempt03.prompt.txt. This foundation is pending artistic review.

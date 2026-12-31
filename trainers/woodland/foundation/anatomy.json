@@ -1,16 +1,83 @@
 {
-  "pose":"Left",
-  "points":{
-    "Crown":[525,96],
-    "Neck base L":[445,640],
-    "Neck base R":[628,666],
-    "Clavicle":[601,765],
-    "Clavicle L":[462,731],
-    "Clavicle R":[692,753],
-    "Shoulder L":[230,734],
-    "Shoulder R":[831,796],
-    "Upper arm L":[147,863],
-    "Upper arm R":[908,886]
+  "pose": "Left",
+  "points": {
+    "Crown": [
+      525,
+      96
+    ],
+    "Neck base L": [
+      445,
+      640
+    ],
+    "Neck base R": [
+      628,
+      666
+    ],
+    "Clavicle": [
+      615,
+      755
+    ],
+    "Clavicle L": [
+      452,
+      719
+    ],
+    "Clavicle R": [
+      692,
+      753
+    ],
+    "Shoulder L": [
+      239,
+      708
+    ],
+    "Shoulder R": [
+      800,
+      785
+    ],
+    "Upper arm L": [
+      147,
+      863
+    ],
+    "Upper arm R": [
+      869,
+      878
+    ],
+    "Sternum upper": [
+      615,
+      763
+    ],
+    "Sternum mid": [
+      655,
+      871
+    ],
+    "Sternum lower": [
+      710,
+      1005
+    ],
+    "Armhole L": [
+      394,
+      858
+    ],
+    "Armhole R": [
+      795,
+      918
+    ],
+    "Strap L": [
+      330,
+      694
+    ],
+    "Strap R": [
+      746,
+      760
+    ]
   },
-  "inferred":["Lobe L","Piercing R","Brow end R","Hairline"]
+  "inferred": [
+    "Lobe L",
+    "Piercing R",
+    "Brow end R",
+    "Hairline",
+    "Sternum mid",
+    "Sternum lower",
+    "Armhole L",
+    "Armhole R"
+  ]
 }
