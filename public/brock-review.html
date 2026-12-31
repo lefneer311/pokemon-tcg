@@ -26,11 +26,11 @@ p,small{color:#d4c5b8}nav{justify-content:start}
 <label>Load card scans<input id="scans" type="file" accept="image/*" multiple></label>
 <label>Load transparent paintings<input id="art" type="file" accept="image/*" multiple></label>
 </nav><strong id="status" role="status"></strong></div>
-<p>Choose full Gym Heroes scans numbered 2, 40 and 69 or drop them on the scene. High-resolution suffixes are supported. Use the painting button for transparent cutouts named gym1-2, gym1-40 and gym1-69. Files stay in this browser session.</p>
+<p>Toggle individual layers below. To compare with the cards, choose full Gym Heroes scans numbered 2, 40 and 69 or drop them on the scene. High-resolution suffixes are supported. Use the painting button for transparent cutouts named gym1-2, gym1-40 and gym1-69. Files stay in this browser session.</p>
 <div id="list"></div>
 </main>
 <script type="module">
-import {cast,pewterScene,brockSources} from './brock.js';
+import {cast,pewterScene,brockSources,pewterPaintings} from './brock.js';
 const artwork = {background:'art/gyms/brock.webp', trainer:'art/entrances/brock.webp', fans:'art/entrances/fans-0.webp', badge:'art/badges/boulder.webp'};
 const get = id=>document.getElementById(id);
 const stage=get('stage'), status=get('status');
@@ -39,13 +39,18 @@ for(const [key,id] of Object.entries({trainer:'entrances-brock',fans:'entrances-
   artwork[key]=index[id]?.small||artwork[key];
 }
 const cards=cast.map(({id})=>({id,img:index[id]?.small,imgLarge:index[id]?.large}));
-const paintings=Object.fromEntries(cast.map(({id})=>['entrances-'+id,index['entrances-'+id]?.small]));
+const paintings=Object.fromEntries(cast.map(({id})=>['entrances-'+id,index['entrances-'+id]?.small || pewterPaintings['entrances-'+id]]));
 const initial=brockSources(cards,paintings);
 let sources=initial.slice();
+const hidden = new Set();
+function toggleLayers(panel) {
+  for(const {id,role} of cast) panel.querySelector('.pw-'+role).style.visibility=hidden.has(id)?'hidden':'visible';
+}
 function render(){
   const panel=pewterScene(artwork,sources,name=>{
     if(panel.isConnected) status.textContent='Could not display '+name;
   });
+  toggleLayers(panel);
   stage.replaceChildren(panel);
   get('list').replaceChildren();
   const count=sources.filter(Boolean).length;
@@ -56,6 +61,15 @@ function render(){
     const desc=document.createElement('small');
     desc.textContent=!item?'Placement guide':item.painting?'Independent painting':'Card illustration crop';
     div.append(desc);
+    const toggle=document.createElement('button');
+    toggle.textContent=hidden.has(id)?'Show '+name:'Hide '+name;
+    toggle.style.margin='8px 10px 0 0';
+    toggle.onclick=()=>{
+      if(hidden.has(id))hidden.delete(id);else hidden.add(id);
+      toggleLayers(panel);
+      toggle.textContent=hidden.has(id)?'Show '+name:'Hide '+name;
+    };
+    div.append(toggle);
     const src=cards[i].imgLarge||cards[i].img;
     if(src){
       const link=document.createElement('a');
@@ -78,7 +92,7 @@ async function load(files,painting){
   for(const [i,file] of selected){
     const img=new Image();img.src=URL.createObjectURL(file);
     try{await img.decode()}catch{URL.revokeObjectURL(img.src);status.textContent='Cannot read '+file.name;return}
-    release(sources[i]);sources[i]={url:img.src,painting};
+    hidden.delete(cast[i].id);release(sources[i]);sources[i]={url:img.src,painting};
   }
   render();
 }
@@ -86,7 +100,7 @@ for(const id of ['scans','art'])get(id).onchange=e=>{load([...e.target.files],id
 stage.ondragover=e=>e.preventDefault();
 stage.ondrop=e=>{e.preventDefault();load(e.dataTransfer.files,false)};
 get('format').onclick=e=>{e.target.textContent=stage.classList.toggle('phone')?'Landscape':'Portrait'};
-get('reset').onclick=()=>{sources.forEach(release);sources=initial.slice();render()};
+get('reset').onclick=()=>{hidden.clear();sources.forEach(release);sources=initial.slice();render()};
 render();
 </script>
 </html>

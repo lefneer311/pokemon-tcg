@@ -161,7 +161,7 @@ the full composition at 16:9 and 9:16, including readability above the Skip butt
 
 ### Pewter City composition study
 
-Visit `/play/brock-review.html` on the game server to hold the scene open, switch aspect ratios and save the original mounted scans. For a portable copy run `node scripts/brock-review.mjs path/to/Brock.html`. The portable file embeds the venue, trainer, cheering pair and badge. Load the scans or transparent paintings locally on each visit. Neither version writes to the asset library.
+Visit `/play/brock-review.html` on the game server to hold the scene open, switch aspect ratios and save the original mounted scans. For a portable copy run `node scripts/brock-review.mjs path/to/Brock.html`. The portable file embeds all three paintings, the venue, rocky ledge, trainer, cheering pair and badge. Toggle each team member independently or load a replacement for the current session. Neither version writes to the asset library.
 
 | Layer | Full scan under the asset root | Transparent painting |
 | --- | --- | --- |
@@ -171,4 +171,4 @@ Visit `/play/brock-review.html` on the game server to hold the scene open, switc
 
 Standard numbered filenames and other supported image formats also work. Each painting takes precedence over its scan. The scan preview assumes a full portrait-format Gym Heroes card. It masks the printed art window and retains scenery inside it. A finished layer needs a separately painted transparent silhouette. Check that the rear figure clears both supporters, the near figures clear Brock’s face and title, and no card borders or text remain at 16:9 and 9:16. Compare ink, cel shadows, grain and warm skylight with the trainer at actual play size.
 
-In battle the cinematic version requires all three mounted sources. Missing or unreadable files fall back to the regular introduction. Dashed guides only appear in review mode.
+The battle uses bundled paintings by default. Mounted entrance paintings override them individually. Onix faces left in the source and is mirrored in the layout. A load error restores the regular introduction. Dashed guides only appear in review mode.

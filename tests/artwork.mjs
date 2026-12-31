@@ -7,7 +7,7 @@ import {once} from 'node:events';
 import {createServer} from 'node:net';
 import {access} from 'node:fs/promises';
 import {gameArt,versusArt,versusScenes} from '../public/artwork.js';
-import {brockSources, cast} from '../public/brock.js';
+import {brockSources, cast, pewterPaintings} from '../public/brock.js';
 import {stickerIds} from '../public/stickers.js';
 import {regionMap} from '../public/kanto-map.js';
 import {expeditions,trades} from '../public/exchanges.js';
@@ -273,3 +273,11 @@ for (const scene of [...route,...expeditions]) {
 }
 assert.equal(entrance(),undefined);
 console.log('All 13 league introductions have valid deck members and layers');
+
+const pewter = entrance(route.find(r=>r.name==='Brock'));
+assert.deepEqual(new Set(cast.map(c=>c.id)),new Set(pewter.cards.map(c=>c.id)));
+for (const src of brockSources(pewter.cards,pewterPaintings)) {
+  assert.ok(src.painting);
+  await access('public/'+src.url);
+}
+await access('public/art/entrances/pewter-rock.webp');

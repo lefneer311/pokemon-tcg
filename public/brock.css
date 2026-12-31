@@ -45,3 +45,41 @@
   .pw-roster { bottom:4.7%; font-size:1.94cqw }
   .pw-guide { font-size:4cqw }
 }
+
+/* Painted lineup. Keep the two foreground figures above the title vignette. */
+.pewter:has(.pw-cutout)::after { z-index:4 }
+.pewter .pw-rear:has(.pw-cutout) { left:1%; top:0; width:40%; height:47% }
+.pw-rear .pw-cutout { transform:scaleX(-1) }
+.pewter .pw-middle:has(.pw-cutout) { left:30%; bottom:9.5%; width:33%; height:40% }
+.pewter .pw-front:has(.pw-cutout) { right:0; bottom:8.5%; width:35%; height:54% }
+@container (max-aspect-ratio: 1/1) {
+  .pewter .pw-rear:has(.pw-cutout) { left:1%; top:0; width:78%; height:32% }
+  .pewter .pw-middle:has(.pw-cutout) { left:1%; bottom:18%; width:45%; height:26% }
+  .pewter .pw-front:has(.pw-cutout) { right:0; bottom:17%; width:54%; height:27% }
+}
+.pw-ledge { position:absolute; z-index:4; width:101%; height:18%; bottom:-1%; left:0; mask-image:linear-gradient(90deg,transparent 14%,black 38%); filter:brightness(.88) }
+.pw-member:not(.pw-rear):has(.pw-cutout)::before {
+  content:""; position:absolute; bottom:-2%; width:78%; height:12%; background:radial-gradient(ellipse,#271318ed,transparent 69%);
+}
+@container (max-aspect-ratio: 1/1) {
+  .pw-ledge { height:12%; bottom:10.5%; width:154%; left:-25%; mask-image:linear-gradient(black 45%,transparent 90%) }
+}
+@container (1/1 < aspect-ratio < 3/2) {
+  .pewter .pw-front:has(.pw-cutout) { width:31%; height:45% }
+  .pewter .pw-rear:has(.pw-cutout) { width:33%; height:43% }
+}
+@container (max-aspect-ratio: 1/1) {
+  .pewter .pw-front:has(.pw-cutout) { height:25% }
+  .pewter .pw-leader { bottom:18% }
+}
+@container (2/3 < aspect-ratio <= 1/1) {
+  .pewter .pw-rear:has(.pw-cutout) { width:47%; height:30% }
+  .pewter .pw-leader { width:72%; left:28%; height:66% }
+}
+@container (3/5 < aspect-ratio <= 1/1) {
+  .pw-caption { bottom:8%; gap:1.6cqh }
+  .pw-caption small { font-size:1.4cqh }
+  .pw-caption strong { font-size:7.6cqh }
+  .pw-caption .pw-badge { width:8.2cqh }
+  .pw-roster { font-size:1.3cqh; bottom:3.3% }
+}

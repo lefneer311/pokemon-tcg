@@ -1,4 +1,4 @@
-import { brockSources, pewterScene } from './brock.js';
+import { brockSources, pewterScene, pewterPaintings } from './brock.js';
 import { CARDS, DECKS, TYPES, storyImages } from './cards.js';
 import { gameArt, slug } from './artwork.js';
 import { environment } from './story-art.js';
@@ -45,7 +45,7 @@ function layer(parent, className, url, fallback) {
 
 export function showEntrance(dialog, scene, art) {
   if (scene.name === 'Brock') {
-    const sources = brockSources(art.cards, storyImages);
+    const sources = brockSources(art.cards, {...pewterPaintings, ...storyImages});
     if (sources.every(Boolean)) {
       const panel = pewterScene({...art, badge:gameArt('badges','boulder')}, sources, () => {
         if (panel.parentNode !== dialog || panel.className !== 'pewter') return;

@@ -5,6 +5,13 @@ export const cast = [
   { id:'gym1-2', name:'Rhydon', role:'front' },
 ];
 
+// A mounted replacement can override each bundled painting independently.
+export const pewterPaintings = {
+  'entrances-gym1-69':'art/entrances/gym1-69.webp',
+  'entrances-gym1-40':'art/entrances/gym1-40.webp',
+  'entrances-gym1-2':'art/entrances/gym1-2.webp',
+};
+
 export function brockSources(cards, paintings) {
   return cast.map(({id}) => {
     const painting = paintings['entrances-' + id];
@@ -36,6 +43,7 @@ export function pewterScene(art, sources, failed) {
   image(panel,'pw-venue',art.background);
   image(panel,'pw-fans',art.fans);
   image(panel,'pw-leader',art.trainer);
+  if (sources.some(s=>s?.painting)) image(panel,'pw-ledge','art/entrances/pewter-rock.webp');
   image(panel.querySelector('.pw-caption'),'pw-badge',art.badge);
   cast.forEach(({name,role},i)=>{
     const layer = document.createElement('div');
