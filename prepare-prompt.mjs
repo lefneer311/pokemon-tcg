@@ -23,6 +23,7 @@ function section(text,start,end){
   return text.slice(from,to).split('\n').slice(1).join('\n').replace(/^> /gm,'').trim();
 }
 const prompt=[
+  read('production/PROMPT-TEMPLATE.md'),
   section(guide,'### A. Master art-direction','### B. Default exclusion'),
   section(production,'## Required direction for each prompt','## From painting'),
   ...fields.slice(1).map(k=>k+' — '+brief[k]),

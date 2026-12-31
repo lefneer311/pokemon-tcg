@@ -1,0 +1,210 @@
+{
+  "size": 1024,
+  "pose": "Left",
+  "inferred": [
+    "Lobe L",
+    "Crown",
+    "Brim L",
+    "Brim R",
+    "Piercing R",
+    "Brow end R"
+  ],
+  "points": {
+    "Pupil L": [
+      358,
+      328
+    ],
+    "Outer L": [
+      335,
+      307
+    ],
+    "Inner L": [
+      393,
+      329
+    ],
+    "Pupil R": [
+      485,
+      300
+    ],
+    "Outer R": [
+      555,
+      290
+    ],
+    "Inner R": [
+      463,
+      300
+    ],
+    "Brow L": [
+      350,
+      268
+    ],
+    "Brow R": [
+      469,
+      241
+    ],
+    "Bridge": [
+      404,
+      340
+    ],
+    "Nose tip": [
+      381,
+      371
+    ],
+    "Lip L": [
+      396,
+      432
+    ],
+    "Lip R": [
+      507,
+      422
+    ],
+    "Mouth": [
+      452,
+      437
+    ],
+    "Crown": [
+      483,
+      64
+    ],
+    "Hairline": [
+      392,
+      165
+    ],
+    "Temple L": [
+      325,
+      280
+    ],
+    "Temple R": [
+      613,
+      307
+    ],
+    "Lobe L": [
+      333,
+      392
+    ],
+    "Lobe R": [
+      662,
+      451
+    ],
+    "Jaw L": [
+      360,
+      451
+    ],
+    "Jaw R": [
+      601,
+      493
+    ],
+    "Chin": [
+      445,
+      565
+    ],
+    "Neck L": [
+      456,
+      587
+    ],
+    "Neck R": [
+      629,
+      589
+    ],
+    "Clavicle": [
+      592,
+      755
+    ],
+    "Shoulder L": [
+      165,
+      741
+    ],
+    "Shoulder R": [
+      888,
+      765
+    ],
+    "Ear top R": [
+      674,
+      360
+    ],
+    "Lip top": [
+      454,
+      418
+    ],
+    "Lip bottom": [
+      449,
+      481
+    ],
+    "Lid top L": [
+      358,
+      305
+    ],
+    "Lid bottom L": [
+      360,
+      352
+    ],
+    "Lid top R": [
+      488,
+      275
+    ],
+    "Lid bottom R": [
+      492,
+      326
+    ],
+    "Brow start L": [
+      375,
+      282
+    ],
+    "Brow end L": [
+      328,
+      276
+    ],
+    "Brow start R": [
+      432,
+      263
+    ],
+    "Brow end R": [
+      507,
+      229
+    ],
+    "Nostril L": [
+      391,
+      391
+    ],
+    "Nostril R": [
+      418,
+      386
+    ],
+    "Chin edge L": [
+      425,
+      556
+    ],
+    "Chin edge R": [
+      476,
+      560
+    ],
+    "Neck base L": [
+      452,
+      631
+    ],
+    "Neck base R": [
+      623,
+      700
+    ],
+    "Brim L": [
+      331,
+      234
+    ],
+    "Brim R": [
+      601,
+      242
+    ],
+    "Helix R": [
+      700,
+      379
+    ],
+    "Tragus R": [
+      655,
+      408
+    ],
+    "Piercing R": [
+      662,
+      444
+    ]
+  }
+}
