@@ -1,0 +1,17 @@
+{
+  "attempt": "ensemble-8",
+  "target": "ONLY ONE character: bottom center Coast girl looking right with freckles, high dark ponytail, competitive grin and blue jacket from first image (number 8 of 9). Other images are style guides only.",
+  "references": [
+    "references/nine-portraits.png",
+    "references/approved-11/assembled.png",
+    "references/approved-11/plain.png",
+    "references/approved-11/bare.png"
+  ],
+  "observation": "bottom center Coast girl looking right with freckles, high dark ponytail, competitive grin and blue jacket",
+  "change": "Isolate this exact original trainer as one standalone high resolution square transparent painted master bust. Same direction, expression, colors and anatomy as indicated panel. No grid, scenery or other people.",
+  "registration": "1024 square, leave 4 percent space above hair. Chin at 59 percent height. Shoulders extend past bottom edge. Preserve individual ear heights, unequal eye widths in turns, original shoulder tilt.",
+  "overlap": "Follow reference for hair over temples, jaw shadow on neck, collar below ears.",
+  "palette": "Separate skin, brows, hair, eye and cloth pigment, matte amber daylight from upper left.",
+  "reject": "No cropped hair, pointed chin, flattened expression or artificial symmetry.",
+  "evaluation": "Check silhouette, eye line and mouth placement against the specific panel in sheet 1."
+}

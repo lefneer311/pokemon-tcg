@@ -87,3 +87,7 @@ Inspect solid hair and clothing on bright and dark backgrounds. Near-opaque pixe
 - Compare every garment with the unclothed pose landmarks and approved coat in both orientations. Check unequal shoulder heights and widths, collar clearance, continuous neck edges and a fastening that tracks the torso. Reject a centered, square replacement bust.
 - Inspect Bold with the fringe clear and glasses off, then with Wire and mirror enabled. Check the inner gap over the bridge and each arch over its own pupil. Check Smirk against Quiet smile for distance from nose and chin, centered lower lip and a restrained corner lift.
 - Keep Rounded and Fine out of all selectable libraries and random presets. The historical plates are rejected references.
+
+## Ensemble registration
+
+Run `node ensemble-test.mjs` after building. Toggle each feature over a contrasting scene. Reject transparent holes under a removed smile, residual brass arcs around the Academy eyes, eyebrow fragments in the curls or abrupt changes of color in shaded fabric. Compare the original and mirrored far eye. Check the visible ear independently and keep hidden lobes free of jewelry. Verify all eight layer stacks against the lossless masters. Inspect all suggested swaps at full scale before approving them.

@@ -1,5 +1,7 @@
 # Painted player avatars
 
+[Revision 14 · nine trainers](studies/ensemble/README.md) · [Portrait sheet](studies/ensemble/nine.jpg) · [Calibration review](studies/ensemble/review.jpg)
+
 [Revision 13 · relaxed shoulders and expression](studies/lab-13/sheet.png) · [Download studio](previews/studio.html)
 
 [Revision 12 · interactive calibration](studies/lab-12/README.md) · [Studio HTML](previews/studio.html) · [Fitting sheet](studies/lab-12/sheet.png)

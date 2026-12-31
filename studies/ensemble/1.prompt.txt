@@ -1,0 +1,30 @@
+Create original artwork for a nostalgic collectible-card adventure set in a warm, believable late-20th-century analog world. Use a hand-drawn 2D animated-film visual language: crisp expressive cel-painted characters with natural human proportions, carefully shaped flat shadows, delicate dark-local-color linework, and richly hand-painted watercolor/gouache-like backgrounds where applicable. Convey warmth, discovery, and understated cinematic storytelling. Use coherent directional lighting, warm sun and cooler shadow, restrained material texture, carefully controlled color, and a clear focal point. Render at the level of a finished animation production illustration, not photorealism or modern glossy game art. Use the supplied style references for rendering, palette, and atmosphere only; invent the scene and design rather than reproducing their composition or existing game assets.
+
+Give every portrait a relaxed, slightly turned torso even with a forward gaze. Establish unequal shoulder heights and visible widths, then register each garment to those shoulders, neck and clavicle. Keep the fastening aligned with the torso. Mirror the entire pose together. Never restore squared shoulders on a clothing swap.
+Use the approved Revision 11 top row as the benchmark. Inspect the uncovered eyes, brow arcs, nose planes and mouth corners before fitting glasses. Preserve the master’s expression, brushwork, light and anatomy across swaps.
+
+Paint one coherent person in Sunlit Analog Adventure. Keep the approved NPC’s head scale, bust depth, silhouette, gaze, expression, ink pressure, restrained cel shadows, paper texture and warm upper-left light. Study the full square first. Preserve the distance from ear to shoulder and the space between jaw and collar. Inspect at equal pupil spacing separately. A tight face crop can hide a missing neck.
+
+Design Boy and Girl as separately painted anatomical bases. For each record scalp, jaw corners, chin width and curvature, ear roots, nose bridge height and projection, neck length and girth, clavicle plane, shoulder span, slope and torso depth. Follow the individual references. Avoid assuming a single proportion for either group. Keep hair, clothes and accessories freely selectable where compatible. A label, lashes, tint or scale change cannot supply a different skeleton.
+
+For the laboratory portrait use the lower-left original, number 7. Preserve the softly rounded chin base, attentive uneven brow arcs, clear nose plane, quiet short smile with a subtle lifted end, wire frames, swept undercut and delicate hoops. On the exposed ear include the small separate piercings along the rim and above the hoop. Leave clear space below the ear. Rest the rear plum collar at mid-neck and open the shirt and lapels across the clavicles. Reject the pointed chin, uniform brow wedges, generic smile, heavy paired rings and ear-height coat in revision 9. Other characters follow their own approved design.
+
+Paint the requested pose directly. Preserve attachment points and overlapping shadows. For a part, isolate only that component on the registered transparent square. For a master, show the full head, neck, shoulders and upper chest. Judge the result beside the approved NPC with and without styling, at full size and in a small circular crop.
+
+target — ONLY ONE character: top left Coastal bluff boy looking right with cheek scar, black windswept locks and competitive toothy grin, blue jacket from first image (number 1 of 9). Other images are style guides only.
+
+observation — top left Coastal bluff boy looking right with cheek scar, black windswept locks and competitive toothy grin, blue jacket
+
+change — Isolate this exact original trainer as one standalone high resolution square transparent painted master bust. Same direction, expression, colors and anatomy as indicated panel. No grid, scenery or other people.
+
+registration — 1024 square, leave 4 percent space above hair. Chin at 59 percent height. Shoulders extend past bottom edge. Preserve individual ear heights, unequal eye widths in turns, original shoulder tilt.
+
+overlap — Follow reference for hair over temples, jaw shadow on neck, collar below ears.
+
+palette — Separate skin, brows, hair, eye and cloth pigment, matte amber daylight from upper left.
+
+reject — No cropped hair, pointed chin, flattened expression or artificial symmetry.
+
+evaluation — Check silhouette, eye line and mouth placement against the specific panel in sheet 1.
+
+No photorealistic or 3D rendering, plastic skin, excessive gradients on figures, chibi proportions, thick uniform comic outlines, generic vector avatar look, pixel art, modern mobile-game gloss, esports graphics, heavy bloom, artificial VHS/sepia filters, excessive noise, watermarks, unintended lettering, protected logos or recognizable existing game-character/package designs. Avoid copied reference composition, duplicated background objects, inconsistent anatomy, broken perspective and abrupt style changes. Preserve any approved character features exactly; do not add unnecessary props, borders or UI.

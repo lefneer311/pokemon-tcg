@@ -1,20 +1,20 @@
-const guide=/*guide*/;
+let guide=/*guide*/;
 const panel=document.querySelector('#cal'), marks=document.querySelector('#marks'),warnings=new Set();
 const distance=(p,a,b)=>Math.hypot(p[a][0]-p[b][0],p[a][1]-p[b][1]);
 const angle=(p,a,b)=>Math.atan2(p[b][1]-p[a][1],p[b][0]-p[a][0]);
 const fresh=()=>({profile:guide.profile,points:structuredClone(guide.points),adjust:{}});
 let data=fresh();
-const partID=k=>k+' / '+(picks[k]?.value||'Laboratory');
+const partID=k=>k+' / '+(guide.scene?(variants[k]?.value||'Original'):picks[k]?.value||'Laboratory');
 function position(key,draw){
  const [a,b,c]=guide.bindings[key],p=data.points,o=guide.points;
  const adj=data.adjust[partID(key)]||[100,0,0,0,false];
  if(adj[4])return;
- const separate=key==='eyes'||key==='earrings';
+ const separate=key==='eyes'||key==='earrings'||(guide.scene&&key==='brows');
  const ratio=distance(p,a,b)/distance(o,a,b);
  const rotation=angle(p,a,b)-angle(o,a,b);
  const degrees=Math.atan2(Math.sin(rotation),Math.cos(rotation))*180/Math.PI;
  const limit=guide.limits;
- const scale=adj[0]/100*(key==='earrings'?1:ratio);
+ const scale=adj[0]/100*(key==='earrings'||guide.scene&&key==='eyes'?1:ratio);
  const turn=adj[1]+(key==='earrings'?0:degrees);
  if(scale<limit.scale[0]||scale>limit.scale[1]||Math.abs(turn)>limit.degrees||
    [a,b,c].filter(Boolean).some(t=>Math.hypot(p[t][0]-o[t][0]+adj[2],p[t][1]-o[t][1]+adj[3])>limit.offset))warnings.add(key);
@@ -27,7 +27,7 @@ function position(key,draw){
    ctx.save();
    ctx.translate(p[anchor][0]+adj[2],p[anchor][1]+adj[3]);
    ctx.rotate(turn*Math.PI/180);ctx.scale(localScale,localScale);ctx.translate(-x,-y);
-   if(separate){
+   if(separate&&!guide.scene){
      const mid=key==='eyes'?543:520;
      ctx.beginPath();ctx.rect(side?mid:0,0,side?1024-mid:mid,1024);ctx.clip();
    }
@@ -90,7 +90,7 @@ function overlay(){
  }
  g.restore();
  ui('spacing').textContent='Pupils '+distance(p,'Pupil L','Pupil R').toFixed(1)+' px · Lobes '+distance(p,'Lobe L','Lobe R').toFixed(1)+' px';
- if(p.Bridge[1]>Math.max(p['Pupil L'][1],p['Pupil R'][1])+12||Math.abs(p.Bridge[0]-(p['Pupil L'][0]+p['Pupil R'][0])/2)>15)warnings.add('bridge');
+ if(!guide.scene&&(p.Bridge[1]>Math.max(p['Pupil L'][1],p['Pupil R'][1])+12||Math.abs(p.Bridge[0]-(p['Pupil L'][0]+p['Pupil R'][0])/2)>15))warnings.add('bridge');
  ui('status').style.color=warnings.size?'#a32319':'#285247';
  ui('status').textContent=partID(part())+' · '+(warnings.size?'Check fit — '+[...warnings].join(', '):'Within transform limits');
 }
@@ -111,7 +111,7 @@ marks.onpointerdown=e=>{
 marks.onpointermove=e=>{if(dragging){data.points[point()]=cursor(e);sync();render()}};
 marks.onlostpointercapture=marks.onpointercancel=marks.onpointerup=()=>dragging=false;
 function downloadFile(url,name){const link=document.createElement('a');link.download=name;link.href=url;link.click()}
-const storage='studio-fit-'+guide.profile;
+const storage=()=>'studio-fit-'+guide.profile;
 function notice(msg){ui('notice').textContent=msg}
 function loadFit(text){
  try{
@@ -126,7 +126,7 @@ function loadFit(text){
   }
   for(const [k,a] of Object.entries(input.adjust)){
     const [layerName,option]=k.split(' / ');
-    if(!Object.hasOwn(guide.bindings,layerName)||!(options11[layerName]?.slice(1)||['Laboratory']).includes(option)||
+    if(!Object.hasOwn(guide.bindings,layerName)||!(guide.scene?guide.choices[layerName]||['Original']:options11[layerName]?.slice(1)||['Laboratory']).includes(option)||
       !Array.isArray(a)||a.length!==5||typeof a[4]!=='boolean'||!bounds.every(([l,h],i)=>valid(a[i],l,h)))throw Error();
     next.adjust[k]=a;
   }
@@ -134,9 +134,9 @@ function loadFit(text){
  }catch{notice('Missing or incompatible calibration file')}
 }
 ui('clear').onclick=()=>{data=fresh();sync();render();notice('Fitting reset')};
-ui('storeFit').onclick=()=>{try{localStorage.setItem(storage,JSON.stringify(data));notice('Saved on this device')}catch{notice('Use Export JSON to save this fitting')}};
-ui('restoreFit').onclick=()=>{try{loadFit(localStorage.getItem(storage))}catch{notice('Storage unavailable')}};
-ui('export').onclick=()=>downloadFile('data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(data,null,2)),'laboratory.json');
+ui('storeFit').onclick=()=>{try{localStorage.setItem(storage(),JSON.stringify(data));notice('Saved on this device')}catch{notice('Use Export JSON to save this fitting')}};
+ui('restoreFit').onclick=()=>{try{loadFit(localStorage.getItem(storage()))}catch{notice('Storage unavailable')}};
+ui('export').onclick=()=>downloadFile('data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(data,null,2)),(guide.scene||'laboratory')+'.json');
 ui('importFit').onclick=()=>ui('fileFit').click();
 ui('fileFit').onchange=async e=>{const file=e.target.files[0];if(file)loadFit(await file.text());e.target.value=''};
 ui('proof').onclick=async()=>{
