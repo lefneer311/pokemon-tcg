@@ -9,7 +9,7 @@ const compatible = (a, b) => a.format === b.format && a.allow === b.allow;
 const sessions = new Map();
 const ttl = 60000;
 let revision = 0;
-const waiting = seat => !seat.cup && !seat.room && !seat.view && Date.now() - seat.seen < ttl;
+const waiting = seat => !seat.offer && !seat.cup && !seat.room && !seat.view && Date.now() - seat.seen < ttl;
 function publicId() {
   let id;
   do { id = 'P-' + randomInt(10000, 100000); }
@@ -17,7 +17,58 @@ function publicId() {
   return id;
 }
 
+// A reserved pair stays in the lobby until both players confirm. No worker,
+// battle frames or rewards exist for an unanswered invitation.
+const readyWindow = 20_000;
+
+function release(offer) {
+  clearTimeout(offer.timer);
+  for (const s of offer.seats) delete s.offer;
+}
+
+function expire(offer) {
+  const [a,b] = offer.seats;
+  if (a.offer !== offer) return;
+  release(offer);
+  // Try other opponents first. If nobody else joins, retry after a quiet window.
+  a.skip.add(b.token);
+  b.skip.add(a.token);
+  setTimeout(() => {
+    a.skip.delete(b.token);
+    b.skip.delete(a.token);
+    scan();
+  }, readyWindow).unref();
+  changed();
+  scan(offer.seats.find(s => offer.accepted.has(s)));
+}
+
+function propose(a,b) {
+  if (!a.entry?.story && !b.entry?.story) return pair(a,b);
+  const offer = { id:randomUUID(), seats:[a,b], accepted:new Set(), deadline:Date.now()+readyWindow };
+  a.offer = b.offer = offer;
+  offer.timer = setTimeout(() => expire(offer), readyWindow).unref();
+  changed();
+  return true;
+}
+
+function scan(first) {
+  const pool = [...sessions.values()].filter(s => waiting(s) && s.choice);
+  if (first && pool.includes(first)) pool.unshift(...pool.splice(pool.indexOf(first),1));
+  for (const a of pool) {
+    if (!waiting(a)) continue;
+    const matches = pool.filter(b => a!==b && waiting(b) && compatible(a,b) &&
+      !a.skip.has(b.token) && (a.choice==='*' || a.choice===b.id));
+    const b = matches.find(s=>s.choice===a.id) || matches.find(s=>s.choice==='*');
+    if (b) propose(a,b);
+  }
+}
+
 function lobby(seat) {
+  const offer = seat.offer;
+  if (offer) return { revision, id:seat.id, offer:{
+    id:offer.id, opponent:offer.seats.find(s=>s!==seat).id,
+    remaining:Math.max(0,offer.deadline-Date.now()), accepted:offer.accepted.has(seat)
+  }};
   const players = [...sessions.values()].filter(s => s !== seat && waiting(s))
     .map(s => ({ id: s.id, format: s.format, ...(s.allow && { allow: true }), invited: s.choice === seat.id }));
   return { revision, id: seat.id, format: seat.format, allow: seat.allow, choice: seat.choice, players };
@@ -27,6 +78,7 @@ function changed() {
   revision++;
   const available = new Set([...sessions.values()].filter(waiting).map(s => s.id));
   for (const seat of sessions.values()) {
+    if (seat.offer) { seat.wake?.(); continue; }
     if (!waiting(seat)) continue;
     if (seat.choice !== '*' && !available.has(seat.choice)) seat.choice = null;
     seat.wake?.();
@@ -61,6 +113,8 @@ function stop(room, result) {
   }
 }
 function leave(seat) {
+  const reserved = seat.offer;
+  if (reserved) release(reserved);
   if(seat.cup && !seat.room && !seat.view) withdrawCheckIn(seat.cup);
   if(seat.cup && seat.room && Date.now()<seat.cup.end) {
     const c=seat.cup;
@@ -70,6 +124,7 @@ function leave(seat) {
   sessions.delete(seat.token);
   seat.wake?.();
   if (!seat.view) changed();
+  if (reserved) scan();
 }
 setInterval(() => {
   for (const seat of sessions.values()) if (Date.now() - seat.seen > ttl) leave(seat);
@@ -192,7 +247,7 @@ export async function matchmaking(req, res) {
     let entry;
     try { entry=await entrant(req,data.story===true,deck); }
     catch { return reply(400); }
-    const seat = { entry, style:entry, id: publicId(), token: randomUUID(), frames: [], deck, original: deck, allow: false, format, choice: null, seen: Date.now() };
+    const seat = { skip:new Set(), entry, style:entry, id: publicId(), token: randomUUID(), frames: [], deck, original: deck, allow: false, format, choice: null, seen: Date.now() };
     sessions.set(seat.token, seat);
     changed();
     return reply(200, { token: seat.token, lobby: lobby(seat) });
@@ -203,6 +258,19 @@ export async function matchmaking(req, res) {
   if (op === 'leave') { leave(seat); return reply(200); }
   if(seat.cup && !['move','poll'].includes(op)) return reply(400);
   if(seat.cup && !seat.room && !seat.view && Date.now()>=seat.cup.end) return reply(200,{result:'timeout'});
+  if (op === 'ready') {
+    const offer = seat.offer;
+    if (!offer || offer.id !== data.offer) return reply(409);
+    if (Date.now() >= offer.deadline) { expire(offer); return reply(409); }
+    if (data.accept === false) { seat.declined=true; leave(seat); return reply(200,{removed:true}); }
+    if (data.accept !== true) return reply(400);
+    offer.accepted.add(seat);
+    if (offer.accepted.size === 2) {
+      release(offer);
+      pair(...offer.seats);
+    } else changed();
+    return reply(200);
+  }
   if (op === 'sticker') {
     if (!validSticker(data.id)) return reply(400);
     if (seat.room?.seats.length !== 2 || !seat.view?.seq) return reply(409);
@@ -247,9 +315,9 @@ export async function matchmaking(req, res) {
     const other = target === '*' ? candidates.find(s => s.choice === seat.id) || candidates.find(s => s.choice === '*') : candidates.find(s => s.id === target);
     if (!other && target !== '*' && target !== null) return reply(409);
     seat.choice = target;
-    if (other && (target === '*' || other.choice === '*' || other.choice === seat.id)) {
-      if (!pair(other, seat)) return reply(409);
-    } else changed();
+    if (other && !seat.skip.has(other.token) && (target === '*' || other.choice === '*' || other.choice === seat.id)) {
+      if (!propose(other, seat)) return reply(409);
+    } else { changed(); scan(); }
     return reply(200);
   }
   if (op === 'poll') {
@@ -260,8 +328,9 @@ export async function matchmaking(req, res) {
     if (data.wait && !seat.sticker && !seat.frames.length && !seat.view?.result &&
         (seat.room || seat.cup || data.revision === revision)) await waitForChange(seat, res);
     if (res.destroyed) return;
+    if (seat.declined) return reply(200,{removed:true});
     if (!sessions.has(token)) return reply(404);
-    if (waiting(seat)) return reply(200, { lobby: lobby(seat) });
+    if (seat.offer || waiting(seat)) return reply(200, { lobby: lobby(seat) });
     const frame = seat.view?.seq ? seat.frames[0] : seat.view;
     // Stickers wake the existing poll without consuming a turn or replaying a prompt.
     const pending = seat.sticker;

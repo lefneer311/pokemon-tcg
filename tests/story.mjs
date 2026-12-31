@@ -437,6 +437,8 @@ try {
   assert.ok(!JSON.stringify(wait).includes('avatar'));
   await match('preferences', { token: b.token, allow: true });
   await match('select', { token: b.token, target: '*' });
+  const {offer}=(await match('poll',{token:a.token})).lobby;
+  for (const {token} of [a,b]) await match('ready',{token,offer:offer.id,accept:true});
   const opening = await match('poll', { token: a.token, wait: true });
   assert.equal(opening.prompt.kind, 'call');
   assert.equal(opening.equipment[0].title, 'Promo deck');

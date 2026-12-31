@@ -545,7 +545,16 @@ clears pending invitations. Modern remains preconstructed only.
    only battle Classic players, and Modern players can only battle Modern
    players. Deck names and avatars are revealed once the match starts.
 3. Choose **Invite** next to a compatible ID. The other player clicks **Accept**
-   next to yours. You can cancel a pending invitation. **Quick match** automatically accepts pending and incoming invitations in your format and also pairs you with other compatible Quick match players.
+   next to yours. You can cancel a pending invitation. **Quick match** finds compatible invitations and other Quick match players.
+   In Story Mode, choose **••• → Multiplayer → Quick match** to keep playing
+   while you wait. **Queued · Manage** reopens your existing lobby. Leaving
+   Story Mode, entering a tournament battle or signing out cancels the queue.
+   When either player joins from Story Mode, both have 20 seconds to accept.
+   Your current story battle continues until both accept. Switching ends the
+   unfinished battle without rewards. **Decline** removes you from the queue.
+   If time runs out, both players remain queued and other opponents get priority.
+   The same pair can try again after a 20-second pause. Arcade-only matches
+   still start immediately.
 4. The inviter (or first Quick match player) calls the opening toss. Both IDs
    appear above the playmat with yours first. Choose an Active
    Pokémon and optional Bench Pokémon. Both players see their own hand at the

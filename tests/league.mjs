@@ -33,6 +33,8 @@ async function pair() {
     seats.push(send);
     await send('select',{target:'*'});
   }
+  const {offer}=(await seats[0]('poll')).lobby;
+  for (const send of seats) await send('ready',{offer:offer.id,accept:true});
   return seats;
 }
 try {

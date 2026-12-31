@@ -42,7 +42,11 @@ async function play(pair, complete) {
     assert.deepEqual(shared(a), shared(b));
     seq = a.seq;
     for (const v of views) {
-      assert.ok(!JSON.stringify(v).includes('"deckKey"'));
+      // Deck identities are revealed only in the versus introduction.
+      const {intro,...board}=v;
+      if (v.seq===1) assert.equal(intro.length,2);
+      else assert.equal(intro,undefined);
+      assert.ok(!JSON.stringify(board).includes('"deckKey"'));
       assert.equal(v.other.hand, undefined);
       const visible = new Set();
       function collect(obj) {

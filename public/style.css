@@ -1964,3 +1964,10 @@ dialog.cup-zoom {width:96vw;max-width:96vw;max-height:96dvh;box-sizing:border-bo
   background:linear-gradient(#081b38a6,#0c213990),var(--scene) center/cover;
 }
 #board.with-art::before { display:none; }
+
+.mp-ready::backdrop { background: #07142caa; }
+.mp-ready h2 { margin: 0; }
+.mp-ready footer { display: flex; gap: 12px; margin: 16px 0; }
+.mp-ready button { flex: 1; }
+.mp-ready small { display: block; line-height: 1.5; }
+#kt-queue:not([hidden]) { background: #ffcf33; color: #102044; }

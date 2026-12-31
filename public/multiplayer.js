@@ -9,7 +9,7 @@ async function request(data) {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data), signal: AbortSignal.timeout(10000), keepalive: data.op === 'leave',
   });
-  if (response.status === 409 && data.op === 'select') return; // Lobby changed in flight.
+  if (response.status === 409 && ['select','ready','preferences'].includes(data.op)) return; // Lobby changed in flight.
   if (!response.ok) throw Error('Match request failed: ' + response.status);
   return response.json();
 }
@@ -132,15 +132,73 @@ export function findMatch(deck, format, table, campaign, story) {
       finally { mode.disabled=false; picker.disabled=!story; }
     };
   }
+  let prompt, readyTimer, pending;
+  function dismissOffer() {
+    clearInterval(readyTimer);
+    prompt?.remove();
+    prompt = pending = null;
+  }
+  function showOffer(offer) {
+    if (pending?.id === offer.id) return;
+    dismissOffer();
+    pending = offer;
+    prompt = document.createElement('dialog');
+    prompt.className = 'mp mp-ready';
+    prompt.setAttribute('aria-label','Multiplayer match found');
+    prompt.innerHTML = `<div class="mp-content"><h2>Match found · <span></span></h2>
+      <p></p><strong></strong><footer><button class="primary">Accept</button>
+      <button>Decline</button></footer><small>Decline leaves the queue. Timing out keeps your place.</small></div>`;
+    prompt.querySelector('span').textContent = offer.opponent;
+    const status = prompt.querySelector('p');
+    status.textContent = story ? 'When both players accept, you’ll leave any active story battle and start PvP.' : 'Accept to start the multiplayer battle.';
+    const [accept,decline] = prompt.querySelectorAll('button');
+    const answer = async value => {
+      accept.disabled = decline.disabled = true;
+      try {
+        const result = await request({op:'ready', token, offer:offer.id, accept:value});
+        if (closed || pending !== offer) return;
+        if (result?.removed) { token=null; close(); return; }
+        if (!result) { dismissOffer(); return; }
+        status.textContent = 'Accepted. Waiting for your opponent…';
+        decline.disabled = false;
+      } catch (error) { fail(error); }
+    };
+    accept.onclick = () => answer(true);
+    decline.onclick = () => answer(false);
+    prompt.oncancel = e => e.preventDefault();
+    document.body.append(prompt);
+    prompt.showModal();
+    const deadline = Date.now()+offer.remaining;
+    const tick = () => {
+      const seconds = Math.ceil((deadline-Date.now())/1000);
+      if (seconds<=0) { dismissOffer(); return; }
+      prompt.querySelector('strong').textContent = seconds+' seconds remaining';
+    };
+    readyTimer = setInterval(tick,200);
+    tick();
+  }
+
   function roster(lobby) {
     if (revision === lobby.revision) return;
     revision = lobby.revision;
     myId = lobby.id;
+    if (lobby.offer) {
+      if (story && background) { story.queued(true); dialog.close(); background=false; }
+      return showOffer(lobby.offer);
+    }
+    dismissOffer();
     el('.mp-me span').textContent=formatLabel(lobby.format,lobby.allow);
     rules.hidden = format !== 'classic';
     el('.mp-me strong').textContent = myId;
     const quick = lobby.choice === '*';
-    el('p').textContent = quick ? t('mp.auto') : lobby.choice ? t('mp.sent', { id: lobby.choice })
+    if (story) {
+      story.queued(!!lobby.choice);
+      if (lobby.choice && background) { dialog.close(); background=false; }
+    }
+    el('p').textContent = quick
+      ? (story ? 'Queued. You’ll have 20 seconds to accept a match.' : t('mp.auto'))
+      : lobby.choice ? t('mp.sent', { id: lobby.choice })
+      : story ? 'Invite a player or use Quick match to keep playing while you wait.'
       : t(lobby.players.length ? 'mp.select' : 'mp.empty');
     el('.mp-players').replaceChildren(...lobby.players.map(other => {
       const row = document.createElement('div');
@@ -156,10 +214,12 @@ export function findMatch(deck, format, table, campaign, story) {
       return row;
     }));
     el('.mp-quick').hidden = false;
-    el('.mp-quick').textContent = t(quick ? 'ui.cancel' : 'mp.quick');
-    el('.mp-quick').onclick = () => select(quick ? null : '*');
+    el('.mp-quick').textContent = story ? (quick ? 'Continue Story Mode' : 'Quick match · Queue and continue story') : t(quick ? 'ui.cancel' : 'mp.quick');
+    el('.mp-quick').onclick = () => story && quick ? dialog.close() : select(quick ? null : '*');
   }
+  let background=false;
   function select(target) {
+    background=target==='*';
     request({ op: 'select', token, target }).catch(fail);
   }
   let playback = Promise.resolve(), chat;
@@ -168,6 +228,8 @@ export function findMatch(deck, format, table, campaign, story) {
     clearInterval(countdown);
     if (closed) return;
     closed = true;
+    dismissOffer();
+    story?.ended();
     chat?.close();
     window.removeEventListener('pagehide', close);
     dialog.remove();
@@ -182,6 +244,7 @@ export function findMatch(deck, format, table, campaign, story) {
     if (error !== 'left') console.error(error);
     window.alert(t(error === 'left' ? 'mp.left' : 'mp.error'));
   }
+  if (story) el('.mp-close').textContent='Leave queue';
   el('.mp-close').onclick = close;
   dialog.oncancel = close;
   window.addEventListener('pagehide', close);
@@ -192,6 +255,8 @@ export function findMatch(deck, format, table, campaign, story) {
   async function play(view) {
     if (closed) return;
     if (!player) {
+      dismissOffer();
+      story?.ended();
       dialog.remove();
       myId = view.display || myId;
       player = table.enter(close, myId, view.opponent, view.equipment, view.intro);
@@ -249,6 +314,7 @@ export function findMatch(deck, format, table, campaign, story) {
       if (closed) return;
       if (view.result==='timeout') return fail('timeout');
       if (view.result === 'left' || view.result === 'error') return fail(view.result);
+      if (view.removed) { token=null; return close(); }
       if (view.lobby) roster(view.lobby);
       if (view.sticker) chat?.receive(view.sticker);
       if (view.seq) {
@@ -271,4 +337,5 @@ export function findMatch(deck, format, table, campaign, story) {
     if (!closed) { if (data.lobby) roster(data.lobby); poll(); }
     else request({ token, op: 'leave' }).catch(() => {});
   }).catch(fail);
+  return {close, show:()=>{ if (!closed && !dialog.open) dialog.showModal(); }};
 }

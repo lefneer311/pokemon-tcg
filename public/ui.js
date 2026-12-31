@@ -2821,12 +2821,13 @@ const networkTable = {
   exit: abandonGame,
 };
 import { openStory, openBugReport, arcadeAvatar, setArcadeAvatar, storyRequest } from './story.js';
-let returnToStory;
+let returnToStory, preparingStory;
 $('#story-start').onclick = () => openStory(explainCard, (deck, campaign, resume) => {
   let reward;
-  findMatch(deck, 'classic', {
+  preparingStory = findMatch(deck, 'classic', {
     ...networkTable,
     enter(...args) {
+      preparingStory = null;
       returnToStory = () => resume(reward);
       return networkTable.enter(...args);
     },
@@ -2839,6 +2840,11 @@ $('#story-start').onclick = () => openStory(explainCard, (deck, campaign, resume
 }, (story, dialog, resume) => findMatch(story.profile.decks.includes(story.selected) ? story.selected : 'ash', 'classic', {
   ...networkTable,
   enter(...args) {
+    // Only the first authoritative PvP frame replaces the campaign.
+    preparingStory?.close();
+    preparingStory = null;
+    if (leaveMatch) abandonGame('switch-to-pvp');
+    for (const child of dialog.querySelectorAll('dialog[open]')) child.close();
     dialog.close();
     returnToStory = () => resume();
     return networkTable.enter(...args);
@@ -2868,7 +2874,7 @@ $('#btn-new').onclick = () => {
 };
 
 // Cancel the current game: its async turn loop goes stale, overlays close and the saved state is deleted.
-function abandonGame() {
+function abandonGame(reason) {
   document.querySelector('.versus')?.close();
   battleStyle();
   if (leaveMatch) {
@@ -2902,6 +2908,7 @@ function abandonGame() {
   clearActions();
   oppStatus();
   $('#table').hidden = true;
+  if (reason==='switch-to-pvp') { returnToStory=null; return; }
   openStart();
   const resume = returnToStory;
   returnToStory = null;

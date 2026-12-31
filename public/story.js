@@ -94,6 +94,14 @@ export function openStory(explainCard, start, online) {
   const options = () => choices().map(d => `<option value="${d.id}" ${d.id === selected ? 'selected' : ''}>${esc(d.name)}${d.format ? '' : ' · Custom'}</option>`).join('');
   dialog.onclose = () => dialog.remove();
 
+  let queue, queued=false;
+  function queueStatus(active) {
+    queued=active;
+    const button=el('#kt-online');
+    if (button) button.textContent=active?'Multiplayer · Queued':'Multiplayer';
+    const badge=el('#kt-queue');
+    if (badge) badge.hidden=!active;
+  }
   let targetBattle, history, historyKey;
   function objective(c) {
     return `Beat ${route[c.index].name} with ${esc(DECKS[c.deck].name)}. Opponent may take ${c.limit === 0 ? 'no Prizes' : 'at most '+c.limit+' Prize'+(c.limit===1?'':'s')}.`;
@@ -229,7 +237,7 @@ export function openStory(explainCard, start, online) {
     dialog.innerHTML = `
       <div class="kt-bar"><strong>Kanto League</strong>
         ${p?.name ? `<span>${esc(trainerName(p,p.name))}</span><b>● ${p.coins} coins</b>
-          <button id="kt-notices" ${p.tradeNotices?.length?'':'hidden'}>Trade receipts · ${p.tradeNotices?.length||0}</button>` : ''}
+          <button id="kt-queue" hidden>Queued · Manage</button><button id="kt-notices" ${p.tradeNotices?.length?'':'hidden'}>Trade receipts · ${p.tradeNotices?.length||0}</button>` : ''}
         ${p?.name ? `<button id="kt-avatar" aria-label="Edit trainer avatar" title="Edit trainer avatar">${headshot(p.avatar)}</button>` : ''}
         <details class="kt-more"><summary aria-label="Story options">•••</summary><div>
           <button id="kt-back">Arcade</button>
@@ -242,11 +250,12 @@ export function openStory(explainCard, start, online) {
       <div role="alert"></div><section></section>
       <footer class="kt-credit">Illustrations by <a href="https://openmoji.org/" target="_blank" rel="noopener">OpenMoji</a> · <a href="vendor/openmoji/LICENSE.txt" target="_blank" rel="noopener">CC BY-SA 4.0</a></footer>`;
     applyTheme();
+    queueStatus(queued);
     const more=el('.kt-more');
     dialog.onclick=e=>{if (!e.target.closest('.kt-more summary')) more.open=false;};
-    dialog.oncancel=e=>{if (e.target===dialog && more.open) {e.preventDefault();more.open=false;}};
+    dialog.oncancel=e=>{if (e.target===dialog && more.open) {e.preventDefault();more.open=false;} else if (e.target===dialog) queue?.close();};
     el('#kt-audio').onclick = openAudio;
-    el('#kt-back').onclick = () => dialog.close();
+    el('#kt-back').onclick = () => { queue?.close(); dialog.close(); };
     dialog.scrollTop = 0;
     if (!p) return;
     if (!p.name) {
@@ -280,12 +289,18 @@ export function openStory(explainCard, start, online) {
     el('#kt-report').onclick = openBugReport;
     el('#kt-intro').onclick = introduction;
     el('#kt-theme').onclick=()=>refresh('theme',{dark:!p.dark});
-    el('#kt-online').onclick = () => online({profile:p, selected}, dialog,
-      reward => {
+    el('#kt-queue').onclick=el('#kt-online').onclick = () => {
+      if (queue) return queue.show();
+      const entry = {profile:p, selected, queued:queueStatus, ended(){
+        if (queue===handle) { queue=undefined; queueStatus(false); }
+      }};
+      const handle=online(entry, dialog, reward => {
         if (reward?.pvp) page=tabs.indexOf('PvP rewards');
         document.body.append(dialog); dialog.showModal(); refresh('profile',{},reward);
       });
-    el('#kt-out').onclick = () => refresh('logout');
+      queue=handle;
+    };
+    el('#kt-out').onclick = () => { queue?.close(); refresh('logout'); };
     all('nav button').forEach(b=>b.onclick=()=>{
       if (busy) return;
       page=Number(b.dataset.page);
@@ -303,6 +318,7 @@ export function openStory(explainCard, start, online) {
         }
         showCup(el('section'),p,{history,art,esc,send:refresh,confirm:confirmExchange,status:()=>storyRequest('cupStatus'),
         play:(cup,until)=>{
+          queue?.close();
           dialog.close();
           const resume=()=>{document.body.append(dialog); dialog.showModal(); refresh();};
           start('ash',{cup,until,name:trainerName(p,p.name),dark:p.dark,resume},resume);
