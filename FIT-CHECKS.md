@@ -99,3 +99,7 @@ On each face check the empty head first. Cycle the entire catalog and compare it
 ## Woodland
 
 Compare the registered plates with the original both before and after browser decoding. Check every visible color channel and every alpha value. Keep lossless WebP decoding consistent between the reference and assembly. Inspect the exposed ear, far eyebrow, tip of the loose curl, tie, and the strap and pocket uncovered by the braid. Check for cast shadows that survive removal, clipped hair, a dangling curl under the beanie, holes through the braid on a contrasting jacket, and dye on the tongue or tooth band.
+
+### Woodland hair registration
+
+Run the Revision 19 fitting sheet. With Side sweep selected, cycle every brow including None, move the far brow and inspect the exposed temple against the forest. No brow tails should travel with the hair. Toggle the braid on the uncovered scalp and inspect the crown, behind the ear and down the neck. A level cut, exposed strand ending on the neck or a change in neck pigment fails. Check the same join with each fringe, Spruce, a contrasting tie and the mirror enabled.
