@@ -4,7 +4,7 @@ This is a new production line for original player artwork. The working Story Mod
 
 ## Start here
 
-**Current milestone · 01 / construction review pending.** [Tavi evidence and open issues](reviews/01.md) includes the second sweep and braid tip. Nothing accepted yet. Review the brow overlap and circular braid crop before any paint.
+**Current milestone · 01 / construction review pending.** [Tavi evidence and open issues](reviews/01.md) now includes R3. Review the turned torso, tee, detachable jacket, ear and braid in the [new study](assets/three-quarter/pilot/tavi/study3.png). Earlier studies superseded. No paint approved.
 
 From the repository root with the project's Node version, run
 

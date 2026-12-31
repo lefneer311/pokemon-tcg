@@ -28,22 +28,25 @@ function frame(name,omit=false){
   const ids=get(id).inputs.filter(i=>!omit||i!=='tavi-brows-rgba');
   const inputs={};
   for(const key of ids){
-    const owner=/^tavi-(short|sweep)/.test(key)?'front':key.startsWith('tavi-braid-')?'braid':key;
+    const owner=/^tavi-(short|sweep)/.test(key)?'front':key.startsWith('tavi-braid')?'braid':key.startsWith('tavi-jacket')?'jacket':key.startsWith('tavi-tee')?'tee':key;
     (inputs[owner]??=[]).push([key,get(key).sha256]);
   }
   const rgba=pixels(ids);
   if(!omit) assert(rgba.equals(pixels([id])),name);
   return {inputs,rgba};
 }
-const [a,b,c,d,e]=['hero-v2','crop-v2','loose-v2','bob','exposed'].map(n=>frame(n));
+const [a,b,c,d,e]=['swept3','shortlook3','free3','cropfree3','plain3'].map(n=>frame(n));
 const alpha=n=>pixels(['tavi-'+n+'-rgba']).filter((_,i)=>i%4===3);
 const locked=alpha('protect');
+const shirt=frame('shirt3'), form=frame('form3'), light=frame('light3');
 for(const [zone,pairs] of [
+  ['tee',[[form,shirt]]],
+  ['jacket',[[shirt,e],[light,a]]],
   ['front',[[a,b],[c,d],[e,c],[e,d]]],
   ['braid',[[a,c],[b,d]]],
-  ['brow',[[e,frame('exposed',true)],[a,frame('hero-v2',true)]]]
+  ['brow',[[e,frame('plain3',true)],[a,frame('swept3',true)]]]
 ]){
-  const mask=alpha(zone+'-zone').map((x,i)=>Number(x>0&&!locked[i]));
+  const mask=alpha(zone+'-zone').map((x,i)=>Number(x>0&&(["tee","jacket"].includes(zone)||!locked[i])));
   const check=(x,y)=>assertChange(x,y,mask,[zone==='brow'?'tavi-brows-rgba':zone]);
   for(const pair of pairs) console.log(zone,check(...pair));
   const broken={...a,rgba:Buffer.from(a.rgba)};

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" stroke-linejoin="round" stroke-linecap="round">
+<g id="guide">
+<path id="scalp" fill="none" stroke="#18ebce" stroke-width="4" d="M285 450C213 47 777 61 726 434" />
+<path id="band" fill="none" stroke="#18ebce" stroke-width="4" d="M262 375Q430 118 740 342L734 380Q462 178 273 417Z" />
+<path id="temples" fill="none" stroke="#18ebce" stroke-width="4" d="M310 365L320 467M715 360L712 451" />
+<path id="eyes" fill="none" stroke="#18ebce" stroke-width="4" d="M304 450L725 464" />
+<path id="lids" fill="none" stroke="#18ebce" stroke-width="4" d="M353 449Q416 400 484 455M591 457Q636 416 695 460" />
+<path id="brows" fill="none" stroke="#18ebce" stroke-width="4" d="M340 395Q403 356 488 401M589 404Q655 365 699 406" />
+<path id="bridge" fill="none" stroke="#18ebce" stroke-width="4" d="M563 404L570 488L601 533L563 549" />
+<path id="mouth" fill="none" stroke="#18ebce" stroke-width="4" d="M476 591L615 597" />
+<path id="jaw" fill="none" stroke="#18ebce" stroke-width="4" d="M307 544Q346 632 528 708L563 706Q710 608 717 510" />
+<path id="ears" fill="none" stroke="#18ebce" stroke-width="4" d="M286 434L316 554M727 439L715 534" />
+<path id="neck" fill="none" stroke="#18ebce" stroke-width="4" d="M398 615Q412 695 353 721M592 635Q591 700 642 715" />
+<path id="clavicles" fill="none" stroke="#18ebce" stroke-width="4" d="M327 761Q497 758 590 803L688 735" />
+<path id="sternum" fill="none" stroke="#18ebce" stroke-width="4" d="M590 803L658 1024" />
+<path id="shoulders" fill="none" stroke="#18ebce" stroke-width="4" d="M170 859L353 721M642 715L796 773" />
+<path id="opening" fill="none" stroke="#18ebce" stroke-width="4" d="M340 700Q472 880 651 948Q721 786 656 681" />
+<path id="turn" fill="none" stroke="#18ebce" stroke-width="4" d="M522 159Q600 394 546 707" />
+<circle cx="512" cy="512" r="509" fill="none" stroke="#e68935" stroke-width="4"/></g></svg>

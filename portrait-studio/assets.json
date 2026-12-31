@@ -631,5 +631,468 @@
     "sha256": "183301c7fac8e4ccc8ba493de9362655f15ed204d5350f65a7930a941dedf106",
     "status": "draft",
     "notes": "Registered rough study export"
+  },
+  {
+    "id": "tavi-turn3",
+    "path": "assets/three-quarter/pilot/tavi/turn3.svg",
+    "inputs": [
+      "tavi-guide"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "9117d7fd63a3d852f0b9ac5c1ab9d1f9532846b8102e52f036512ed1637f7d94",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-tee-zone",
+    "path": "assets/three-quarter/pilot/tavi/tee-zone.svg",
+    "inputs": [],
+    "origin": "new",
+    "status": "draft",
+    "sha256": "10d551afa0ee6c57f2207da365dc5073dd55ccf56e307b79b31152138b5ac693",
+    "notes": "Original r3 paths on blank canvas"
+  },
+  {
+    "id": "tavi-jacket-zone",
+    "path": "assets/three-quarter/pilot/tavi/jacket-zone.svg",
+    "inputs": [],
+    "origin": "new",
+    "status": "draft",
+    "sha256": "16fdc5f5c28595dd927f62dbabdd12844ab0a002792173315492dffacab5180c",
+    "notes": "Original r3 paths on blank canvas"
+  },
+  {
+    "id": "tavi-torso3",
+    "path": "assets/three-quarter/pilot/tavi/torso3.svg",
+    "inputs": [],
+    "origin": "new",
+    "status": "draft",
+    "sha256": "25843d8d4eb5e605666db87cab6d07da214a6c284c2a3c27fd59ea318299eb1d",
+    "notes": "Original r3 paths on blank canvas"
+  },
+  {
+    "id": "tavi-tee3",
+    "path": "assets/three-quarter/pilot/tavi/tee3.svg",
+    "inputs": [],
+    "origin": "new",
+    "status": "draft",
+    "sha256": "97c3f3ed863293b03bfec5d6cb0a6efc985de042c77d361442c302d16ebf4070",
+    "notes": "Original r3 paths on blank canvas"
+  },
+  {
+    "id": "tavi-jacket-back3",
+    "path": "assets/three-quarter/pilot/tavi/jacket-back3.svg",
+    "inputs": [],
+    "origin": "new",
+    "status": "draft",
+    "sha256": "5f39e61a57e8e69eb2aaf2abf6b2e6b78e8441934f362739668f827f9e3db347",
+    "notes": "Original r3 paths on blank canvas"
+  },
+  {
+    "id": "tavi-jacket3",
+    "path": "assets/three-quarter/pilot/tavi/jacket3.svg",
+    "inputs": [],
+    "origin": "new",
+    "status": "draft",
+    "sha256": "0d74f1ffbaa6b0dcb2c186dc1fe3b1884f0306776bf4d863e64255bd23f76324",
+    "notes": "Original r3 paths on blank canvas"
+  },
+  {
+    "id": "tavi-short3",
+    "path": "assets/three-quarter/pilot/tavi/short3.svg",
+    "inputs": [
+      "tavi-short"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "40da69575f9953349fe9e6d9342c4b8ca707b592f3c09328182144b02c6719fb",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-sweep3",
+    "path": "assets/three-quarter/pilot/tavi/sweep3.svg",
+    "inputs": [
+      "tavi-sweep-v2"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "c51ef4c3326e4545ee9d0606c97cb260d393a18145e08370b5d7db37ef2ab80a",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-braid3",
+    "path": "assets/three-quarter/pilot/tavi/braid3.svg",
+    "inputs": [],
+    "origin": "new",
+    "status": "draft",
+    "sha256": "1348d3e0e6c92e293440d2a1fe02c280fe4695e74fa70233e3c85f15f79f4acc",
+    "notes": "Original r3 paths on blank canvas"
+  },
+  {
+    "id": "tavi-braid-tip3",
+    "path": "assets/three-quarter/pilot/tavi/braid-tip3.svg",
+    "inputs": [],
+    "origin": "new",
+    "status": "draft",
+    "sha256": "2ed76fef0a7b23fb538aed66c7aba26cc9bcfdbaa1ed23fb6160f43f47eb61c1",
+    "notes": "Original r3 paths on blank canvas"
+  },
+  {
+    "id": "tavi-braid-tie3",
+    "path": "assets/three-quarter/pilot/tavi/braid-tie3.svg",
+    "inputs": [],
+    "origin": "new",
+    "status": "draft",
+    "sha256": "90605346072a5ec860f4a1d76dfae84cebab2cd5c218ed6cfa7909f86d8e9400",
+    "notes": "Original r3 paths on blank canvas"
+  },
+  {
+    "id": "tavi-turn3-rgba",
+    "path": "assets/three-quarter/pilot/tavi/turn3.png",
+    "inputs": [
+      "tavi-turn3"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "d2c15ee7595c68f58290f22bb9294b5351f7fa3a135329bf1bee3ae1f7d42fda",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-tee-zone-rgba",
+    "path": "assets/three-quarter/pilot/tavi/tee-zone.png",
+    "inputs": [
+      "tavi-tee-zone"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "1108eedd29df4a1f6fd1282b9a3d9ba01c1f0105f92f42fb6fe34ef27f4525c7",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-jacket-zone-rgba",
+    "path": "assets/three-quarter/pilot/tavi/jacket-zone.png",
+    "inputs": [
+      "tavi-jacket-zone"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "34b9dcf95d3b0e13dc31445901d8d38ae84dcb1c4fe3e3fc425df9a9df04faa8",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-torso3-rgba",
+    "path": "assets/three-quarter/pilot/tavi/torso3.png",
+    "inputs": [
+      "tavi-torso3"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "ee41000b2edc2c337862c0389934d8ee6d920e583d3b1138de0b42340588d186",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-tee3-rgba",
+    "path": "assets/three-quarter/pilot/tavi/tee3.png",
+    "inputs": [
+      "tavi-tee3"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "a548d4f9fd701e202589d90dd2fd46187650e977b7688d923f253dbdfeeb124e",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-jacket-back3-rgba",
+    "path": "assets/three-quarter/pilot/tavi/jacket-back3.png",
+    "inputs": [
+      "tavi-jacket-back3"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "e9fc32424a75fb707bfd119c1ce78d94857445de88adb467b5e00cde4ac33b27",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-jacket3-rgba",
+    "path": "assets/three-quarter/pilot/tavi/jacket3.png",
+    "inputs": [
+      "tavi-jacket3"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "1d28b61107646252c98380546b82034f6122a7b5c745ee4d7036664fab434bcc",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-short3-rgba",
+    "path": "assets/three-quarter/pilot/tavi/short3.png",
+    "inputs": [
+      "tavi-short3"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "7c79af5fe253fe0002c1f652acb8d895b00fb1aa25fc02d84c75f10ae378100b",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-sweep3-rgba",
+    "path": "assets/three-quarter/pilot/tavi/sweep3.png",
+    "inputs": [
+      "tavi-sweep3"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "e2e375de7b2df19995afc991e2fcb8b07dd11b308438826f3b434578cbf3050c",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-braid3-rgba",
+    "path": "assets/three-quarter/pilot/tavi/braid3.png",
+    "inputs": [
+      "tavi-braid3"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "4cd87566728aaefc3e1cd29f1e47b234976c51e6ba4fe6d775f421e2632ce1cc",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-braid-tip3-rgba",
+    "path": "assets/three-quarter/pilot/tavi/braid-tip3.png",
+    "inputs": [
+      "tavi-braid-tip3"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "dd1d556e425a06011db2cb0e8cdd16457ef79a9d2006d8af82a5df4d99e602e2",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-braid-tie3-rgba",
+    "path": "assets/three-quarter/pilot/tavi/braid-tie3.png",
+    "inputs": [
+      "tavi-braid-tie3"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "92363e0a7eaf0f71247011324fb603458a1f069788b8ef23a7bc1750977e8379",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-form3",
+    "path": "assets/three-quarter/pilot/tavi/form3.png",
+    "inputs": [
+      "tavi-torso3-rgba",
+      "tavi-head-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "20b9b5d31f9c6bee8d5e6a3b66ae8fd9450b04baefd235c60a36785db332285e",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-shirt3",
+    "path": "assets/three-quarter/pilot/tavi/shirt3.png",
+    "inputs": [
+      "tavi-torso3-rgba",
+      "tavi-tee3-rgba",
+      "tavi-head-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "f7542fe7dcdf4544042596216e33195d248dbe9e70f645bd093d7b5fad7d2f29",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-plain3",
+    "path": "assets/three-quarter/pilot/tavi/plain3.png",
+    "inputs": [
+      "tavi-jacket-back3-rgba",
+      "tavi-torso3-rgba",
+      "tavi-tee3-rgba",
+      "tavi-jacket3-rgba",
+      "tavi-head-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "a749b89a40529c90bdb89d8e35284e0889c478156f144f815c619d5c76683266",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-shortlook3",
+    "path": "assets/three-quarter/pilot/tavi/shortlook3.png",
+    "inputs": [
+      "tavi-jacket-back3-rgba",
+      "tavi-torso3-rgba",
+      "tavi-tee3-rgba",
+      "tavi-jacket3-rgba",
+      "tavi-braid3-rgba",
+      "tavi-braid-tip3-rgba",
+      "tavi-braid-tie3-rgba",
+      "tavi-head-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba",
+      "tavi-short3-rgba"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "1860eb1890ac4e59ad9a5663e52a3d70532828bb9aba7ca7c31886a378589063",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-swept3",
+    "path": "assets/three-quarter/pilot/tavi/swept3.png",
+    "inputs": [
+      "tavi-jacket-back3-rgba",
+      "tavi-torso3-rgba",
+      "tavi-tee3-rgba",
+      "tavi-jacket3-rgba",
+      "tavi-braid3-rgba",
+      "tavi-braid-tip3-rgba",
+      "tavi-braid-tie3-rgba",
+      "tavi-head-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba",
+      "tavi-sweep3-rgba"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "2fe4b9d7d9bd749f02d7a97f96cad95d43041b94b64213d98561ca1aa47eb934",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-free3",
+    "path": "assets/three-quarter/pilot/tavi/free3.png",
+    "inputs": [
+      "tavi-jacket-back3-rgba",
+      "tavi-torso3-rgba",
+      "tavi-tee3-rgba",
+      "tavi-jacket3-rgba",
+      "tavi-head-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba",
+      "tavi-sweep3-rgba"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "93e4b249c827add37d0b7d865451d85f96d699da41c4123bd364e99ce8908112",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-light3",
+    "path": "assets/three-quarter/pilot/tavi/light3.png",
+    "inputs": [
+      "tavi-torso3-rgba",
+      "tavi-tee3-rgba",
+      "tavi-braid3-rgba",
+      "tavi-braid-tip3-rgba",
+      "tavi-braid-tie3-rgba",
+      "tavi-head-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba",
+      "tavi-sweep3-rgba"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "6736f3468cd1a8e4743f8b15381ad6825dddcc0429c87f5a1f5894d8dd47c0d2",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-overlay3",
+    "path": "assets/three-quarter/pilot/tavi/overlay3.png",
+    "inputs": [
+      "tavi-jacket-back3-rgba",
+      "tavi-torso3-rgba",
+      "tavi-tee3-rgba",
+      "tavi-jacket3-rgba",
+      "tavi-braid3-rgba",
+      "tavi-braid-tip3-rgba",
+      "tavi-braid-tie3-rgba",
+      "tavi-head-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba",
+      "tavi-sweep3-rgba",
+      "tavi-turn3-rgba"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "1b19d39042c2afe9596bebb01065ca0815e196475e00a3fd299c2506f02eb918",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-cropfree3",
+    "path": "assets/three-quarter/pilot/tavi/cropfree3.png",
+    "inputs": [
+      "tavi-jacket-back3-rgba",
+      "tavi-torso3-rgba",
+      "tavi-tee3-rgba",
+      "tavi-jacket3-rgba",
+      "tavi-head-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba",
+      "tavi-short3-rgba"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "2fa5d65f8596b3f80cc7dfe21a9be89992d247214c7982f31ea2b05061c2b2b5",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-study3",
+    "path": "assets/three-quarter/pilot/tavi/study3.png",
+    "inputs": [
+      "tavi-form3",
+      "tavi-shirt3",
+      "tavi-plain3",
+      "tavi-shortlook3",
+      "tavi-swept3",
+      "tavi-free3",
+      "tavi-light3",
+      "tavi-overlay3",
+      "tavi-cropfree3"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "21748be5f5efa220e5fb1f5a3c4457db7f10c25f21893e03b66b6f3f38223885",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-detail3",
+    "path": "assets/three-quarter/pilot/tavi/detail3.png",
+    "inputs": [
+      "tavi-shirt3",
+      "tavi-free3",
+      "tavi-swept3",
+      "tavi-shortlook3"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "1c673384450dec6593f475c64d0133c6bef7583e230f6916e3300b0b5c32f1dd",
+    "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-layers3",
+    "path": "assets/three-quarter/pilot/tavi/layers3.png",
+    "inputs": [
+      "tavi-torso3-rgba",
+      "tavi-tee3-rgba",
+      "tavi-jacket-back3-rgba",
+      "tavi-jacket3-rgba",
+      "tavi-short3-rgba",
+      "tavi-sweep3-rgba",
+      "tavi-braid3-rgba",
+      "tavi-braid-tip3-rgba",
+      "tavi-braid-tie3-rgba"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "1ac819aa9a719272820a35c00ef84bc611e36ee72e15f775928a156d5f90d0b0",
+    "notes": "R3 construction, registered coordinates"
   }
 ]
