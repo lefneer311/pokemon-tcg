@@ -1,11 +1,10 @@
-import {versusArt} from './artwork.js';
 import { watchNotices } from './notices.js';
 import { equipment, trainerKit } from './playmat.js';
 import { backArt } from './league.js';
 import {headshot} from './avatar.js';
 import { route } from './kanto.js';
 import { expeditions } from './exchanges.js';
-import { deckBox, portrait, environment } from './story-art.js';
+import { deckBox, portrait, environment, matchupArt } from './story-art.js';
 import { findMatch } from './multiplayer.js';
 import { matchAudio, cue, openAudio, refreshMusicSettings } from './audio.js';
 import { DECKS, CARDS, CARD_BACK, PRIZES, DECK_GROUPS, MODERN_GROUPS, loadDeck } from './cards.js';
@@ -2514,13 +2513,13 @@ function gameHooks(myGame) {
 }
 
 // The opening frame is held locally so the first choice cannot cover the matchup.
-function versus(names, intro) {
+function versus(names, intro, encounter) {
   const badge=$('#battle-avatar');
   badge.innerHTML=headshot(intro[0].avatar);
   badge.hidden=false;
   const scene=document.createElement('dialog');
   scene.className='versus';
-  scene.style.backgroundImage=`url("${versusArt()}")`;
+  scene.style.backgroundImage=`url("${matchupArt(intro[1],encounter)}")`;
   scene.setAttribute('aria-label','Battle matchup');
   const side=i=>{
     const {npc,avatar,deckName}=intro[i];
@@ -2802,7 +2801,7 @@ const networkTable = {
     $('#tips').innerHTML = '';
     resetTable(scene);
     animateDraws = true;
-    const ready=intro && versus([myId,opponent],intro);
+    const ready=intro && versus([myId,opponent],intro,scene);
     return { ready, human: new HumanController(id), hooks: gameHooks(id) };
   },
   move({ p, label }) {

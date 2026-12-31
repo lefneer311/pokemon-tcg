@@ -10,7 +10,7 @@ import {gameArt,versusArt,versusScenes} from '../public/artwork.js';
 import {stickerIds} from '../public/stickers.js';
 import {regionMap} from '../public/kanto-map.js';
 import {route} from '../public/kanto.js';
-import {badgeIcon,portrait,environment,deckBox,product} from '../public/story-art.js';
+import {matchupArt,badgeIcon,portrait,environment,deckBox,product} from '../public/story-art.js';
 import {CARDS,storyImages} from '../public/cards.js';
 import {equipment,trainerKit} from '../public/playmat.js';
 import {backArt,coinArt} from '../public/league.js';
@@ -19,6 +19,17 @@ import {preview,poster,setPortraits} from '../public/cup-art.js';
 
 const badges=route.filter(r=>r.badge).map(r=>r.badge.toLowerCase());
 assert.equal(badges.length,8);
+const solo=matchupArt({npc:true});
+assert.equal(solo,'art/scenes/academy.webp');
+await access('public/'+solo);
+const pvpScene=matchupArt({npc:false});
+assert.ok(versusScenes.some(id=>gameArt('scenes',id)===pvpScene));
+for(const encounter of route) {
+  const url=matchupArt({npc:true},encounter);
+  assert.equal(url,environment(encounter)||solo);
+  if(encounter.badge) assert.ok(url.startsWith('art/gyms/'));
+  await access('public/'+url);
+}
 assert.equal(stickerIds.length,18);
 assert.equal(new Set(Array.from({length:5}, (_,i)=>versusArt(()=>(i+.5)/5))).size,5);
 for(const [group,ids] of Object.entries({badges,stickers:stickerIds,scenes:versusScenes})) {

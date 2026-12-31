@@ -287,6 +287,7 @@
 "routes/victory-road.png","Victory Road"
 "routes/viridian-forest-exit.png","Viridian Forest exit"
 "routes/viridian-forest.png","Viridian Forest"
+"scenes/academy.png","Solo battle introduction fallback"
 "scenes/versus-conservatory.png","Battle introduction"
 "scenes/versus-harbor.png","Battle introduction"
 "scenes/versus-summit.png","Battle introduction"

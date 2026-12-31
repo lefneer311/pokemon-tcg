@@ -14,6 +14,7 @@ function add(folder,key,label) {
   const name=folder+'/'+slug(key)+'.png';
   if (!rows.has(name)) rows.set(name,label);
 }
+add('scenes','academy','Solo battle introduction fallback');
 for(const scene of versusScenes) add('scenes',scene,'Battle introduction');
 add('maps','kanto-terrain','Kanto terrain beneath live routes');
 for(const id of stickerIds) add('stickers',id,'Chat · '+id);

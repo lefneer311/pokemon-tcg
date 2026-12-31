@@ -1,6 +1,6 @@
 import {rivalHeadshot} from './rival-avatar.js';
 import { theme, coverImage } from './deck-covers.js';
-import {trainerImage,slug,gameArt} from './artwork.js';
+import {trainerImage,slug,gameArt,versusArt} from './artwork.js';
 import { storyImages, DECKS, CARDS } from './cards.js';
 // Unmodified OpenMoji SVGs. See vendor/openmoji for attribution and license.
 export function illustration(code) {
@@ -16,12 +16,14 @@ export function portrait(r) {
   return rivalHeadshot(r.name).replace('class="trainer-face"', 'class="kt-icon kt-portrait trainer-face"');
 }
 
+const paintedGyms = new Set(['brock','misty','lt-surge','erika','koga','sabrina','blaine','giovanni']);
 const paintedRoutes = new Set(['viridian-forest','viridian-forest-exit','route-3','mt-moon']);
 export function environment({place,name,badge}) {
   const location=slug(place);
   const gym=badge && (storyImages['gyms-'+slug(name)] || storyImages['gyms-'+location] || storyImages['gyms-'+slug(badge)]);
   return gym || storyImages['buildings-'+location] || storyImages['routes-'+location] ||
     (location==='viridian-forest-exit' && storyImages['routes-viridian-forest']) ||
+    (badge && paintedGyms.has(slug(name)) && gameArt('gyms',slug(name))) ||
     (paintedRoutes.has(location) ? gameArt('routes',location) : '');
 }
 
@@ -66,3 +68,8 @@ const insignia = {
 export const badgeIcon = (name, embedded=false) => !embedded
   ? `<svg width="27" height="27" viewBox="0 0 32 32" aria-hidden="true"><image href="${gameArt('badges',slug(name))}" width="32" height="32"/></svg>`
   : `<svg width="27" height="27" viewBox="0 0 32 32" stroke="#253858" stroke-width="1.3" aria-hidden="true">${insignia[name]}</svg>`;
+
+export function matchupArt(opponent, encounter) {
+  if (encounter) return environment(encounter) || gameArt('scenes','academy');
+  return opponent.npc ? gameArt('scenes','academy') : versusArt();
+}
