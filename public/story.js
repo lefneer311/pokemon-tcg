@@ -1,3 +1,4 @@
+import { equipment } from './playmat.js';
 import {headshot,editAvatar} from './avatar.js';
 import {restrictions,bonuses,challengeReward} from './battle-challenges.js';
 import {showCup,cupRecords} from './tournament-ui.js';
@@ -8,7 +9,7 @@ import { t } from './i18n.js';
 import { accessories, premium, premiumCost, rematchLimit, rotation, tracks, tokens, label, monthlyPrize, skins, backArt, coinArt, baseCoins, winnerCoins } from './league.js';
 import { available, price, values, surplus, trades, expeditions } from './exchanges.js';
 import { promoFace } from './promos.js';
-import { covers, theme, coverImage } from './deck-covers.js';
+import { covers, theme, coverImage, boxNameLimit } from './deck-covers.js';
 import { face } from './classic.js';
 import { badgeIcon, illustration, portrait, product, deckBox, environment } from './story-art.js';
 import { CARDS, DECKS, promos } from './cards.js';
@@ -895,12 +896,15 @@ export function openStory(explainCard, start, online) {
     render();
     el('#kt-name').focus();
   }
+  function personalBox(d, shortName) {
+    return equipment({key:d.id,cover:d.cover,title:d.name,box:p.styles.box,shortName}).box;
+  }
   function deckPicker() {
     const decks = choices();
     el('section').innerHTML = `<div class="kt-controls"><h2>Choose a deck</h2>${createButton()}</div>
-      <p>Choose a coin and card back, view the card list or edit a copy. Your original decks stay intact.</p>
+      <p>Customize the box label, coin and card back, view the card list or edit a copy. Your original decks stay intact.</p>
       <div class="kt-decks">${decks.map(d => `<button>
-        ${deckBox(d.id,d.cover,d.name)}<b>${esc(d.name)}</b>
+        ${personalBox(d,p.deckStyles?.[d.id]?.shortName)}<b>${esc(d.name)}</b>
         <small>${d.format ? 'Preconstructed' : 'Custom'} · ${sum(d.list)} cards</small>
         </button>`).join('')}</div>`;
     el('#kt-create').onclick=createDeck;
@@ -910,18 +914,25 @@ export function openStory(explainCard, start, online) {
       render();
     });
   }
-  function deckSettings(id) {
+  function deckSettings(deck) {
+    const id=deck.id;
     const panel=el('#kt-deck-style');
     const kinds=['back','coin'];
     const value=kind=>panel.elements[kind].value;
     function update() {
+      panel.querySelector('[data-preview="box"]').innerHTML=personalBox(deck,value('shortName').trim());
       for (const kind of kinds) {
         const style=value(kind)==='inherit'?p.styles[kind]:value(kind);
         panel.querySelector('[data-preview="'+kind+'"]').innerHTML=preview(style);
       }
       el('#kt-style-status').textContent='';
     }
-    panel.innerHTML=`<b>Battle designs</b>${kinds.map(kind=>{
+    panel.innerHTML=`<b>Battle designs</b>
+      <span data-preview="box"></span>
+      <label>Deck short name
+        <input name="shortName" maxlength="${boxNameLimit}" placeholder="Default label">
+        <small>Box only · Up to ${boxNameLimit} characters · Visible in battle</small>
+      </label>${kinds.map(kind=>{
       const options=p.styles.unlocked.filter(key=>skins[key]?.kind===kind);
       return `<label>${kind==='back'?'Card back':'Coin'} <select name="${kind}">
         <option value="inherit">Account · ${skins[p.styles[kind]]?.name || 'Standard'}</option>
@@ -929,14 +940,16 @@ export function openStory(explainCard, start, online) {
         ${options.map(key=>`<option value="${key}">${esc(skins[key].name)}</option>`).join('')}
         </select></label><span data-preview="${kind}"></span>`;
     }).join('')}<button>Save designs</button><small role="status" id="kt-style-status"></small>`;
+    panel.elements.shortName.value=p.deckStyles?.[id]?.shortName || '';
+    panel.elements.shortName.oninput=update;
     for (const kind of kinds) panel.elements[kind].value=p.deckStyles?.[id]?.[kind] ?? 'inherit';
     update();
     panel.onchange=update;
     panel.onsubmit=async e=>{
       e.preventDefault();
-      const fields={id};
+      const fields={id,shortName:value('shortName').trim()};
       for (const kind of kinds) fields[kind]=value(kind)==='inherit'?null:value(kind);
-      const controls=panel.querySelectorAll('button,select');
+      const controls=panel.querySelectorAll('button,select,input');
       controls.forEach(c=>c.disabled=true);
       try { await refresh('deckStyle',fields); }
       finally { controls.forEach(c=>c.disabled=false); }
@@ -996,7 +1009,7 @@ export function openStory(explainCard, start, online) {
     if (editing) {
       if (creating) {
         el('#kt-kind').value='';
-      } else deckSettings(base.id);
+      } else deckSettings(base);
       el('#kt-name').oninput=validate;
       el('#kt-load').onclick = () => { editingDeck = false; render(); };
       const design = () => el('.kt-design input:checked').value;

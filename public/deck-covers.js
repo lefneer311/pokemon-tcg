@@ -31,9 +31,20 @@ export function theme(key, type) {
   return themes[key] || types[type] || 'halo';
 }
 
+export const boxNameLimit = 20;
+
+// Measure before XML escaping. Constrain long or unusually wide labels to the frame.
+export function boxText(value, maxSize) {
+  const letters = [...value.trim().toUpperCase()].slice(0, boxNameLimit);
+  const width = letters.reduce((n,c)=>n+(/[MW@]|[^ -~]/.test(c) ? 1.05 : /[I .']/.test(c) ? .36 : .76),0);
+  const size = Math.min(maxSize, 200 / width);
+  const fit = size < maxSize ? ' textLength="200" lengthAdjust="spacingAndGlyphs"' : '';
+  const text = letters.join('').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  return `<tspan font-size="${size}"${fit}>${text}</tspan>`;
+}
+
 export function coverImage(id, title, key = id) {
   const [label,sky,mid,sun,ink,scene] = covers[id];
-  const name = (title || label).toUpperCase().replaceAll('&','&amp;').replaceAll('<','&lt;');
   let seed = [...key].reduce((s,c)=>(s*31+c.charCodeAt(0))>>>0,1);
   const rand = n => Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n);
   const repeat = (n,f) => Array.from({length:n},(_,i)=>f(i)).join('');
@@ -60,7 +71,7 @@ export function coverImage(id, title, key = id) {
     <g fill="#${ink}">${motifs[scene]}<path d="${ridge(253,37,20)}"/><path d="M0 251H240V324H0Z"/></g>
     <g fill="none" stroke="#${sun}"><rect x="9" y="9" width="222" height="306" rx="5"/><path d="M28 247H104L120 237 136 247H212"/></g>
     <g text-anchor="middle" font-family="sans-serif" font-weight="900">
-      <text x="120" y="278" fill="white" font-size="${Math.min(27,303/name.length)}">${name}</text>
+      <text x="120" y="278" fill="white">${boxText(title || label,27)}</text>
       <text x="120" y="300" fill="#${sun}" font-size="10" letter-spacing="3">60 CARD DECK</text>
     </g></svg>`;
   return 'data:image/svg+xml,'+encodeURIComponent(svg).replaceAll("'",'%27');

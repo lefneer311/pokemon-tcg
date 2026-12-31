@@ -401,9 +401,16 @@ try {
   await account('deckStyle',{id:'missing',...look},400);
   await account('deckStyle',{id:deck,...look,coin:'Boulder'},400);
   await account('deckStyle',{id:deck,...look});
+  await account("deckStyle",{id:deck,...look,shortName:"x".repeat(21)},400);
+  await account("deckStyle",{id:deck,...look,shortName:123},400);
+  const labeled=await account("deckStyle",{id:deck,...look,shortName:"W".repeat(20)});
+  assert.equal(labeled.deckStyles[deck].shortName,"W".repeat(20));
+  await account("deckStyle",{id:"ash",...look,shortName:"  First light  "});
   await account('deckStyle',{id:'ash',...look});
   assert.equal((await challenge(0)).back,'Boulder');
-  await account('deckStyle',{id:'ash',back:null,coin:null});
+  assert.equal((await challenge(0)).shortName,"First light");
+  await account("deckStyle",{id:"ash",back:null,coin:null,shortName:""});
+  assert.equal((await challenge(0)).shortName,undefined);
   assert.equal((await challenge(0)).back,'');
   const legacyAvatar=[1,2,0,2,3,1,4,3,2,5];
   assert.equal(headshot(legacyAvatar),headshot(appearance(legacyAvatar)));
@@ -445,7 +452,7 @@ try {
   assert.equal(opening.equipment[0].back,look.back);
   assert.equal(opening.equipment[0].coin,look.coin);
   const remote = await match('poll', { token: b.token, wait: true });
-  assert.deepEqual(remote.equipment[1], { cover: opening.equipment[0].cover || 'halo', coin: look.coin, back:look.back });
+  assert.deepEqual(remote.equipment[1], { shortName:'W'.repeat(20), cover: opening.equipment[0].cover || 'halo', coin: look.coin, back:look.back });
   assert.equal(remote.equipment[0].key,'zap');
   assert.deepEqual(remote.intro,[...opening.intro].reverse());
   assert.deepEqual(remote.intro[1],{avatar,deckName:'Promo deck',npc:false});

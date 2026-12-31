@@ -17,6 +17,13 @@ import {equipment,trainerKit} from '../public/playmat.js';
 import {backArt,coinArt} from '../public/league.js';
 import {appearance,headshot,validAvatar} from '../public/avatar.js';
 import {preview,poster,setPortraits} from '../public/cup-art.js';
+for (const kit of [{key:'gym-misty'}, {key:'ash'}, {cover:'halo',title:'Long custom deck name'}, {box:'bug-catcher-sam-box'}]) {
+  const html=decodeURIComponent(equipment({...kit,shortName:'A & <B>'}).box);
+  assert.ok(html.includes('A &amp; &lt;B&gt;'));
+}
+storyImages['decks-ash']='/mounted.webp';
+assert.match(equipment({key:'ash',shortName:'Storm'}).box,/mounted.webp.*STORM/s);
+delete storyImages['decks-ash'];
 
 for (const [i,r] of route.entries()) {
   if (!r.badge) continue;

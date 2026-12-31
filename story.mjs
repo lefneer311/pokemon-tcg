@@ -5,7 +5,7 @@ import * as cup from './public/tournaments.js';
 import { advance, milestones, trainerName } from './public/progression.js';
 import { season, award, skins, tokens, accessories, rematchLimit, premium, premiumCost } from './public/league.js';
 import { defaultReserve, available, surplus, price, trades, expeditions } from './public/exchanges.js';
-import { covers } from './public/deck-covers.js';
+import { covers, boxNameLimit } from './public/deck-covers.js';
 import { createHash, randomBytes, randomInt, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -535,6 +535,10 @@ function edit(p, data, account) {
   if (op==='deckStyle') {
     check(p.decks.includes(id) || p.custom.some(d=>d.id===id), 'Select an owned deck.');
     const overrides={};
+    const label = data.shortName === undefined ? p.deckStyles?.[id]?.shortName ?? '' : data.shortName;
+    check(typeof label === 'string' && label.length <= boxNameLimit && !/[\p{Cc}\p{Cs}]/u.test(label),
+      `Use up to ${boxNameLimit} characters for the deck box.`);
+    if (label.trim()) overrides.shortName = label.trim();
     for (const kind of ['coin','back']) {
       const value=data[kind];
       if (value===null) continue; // Follow the account setting, including future changes.

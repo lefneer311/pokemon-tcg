@@ -178,8 +178,8 @@ function pair(a, b, campaign) {
           deckKey:typeof s.deck==='string' ? s.deck : undefined
         }));
         views[i].equipment=[
-          {...own,box:seat.style?.box,coin:seat.style?.coin,back:seat.style?.back},
-          campaign && !a.cup ? {index:campaign.index} : {cover:other.deck.cover || 'halo',box:other.style?.box,coin:other.style?.coin,back:other.style?.back},
+          {...own,shortName:seat.style?.shortName,box:seat.style?.box,coin:seat.style?.coin,back:seat.style?.back},
+          campaign && !a.cup ? {index:campaign.index} : {cover:other.deck.cover || 'halo',shortName:other.style?.shortName,box:other.style?.box,coin:other.style?.coin,back:other.style?.back},
         ];
       }
       views[i].opponent = seat.opponent;
