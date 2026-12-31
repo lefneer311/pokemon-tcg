@@ -63,8 +63,6 @@
     },
     "noses": {
       "Button": "poses/forward/noses/button.webp",
-      "Rounded": "poses/forward/noses/rounded.webp",
-      "Fine": "poses/forward/noses/fine.webp",
       "Straight": "poses/forward/noses/straight.webp",
       "Plane": "poses/forward/noses/plane.webp"
     },

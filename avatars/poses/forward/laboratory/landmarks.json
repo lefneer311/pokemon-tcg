@@ -16,7 +16,7 @@
  "jacket":["Shoulder L","Shoulder R","Clavicle"],"skin":["Neck L","Neck R"]
  },
  "eyes":{"Gentle":[423,473,602,473],"Focus":[424,467,609,467],"Poised":[424,451,608,451]},
- "nose":{"Button":[512,574],"Fine":[512,575],"Rounded":[512,572]},
+ "nose":{"Button":[512,574]},
  "glasses":{"Wire":[512,449,214]},
  "limits":{"scale":[0.83,1.18],"degrees":12,"offset":35}
 }

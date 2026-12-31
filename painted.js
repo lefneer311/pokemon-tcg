@@ -8,7 +8,7 @@ const options11={
  length:['Length','Short','Bob','Waves'],
  eyes:['Eyes','Attentive','Poised','Focus','Gentle'],
  brows:['Brows','Lifted','Soft','Arched','Bold'],
- nose:['Nose','Sculpted','Button','Rounded','Fine'],
+ nose:['Nose','Sculpted','Button'],
  mouth:['Expression','Quiet smile','Laugh','Grin','Calm','Smirk'],
  glasses:['Glasses','Brass','Wire','None'],
  earrings:['Earrings','Hoops','Gold','Turquoise','Star','None'],
@@ -92,12 +92,20 @@ function paint11({config:q,p,swaps:s}){
  }
  if(s.length)fit('length','hair-back',540,390,512,450,.85,.88);
  if(s.jacket){
-   fit('jacket','clothing',558,822,512,804,1.14,1.04,0);
+   // One pose transform for the shoulders, ribbing and matching skin cutout.
+   const pose=new DOMMatrix().translate(569,855).rotate(5).scale(.94,1.09).translate(-558,-822);
+   plate('clothing',s.jacket);
+   position('jacket',()=>{
+     ctx.transform(pose.a,pose.b,pose.c,pose.d,pose.e,pose.f);
+     ctx.scale(1.14,1.04);ctx.drawImage(temp,558/1.14-512,822/1.04-804);
+   });
    // Continue the painted neck behind the taller knit neckline, following
    // the two inside seams and the linen V on the alternate garment.
    plate('knitNeck');position('skin',()=>{
    ctx.save();
-   ctx.clip(new Path2D('M0 0H1024V697H688Q630 729 624 776L618 823L560 853L497 823Q494 752 464 730L397 697H0Z'));
+   const neckline=new Path2D();
+   neckline.addPath(new Path2D('M0 0H1024V697H688Q630 729 624 776L618 823L560 853L497 823Q494 752 464 730L397 697H0Z'),pose);
+   ctx.clip(neckline);
    ctx.drawImage(temp,0,0);
    ctx.restore()});
  }else{draw('coat');draw('skin')}
@@ -112,11 +120,21 @@ function paint11({config:q,p,swaps:s}){
    });
  }
  else draw('eyes');
- if(s.brows)fit('brows','eyebrows',541,318,512,396,.79,.72);
+ if(q.brows==='Bold'){
+   // Move only the canvas-right arch outward, before mirroring.
+   plate('eyebrows',s.brows);
+   position('brows',()=>{
+     ctx.translate(541,318);ctx.rotate(-.077);ctx.scale(.79,.72);
+     ctx.drawImage(temp,0,0,512,1024,-512,-396,512,1024);
+     ctx.drawImage(temp,512,0,512,1024,16,-396,512,1024);
+   });
+ }
+ else if(s.brows)fit('brows','eyebrows',541,318,512,396,.79,.72);
  else draw('brows');
  if(s.nose)fit('nose','noses',...guide.points['Nose tip'],...guide.nose[q.nose],.86,.86,-.057);
  else draw('nose');
- if(s.mouth)fit('mouth','mouths',562,524,512,650,.76,.75);
+ if(q.mouth==='Smirk')fit('mouth','mouths',562,518,522,648,.68,.60,.032);
+ else if(s.mouth)fit('mouth','mouths',562,524,512,650,.76,.75);
  else draw('smile');
  if(q.hair==='Undercut')draw('sweep');
  if(s.earrings){

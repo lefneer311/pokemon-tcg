@@ -81,3 +81,9 @@ Inspect solid hair and clothing on bright and dark backgrounds. Near-opaque pixe
 - Verify the immutable references with `(cd references/approved-11 && sha256sum -c SHA256SUMS)`. Run `node build.mjs && node assembled.mjs && node calibration-test.mjs` with Playwright and Chromium. Reject any changed default top-row PNG. Never regenerate the baselines to pass.
 - Follow the [calibration sequence](studies/lab-12/README.md) for every new profile. Inspect each eye uncovered and through every frame, normal and mirrored. Check pupil centers, inner and outer corners, lid clearance, bridge contact, nose planes and mouth corners against the three originals. Check ear heights, jewelry, crown, jaw and collar independently.
 - Save a comparison and fitting JSON for each candidate. Inspect at full size and navigation size. Resolve transform warnings and visually check clipping, seams and expression even when no warning appears.
+
+## Revision 13 · Relaxed shoulders and expression
+
+- Compare every garment with the unclothed pose landmarks and approved coat in both orientations. Check unequal shoulder heights and widths, collar clearance, continuous neck edges and a fastening that tracks the torso. Reject a centered, square replacement bust.
+- Inspect Bold with the fringe clear and glasses off, then with Wire and mirror enabled. Check the inner gap over the bridge and each arch over its own pupil. Check Smirk against Quiet smile for distance from nose and chin, centered lower lip and a restrained corner lift.
+- Keep Rounded and Fine out of all selectable libraries and random presets. The historical plates are rejected references.

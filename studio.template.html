@@ -6,7 +6,7 @@
 #stage{position:relative}#marks{position:absolute;inset:0;touch-action:none;cursor:crosshair;box-shadow:none}#cal{padding:14px;background:#ece1cb;border-radius:12px;margin-bottom:16px}summary{cursor:pointer;font-weight:bold;color:#244f47}#tools article{margin-top:10px;gap:8px}#tools input[type=checkbox]{width:18px;height:18px;vertical-align:middle}#tools output{display:block;margin-top:8px;font-size:14px}#tools button{font-size:14px}#tools input{min-width:0}#tools label,#tools article>*{min-width:0}section{z-index:1}
 </style>
 <main><section><div id="stage"><canvas width="1024" height="1024" aria-label="Your portrait"></canvas><canvas id="marks" width="1024" height="1024" hidden></canvas></div><footer><button id="mix">Surprise me</button><button id="save">Save PNG</button></footer></section>
-<div><small>TRAINER STUDIO &nbsp; / &nbsp; 12</small><h1>Portrait workshop</h1>
+<div><small>TRAINER STUDIO &nbsp; / &nbsp; 13</small><h1>Portrait workshop</h1>
 <label>View<select id="view"><option value="painted">Laboratory · painted layers</option><option value="study">Master painting · reference</option><option value="editor">Layer editor · revision 9</option></select></label>
 <details id="cal"><summary>Artist calibration</summary><div id="tools"></div></details><p id="note">Single painted figure for review. Change the scene or mirror the portrait. Switch to painted layers to customize this portrait.</p><label><input id="mirror" type="checkbox"> Mirror image</label><article id="parts"></article><article id="painted" hidden></article><h2>Paint palette</h2><article id="colors"></article><button id="reset">Revision 9 study</button></div></main>
 <script>

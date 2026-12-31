@@ -1,5 +1,7 @@
 # Painted player avatars
 
+[Revision 13 · relaxed shoulders and expression](studies/lab-13/sheet.png) · [Download studio](previews/studio.html)
+
 [Revision 12 · interactive calibration](studies/lab-12/README.md) · [Studio HTML](previews/studio.html) · [Fitting sheet](studies/lab-12/sheet.png)
 
 [Revision 11 · painted layers](studies/lab-11/README.md) · [Nine studio renders](studies/lab-11/sheet.png)

@@ -16,10 +16,10 @@ try{
   const plain={glasses:'None',earrings:'None',piercings:'None'};
   const samples=[{},plain,{...plain,hair:'None'},
    {hair:'Part',length:'Waves',brows:'Soft',glasses:'Wire',eyes:'Gentle',mouth:'Laugh',nose:'Button',earrings:'Star',headwear:'Bow',jacket:'Varsity'},
-   {hair:'Breeze',eyes:'Focus',nose:'Rounded',mouth:'Grin',brows:'Bold',earrings:'Gold',glasses:'None',Skin:'#a56849',Hair:'#762c21',Primary:'#183248',Secondary:'#e2bb42',Iris:'#277d80'},
-   {hair:'Curls',length:'Bob',eyes:'Poised',nose:'Fine',mouth:'Calm',brows:'Arched',earrings:'Turquoise',jacket:'Varsity'},
+   {hair:'Breeze',eyes:'Focus',nose:'Sculpted',mouth:'Grin',brows:'Bold',earrings:'Gold',glasses:'None',Skin:'#a56849',Hair:'#762c21',Primary:'#183248',Secondary:'#e2bb42',Iris:'#277d80'},
+   {hair:'Curls',length:'Bob',eyes:'Poised',nose:'Button',mouth:'Calm',brows:'Arched',earrings:'Turquoise',jacket:'Varsity'},
    {Skin:'#794532',Hair:'#334a68',Iris:'#396e81',Frames:'#23324b',Primary:'#1c6467',Secondary:'#e6c477'},
-   {glasses:'None',mouth:'Smirk',jacket:'Varsity',Hair:'#b26d35',Skin:'#fac8a3',headwear:'Bow'},
+   {mirrored:true,brows:'Bold',glasses:'Wire',mouth:'Smirk',jacket:'Varsity',Hair:'#b26d35',Skin:'#fac8a3',headwear:'Bow'},
    {mirrored:true,backgrounds:'Harbor'}];
   for(const [i,opts] of samples.entries()){
     await preset11(opts);
@@ -41,5 +41,5 @@ try{
  for(const k of ['assembled','plain','bare'])if(!readFileSync('references/approved-11/'+k+'.png').equals(Buffer.from(files[k].split(',')[1],'base64')))throw Error('Changed approved portrait '+k);
  if(files.comparison.count)throw Error("Master pixel regression");
  if(!readFileSync("studies/lab-10/portrait.png").equals(Buffer.from(files.assembled.split(",")[1],"base64")))throw Error("Saved master mismatch");
- for(const [file,url] of Object.entries(files))if(file==='sheet')writeFileSync('studies/lab-12/'+file+'.png',Buffer.from(url.split(',')[1],'base64'));
+ for(const [file,url] of Object.entries(files))if(file==='sheet')writeFileSync('studies/lab-13/'+file+'.png',Buffer.from(url.split(',')[1],'base64'));
 }finally{await browser.close()}

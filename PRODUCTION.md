@@ -12,6 +12,7 @@ Before every artwork request, open all three frozen Revision 11 portraits at ful
 4. Keep each brief, exact submitted prompt, source images or durable IDs, generation settings when known, source rights, date, master, export path, checks and verdict together in the production record. Record any edits to the emitted prompt. Follow Academy §10 for provenance. Keep private working files outside the runtime library. Record the failed criterion and proposed fix before a retry.
 
 ## Required direction for each prompt
+Give every portrait a relaxed, slightly turned torso even with a forward gaze. Establish unequal shoulder heights and visible widths, then register each garment to those shoulders, neck and clavicle. Keep the fastening aligned with the torso. Mirror the entire pose together. Never restore squared shoulders on a clothing swap.
 Use the approved Revision 11 top row as the benchmark. Inspect the uncovered eyes, brow arcs, nose planes and mouth corners before fitting glasses. Preserve the master’s expression, brushwork, light and anatomy across swaps.
 
 Paint one coherent person in Sunlit Analog Adventure. Keep the approved NPC’s head scale, bust depth, silhouette, gaze, expression, ink pressure, restrained cel shadows, paper texture and warm upper-left light. Study the full square first. Preserve the distance from ear to shoulder and the space between jaw and collar. Inspect at equal pupil spacing separately. A tight face crop can hide a missing neck.
