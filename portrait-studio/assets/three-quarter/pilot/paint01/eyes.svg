@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(357 451)"><path  fill="#fff6e5" stroke="none" stroke-width="0" d="M0 0Q57 -49 127 7L116 33Q55 67 13 30Z" /><path fill="#d5baca" d="M1 0Q58 -48 125 6Q62 -18 9 17Z"/>
+<g id="iris0">
+<path  fill="#316161" stroke="#302539" stroke-width="5" d="M52 -17Q28 44 77 46Q111 46 102 -7Q78 -24 52 -17Z" /><path fill="#69ac93" d="M47 17Q66 47 103 16Q93 50 65 41Q51 37 47 17Z"/>
+<path fill="#cccf84" d="M53 29L64 32L60 36ZM90 35L97 27L90 30Z"/>
+</g>
+<g id="ink0">
+<path  fill="#302539" stroke="none" stroke-width="0" d="M58 -10Q47 26 79 30Q99 27 95 -8ZM-15 -16L5 -11Q68 -58 130 10Q66 -32 10 11L17 25L-13 -3L4 0Z" /><path  fill="none" stroke="#302539" stroke-width="3" d="M30 42Q47 50 65 49M17 -29Q62 -52 101 -28" /></g>
+<path  fill="#ffffff" stroke="none" stroke-width="0" d="M55 -8a10 10 0 1 0 1 0" /><path fill="#fffbdd" d="M90 19a4 4 0 1 0 1 0M22 56l16 -3L28 58Z"/>
+</g><g transform="translate(593 457) scale(.79 1)"><path  fill="#fff6e5" stroke="none" stroke-width="0" d="M0 0Q57 -49 127 7L116 33Q55 67 13 30Z" /><path fill="#d5baca" d="M1 0Q58 -48 125 6Q62 -18 9 17Z"/>
+<g id="iris1">
+<path  fill="#316161" stroke="#302539" stroke-width="5" d="M52 -17Q28 44 77 46Q111 46 102 -7Q78 -24 52 -17Z" /><path fill="#69ac93" d="M47 17Q66 47 103 16Q93 50 65 41Q51 37 47 17Z"/>
+<path fill="#cccf84" d="M53 29L64 32L60 36ZM90 35L97 27L90 30Z"/>
+</g>
+<g id="ink1">
+<path  fill="#302539" stroke="none" stroke-width="0" d="M58 -10Q47 26 79 30Q99 27 95 -8ZM-15 -16L5 -11Q68 -58 130 10Q66 -32 10 11L17 25L-13 -3L4 0Z" /><path  fill="none" stroke="#302539" stroke-width="3" d="M30 42Q47 50 65 49M17 -29Q62 -52 101 -28" /></g>
+<path  fill="#ffffff" stroke="none" stroke-width="0" d="M55 -8a10 10 0 1 0 1 0" /><path fill="#fffbdd" d="M90 19a4 4 0 1 0 1 0M22 56l16 -3L28 58Z"/>
+</g><g id="freckles">
+<path fill="#9e5243" d="M376 525a3 3 0 1 0 1 0M402 519a4 3 0 1 0 1 0M420 531a3 3 0 1 0 1 0M664 524a3 3 0 1 0 1 0"/>
+</g>
+</svg>

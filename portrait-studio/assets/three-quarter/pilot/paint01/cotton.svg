@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" stroke-linecap="round" stroke-linejoin="round">
+<g id="local">
+<path fill="#ffedca" stroke="#302539" stroke-width="9" d="M89 1044Q103 814 213 777L317 728Q333 721 346 733C433 813 591 874 640 723Q644 710 657 715L792 762Q890 805 900 1044Z"/></g>
+<g id="details">
+<path fill="none" stroke="#302539" stroke-width="4" d="M309 732C410 830 613 913 667 719M192 790Q335 844 346 1044M796 769Q829 901 801 1004"/></g>
+<defs><clipPath id="surface"><path d="M89 1044Q103 814 213 777L317 728Q333 721 346 733C433 813 591 874 640 723Q644 710 657 715L792 762Q890 805 900 1044Z"/></clipPath></defs><g clip-path="url(#surface)"><g id="folds">
+<path fill="#d3afa0" d="M631 805Q662 778 673 722L840 777L933 1030H690L641 930L696 962ZM167 820Q294 880 330 1024H247L285 999Z"/>
+</g>
+<path fill="#fffde4" d="M202 794L306 743Q363 807 440 825L302 795L336 814Z"/>
+</g><defs><pattern width="19" height="23" patternUnits="userSpaceOnUse" id="tooth"><path stroke="#fff7df" stroke-width="1.4" opacity=".09" d="M2 5l2 -1M12 18l2 0M6 15h1M15 8h2M7 1h2"/><path stroke="#382438" opacity=".08" d="M3 11h2M9 7l2 -1M17 21h2M10 13h1"/></pattern></defs><g id="texture">
+<path fill="url(#tooth)" d="M89 1044Q103 814 213 777L317 728Q333 721 346 733C433 813 591 874 640 723Q644 710 657 715L792 762Q890 805 900 1044Z"/></g>
+</svg>

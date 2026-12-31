@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" stroke-linecap="round" stroke-linejoin="round">
+<g id="local">
+<path fill="#f3b481" stroke="#302539" stroke-width="9" d="M394 580Q425 703 337 731C276 762 189 770 149 847Q118 906 105 1040H884Q879 808 781 765L645 715Q583 696 594 615Z"/></g>
+<g id="details">
+<path fill="#c77160" stroke="none" stroke-width="0" d="M405 614L590 644Q595 692 612 701L520 772L546 719L400 676Z"/>
+<path fill="none" stroke="#302539" stroke-width="4" d="M354 758Q489 764 566 799M608 791L660 749M183 813Q324 848 345 1040M789 785Q826 889 800 970M389 709L466 756"/></g>
+<defs><clipPath id="surface"><path d="M394 580Q425 703 337 731C276 762 189 770 149 847Q118 906 105 1040H884Q879 808 781 765L645 715Q583 696 594 615Z"/></clipPath></defs><g clip-path="url(#surface)"><path fill="#ca735e" d="M402 611L601 630L610 709L520 772L544 725L399 676Z"/>
+<path fill="#ffda99" d="M357 749L462 767L426 751Z"/>
+</g><defs><pattern width="19" height="23" patternUnits="userSpaceOnUse" id="tooth"><path stroke="#fff7df" stroke-width="1.4" opacity=".09" d="M2 5l2 -1M12 18l2 0M6 15h1M15 8h2M7 1h2"/><path stroke="#382438" opacity=".08" d="M3 11h2M9 7l2 -1M17 21h2M10 13h1"/></pattern></defs><g id="texture">
+<path fill="url(#tooth)" d="M394 580Q425 703 337 731C276 762 189 770 149 847Q118 906 105 1040H884Q879 808 781 765L645 715Q583 696 594 615Z"/></g>
+</svg>

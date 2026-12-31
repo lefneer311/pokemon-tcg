@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" stroke-linecap="round" stroke-linejoin="round">
+<g id="local">
+<path fill="#287977" stroke="#302539" stroke-width="9" d="M64 1040Q80 822 186 776L320 719Q431 852 646 950Q707 809 660 711L805 756Q917 798 926 1040Z"/></g>
+<g id="details">
+<path fill="#184752" stroke="none" stroke-width="0" d="M305 732L637 928L656 1024H626L615 963L307 879L350 832L221 811ZM648 946L709 739L784 767L747 800L778 831Z"/>
+<path fill="#51a59a" stroke="#302539" stroke-width="8" d="M271 652L365 692Q445 826 647 951L318 862L362 814L220 790ZM679 643L615 694Q681 773 647 951L764 817L728 792L774 761Z"/>
+<path fill="none" stroke="#302539" stroke-width="4" d="M179 786Q321 819 330 1038M816 767Q859 863 835 1005M647 951L672 1040"/>
+<path fill="#f6af42" stroke="#302539" stroke-width="5" d="M777 900a14 14 0 1 0 1 0"/>
+<path stroke-dasharray="10 9" fill="none" stroke="#302539" stroke-width="3" d="M246 783L380 808L339 856L565 918M752 758L709 791L745 819L682 897"/></g>
+<defs><clipPath id="surface"><path d="M64 1040Q80 822 186 776L320 719Q431 852 646 950Q707 809 660 711L805 756Q917 798 926 1040Z"/></clipPath></defs><g clip-path="url(#surface)"><g id="canvas-shade">
+<path fill="#174550" d="M812 769Q874 910 846 1044H923L884 786ZM182 794Q305 871 319 1040H199L271 1003L226 1002Q283 925 182 794M340 1008L354 934L369 986L467 1024H330ZM719 992L819 942L779 1001L820 991L802 1024H683Z"/>
+</g>
+<g id="sun">
+<path fill="#58aaa0" d="M76 988Q113 828 177 795L219 816L167 816L200 829Q120 828 76 988ZM373 900L545 949L503 953Z"/>
+</g>
+<g id="button">
+<path fill="#ffedac" d="M766 899Q770 885 785 893L775 894Z"/>
+<path fill="#8e4a32" d="M784 899L770 905L772 901Z"/>
+</g>
+</g><defs><pattern width="19" height="23" patternUnits="userSpaceOnUse" id="tooth"><path stroke="#fff7df" stroke-width="1.4" opacity=".09" d="M2 5l2 -1M12 18l2 0M6 15h1M15 8h2M7 1h2"/><path stroke="#382438" opacity=".08" d="M3 11h2M9 7l2 -1M17 21h2M10 13h1"/></pattern></defs><g id="texture">
+<path fill="url(#tooth)" d="M64 1040Q80 822 186 776L320 719Q431 852 646 950Q707 809 660 711L805 756Q917 798 926 1040Z"/></g>
+</svg>

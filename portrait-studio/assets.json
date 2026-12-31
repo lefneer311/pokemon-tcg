@@ -5,8 +5,9 @@
     "origin": "new",
     "inputs": [],
     "sha256": "54a43a9e81e37e85d5dac9311fce76f087ac39bbd5f97ab954d1c373ef84f52e",
-    "status": "draft",
-    "notes": "Original blank canvas path study, no image inputs"
+    "status": "approved",
+    "notes": "Original blank canvas path study, no image inputs",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-braid-zone",
@@ -23,8 +24,9 @@
     "origin": "new",
     "inputs": [],
     "sha256": "482bae31e451aa8a78bc55639de8ea9b1a618d0f1474f9180dd006c4a9341e5c",
-    "status": "draft",
-    "notes": "Original blank canvas path study, no image inputs"
+    "status": "approved",
+    "notes": "Original blank canvas path study, no image inputs",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-protect",
@@ -32,8 +34,9 @@
     "origin": "new",
     "inputs": [],
     "sha256": "879e55c336e7f7a4a8538135db12280da425e6077b02495b50726f3e2de3fa8d",
-    "status": "draft",
-    "notes": "Original blank canvas path study, no image inputs"
+    "status": "approved",
+    "notes": "Original blank canvas path study, no image inputs",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-guide",
@@ -41,8 +44,9 @@
     "origin": "new",
     "inputs": [],
     "sha256": "520295116481e761d9f37840791354ccf87302a6d14375cf92bbe94770a5e52e",
-    "status": "draft",
-    "notes": "Original blank canvas path study, no image inputs"
+    "status": "approved",
+    "notes": "Original blank canvas path study, no image inputs",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-collar-back",
@@ -68,8 +72,9 @@
     "origin": "new",
     "inputs": [],
     "sha256": "e42ce3d7266aebb4b8922ea5c1fb007c899dcfa33959f0169433f4890a644fa4",
-    "status": "draft",
-    "notes": "Original blank canvas path study, no image inputs"
+    "status": "approved",
+    "notes": "Original blank canvas path study, no image inputs",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-collar",
@@ -86,8 +91,9 @@
     "origin": "new",
     "inputs": [],
     "sha256": "1a952f16be7fd55cd2b85f8c7ccf4bd58848ec8a1242bfa06cb417d09e7fa3cb",
-    "status": "draft",
-    "notes": "Original blank canvas path study, no image inputs"
+    "status": "approved",
+    "notes": "Original blank canvas path study, no image inputs",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-brows",
@@ -95,8 +101,9 @@
     "origin": "new",
     "inputs": [],
     "sha256": "d294e23b079003412d243a2e6b7e5c68cedef1fd644ae49ac253335571144163",
-    "status": "draft",
-    "notes": "Original blank canvas path study, no image inputs"
+    "status": "approved",
+    "notes": "Original blank canvas path study, no image inputs",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-braid-root",
@@ -122,8 +129,9 @@
     "origin": "new",
     "inputs": [],
     "sha256": "c430f1c15575e5503a122cd0a2cfd81e691b15849039c9985efd2f6ad163d684",
-    "status": "draft",
-    "notes": "Original blank canvas path study, no image inputs"
+    "status": "approved",
+    "notes": "Original blank canvas path study, no image inputs",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-sweep",
@@ -131,8 +139,9 @@
     "origin": "new",
     "inputs": [],
     "sha256": "04bf613aaa6ba9271431e71f76d79a3df6aee328ad5282c3c271e4c57d66533a",
-    "status": "draft",
-    "notes": "Original blank canvas path study, no image inputs"
+    "status": "approved",
+    "notes": "Original blank canvas path study, no image inputs",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-front-zone-rgba",
@@ -142,8 +151,9 @@
       "tavi-front-zone"
     ],
     "sha256": "2e71517f77ef1e286dee27e2c1e8571401f33f96399e16996607ccf5f80951f5",
-    "status": "draft",
-    "notes": "Registered rough study export"
+    "status": "approved",
+    "notes": "Registered rough study export",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-braid-zone-rgba",
@@ -164,8 +174,9 @@
       "tavi-brow-zone"
     ],
     "sha256": "58e736fc89d91dcf26686074ff3ec4ccf43b8acb899d76daa58589e63033fc55",
-    "status": "draft",
-    "notes": "Registered rough study export"
+    "status": "approved",
+    "notes": "Registered rough study export",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-protect-rgba",
@@ -175,8 +186,9 @@
       "tavi-protect"
     ],
     "sha256": "43d53b84f5bf8442d492bb14022ec9ac17ce0535c5ee46a54f12f145ff542dd4",
-    "status": "draft",
-    "notes": "Registered rough study export"
+    "status": "approved",
+    "notes": "Registered rough study export",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-guide-rgba",
@@ -219,8 +231,9 @@
       "tavi-head"
     ],
     "sha256": "33fa8a018b7d29b57dae24d6be6277eb36d7d495044c88bb56d512f6d4e25a64",
-    "status": "draft",
-    "notes": "Registered rough study export"
+    "status": "approved",
+    "notes": "Registered rough study export",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-collar-rgba",
@@ -241,8 +254,9 @@
       "tavi-face"
     ],
     "sha256": "dc56aa054ef615038877617aebdf730db82ca0d3579bf921e4959e92f457eeae",
-    "status": "draft",
-    "notes": "Registered rough study export"
+    "status": "approved",
+    "notes": "Registered rough study export",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-brows-rgba",
@@ -252,8 +266,9 @@
       "tavi-brows"
     ],
     "sha256": "a3abbf51ed7cc0590926b9f4d6a7300b7a473cb8bf96c77f3ae2b048a3c49147",
-    "status": "draft",
-    "notes": "Registered rough study export"
+    "status": "approved",
+    "notes": "Registered rough study export",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-braid-root-rgba",
@@ -464,8 +479,9 @@
       "tavi-sweep"
     ],
     "sha256": "ffac98a445955bc06017a67b7742eec5d36b797fbdcd2215370e46e0956ee53b",
-    "status": "draft",
-    "notes": "Registered rough study export"
+    "status": "approved",
+    "notes": "Registered rough study export",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-sweep-v2-rgba",
@@ -639,9 +655,10 @@
       "tavi-guide"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "9117d7fd63a3d852f0b9ac5c1ab9d1f9532846b8102e52f036512ed1637f7d94",
-    "notes": "R3 construction, registered coordinates"
+    "notes": "R3 construction, registered coordinates",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-tee-zone",
@@ -666,36 +683,40 @@
     "path": "assets/three-quarter/pilot/tavi/torso3.svg",
     "inputs": [],
     "origin": "new",
-    "status": "draft",
+    "status": "approved",
     "sha256": "25843d8d4eb5e605666db87cab6d07da214a6c284c2a3c27fd59ea318299eb1d",
-    "notes": "Original r3 paths on blank canvas"
+    "notes": "Original r3 paths on blank canvas",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-tee3",
     "path": "assets/three-quarter/pilot/tavi/tee3.svg",
     "inputs": [],
     "origin": "new",
-    "status": "draft",
+    "status": "approved",
     "sha256": "97c3f3ed863293b03bfec5d6cb0a6efc985de042c77d361442c302d16ebf4070",
-    "notes": "Original r3 paths on blank canvas"
+    "notes": "Original r3 paths on blank canvas",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-jacket-back3",
     "path": "assets/three-quarter/pilot/tavi/jacket-back3.svg",
     "inputs": [],
     "origin": "new",
-    "status": "draft",
+    "status": "approved",
     "sha256": "5f39e61a57e8e69eb2aaf2abf6b2e6b78e8441934f362739668f827f9e3db347",
-    "notes": "Original r3 paths on blank canvas"
+    "notes": "Original r3 paths on blank canvas",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-jacket3",
     "path": "assets/three-quarter/pilot/tavi/jacket3.svg",
     "inputs": [],
     "origin": "new",
-    "status": "draft",
+    "status": "approved",
     "sha256": "0d74f1ffbaa6b0dcb2c186dc1fe3b1884f0306776bf4d863e64255bd23f76324",
-    "notes": "Original r3 paths on blank canvas"
+    "notes": "Original r3 paths on blank canvas",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-short3",
@@ -704,9 +725,10 @@
       "tavi-short"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "40da69575f9953349fe9e6d9342c4b8ca707b592f3c09328182144b02c6719fb",
-    "notes": "R3 construction, registered coordinates"
+    "notes": "R3 construction, registered coordinates",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-sweep3",
@@ -715,36 +737,40 @@
       "tavi-sweep-v2"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "c51ef4c3326e4545ee9d0606c97cb260d393a18145e08370b5d7db37ef2ab80a",
-    "notes": "R3 construction, registered coordinates"
+    "notes": "R3 construction, registered coordinates",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-braid3",
     "path": "assets/three-quarter/pilot/tavi/braid3.svg",
     "inputs": [],
     "origin": "new",
-    "status": "draft",
+    "status": "approved",
     "sha256": "1348d3e0e6c92e293440d2a1fe02c280fe4695e74fa70233e3c85f15f79f4acc",
-    "notes": "Original r3 paths on blank canvas"
+    "notes": "Original r3 paths on blank canvas",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-braid-tip3",
     "path": "assets/three-quarter/pilot/tavi/braid-tip3.svg",
     "inputs": [],
     "origin": "new",
-    "status": "draft",
+    "status": "approved",
     "sha256": "2ed76fef0a7b23fb538aed66c7aba26cc9bcfdbaa1ed23fb6160f43f47eb61c1",
-    "notes": "Original r3 paths on blank canvas"
+    "notes": "Original r3 paths on blank canvas",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-braid-tie3",
     "path": "assets/three-quarter/pilot/tavi/braid-tie3.svg",
     "inputs": [],
     "origin": "new",
-    "status": "draft",
+    "status": "approved",
     "sha256": "90605346072a5ec860f4a1d76dfae84cebab2cd5c218ed6cfa7909f86d8e9400",
-    "notes": "Original r3 paths on blank canvas"
+    "notes": "Original r3 paths on blank canvas",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-turn3-rgba",
@@ -786,9 +812,10 @@
       "tavi-torso3"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "ee41000b2edc2c337862c0389934d8ee6d920e583d3b1138de0b42340588d186",
-    "notes": "R3 construction, registered coordinates"
+    "notes": "R3 construction, registered coordinates",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-tee3-rgba",
@@ -808,9 +835,10 @@
       "tavi-jacket-back3"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "e9fc32424a75fb707bfd119c1ce78d94857445de88adb467b5e00cde4ac33b27",
-    "notes": "R3 construction, registered coordinates"
+    "notes": "R3 construction, registered coordinates",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-jacket3-rgba",
@@ -819,9 +847,10 @@
       "tavi-jacket3"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "1d28b61107646252c98380546b82034f6122a7b5c745ee4d7036664fab434bcc",
-    "notes": "R3 construction, registered coordinates"
+    "notes": "R3 construction, registered coordinates",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-short3-rgba",
@@ -830,9 +859,10 @@
       "tavi-short3"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "7c79af5fe253fe0002c1f652acb8d895b00fb1aa25fc02d84c75f10ae378100b",
-    "notes": "R3 construction, registered coordinates"
+    "notes": "R3 construction, registered coordinates",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-sweep3-rgba",
@@ -852,9 +882,10 @@
       "tavi-braid3"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "4cd87566728aaefc3e1cd29f1e47b234976c51e6ba4fe6d775f421e2632ce1cc",
-    "notes": "R3 construction, registered coordinates"
+    "notes": "R3 construction, registered coordinates",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-braid-tip3-rgba",
@@ -863,9 +894,10 @@
       "tavi-braid-tip3"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "dd1d556e425a06011db2cb0e8cdd16457ef79a9d2006d8af82a5df4d99e602e2",
-    "notes": "R3 construction, registered coordinates"
+    "notes": "R3 construction, registered coordinates",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-braid-tie3-rgba",
@@ -874,9 +906,10 @@
       "tavi-braid-tie3"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "92363e0a7eaf0f71247011324fb603458a1f069788b8ef23a7bc1750977e8379",
-    "notes": "R3 construction, registered coordinates"
+    "notes": "R3 construction, registered coordinates",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-form3",
@@ -1102,9 +1135,10 @@
       "tavi-tee3"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "4ef21c477307d72e892964196f8057efd97d0d341a8f86bfcfdee246c85e0a3c",
-    "notes": "R4 neckline and brow study"
+    "notes": "R4 neckline and brow study",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-tee4-rgba",
@@ -1113,9 +1147,10 @@
       "tavi-tee4"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "d96f22bbd7321cdecd312a6724bf652fbd642cdfa8f73f1b5ff69cbf4a3bc7a7",
-    "notes": "R4 neckline and brow study"
+    "notes": "R4 neckline and brow study",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-sweep4",
@@ -1124,9 +1159,10 @@
       "tavi-sweep3"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "2794da4280021414e7acce3187eda86bd7ff0c01c50e824e77917cd2732fda19",
-    "notes": "R4 neckline and brow study"
+    "notes": "R4 neckline and brow study",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-sweep4-rgba",
@@ -1135,9 +1171,10 @@
       "tavi-sweep4"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "b7c859e84c630289c4bb259fc23b03943627d71a61bbe90c236f270126e82cca",
-    "notes": "R4 neckline and brow study"
+    "notes": "R4 neckline and brow study",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-shirt4",
@@ -1150,9 +1187,10 @@
       "tavi-brows-rgba"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "4de2791b9ca6640b0407c91e68454d84e8d748c39278138fbc45278a06887931",
-    "notes": "R4 neckline and brow study"
+    "notes": "R4 neckline and brow study",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-plain4",
@@ -1186,9 +1224,10 @@
       "tavi-sweep4-rgba"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "e93dc679de5a6f88ed88d7863ce20457dace861d2ec9ec926862892043e0584b",
-    "notes": "R4 neckline and brow study"
+    "notes": "R4 neckline and brow study",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-swept4",
@@ -1207,9 +1246,10 @@
       "tavi-sweep4-rgba"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "819604f0de595e09fd929a7facebaf34aab15bd396370b090c3ec380407345af",
-    "notes": "R4 neckline and brow study"
+    "notes": "R4 neckline and brow study",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-shortlook4",
@@ -1228,9 +1268,10 @@
       "tavi-short3-rgba"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "673bcf1ae33c5615d68d325d499b42425f4afcc9d29a59560280c180a3f4876d",
-    "notes": "R4 neckline and brow study"
+    "notes": "R4 neckline and brow study",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-free4",
@@ -1246,9 +1287,10 @@
       "tavi-sweep4-rgba"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "152f28c136059f7f0eb80733105fc6713f53452d0aa809a8b5ead7622e742df7",
-    "notes": "R4 neckline and brow study"
+    "notes": "R4 neckline and brow study",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
   },
   {
     "id": "tavi-cropfree4",
@@ -1264,8 +1306,830 @@
       "tavi-short3-rgba"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "c8de83fe26d89607de3e6acbd6ea755c6d9bb2cac8a6509419fae4dd30e785be",
-    "notes": "R4 neckline and brow study"
+    "notes": "R4 neckline and brow study",
+    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+  },
+  {
+    "id": "p1-head-source",
+    "path": "assets/three-quarter/pilot/paint01/head.svg",
+    "sha256": "fc3c28dc8e0343792cd6237e281b3be858ee3d477b7cc3d41592af4f712e30b7",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "tavi-head"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-body-source",
+    "path": "assets/three-quarter/pilot/paint01/body.svg",
+    "sha256": "343c107cd9b76ccf3acc1a22acb4fb6ada9cf908c8627b9dd71e4c703684c670",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "tavi-torso3"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-cotton-source",
+    "path": "assets/three-quarter/pilot/paint01/cotton.svg",
+    "sha256": "4f4af171d4d2b73cdc1c7e82005a50b907a64b46c8d9c76eeda87b86c3510bd2",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "tavi-tee4"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-rear-source",
+    "path": "assets/three-quarter/pilot/paint01/rear.svg",
+    "sha256": "cfc4ae0bbc88416e25798461675747daa7aaf7eb8ff2983371bd005d1473d682",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "tavi-jacket-back3"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-coat-source",
+    "path": "assets/three-quarter/pilot/paint01/coat.svg",
+    "sha256": "9d33a15379e693a4cd82dba5a5fd0bc21761365d91d151d3a03ac6ba1b327672",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "tavi-jacket3"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-brows-source",
+    "path": "assets/three-quarter/pilot/paint01/brows.svg",
+    "sha256": "a1f6c7a782bedb59d97ad785c4131cc90b1f52db6abba84ecde4aaeb0b38ab4a",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "tavi-brows"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-eyes-source",
+    "path": "assets/three-quarter/pilot/paint01/eyes.svg",
+    "sha256": "dd30bbdb0a2c3eb38b71cb174b21087c43b5f876e9e623c010af4372bb5dc74e",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "tavi-face"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-nose-source",
+    "path": "assets/three-quarter/pilot/paint01/nose.svg",
+    "sha256": "7341af9eedec19c6186414ed6963560cbe269fbebce38bd3ca9b854f5b40f1bc",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "tavi-face"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-mouth-source",
+    "path": "assets/three-quarter/pilot/paint01/mouth.svg",
+    "sha256": "a62c42c830586f8d89ace92aafebc3ba5a15035200608eacf089bdd84b9379df",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "tavi-face"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-sweep-source",
+    "path": "assets/three-quarter/pilot/paint01/sweep.svg",
+    "sha256": "1fcd174103efcdcaf344aac5c54fff5770137fba636164fa8fb9782e48801ec1",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "tavi-sweep4"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-contact-source",
+    "path": "assets/three-quarter/pilot/paint01/contact.svg",
+    "sha256": "5deefbee4b75e1c5985514a97b661ca1d879254a7ca4f17631f60a04e7161ee0",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "tavi-head",
+      "tavi-sweep4"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-head",
+    "path": "assets/three-quarter/pilot/paint01/head.png",
+    "sha256": "a3a320f68d71ba0aef86a17e20de38e53e24a59262e50659b9abacbff0918adf",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-head-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-body",
+    "path": "assets/three-quarter/pilot/paint01/body.png",
+    "sha256": "48176e7ef59a7b01fb82511a7e26edc5113cb351a027bc7ca14b7f96b34cf1b7",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-body-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-cotton",
+    "path": "assets/three-quarter/pilot/paint01/cotton.png",
+    "sha256": "4da23943e8e9c4280eae68ef751e28e8626e9f33467067e9eebba17fc2b65301",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-cotton-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-rear",
+    "path": "assets/three-quarter/pilot/paint01/rear.png",
+    "sha256": "965de5cd3b71f7f7d371fb67e289222af6b4b9018c8ee2d374311f0cd8502d8d",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-rear-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-coat",
+    "path": "assets/three-quarter/pilot/paint01/coat.png",
+    "sha256": "476f2ed65ab7cd9f991f9e43a8cbc601fa4fd97f992303180fa61eb911c1d563",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-coat-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-brows",
+    "path": "assets/three-quarter/pilot/paint01/brows.png",
+    "sha256": "ec2d0cc824832c566a3afa8eb352ff672908c6f18f484ac8e2520bc964df23bf",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-brows-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-eyes",
+    "path": "assets/three-quarter/pilot/paint01/eyes.png",
+    "sha256": "7260fcbeae251763e79a10bbdf472dd3972c3268dbd48a52794f4c52600c5539",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-eyes-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-nose",
+    "path": "assets/three-quarter/pilot/paint01/nose.png",
+    "sha256": "2f660b7255e700a9bc47fa5e4764bd5f1efda2b741fb648bf9bb538ca329ff88",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-nose-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-mouth",
+    "path": "assets/three-quarter/pilot/paint01/mouth.png",
+    "sha256": "b1bcc0cb6c469d3ae31490ec40f9678d38a7d48387a449e768d38b436686bd8f",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-mouth-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-sweep",
+    "path": "assets/three-quarter/pilot/paint01/sweep.png",
+    "sha256": "37e7e1a03718816a82f152b74eb09a177965d2e8839d2ab5c41fbd3684722a25",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-sweep-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-contact",
+    "path": "assets/three-quarter/pilot/paint01/contact.png",
+    "sha256": "bc8127a7e1ffa1c03c2f87687560b87d4a3bede795b7dae894ee8a5bdae4d00a",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-contact-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-skin-off",
+    "path": "assets/three-quarter/pilot/paint01/skin-off.png",
+    "sha256": "d33c8c478d7768f87b8904929da61bc8325693df4974945d4bce9a77614adc1f",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-body",
+      "p1-cotton",
+      "p1-head"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-skin-on",
+    "path": "assets/three-quarter/pilot/paint01/skin-on.png",
+    "sha256": "fc403d9f6235701ea621ecc27c232439268f3c96953c959db798ad9edbed95c4",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-body",
+      "p1-cotton",
+      "p1-head",
+      "p1-sweep"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-skin-cast",
+    "path": "assets/three-quarter/pilot/paint01/skin-cast.png",
+    "sha256": "79cf537b7a7a1db6030deda1d2339c4a5b92cd683514376f280f89fcd277d861",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-body",
+      "p1-cotton",
+      "p1-head",
+      "p1-contact",
+      "p1-sweep"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-brows-off",
+    "path": "assets/three-quarter/pilot/paint01/brows-off.png",
+    "sha256": "09c905b3529135e4c9ca7d44c4eea51da81b8ee998c25cc3d0de66e3a1d76aac",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-body",
+      "p1-cotton",
+      "p1-head",
+      "p1-brows"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-brows-on",
+    "path": "assets/three-quarter/pilot/paint01/brows-on.png",
+    "sha256": "91929eab1ece0b0f1d3d5cdee2103b551b46639e013e404df042d0e997fd2136",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-body",
+      "p1-cotton",
+      "p1-head",
+      "p1-brows",
+      "p1-sweep"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-brows-cast",
+    "path": "assets/three-quarter/pilot/paint01/brows-cast.png",
+    "sha256": "4aa8585edd7c424729e231b87056204f92e8cd97e62224a9fcd4942ed36f31fb",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-body",
+      "p1-cotton",
+      "p1-head",
+      "p1-contact",
+      "p1-brows",
+      "p1-sweep"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-full-off",
+    "path": "assets/three-quarter/pilot/paint01/full-off.png",
+    "sha256": "1e86397b08fec9fdb8c2d3ab1c6580837596bac08cfc7c66fd705ff3f5196e94",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-rear",
+      "p1-body",
+      "p1-cotton",
+      "p1-head",
+      "p1-coat",
+      "p1-eyes",
+      "p1-nose",
+      "p1-mouth",
+      "p1-brows"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-full-on",
+    "path": "assets/three-quarter/pilot/paint01/full-on.png",
+    "sha256": "459b19d1553a92ca3d2f6fc52f35b5b44e61d29a7dff582bcd9396c2562f6d2a",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-rear",
+      "p1-body",
+      "p1-cotton",
+      "p1-head",
+      "p1-coat",
+      "p1-eyes",
+      "p1-nose",
+      "p1-mouth",
+      "p1-brows",
+      "p1-sweep"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-full-cast",
+    "path": "assets/three-quarter/pilot/paint01/full-cast.png",
+    "sha256": "f8ce2fa08d68eaf4764671b5abae14b068b8041360fd1e01417d946f07253bb8",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-rear",
+      "p1-body",
+      "p1-cotton",
+      "p1-head",
+      "p1-coat",
+      "p1-contact",
+      "p1-eyes",
+      "p1-nose",
+      "p1-mouth",
+      "p1-brows",
+      "p1-sweep"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-isolation",
+    "path": "assets/three-quarter/pilot/paint01/isolation.png",
+    "sha256": "d7242464f9da115bd4b8a35ecc1a5dfb940325616200867ff8889393f8ea8713",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-head",
+      "p1-body",
+      "p1-cotton",
+      "p1-rear",
+      "p1-coat",
+      "p1-brows",
+      "p1-eyes",
+      "p1-nose",
+      "p1-mouth",
+      "p1-sweep",
+      "p1-contact"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-grid",
+    "path": "assets/three-quarter/pilot/paint01/grid.png",
+    "sha256": "c6725e4b1399448a3b854f2d5cfe09b90e2f292cb3cc9249577acf35595b546e",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-skin-off",
+      "p1-skin-on",
+      "p1-skin-cast",
+      "p1-brows-off",
+      "p1-brows-on",
+      "p1-brows-cast",
+      "p1-full-off",
+      "p1-full-on",
+      "p1-full-cast"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-delta",
+    "path": "assets/three-quarter/pilot/paint01/delta.png",
+    "sha256": "567be7b6553fe344b7ff8b5aae8cb5576c5d1ee17b908e6e75c65acf1a0d4ab2",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-full-off",
+      "p1-full-on",
+      "p1-full-cast"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-round",
+    "path": "assets/three-quarter/pilot/paint01/round.png",
+    "sha256": "6bcb63c760826b7a32095202f913c4526e46cbef6384af0f327074af1e944724",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-full-off",
+      "p1-full-cast"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-head-b-source",
+    "path": "assets/three-quarter/pilot/paint01/head-b.svg",
+    "sha256": "cf32a73b82c64b342f34ea14ac79517e3bbdd5b2338855bb8c2b4e6b886fb23d",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-head-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-body-b-source",
+    "path": "assets/three-quarter/pilot/paint01/body-b.svg",
+    "sha256": "2235ee32606d2b1f0d9e7597410c1cca738ef452f0df62ab71d5ed5f776ef1ff",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-body-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-cotton-b-source",
+    "path": "assets/three-quarter/pilot/paint01/cotton-b.svg",
+    "sha256": "e7b73dfcc4dca00f581184fab52d52b98e80a56e2e2c2d7aa1055fefd98845fc",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-cotton-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-rear-b-source",
+    "path": "assets/three-quarter/pilot/paint01/rear-b.svg",
+    "sha256": "22f82fe8fab5ea93f110a66567f5d991b938b723b958435691a8383746d40d8a",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-rear-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-coat-b-source",
+    "path": "assets/three-quarter/pilot/paint01/coat-b.svg",
+    "sha256": "1d12f6ea08e478aacf57edca62ee3620996a82146ec76a6483076ccd1d165502",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-coat-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-brows-b-source",
+    "path": "assets/three-quarter/pilot/paint01/brows-b.svg",
+    "sha256": "b5a93f7195ab275e4487f055fbf484f2ee86bdd0dadec25456e6e0d9149e550c",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-brows-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-sweep-b-source",
+    "path": "assets/three-quarter/pilot/paint01/sweep-b.svg",
+    "sha256": "4c86b1a9b9daba6abfcb6dfcf2de4a7344bad183c9a76eae785a1dcabbe48f4e",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-sweep-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-head-b",
+    "path": "assets/three-quarter/pilot/paint01/head-b.png",
+    "sha256": "f06b3abba61385a9d3d1353280e791407aad3756c25b8d442b7af86c00dcf114",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-head-b-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-body-b",
+    "path": "assets/three-quarter/pilot/paint01/body-b.png",
+    "sha256": "9c08dbcd9e37892515c6a69fa138ca4e17e5ebe9a6970149e2b5291f690491a7",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-body-b-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-cotton-b",
+    "path": "assets/three-quarter/pilot/paint01/cotton-b.png",
+    "sha256": "f5f9023159b06b1b22263cddd225141941c91b36bfdc089fc870da2e0dd6cf9e",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-cotton-b-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-rear-b",
+    "path": "assets/three-quarter/pilot/paint01/rear-b.png",
+    "sha256": "6c41d0c47f4f238f7590b36a8c37f1a1a857e595c7ae2a093a11ecccb633f6eb",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-rear-b-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-coat-b",
+    "path": "assets/three-quarter/pilot/paint01/coat-b.png",
+    "sha256": "c87d8e09605e615a03d6a4703730da6c5798e761bef37a83b44c0e6478735dd9",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-coat-b-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-brows-b",
+    "path": "assets/three-quarter/pilot/paint01/brows-b.png",
+    "sha256": "c47ff3894a03df554e1bd5654b49d268e9ebb1bbd32578dca284083288c066dd",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-brows-b-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-sweep-b",
+    "path": "assets/three-quarter/pilot/paint01/sweep-b.png",
+    "sha256": "319346daeb2649fb02f9d4459fa79f45de28f0281f2b80e1b06e1ea055c07eb2",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-sweep-b-source"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-skin-off-b",
+    "path": "assets/three-quarter/pilot/paint01/skin-off-b.png",
+    "sha256": "7b5e74e6f5bf4af15986b8283de6c47ced8b117d842afe00e28f9d6b281e1045",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-body-b",
+      "p1-cotton-b",
+      "p1-head-b"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-skin-on-b",
+    "path": "assets/three-quarter/pilot/paint01/skin-on-b.png",
+    "sha256": "ab5a0cb0cb7b5a6a16ff0c1d27074e5eab9153309f10290816197e0121b76663",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-body-b",
+      "p1-cotton-b",
+      "p1-head-b",
+      "p1-sweep-b"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-skin-cast-b",
+    "path": "assets/three-quarter/pilot/paint01/skin-cast-b.png",
+    "sha256": "f9d52581ed44c3278d36c7765a4f39af75ce4b65f489c94b603bbb970c31cc35",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-body-b",
+      "p1-cotton-b",
+      "p1-head-b",
+      "p1-contact",
+      "p1-sweep-b"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-brows-off-b",
+    "path": "assets/three-quarter/pilot/paint01/brows-off-b.png",
+    "sha256": "b7ce37b495150b59ae4b5a9b4ef13682d9e32fbabec072fcd61959147c6d478d",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-body-b",
+      "p1-cotton-b",
+      "p1-head-b",
+      "p1-brows-b"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-brows-on-b",
+    "path": "assets/three-quarter/pilot/paint01/brows-on-b.png",
+    "sha256": "8ba977d038be10b8ee68c3562ecb3bfedb1ab7a3a8428ee3736cf8ab905d3c13",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-body-b",
+      "p1-cotton-b",
+      "p1-head-b",
+      "p1-brows-b",
+      "p1-sweep-b"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-brows-cast-b",
+    "path": "assets/three-quarter/pilot/paint01/brows-cast-b.png",
+    "sha256": "dbad967e0f5297fd103538abaa2fba1a19f5e35dfa6c53b037ca97984ea4a4ef",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-body-b",
+      "p1-cotton-b",
+      "p1-head-b",
+      "p1-contact",
+      "p1-brows-b",
+      "p1-sweep-b"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-full-off-b",
+    "path": "assets/three-quarter/pilot/paint01/full-off-b.png",
+    "sha256": "208967e9e48a8730b500b113ae7aa3831c47e5b74a19bfbbfd5bf82e7009685d",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-rear-b",
+      "p1-body-b",
+      "p1-cotton-b",
+      "p1-head-b",
+      "p1-coat-b",
+      "p1-eyes",
+      "p1-nose",
+      "p1-mouth",
+      "p1-brows-b"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-full-on-b",
+    "path": "assets/three-quarter/pilot/paint01/full-on-b.png",
+    "sha256": "0d916c3de573c35f4047cc5e1f142503951b2c98cde21e57baa263f71dd949d7",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-rear-b",
+      "p1-body-b",
+      "p1-cotton-b",
+      "p1-head-b",
+      "p1-coat-b",
+      "p1-eyes",
+      "p1-nose",
+      "p1-mouth",
+      "p1-brows-b",
+      "p1-sweep-b"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-full-cast-b",
+    "path": "assets/three-quarter/pilot/paint01/full-cast-b.png",
+    "sha256": "54c4368a33376cd5e356e9b5d538a13d1c2ad360eb411219e44554629311cea3",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-rear-b",
+      "p1-body-b",
+      "p1-cotton-b",
+      "p1-head-b",
+      "p1-coat-b",
+      "p1-contact",
+      "p1-eyes",
+      "p1-nose",
+      "p1-mouth",
+      "p1-brows-b",
+      "p1-sweep-b"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-isolation-b",
+    "path": "assets/three-quarter/pilot/paint01/isolation-b.png",
+    "sha256": "c74480cb717b6d52bd19a12b592030d443fbdd5bd37bd4c37cd36c122428f5ad",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-head-b",
+      "p1-body-b",
+      "p1-cotton-b",
+      "p1-rear-b",
+      "p1-coat-b",
+      "p1-brows-b",
+      "p1-eyes",
+      "p1-nose",
+      "p1-mouth",
+      "p1-sweep-b",
+      "p1-contact"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-grid-b",
+    "path": "assets/three-quarter/pilot/paint01/grid-b.png",
+    "sha256": "dbbb3bd92e7e991f3a187a735d37df217c310bbf2036bac1e8af3d87e9a67793",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-skin-off-b",
+      "p1-skin-on-b",
+      "p1-skin-cast-b",
+      "p1-brows-off-b",
+      "p1-brows-on-b",
+      "p1-brows-cast-b",
+      "p1-full-off-b",
+      "p1-full-on-b",
+      "p1-full-cast-b"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-delta-b",
+    "path": "assets/three-quarter/pilot/paint01/delta-b.png",
+    "sha256": "81524a812a9cb768cd1757881d0c29775c9fdc26e14b1647b8b4fcc87acd7752",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-full-off-b",
+      "p1-full-on-b",
+      "p1-full-cast-b"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "p1-round-b",
+    "path": "assets/three-quarter/pilot/paint01/round-b.png",
+    "sha256": "a821c600069c078f6592b907c0a19f8f6763341c2938f18c12a16188df9c48c9",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "p1-full-off-b",
+      "p1-full-cast-b"
+    ],
+    "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
   }
 ]

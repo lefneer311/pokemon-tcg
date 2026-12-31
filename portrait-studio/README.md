@@ -4,7 +4,7 @@ This is a new production line for original player artwork. The working Story Mod
 
 ## Start here
 
-**Current milestone · 01 / construction review pending.** [R4 review](reviews/01.md) covers the rounded tee neckline and exposed brows. Await artistic approval before painting.
+**Current milestone · 02 / independence review pending.** User approved Milestone 01 R4 at 180089d. See [paint evidence and offline controls](reviews/02.md). Review six views before Milestone 03.
 
 From the repository root with the project's Node version, run
 

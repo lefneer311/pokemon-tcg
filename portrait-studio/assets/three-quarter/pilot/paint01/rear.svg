@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" stroke-linecap="round" stroke-linejoin="round">
+<g id="local">
+<path fill="#195052" stroke="#302539" stroke-width="9" d="M275 795L271 652Q443 565 679 643L727 790Z"/></g>
+<g id="details">
+</g>
+<defs><clipPath id="surface"><path d="M275 795L271 652Q443 565 679 643L727 790Z"/></clipPath></defs><g clip-path="url(#surface)"><path fill="#103648" d="M280 656Q506 588 707 656L699 721L454 643Z"/>
+</g><defs><pattern width="19" height="23" patternUnits="userSpaceOnUse" id="tooth"><path stroke="#fff7df" stroke-width="1.4" opacity=".09" d="M2 5l2 -1M12 18l2 0M6 15h1M15 8h2M7 1h2"/><path stroke="#382438" opacity=".08" d="M3 11h2M9 7l2 -1M17 21h2M10 13h1"/></pattern></defs><g id="texture">
+<path fill="url(#tooth)" d="M275 795L271 652Q443 565 679 643L727 790Z"/></g>
+</svg>
