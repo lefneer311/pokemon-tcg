@@ -116,3 +116,11 @@ For another pose, measure its own pupils, ear root and brow clearances first.
   hinge continuity and temple contact with the ear. Repeat mirrored.
 Record failures before adjusting placement. Keep the preceding failed example as a
 negative control. Passing sample points never replaces inspection of the full silhouette.
+
+### Woodland 21 · pigment and collar controls
+
+Run `node studies/21/check.cjs` against a fresh workshop build. Preserve Revision 20 as the failure example. Inspect [the four stress renders](studies/21/stress.png) at native scale.
+
+- AV-011. With skin unchanged, switch only the hair to indigo. Sample the exposed ear, then trace the entire curl, hairline and neck in both orientations. Repeat with warm hair and dark skin.
+- AV-012. Darken skin without dyeing brows. Check for light seams around the original brow, lid, cheek, lip edges and jaw. Preserve sclera, enamel and tongue. Change the braid wrap independently.
+- AV-013. Compare Coast with and without rear hair, especially the left shoulder, collar lining and opening down to the shirt V. The old vest must disappear. Inspect dark skin separately. A clear sample does not certify the entire contour.

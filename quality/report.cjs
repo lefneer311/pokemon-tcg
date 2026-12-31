@@ -6,7 +6,7 @@ const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;');
 (async()=>{
  const {defects,zones}=await import('./contracts.mjs');
  const landmarks=JSON.parse(read('trainers/woodland/landmarks.json'));
- const old=embed(read('previews/woodland-19.html'),`
+ const old=embed(read('previews/woodland-20.html'),`
  window.loaded=ready.then(()=>window.syncFit=(values,offsets,flip)=>{
    preset(values);for(const k of keys)adj[k]=[...offsets[k]];
    $('mirror').checked=flip;render();return out.canvas
@@ -50,8 +50,8 @@ const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;');
        preset({[a]:x,[b]:y});add(a+' '+x+' / '+b+' '+y)
      }
    }
-   for(const settings of [{Hair:'Crop',Back:'None'},{Eyes:'Gentle',Brows:'None'},{Eyes:'Focus',Brows:'None'},{...bald,Frames:'Brass'}]){
-     preset(settings);$('mode').value=modes[8];inspect();add(JSON.stringify(settings)+' · 19 / 20',view,1024)
+   for(const settings of [{skin:'#5c3320',hair:'#272642',accessory:'#00ffff'},{Outfit:'Coast'},{skin:'#482919'},{Hair:'Crop',Back:'None'},{Eyes:'Gentle',Brows:'None'},{Eyes:'Focus',Brows:'None'},{...bald,Frames:'Brass'}]){
+     preset(settings);$('mode').value=modes[8];inspect();add(JSON.stringify(settings)+' · 20 / 21',view,1024)
    }
    for(const [i,settings] of scenarios.entries()){
      preset(settings);
@@ -67,7 +67,7 @@ const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;');
  const review=read('trainers/woodland/validation/review.md');
  fs.writeFileSync('reports/review.html',`<!doctype html><meta charset=utf-8><title>Woodland review</title>
  <style>body{font:16px system-ui;background:#f7f4ea;color:#183b34;margin:4%}pre{white-space:pre-wrap}section{display:flex;flex-wrap:wrap;gap:12px}figure{margin:0;max-width:100%;width:min-content}figcaption{min-width:96px}img{max-width:100%;display:block;background:#baa}td{padding:6px;border-bottom:1px solid #bbb}tr:first-child{font-weight:bold}</style>
- <h1>Woodland · workshop 20</h1><strong>Development evidence only · artistic scoring pending</strong>
+ <h1>Woodland · workshop 21</h1><strong>Development evidence only · artistic scoring pending</strong>
  <pre>${escape(audit)}</pre><p>Laboratory control, Woodland regression and negative fixtures are logged separately by the regression command. Named pairs and pairwise workshop presets are rendered. Unlisted combinations, NPC pairing, versus screen and production fit remain unverified.</p>
  <details><summary>Existing trainer notes · not a decision on this build</summary><pre>${escape(review)}</pre></details>
  <h2>Defect register</h2>${table([['ID','Issue','Reproduce','Expected','Check','Control'],...defects])}

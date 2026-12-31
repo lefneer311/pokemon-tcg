@@ -1,4 +1,6 @@
 # Painted player avatars
+**[Woodland 21 · reference review](studies/21/README.md)** · [Compare with Laboratory](studies/21/benchmark.png) · [Workshop](previews/woodland-21.html)
+
 See [quality tools and release commands](quality/README.md).
 ## Repository skills
 

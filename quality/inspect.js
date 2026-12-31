@@ -13,7 +13,7 @@ document.querySelector('section').prepend(panel);
 const display=surface(),view=display.canvas;
 view.style.background='repeating-conic-gradient(#ddd 0 25%,white 0 50%) 0/24px 24px';
 $('art').before(view);$('art').style.display='none';
-const modes=['Composite','Anatomy','Isolate','Mask','Transparency','Difference','Onion skin','Collision','Revision 19 | Current'];
+const modes=['Composite','Anatomy','Isolate','Mask','Transparency','Difference','Onion skin','Collision','Revision 20 | Current'];
 for(const m of modes)$('mode').add(new Option(m,m));
 const config=()=>Object.fromEntries([...Object.keys(options),...Object.keys(palette)].map(k=>[k,$(k).value]));
 function sources(){
@@ -93,7 +93,7 @@ $('cycle').onclick=()=>{
 $('stress').onclick=()=>{preset({...config(),skin:'#362047',hair:'#00ffa0',iris:'#ff00cc',accessory:'#ffff00',primary:'#ff3030',secondary:'#008fff'});inspect()};
 $('capture').onclick=()=>{
  inspect();const link=document.createElement('a');
- link.href=URL.createObjectURL(new Blob([JSON.stringify({revision:20,settings:config(),adj,mirror:$('mirror').checked,compare,mode:$('mode').value,source:$('source').value,opacity:$('blend').value,png:view.toDataURL()})],{type:'application/json'}));
+ link.href=URL.createObjectURL(new Blob([JSON.stringify({revision:21,settings:config(),adj,mirror:$('mirror').checked,compare,mode:$('mode').value,source:$('source').value,opacity:$('blend').value,png:view.toDataURL()})],{type:'application/json'}));
  link.download='woodland-defect.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
 };
 reference.onload=()=>reference.contentWindow.loaded.then(inspect);

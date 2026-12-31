@@ -8,5 +8,8 @@
  ["AV-007","Squared shoulders","Compare each mirrored jacket with master","Retain asymmetrical shoulder line","FIT-CHECKS.md","manual"],
  ["AV-008","Hair through hat","All hair with Spruce and Artist","Hair emerges only below rim","FIT-CHECKS.md","manual"],
  ["AV-009","Recolor halo","High contrast skin with alternate smiles","No rectangular skin patch","FIT-CHECKS.md","manual"],
- ["AV-010","Floating jewelry","Mirror each face with earrings","Jewelry seated on visible lobes","FIT-CHECKS.md","manual"]
+ ["AV-010","Floating jewelry","Mirror each face with earrings","Jewelry seated on visible lobes","FIT-CHECKS.md","manual"],
+ ["AV-011","Hair pigment on ear","Indigo side sweep on default skin","No changed channels across inner ear sample","studies/21/check.cjs","20"],
+ ["AV-012","Brow halo","Dark skin, original near brow","Sample must follow skin tone","studies/21/check.cjs","20"],
+ ["AV-013","Coat seam","Coast with original braid","Continuous neck above inner shirt, no Woodland shoulder","studies/21/check.cjs","20"]
 ]
