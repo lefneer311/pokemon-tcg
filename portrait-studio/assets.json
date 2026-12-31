@@ -3208,5 +3208,844 @@
     "sha256": "e36a8e1000de92295f4f3a76a5e57e5e3d35fa887c5b43a9d9e64e4df2319f3b",
     "notes": "Text-only generation. Plum-coat inspiration described in words. See reviews/forward.md.",
     "approval": "2026-12-31 (workspace clock) \u2022 User review of 9139e28 \u2022 \u201cMira passes the artistic and anatomy reviews.\u201d"
+  },
+  {
+    "id": "mf-guide-source",
+    "path": "assets/front/mira/fit/guide.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "d6f2d0e74885c2c6c55a2c805927cf25d4d7386cd9f715939535d53afec8abb2",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-front-mask-source",
+    "path": "assets/front/mira/fit/front-mask.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "8dd12519a3a645291bdc989f015f29de8fbdabed26d1b45e548483a517118092",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-braid-mask-source",
+    "path": "assets/front/mira/fit/braid-mask.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "1cdc9218bfdfff8236395fb6949c8e4f1dd4573b94d1d019237b9fb3f4b40d92",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-brow-mask-source",
+    "path": "assets/front/mira/fit/brow-mask.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "4d13649a0c830d506f0e28c8e288c2bcccdc1fe0000e06c210a51a6e2b641ff3",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-coat-mask-source",
+    "path": "assets/front/mira/fit/coat-mask.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "b83918a2179c777703d468502a36c9b49aa9b7a22cd3ca5e4be857aebe6d218d",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-protect-mask-source",
+    "path": "assets/front/mira/fit/protect-mask.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "c8a0ba6ecf0bb24bdee948fdbbcadc4db715374154895f9491986711bca9143b",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-lining-source",
+    "path": "assets/front/mira/fit/lining.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "322b1d0fd724bc95efb705cabe2104c37cd872fc1161ac8a986b17dc98b0445f",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-torso-source",
+    "path": "assets/front/mira/fit/torso.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "0374372086ef7a6d22b932dd76f4e6c71f38d30eb9c704521c0f3cc0c06c05f0",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-shirt-source",
+    "path": "assets/front/mira/fit/shirt.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "a7fc0797979bc6743fe48a1377ed679a4fa39c96578b8ff0103ea9ec588d2f67",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-vest-source",
+    "path": "assets/front/mira/fit/vest.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "f4386c1693d68839bad1f356fc38afd9d13bf20b9a14deb9a0fa4c985157b115",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-coat-source",
+    "path": "assets/front/mira/fit/coat.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "a369c5bd57e0b52ef9d5ab8328622b83974cecd9698486364f38fccd1fc3c625",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-head-source",
+    "path": "assets/front/mira/fit/head.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "8cc013ff4fed94818c77898662d821eab311ca26bce0d716a4f69c8970e92748",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-eyes-source",
+    "path": "assets/front/mira/fit/eyes.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "58ed1123a593af4e40879fbd48a0b3ffc574f681c2632489438b3f6815dd88a9",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-brows-source",
+    "path": "assets/front/mira/fit/brows.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "fb61fc26d27ff8f945e5585407af67a5f2b6344cd4da905691200f78627385d3",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-nose-source",
+    "path": "assets/front/mira/fit/nose.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "ce9fd27a023099de2abd3c8596bd09384033955cf4cc53bcedf05b2acb394474",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-mouth-source",
+    "path": "assets/front/mira/fit/mouth.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "3e70a0102f77b453cfcb5c47d487b5dcc65ec2d49f492dbfd16e0546e1185016",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-drop-source",
+    "path": "assets/front/mira/fit/drop.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "fd55b030fdcc6c27162a18d897f0d1fe0e5d663e06066dbbc276492113a42f4a",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-near-source",
+    "path": "assets/front/mira/fit/near.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "810a65aa986ff79f042410a9622e59a64d7f57c317f84524c89274e1b3263035",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-far-source",
+    "path": "assets/front/mira/fit/far.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "a127550c2b5589360a1ea455879ab4529f63a5485d005e1a876e5815503fee0e",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-nape-source",
+    "path": "assets/front/mira/fit/nape.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "1b1f3d177f4aaa8f2ee11a73335dddc84b01422a0c58b1a77cf463325291aa33",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-wave-source",
+    "path": "assets/front/mira/fit/wave.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "c881cdbe8be5665864c3e2af5fba99bf6882dbb12d1cc727de40a5929f2641a5",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-crop-source",
+    "path": "assets/front/mira/fit/crop.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "a3c03967372063fe9ccb9c86165df9eb57412d9b55c3ea0a093daf2d021bc2a1",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-plait-source",
+    "path": "assets/front/mira/fit/plait.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "ea44b692281af9870f753a46fa122c3664729e7958d6a8449241a43c9c417cbc",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-tail-source",
+    "path": "assets/front/mira/fit/tail.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "3eba9486aa3c9d32a15cf549e8db10f404c08aaf78b1124aafef9a2ccdc857db",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-tie-source",
+    "path": "assets/front/mira/fit/tie.svg",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "sha256": "c012a12675304b64521d68a77adbc92e6b5a675c149c241938c72f843d052ab7",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-guide",
+    "path": "assets/front/mira/fit/guide.png",
+    "inputs": [
+      "mf-guide-source"
+    ],
+    "origin": "derived",
+    "sha256": "bc9f5086c41cd55285611c3cd86b3b5b97d7bf2d80871500f994eb5494a9d839",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-front-mask",
+    "path": "assets/front/mira/fit/front-mask.png",
+    "inputs": [
+      "mf-front-mask-source"
+    ],
+    "origin": "derived",
+    "sha256": "edc59a81b07a4979485331f2db12b5912a04ace55664b4fe39fc0794a052fafb",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-braid-mask",
+    "path": "assets/front/mira/fit/braid-mask.png",
+    "inputs": [
+      "mf-braid-mask-source"
+    ],
+    "origin": "derived",
+    "sha256": "9a2be1ef4eb577aaf57f960c95fca54c0d6bad62c3beeb210c1a6499c667d59e",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-brow-mask",
+    "path": "assets/front/mira/fit/brow-mask.png",
+    "inputs": [
+      "mf-brow-mask-source"
+    ],
+    "origin": "derived",
+    "sha256": "d2b17901c6e58be8f046b8be991e47a5f49ca2b0c32fe785eb618c86e318cf17",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-coat-mask",
+    "path": "assets/front/mira/fit/coat-mask.png",
+    "inputs": [
+      "mf-coat-mask-source"
+    ],
+    "origin": "derived",
+    "sha256": "3a3061168100a5e05119f1a2ac6ef80b3d8e502d2ae948df26382c08e5df047d",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-protect-mask",
+    "path": "assets/front/mira/fit/protect-mask.png",
+    "inputs": [
+      "mf-protect-mask-source"
+    ],
+    "origin": "derived",
+    "sha256": "b1f42b106013ad92d3f7f27f40e3cbd942c71cc78f7141ef72a0f050ae3fa588",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-lining",
+    "path": "assets/front/mira/fit/lining.png",
+    "inputs": [
+      "mf-lining-source"
+    ],
+    "origin": "derived",
+    "sha256": "d2ade261555690ca3e924b583311b8bac7bfb0fc6d5a961eb0fc7c762be9bcbd",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-torso",
+    "path": "assets/front/mira/fit/torso.png",
+    "inputs": [
+      "mf-torso-source"
+    ],
+    "origin": "derived",
+    "sha256": "d8055b3f3d34ae127e34c72f382c391333ffd72f887e2e431dc3deea35eeb1d9",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-shirt",
+    "path": "assets/front/mira/fit/shirt.png",
+    "inputs": [
+      "mf-shirt-source"
+    ],
+    "origin": "derived",
+    "sha256": "10be93b89a83d894ce578b5b3131a7cad9e50f7fb78d4d76c46f58c4275c355a",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-vest",
+    "path": "assets/front/mira/fit/vest.png",
+    "inputs": [
+      "mf-vest-source"
+    ],
+    "origin": "derived",
+    "sha256": "5e74175965852eaa811d92927fc33ce59f96177dbafe1cb4861ce4c3342f31d6",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-coat",
+    "path": "assets/front/mira/fit/coat.png",
+    "inputs": [
+      "mf-coat-source"
+    ],
+    "origin": "derived",
+    "sha256": "a7076ce022d63a01eae57b7aeb45f9cdde5f06d2dcb8696943a560359ac2a616",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-head",
+    "path": "assets/front/mira/fit/head.png",
+    "inputs": [
+      "mf-head-source"
+    ],
+    "origin": "derived",
+    "sha256": "50ec9119abe75cbadba85ff0a1800b9fd7606d85612b5112f2ad8320fcb0dfef",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-eyes",
+    "path": "assets/front/mira/fit/eyes.png",
+    "inputs": [
+      "mf-eyes-source"
+    ],
+    "origin": "derived",
+    "sha256": "e43635a6c7a5855d8f0337256c9ebcda2ec985a4358c909edfd4920ecbf4539a",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-brows",
+    "path": "assets/front/mira/fit/brows.png",
+    "inputs": [
+      "mf-brows-source"
+    ],
+    "origin": "derived",
+    "sha256": "32244c68382e1b9687baf83c6d44dbae7b36daf83f84777a0f19b742c9c1eeb3",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-nose",
+    "path": "assets/front/mira/fit/nose.png",
+    "inputs": [
+      "mf-nose-source"
+    ],
+    "origin": "derived",
+    "sha256": "6615749e5043a2de12acc661f9f0bb01912b79271a3075055e65c66d6756aded",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-mouth",
+    "path": "assets/front/mira/fit/mouth.png",
+    "inputs": [
+      "mf-mouth-source"
+    ],
+    "origin": "derived",
+    "sha256": "7a596ecdc666c6d65c9616c8aa3159cf3a0b0dd582a8fc7cc241be40eedb8a23",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-drop",
+    "path": "assets/front/mira/fit/drop.png",
+    "inputs": [
+      "mf-drop-source"
+    ],
+    "origin": "derived",
+    "sha256": "77239cc6cf62c3caf3f5ab9532cdd76f6af993b530a20fac455a55ae9395f0bf",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-near",
+    "path": "assets/front/mira/fit/near.png",
+    "inputs": [
+      "mf-near-source"
+    ],
+    "origin": "derived",
+    "sha256": "d14f2d08fe17ba1a3847f34f76bf9eeaecd776571b7b36d03424a0fbb197076b",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-far",
+    "path": "assets/front/mira/fit/far.png",
+    "inputs": [
+      "mf-far-source"
+    ],
+    "origin": "derived",
+    "sha256": "0d42ec85de1247713d756c43f95fe086e74192efc4344bc74f721df7145ac91f",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-nape",
+    "path": "assets/front/mira/fit/nape.png",
+    "inputs": [
+      "mf-nape-source"
+    ],
+    "origin": "derived",
+    "sha256": "36e240b9c03944eae1bf99cf3068d45b2983c469ff2b393a42ac91e4e22ed5f7",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-wave",
+    "path": "assets/front/mira/fit/wave.png",
+    "inputs": [
+      "mf-wave-source"
+    ],
+    "origin": "derived",
+    "sha256": "1c606a88306741dd0615edd8bb801ccbd55d8ca7e967f2349593b4390f913a84",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-crop",
+    "path": "assets/front/mira/fit/crop.png",
+    "inputs": [
+      "mf-crop-source"
+    ],
+    "origin": "derived",
+    "sha256": "c4ea95da0de0fba1343be877fa94e255dfd5034ca71affa52cb1ecdf2792535f",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-plait",
+    "path": "assets/front/mira/fit/plait.png",
+    "inputs": [
+      "mf-plait-source"
+    ],
+    "origin": "derived",
+    "sha256": "f8775a8ae7094c3ce66be64c7ba587df1340a10b534406e3840c2eefe48c96f4",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-tail",
+    "path": "assets/front/mira/fit/tail.png",
+    "inputs": [
+      "mf-tail-source"
+    ],
+    "origin": "derived",
+    "sha256": "42c8a0b426f31bbe4b5f8f5667d69db86c5e1105f06324fc984d21f09fec6b6f",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-tie",
+    "path": "assets/front/mira/fit/tie.png",
+    "inputs": [
+      "mf-tie-source"
+    ],
+    "origin": "derived",
+    "sha256": "f1a4eb00653684512352411b0c005e5f579f76bf23696f01eab4d6354615e35a",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-base",
+    "path": "assets/front/mira/fit/base.png",
+    "inputs": [
+      "mf-torso",
+      "mf-shirt",
+      "mf-head"
+    ],
+    "origin": "derived",
+    "sha256": "5f2be77d5392b8d1e79e527f3ce999a9d0b0395fbed360ce42428bf4555fa572",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-features",
+    "path": "assets/front/mira/fit/features.png",
+    "inputs": [
+      "mf-torso",
+      "mf-shirt",
+      "mf-head",
+      "mf-eyes",
+      "mf-brows",
+      "mf-nose",
+      "mf-mouth"
+    ],
+    "origin": "derived",
+    "sha256": "3e99b772cc6326bfb2083aaddf5b710a442a9a265c04791faadc82aea30a4e85",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-uniform",
+    "path": "assets/front/mira/fit/uniform.png",
+    "inputs": [
+      "mf-lining",
+      "mf-torso",
+      "mf-shirt",
+      "mf-vest",
+      "mf-coat",
+      "mf-head",
+      "mf-eyes",
+      "mf-brows",
+      "mf-nose",
+      "mf-mouth"
+    ],
+    "origin": "derived",
+    "sha256": "4ca9b462dc3749d3be87b4e32e7fca99a7e0abae1173766b53ba7ca4425ef080",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-uncovered",
+    "path": "assets/front/mira/fit/uncovered.png",
+    "inputs": [
+      "mf-lining",
+      "mf-torso",
+      "mf-shirt",
+      "mf-vest",
+      "mf-coat",
+      "mf-head",
+      "mf-eyes",
+      "mf-brows",
+      "mf-nose",
+      "mf-mouth",
+      "mf-drop",
+      "mf-near",
+      "mf-far"
+    ],
+    "origin": "derived",
+    "sha256": "e252280bdfc3aa71c09da38e0a33913e5cfa2b0f19f8b51b1dfadce87ffd66b4",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-matched",
+    "path": "assets/front/mira/fit/matched.png",
+    "inputs": [
+      "mf-lining",
+      "mf-nape",
+      "mf-torso",
+      "mf-shirt",
+      "mf-vest",
+      "mf-coat",
+      "mf-head",
+      "mf-eyes",
+      "mf-brows",
+      "mf-nose",
+      "mf-mouth",
+      "mf-drop",
+      "mf-near",
+      "mf-far",
+      "mf-wave"
+    ],
+    "origin": "derived",
+    "sha256": "689e3338b2b4bb8a855bb76f4abbefceb5c05ec88d25e7c6a6b3e3ffd7c96f8e",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-short",
+    "path": "assets/front/mira/fit/short.png",
+    "inputs": [
+      "mf-lining",
+      "mf-nape",
+      "mf-torso",
+      "mf-shirt",
+      "mf-vest",
+      "mf-coat",
+      "mf-head",
+      "mf-eyes",
+      "mf-brows",
+      "mf-nose",
+      "mf-mouth",
+      "mf-drop",
+      "mf-near",
+      "mf-far",
+      "mf-crop"
+    ],
+    "origin": "derived",
+    "sha256": "6134a2ef9c4efd357034dfb1e2c2b5840280cebabdde612ad643c3e0a28b1807",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-long",
+    "path": "assets/front/mira/fit/long.png",
+    "inputs": [
+      "mf-lining",
+      "mf-nape",
+      "mf-torso",
+      "mf-shirt",
+      "mf-vest",
+      "mf-coat",
+      "mf-plait",
+      "mf-tail",
+      "mf-tie",
+      "mf-head",
+      "mf-eyes",
+      "mf-brows",
+      "mf-nose",
+      "mf-mouth",
+      "mf-drop",
+      "mf-near",
+      "mf-far",
+      "mf-wave"
+    ],
+    "origin": "derived",
+    "sha256": "3985cdcca1b8fb911723c9145e9374f7312961cccd7b054c1a7dba4b3febee92",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-cross",
+    "path": "assets/front/mira/fit/cross.png",
+    "inputs": [
+      "mf-lining",
+      "mf-nape",
+      "mf-torso",
+      "mf-shirt",
+      "mf-vest",
+      "mf-coat",
+      "mf-plait",
+      "mf-tail",
+      "mf-tie",
+      "mf-head",
+      "mf-eyes",
+      "mf-brows",
+      "mf-nose",
+      "mf-mouth",
+      "mf-drop",
+      "mf-near",
+      "mf-far",
+      "mf-crop"
+    ],
+    "origin": "derived",
+    "sha256": "9e46437593876bd0adab94781af20d118358e4f90b4fb74621488c901dd78f0c",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-overlay",
+    "path": "assets/front/mira/fit/overlay.png",
+    "inputs": [
+      "mf-lining",
+      "mf-nape",
+      "mf-torso",
+      "mf-shirt",
+      "mf-vest",
+      "mf-coat",
+      "mf-head",
+      "mf-eyes",
+      "mf-brows",
+      "mf-nose",
+      "mf-mouth",
+      "mf-drop",
+      "mf-near",
+      "mf-far",
+      "mf-wave",
+      "mf-guide"
+    ],
+    "origin": "derived",
+    "sha256": "44e28fcb88047fcc2d29edd26b4955eb696ed98c7eaceca2bbe94a0f68ad4b01",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-review",
+    "path": "assets/front/mira/fit/review.png",
+    "inputs": [
+      "mf-base",
+      "mf-features",
+      "mf-uniform",
+      "mf-uncovered",
+      "mf-matched",
+      "mf-short",
+      "mf-long",
+      "mf-cross",
+      "mf-overlay"
+    ],
+    "origin": "derived",
+    "sha256": "846ab85923950a0440846433116e33a60d277ef24a83de49989d68edb5dbd8c3",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-isolates",
+    "path": "assets/front/mira/fit/isolates.png",
+    "inputs": [
+      "mf-lining",
+      "mf-torso",
+      "mf-shirt",
+      "mf-vest",
+      "mf-coat",
+      "mf-head",
+      "mf-eyes",
+      "mf-brows",
+      "mf-nose",
+      "mf-mouth",
+      "mf-drop",
+      "mf-near",
+      "mf-far",
+      "mf-nape",
+      "mf-wave",
+      "mf-crop",
+      "mf-plait",
+      "mf-tail",
+      "mf-tie"
+    ],
+    "origin": "derived",
+    "sha256": "f75968952bb943a2790ca5328706fe2db8bf5b5e35d50a78547a03d0e1e0391c",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-compare",
+    "path": "assets/front/mira/fit/compare.png",
+    "inputs": [
+      "mira-forward-01",
+      "mf-matched"
+    ],
+    "origin": "derived",
+    "sha256": "2c9676addd61592e9412ba564fa175c4dbf6adb621bba150aeeb1743645eea3a",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-round",
+    "path": "assets/front/mira/fit/round.png",
+    "inputs": [
+      "mf-matched",
+      "mf-short",
+      "mf-long"
+    ],
+    "origin": "derived",
+    "sha256": "2ea31bdd217bf77e0c7cd9fa90be26530440560a8532f4b86dd35d1d51a69f32",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
+  },
+  {
+    "id": "mf-samples",
+    "path": "assets/front/mira/fit/samples.png",
+    "inputs": [
+      "mf-matched"
+    ],
+    "origin": "derived",
+    "sha256": "c56395f215dde124425673ef13728d1177cceb74b660f831432fd94664653376",
+    "status": "draft",
+    "notes": "Mira forward fit 01. See reviews/fit.md."
   }
 ]

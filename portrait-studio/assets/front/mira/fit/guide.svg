@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1254 1254" stroke-linecap="round" stroke-linejoin="round">
+<g id="guide"><g id="scalp"><path fill="none" stroke="#32d6d0" stroke-width="3" d="M461 456C324 59 864 -42 853 399"/>
+</g>
+<g id="join"><path fill="none" stroke="#32d6d0" stroke-width="3" d="M400 338Q648 28 903 293L890 342Q665 86 418 391Z"/>
+</g>
+<g id="temples"><path fill="none" stroke="#32d6d0" stroke-width="3" d="M450 388L471 471M827 334L850 425"/>
+</g>
+<g id="eyes"><path fill="none" stroke="#32d6d0" stroke-width="3" d="M457 461L851 402"/>
+</g>
+<g id="lids"><path fill="none" stroke="#32d6d0" stroke-width="3" d="M504 454Q555 407 606 449M719 433Q751 383 813 405"/>
+</g>
+<g id="brows"><path fill="none" stroke="#32d6d0" stroke-width="3" d="M469 410Q515 369 620 406M690 395Q747 327 823 363"/>
+</g>
+<g id="bridge"><path fill="none" stroke="#32d6d0" stroke-width="3" d="M662 400L676 483L711 535L684 560"/>
+</g>
+<g id="mouth"><path fill="none" stroke="#32d6d0" stroke-width="3" d="M629 607L757 583"/>
+</g>
+<g id="jaw"><path fill="none" stroke="#32d6d0" stroke-width="3" d="M493 545Q529 662 603 676L684 720Q725 734 760 687L816 630Q838 594 841 526"/>
+</g>
+<g id="ears"><path fill="none" stroke="#32d6d0" stroke-width="3" d="M436 460L500 588M863 402L844 546"/>
+</g>
+<g id="neck"><path fill="none" stroke="#32d6d0" stroke-width="3" d="M542 628Q556 682 528 742M795 651Q756 803 762 861"/>
+</g>
+<g id="clavicles"><path fill="none" stroke="#32d6d0" stroke-width="3" d="M582 849Q674 883 748 926M771 931Q824 897 880 910"/>
+</g>
+<g id="sternum"><path fill="none" stroke="#32d6d0" stroke-width="3" d="M759 930L907 1254"/>
+</g>
+<g id="shoulders"><path fill="none" stroke="#32d6d0" stroke-width="3" d="M90 1007Q223 821 514 774M762 833L1148 1038"/>
+</g>
+<g id="opening"><path fill="none" stroke="#32d6d0" stroke-width="3" d="M496 703Q717 844 683 909L837 1083L772 772"/>
+</g>
+<g id="axis"><path fill="none" stroke="#32d6d0" stroke-width="3" d="M602 117L661 425L703 724"/>
+</g>
+<circle cx="627" cy="627" r="624" fill="none" stroke="#ed9735" stroke-width="4"/></g>
+</svg>

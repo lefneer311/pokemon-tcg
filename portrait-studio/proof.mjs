@@ -23,36 +23,41 @@ for path in sys.argv[1:]:
     a.alpha_composite(b.convert("RGBA"))
 sys.stdout.buffer.write(a.tobytes())`,...ids.map(id=>get(id).path)],{cwd,maxBuffer:5e6});
 }
-function frame(name,omit=''){
-  const id='sol-'+name;
-  const ids=get(id).inputs.filter(key=>key!=='sol-'+omit+'-rgba');
+const ref=get('mira-forward-01');
+assert.equal(ref.status,'approved');
+assert.equal(ref.sha256,'e36a8e1000de92295f4f3a76a5e57e5e3d35fa887c5b43a9d9e64e4df2319f3b');
+const groups={front:['wave','crop'],braid:['plait','tail','tie'],coat:['lining','coat','vest'],brow:['brows']};
+function frame(name,omit=[]){
+  const id='mf-'+name;
+  const ids=get(id).inputs.filter(i=>!omit.includes(i.slice(3)));
   const inputs={};
   for(const key of ids){
-    const part=key.slice(4,-5);
-    const owner=['short','sweep'].includes(part)?'front':
-      ['plait','wrap','tail'].includes(part)?'braid':
-      ['rear','jacket'].includes(part)?'jacket':part;
+    const part=key.slice(3);
+    const owner=Object.keys(groups).find(k=>groups[k].includes(part))??part;
     (inputs[owner]??=[]).push([key,get(key).sha256]);
   }
   const rgba=pixels(ids);
-  if(!omit) assert(rgba.equals(pixels([id])),name);
+  if(!omit.length)assert(rgba.equals(pixels([id])),name);
   return {inputs,rgba};
 }
-const [form,tee,clean,a,b,c,d]=['form','tee','clean','short-braid','sweep-braid','free','cropped'].map(n=>frame(n));
-const mask=n=>pixels(['sol-'+n+'-zone-rgba']).filter((_,i)=>i%4===3);
-const locked=mask('protect');
+const mask=n=>pixels(['mf-'+n+'-mask']).filter((_,i)=>i%4===3);
+const lock=mask('protect');
+const [base,features,uniform,uncovered,m,s,b,c,overlay]=
+  ['base','features','uniform','uncovered','matched','short','long','cross','overlay'].map(n=>frame(n));
 for(const [zone,pairs] of [
-  ['front',[[a,b],[c,d],[clean,c],[clean,d]]],
-  ['braid',[[a,d],[b,c]]],
-  ['brow',[[clean,frame('clean','brows')],[b,frame('sweep-braid','brows')]]],
-  ['jacket',[[tee,frame('clean','drops')]]]
+  ['front',[[m,s],[b,c],[m,frame('matched',['wave'])],[s,frame('short',['crop'])]]],
+  ['braid',[[m,b],[s,c]]],
+  ['brow',[[m,frame('matched',['brows'])],[uncovered,frame('uncovered',['brows'])]]],
+  ['coat',[[features,uniform]]]
 ]){
-  const allowed=mask(zone).map((v,i)=>Number(v>0&&(zone==='jacket'||!locked[i])));
-  const check=(x,y)=>assertChange(x,y,allowed,[zone==='brow'?'brows':zone]);
+  const allowed=mask(zone).map((v,i)=>Number(v>0&&(zone==='coat'||!lock[i])));
+  const check=(x,y)=>assertChange(x,y,allowed,[zone]);
   for(const pair of pairs)console.log(zone,check(...pair));
-  const bad={...b,rgba:Buffer.from(b.rgba)};
+  const bad={...m,rgba:Buffer.from(m.rgba)};
   bad.rgba[3]=255;
-  assert.throws(()=>check(b,bad),/unexpected pixel/);
+  assert.throws(()=>check(m,bad),/unexpected pixel/);
 }
-assert.deepEqual(frame('tee','cotton'),form);
-assert.deepEqual(frame('sweep-braid'),b);
+assert.deepEqual(frame('features',['eyes','brows','nose','mouth']),base);
+assert.deepEqual(frame('matched',['wave','nape']),uncovered);
+assert.deepEqual(frame('uncovered',['near','far','drop']),uniform);
+assert.deepEqual(frame('long',['plait','tail','tie']),m);

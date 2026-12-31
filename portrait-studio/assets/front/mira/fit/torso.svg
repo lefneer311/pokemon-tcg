@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1254 1254" stroke-linecap="round" stroke-linejoin="round">
+<g id="torso"><path fill="#df925e" stroke="#342127" stroke-width="4" d="M535 553C566 733 532 751 431 780C314 828 217 897 149 1004Q87 1090 69 1270H1127Q1115 1047 995 1001L851 910Q716 863 807 603Z"/>
+<g id="jaw-shadow"><path fill="#a55838" stroke="#342127" stroke-width="0" d="M545 640Q615 733 666 784Q693 805 714 781L789 668L796 623L540 588Z"/>
+</g>
+<path fill="#b97045" stroke="#342127" stroke-width="0" d="M735 831Q712 896 752 932L611 875Q699 893 739 913ZM764 841Q785 898 825 910L779 918L772 936Q783 919 841 921Z"/>
+<path fill="none" stroke="#844329" stroke-width="2" d="M610 865Q716 900 750 929M764 823Q754 864 772 898M778 930Q800 909 858 917M245 939Q357 926 435 1270M1051 1045Q1003 1126 1027 1265"/>
+</g>
+</svg>

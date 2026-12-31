@@ -4,7 +4,7 @@ This is a new production line for original player artwork. The working Story Mod
 
 ## Start here
 
-**01B · Registration.** Mira’s [relaxed forward portrait](reviews/forward.md) passed artistic and anatomy review. Use only `mira-forward-01` for this pose. Sol and Tavi remain rejected.
+**01B · [Fit review pending](reviews/fit.md).** Mira’s [relaxed forward portrait](reviews/forward.md) passed artistic and anatomy review. Use only `mira-forward-01` for this pose. Sol and Tavi remain rejected.
 
 From the repository root with the project's Node version, run
 
@@ -17,7 +17,7 @@ The first checks catalog structure, registered file integrity and declared linea
 
 ### Current work order
 
-Preserve the approved illustration unchanged. Derive landmarks and depth relationships from it, then draw independent complete surfaces and test rough swaps. Compare at matched head scale and obtain fit approval before production painting.
+Review nine rough assemblies against the unchanged portrait. Wait for explicit fit approval before painting.
 
 ## What lives here
 
