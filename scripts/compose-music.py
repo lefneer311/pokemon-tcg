@@ -50,16 +50,30 @@ roots = dict(C=36,D=38,E=40,F=41,G=31,A=33,B=35,Bb=34,Eb=39,Fs=30)
 roots['C#']=37
 voicings = {'':[4,7,12], 'm':[3,7,12], 'maj':[4,7,11,14], 'm7':[3,7,10,14],
             'm9':[3,7,10,14], '7':[4,7,10]}
-# Tonic, number of beats, and a two-beat call answered by a rising cadence.
+# Tonic, beats, call (sixteenth position, interval), final two-beat answer.
 calls = {
-    'faultline': (38,7,[0,0,7,3, 7,10,12,15]),
-    'ripples': (43,9,[4,7,14,12, 7,9,14,16]),
-    'breaker': (40,10,[0,12,3,7, 0,7,15,19]),
-    'petals': (41,8,[7,9,4,7, 12,16,14,19]),
-    'smoke': (45,10,[12,3,7,0, 10,7,12,15]),
-    'parallax': (37,8,[7,15,14,3, 7,12,19,15]),
-    'caldera': (43,11,[0,3,7,12, 10,7,15,19]),
-    'bedrock': (36,7,[0,7,3,0, 7,12,10,15]),
+    'faultline': (38,7, [(0,0),(3,7),(4,0),(8,3),(11,7),(14,12),(16,15)],
+                  [(0,14),(3,11),(4,7)]),
+    'ripples': (43,9, [(0,4),(2,7),(3,9),(5,14),(8,12),(10,7),(12,4),(15,9),
+                       (16,14),(18,16),(19,19),(22,16),(24,12)],
+                [(0,9),(1,11),(2,14),(4,21),(5,19)]),
+    'breaker': (40,10, [(0,0),(2,12),(3,0),(6,7),(8,3),(11,15),(12,12),
+                        (16,0),(17,7),(19,12),(22,19),(24,15),(27,12),(30,7)],
+                [(0,11),(2,23),(3,11),(5,14)]),
+    'petals': (41,8, [(0,7),(3,9),(4,12),(6,16),(8,14),(11,9),(12,7),
+                      (14,12),(15,16),(16,19),(20,16),(22,12)],
+               [(0,14),(2,17),(3,19),(4,23)]),
+    'smoke': (45,10, [(0,0),(3,3),(6,7),(8,12),(10,10),(13,7),(16,3),
+                      (19,0),(22,12),(23,10),(24,7),(27,3),(29,7)],
+              [(0,11),(3,14),(4,7),(5,11)]),
+    'parallax': (37,8, [(0,12),(2,7),(4,3),(7,14),(8,15),(11,7),(12,0),
+                        (15,12),(16,19),(18,15),(20,14),(21,12)],
+                 [(0,11),(1,17),(3,23),(5,26)]),
+    'caldera': (43,11, [(0,0),(2,3),(4,7),(5,12),(8,10),(10,7),(12,3),(14,7),
+                        (16,12),(19,15),(20,12),(22,7),(24,10),(26,12),(28,15),(31,19),(34,12)],
+                [(0,7),(1,11),(2,14),(3,17),(4,19),(5,23)]),
+    'bedrock': (36,7, [(0,0),(4,7),(6,3),(7,0),(10,10),(12,7),(15,12),(16,15)],
+                [(0,14),(2,11),(4,7)]),
 }
 
 def render(name, score, intro=False):
@@ -119,25 +133,43 @@ def render(name, score, intro=False):
             idx,y,env=idx[:count],y[:count],env[:count]
         bus[:,idx]+=np.array([[1-pan],[1+pan]])*y*env*vol
     if intro:
-        root, count, call = calls[name]
-        start=4.2/tick-count*4
-        play(0,0,2,'kick',.7)
-        play(0,root,4,'bass',.38)
-        play(0,root+19,3,'bell',.21)
+        root, count, call, answer = calls[name]
+        end=4.2/tick
+        start=end-count*4
+        # A low impact and a stereo wash over the reveal.
+        play(0,0,2,'kick',.82)
+        play(0,root,4,'bass',.48)
+        play(0,root+31,3,'bell',.18)
+        time=np.arange(length)/rate
+        for channel in bus:
+            hiss=np.diff(rng.standard_normal(length),prepend=0)
+            channel+=hiss*(.052*np.exp(-time*6)+.046*(time/4.2)**6)
         for i in range(count):
             at=start+4*i
-            last=count-i
-            play(at,root if last>2 else root-5,3,'bass',.34)
-            play(at,0,2,'kick',.49)
-            play(at+2,0,1,'hat',.09,.25)
-            if last>2:
-                for j in range(2):
-                    n=call[(2*i+j)%8]
-                    play(at+2*j,root+24+n,1.7,voice,.34,(-1)**j*.15)
-                    play(at+2*j,root+12+n,1.4,'strings',.13)
-        for i,n in enumerate([7,11,14,17,19,23,26,23]):
-            play(start+count*4-8+i,root+24+n,.93,voice,.31)
-            play(start+count*4-8+i,0,.8,'snare',.09+i*.032)
+            bass=root if i<count-2 else root-5
+            play(at,bass,2.2,'bass',.39)
+            play(at,0,2,'kick',.58)
+            if i<count-1:
+                play(at+2,bass+12,1.3,'bass',.22)
+                play(at+2,0,1,'hat',.095,.25)
+                if i%2: play(at,0,1.5,'snare',.3)
+            # Opposing string pulses widen into the final dominant.
+            for j in range(4 if i<count-1 else 2):
+                n=[0,7,12,7][j]
+                play(at+j,bass+12+n,.74,'strings',.11+.07*i/count,(-1)**j*.6)
+        phrase=call+[(count*4-8+i,n) for i,n in answer]+[(count*4-1,0)]
+        for (pos,n),(nextpos,_) in zip(phrase,phrase[1:]):
+            at=start+pos
+            dur=min(3.7,(nextpos-pos)*.82)
+            play(at,root+24+n,dur,voice,.39)
+            play(at,root+12+n,dur,'brass',.23,-.22)
+            if pos%4==0 or dur>2:
+                play(at,root+19+n,dur,'strings',.16,.32)
+                play(at,0,1.6,'kick',.22)
+        # Accelerating drum fill and a short intake before the VS downbeat.
+        for i,pos in enumerate([12,10,8,7,6,5,4,3.5,3,2.5,2]):
+            play(end-pos,0,.54,'snare',.12+.024*i,(-1)**i*.32)
+        play(end-4,root+23,2.6,'brass',.24)
         name+='-intro'
     for bar,ch in enumerate([] if intro else chords):
         root=next(k for k in sorted(roots,key=len,reverse=True) if ch.startswith(k))
@@ -187,7 +219,10 @@ def render(name, score, intro=False):
         echo=np.roll(bus[::-1],shift,axis=1)
         if intro: echo[:,:shift]=0
         mix+=weight*echo
-    if intro: mix[:,-882:]*=np.linspace(1,0,882)
+    if intro:
+        cutoff=length-round(rate*.068)
+        mix[:,cutoff:]=0
+        mix[:,cutoff-1323:cutoff]*=np.linspace(1,0,1323)
     mix=np.tanh(mix*.95)
     mix*=min(.88/np.max(abs(mix)),.070/np.sqrt(np.mean(mix**2)))
     subprocess.run(['ffmpeg','-loglevel','error','-y','-f','f32le','-ar',str(rate),'-ac','2','-i','-',
