@@ -5,59 +5,36 @@
 </style>
 <main><canvas width="1024" height="1024" aria-label="Woodland portrait"></canvas><aside>
 <small>KANTO / 22D + 22E</small><h1>Woodland</h1>
-<p>Select a plate to inspect it. Turn off Woodland scene to save a transparent PNG.</p>
+<p>Isolation study · Partial assembly</p><p id="status"></p><p> Turn off Woodland scene to save a transparent PNG.</p>
 <button id="reset">Restore</button> <button id="bare">Foundation</button>
-<section></section><label>Inspect layers <select id="solo"><option value="">Full assembly</option></select></label><label><input type="checkbox" id="mirror"> Mirror trainer</label>
+<section></section><label>Inspect layers <select id="solo"><option value="">Active layers</option></select></label><label><input type="checkbox" id="mirror"> Mirror trainer</label>
 <label><input type="checkbox" id="forest" checked> Woodland scene</label>
 <a download="woodland.png" href="#">Save PNG</a></aside></main>
 <script>
-const {scene,assets,order}=/*DATA*/;
+const {scene,assets,order,pending}=/*DATA*/;
 const $=q=>document.querySelector(q),canvas=$('canvas'),ctx=canvas.getContext('2d'),bg=new Image();
-const names={'Original skin finish':['finish'],'Jacket and collar':['collar','jacket'],'Far eyebrow':['far-brow'],'Near eyebrow':['near-brow'],'Far eye':['far-eye'],'Near eye':['near-eye'],Nose:['nose'],Smile:['smile'],'Woodland hairstyle':['sweep','rear-hair','braid'],'Original tie color':['wrap']};
+const names={'Jacket and collar':['collar','jacket'],'Far eyebrow':['far-brow'],'Near eyebrow':['near-brow'],'Far eye':['far-eye'],'Near eye':['near-eye'],Nose:['nose'],Smile:['smile'],'Front hair':['sweep'],'Rear hair':['rear-hair'],Braid:['braid'],Tie:['wrap']};
+document.querySelector('#status').textContent='Withheld for independent painting — '+pending.join(', ');
 const controls={};
 for(const [label,ids] of Object.entries(names)){
+ if(ids.some(id=>pending.includes(id)))continue;
  const l=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.checked=true;
  l.append(box,' '+label);$('section').append(l);for(const id of ids)controls[id]=box
 }
-for(const k of [...order,'clean-front','clean-rear'])$('#solo').add(new Option(k,k));
+for(const k of order)$('#solo').add(new Option(k,k));
 for(const k of order)if(k!=='anatomy')$('#solo').add(new Option('Omit '+k,'omit:'+k));
 function compose(){
  const selected=$('#solo').value,omit=selected.startsWith('omit:')?selected.slice(5):null;
  if(selected&&!omit)return assets[selected].slice();
- const pixels=new Uint8Array(assets.anatomy);
- const dressed=controls.jacket.checked;
- if(controls.finish.checked&&controls.sweep.checked){
-   const until=dressed?pixels.length:568*4096;
-   for(let i=0;i<until;i++)pixels[i]+=assets.finish[i]
- }
- if(dressed&&(!controls.sweep.checked||!controls.finish.checked)){
-   const over=(a,b)=>{
-     for(let i=0;i<a.length;i+=4){
-       const w=a[i+3]/255,v=(1-w)*b[i+3]/255;
-       if(!v)continue;
-       for(let j=0;j<3;j++)a[i+j]=Math.round((a[i+j]*w+b[i+j]*v)/(w+v));
-       a[i+3]=Math.round((w+v)*255)
-     }
-   };
-   over(pixels,assets['clean-rear']);
-   const front=assets['clean-front'].slice();over(front,pixels);pixels.set(front)
- }
- const dst=new Uint32Array(pixels.buffer);
- if(controls.sweep.checked&&controls.braid.checked&&dressed){
-   for(let i=0;i<dst.length;i++)if(assets.edge[i*4+3])dst[i]=0
- }
+ const pixels=new Uint8Array(1024*1024*4);
  for(const id of order){
-   if((id==='jacket'||id==='collar')&&(!controls.sweep.checked||!controls.finish.checked))continue;
-   if(id===omit||id==='anatomy'||!controls[id].checked||id==='wrap'&&!controls.braid.checked)continue;
-   const src=new Uint32Array(assets[id].buffer);
-   for(let i=0;i<src.length;i++)if(src[i]>>>24)dst[i]=src[i]
- }
- if(controls.braid.checked&&!controls.wrap.checked){
-   // The tie remains structural. Switch its pigment independently.
-   const tie=assets.wrap;
-   for(let i=0;i<tie.length;i+=4)if(tie[i+3]){
-     pixels[i]=Math.min(255,tie[i]*1.23);pixels[i+1]=Math.min(255,tie[i+1]*1.7);
-     pixels[i+2]=tie[i+2];pixels[i+3]=tie[i+3]
+   if(id===omit || (id!=='anatomy'&&!controls[id].checked))continue;
+   const src=assets[id];
+   for(let i=0;i<src.length;i+=4){
+     if(!src[i+3])continue;
+     const a=src[i+3],b=pixels[i+3]*(1-a/255);
+     for(let j=i;j<i+3;j++)pixels[j]=Math.round((src[j]*a+pixels[j]*b)/(a+b));
+     pixels[i+3]=Math.round(a+b);
    }
  }
  return pixels

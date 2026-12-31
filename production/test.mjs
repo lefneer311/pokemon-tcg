@@ -25,3 +25,8 @@ const stack=['foundation/head','foundation/outfit','layers/front-hair','layers/b
 put('stack.json',stack);
 assert.match(run('--review',1),/RGBA mismatch/);
 console.log('Blocked incomplete release and mismatched composition');
+put('stack.json',['layers/back-hair.png','foundation/anatomy.png',...stack.slice(2,-1)]);
+const log=run('--review',1);
+assert.match(log,/Missing independent evidence/);
+assert.doesNotMatch(log,/RGBA mismatch/);
+console.log('Independent anatomy requires source evidence even without a master match');

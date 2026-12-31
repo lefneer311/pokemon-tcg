@@ -9,6 +9,7 @@ const run=(...args)=>execFileSync(process.execPath,args,{stdio:'inherit'});
 fs.mkdirSync('reports',{recursive:true});
 execFileSync('sha256sum',['-c','SHA256SUMS'],{cwd:'references/approved-11',stdio:'inherit'});
 for(const row of defects)assert(row.length===6&&fs.existsSync(row[4]));
+run('studies/22E/controls.mjs');
 const rows=matrix();
 fs.writeFileSync('reports/matrix.json',JSON.stringify(rows,null,2));
 assert(!rows.some(row=>Object.values(row).includes('invalid')),'Invalid component registration');

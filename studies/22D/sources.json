@@ -1,0 +1,37 @@
+{
+  "collar": {
+    "path": "studies/22C/rear.png",
+    "origin": "Woodland 22C",
+    "sha256": "682539926fb9144980066273e9dfb1a1e795183b0ba3498f4f240976f47a5a0b"
+  },
+  "anatomy": {
+    "path": "trainers/woodland/foundation/anatomy.png",
+    "origin": "Woodland 22C",
+    "sha256": "5c2d9dc47153159109f1860230dc8a529e737ab5ca4664dc3bf2aee6177ec7b6"
+  },
+  "jacket": {
+    "path": "studies/22C/front.png",
+    "origin": "Woodland 22C",
+    "sha256": "2995a6761143781e57a8bff505567f0ce2ae85b8d5e26e8a89c001c3f9c3e457"
+  },
+  "far-eye": {
+    "path": "studies/22D/layers/far-eye.png",
+    "origin": "legacy diagnostic 88d808d",
+    "sha256": "116121c9b00af7e634689b7789e25817d96cecf14c7e5efffefb44b276e7808e"
+  },
+  "near-eye": {
+    "path": "studies/22D/layers/near-eye.png",
+    "origin": "legacy diagnostic 88d808d",
+    "sha256": "e2ed08b0b45bb60ca18076fecb8bb0549ffc509d6dd4b8fdd2e358f23d4b1d49"
+  },
+  "nose": {
+    "path": "studies/22D/layers/nose.png",
+    "origin": "legacy diagnostic 88d808d",
+    "sha256": "8320103586b82d6472ed052be92a6f793fbdc5f0f925d2ef1e8304ef22b62d4e"
+  },
+  "smile": {
+    "path": "studies/22D/layers/smile.png",
+    "origin": "legacy diagnostic 88d808d",
+    "sha256": "841cd9795d3a2ab661d9136469be645d6ffd770222ad80fe106713f86ea2e808"
+  }
+}

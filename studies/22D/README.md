@@ -1,23 +1,23 @@
-# Woodland 22D and 22E
+# Woodland 22D and 22E · Partial isolation study
 
-The project owner approved the 22C anatomy at 054468d. Its digest is recorded in [the decision file](../../trainers/woodland/approval.json). The earlier studio and its validation stack remain available for comparisons.
+The [offline workshop](../../previews/woodland-22DE.html) loads the same approved 22C anatomy and garment every time. Restore enables the available parts. Foundation clears them. Inspect layers isolates or omits a plate. Disable the scene to export transparent RGBA.
 
-[Download the offline studio](../../previews/woodland-22DE.html) using Download raw file. Open it in a current browser. Restore shows the whole portrait. Foundation clears every part. Inspect layers offers both individual plates and diagnostic omissions. Omitting a single cutout exposes raw seams. Use the grouped hair and garment switches for complete removals. The tie switch changes only the wrap pigment.
+The eyes, nose and smile are retained legacy samples from 88d808d for diagnosis. They demonstrate the requested combinations and do not establish independently authored provenance. Rear hair, both brows, sweep, braid and wrap are withheld. Do not promote this build or start F.
 
-## Separation
+## Reproduction from the branch root
 
-Run `node studies/22D/build.mjs` from the repository root. The builder checks the approved digest before reading any paint. [Stack](stack.json) records the registered plates. All are native Woodland samples. The earlier registration helper separates the two brow ends. Eyes, brows, nose and smile have independent controls. The rear locks, sweep, braid and wrap form one fitted style. The shoulder crossing belongs to the braid.
+    node studies/22D/build.mjs
+    node studies/22E/controls.mjs
+    node studies/22E/check.cjs
+    git show 88d808d:previews/woodland-22DE.html > /tmp/rejected.html
+    node studies/22E/check.cjs /tmp/rejected.html
 
-Anatomy supplies the initial pixels. The original head brushwork differs from the newly painted surface. The finish stores per-channel differences modulo 256 on exposed skin only. The edge matte clears a small number of foundation pixels outside the native silhouette. These are data PNGs. Preserve all four channels including zero-alpha RGB. No master render is embedded. The studio writes registered straight RGBA on painted pixels since the existing cutouts already contain antialiased edges. This requires the supplied compositor. Ordinary source-over in a graphics editor gives a different result.
+The last command requires history and must fail on protected pixels. In that version Foundation with original finish enabled followed by hairstyle changed 31,832 pixels in [360,560) × [281,495) and all 2,448 pixels in [481,617) × [550,568). The signed skin adjustment stopped at row 568 without clothing. The jacket also changed with hair. Exact reassembly hid both problems.
 
-The native jacket has occluded areas beneath the plait. Removing hair or disabling the original finish selects the unobstructed 22C garment plates. These pass behind and in front of the same body. Their original cut and shoulder registration stay unchanged.
+## Admission
 
-## Reassembly
+Follow [D and E](../../production/FEATURE-SEPARATION.md). Start with the complete near brow alone. Its old extent ended at x504. Test the taper past x510 independently of the sweep. Check the far brow against the scalp. Use one new transparent source per pending slot in contract.mjs. Declare fitted bounds and forbidden samples before painting. The protection boxes sample clear skin and features for this style only. They do not certify the entire silhouette. Check the isolated original at full size before recording its digest in sources.json. Keep the failed source in history. Never change bounds just to pass a candidate.
 
-Run `node studies/22E/check.cjs` after building. The test opens the self-contained studio offline, checks the approved bare foundation, toggles groups, isolates and omits plates, mirrors, restores and downloads a transparent PNG. It compares that download against the actual composited bytes and checks all alpha and visible RGB against the frozen master. RGB on fully transparent pixels is immaterial.
+Rebuild and run the checks above. Compare [active layers](../22E/active.png), [foundation](../22E/foundation.png), [no jacket](../22E/casual.png), [mirror](../22E/mirror.png) and [transparent export](../22E/transparent.png). The diagnostic permits pending slots. Production still uses a historical head and outfit stack and must migrate to the reviewed independent stack before release.
 
-- [Full portrait](../22E/reconstructed.png) and [mirror](../22E/mirror.png)
-- [Face without hair](../22E/face.png) and [outfit removed](../22E/casual.png)
-- [Exact transparent export](../22E/transparent.png) and [difference mask](../22E/difference.png)
-
-Initial direct stacking differed in 358,010 pixels. Earlier omission tests exposed missing shoulder paint beneath the braid. The clean garment restores this coverage. The final transparent export has zero differing visible pixels. The background preview can round translucent edges by one channel level in Chromium. Use the transparent export for comparison. No alternate catalog or release is included.
+The AV-024 control also rejects the old sweep at (418,579), rear hair at (370,570) and braid at (862,946). The AV-025 control rejects the original near brow ending at x504. Keep both synthetic controls in studies/22E/controls.mjs. The workflow checks both the committed workshop and a fresh rebuild.

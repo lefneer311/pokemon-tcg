@@ -53,3 +53,7 @@ Running node studies/22/seams.cjs against the old preview failed as expected. Bo
 [Matched views](../../../studies/22/depth.webp) use the unmirrored Left pose at default offsets. The earlier build exposed the far pad, painted the crown interior and tiled the Coast opening. Run node studies/22/perspective.cjs against that preview and the rebuilt studio. The former failed all four pad cases. Current controls restore the frame on nose removal, preserve the bill, and show matching Coast and Varsity samples. On #1d6ad0 the twelve alternate median blue values changed from 89–195 to 203–207 versus braid 195. The default painting remains the reference.
 
 The common extended underlay serves eight alternate jackets. Plum keeps its own deeper chest painting. Woodland keeps the original. The current garment paths approximate foreground fabric. Inspect the temple edge, neck joins and shirt openings at native scale before accepting them. Full color and pose combinations, live game review and artistic scoring remain pending.
+
+## 22D–E rejected · 88d808d
+
+Left pose, unmirrored, default colors, Foundation plus finish and hair. The original workshop fails node studies/22E/check.cjs on protected eye pixels at y304. See studies/22D/README.md for reproduction, measurements and proof paths. The replacement diagnostic checks all 32 combinations of collar and jacket together, both eyes independently, nose and smile. The active render preserves the jaw shadow and open collar. Hair-only, complete brows, dye and fitted swaps remain pending. No artistic submission.

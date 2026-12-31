@@ -67,12 +67,13 @@ const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;');
  const review=read('trainers/woodland/validation/review.md');
  fs.writeFileSync('reports/review.html',`<!doctype html><meta charset=utf-8><title>Woodland review</title>
  <style>body{font:16px system-ui;background:#f7f4ea;color:#183b34;margin:4%}pre{white-space:pre-wrap}section{display:flex;flex-wrap:wrap;gap:12px}figure{margin:0;max-width:100%;width:min-content}figcaption{min-width:96px}img{max-width:100%;display:block;background:#baa}td{padding:6px;border-bottom:1px solid #bbb}tr:first-child{font-weight:bold}</style>
+ <h2>22D and E · Partial isolation study</h2><p>Withheld plates — ${escape(JSON.parse(read("studies/22D/stack.json")).pending.join(", "))}</p><img alt="Active isolation study" src="data:image/png;base64,${fs.readFileSync("studies/22E/active.png","base64")}">
  <h1>Woodland · workshop 22</h1><strong>Development evidence only · artistic scoring pending</strong>
  <pre>${escape(audit)}</pre><p>Laboratory control, Woodland regression and negative fixtures are logged separately by the regression command. Named pairs and pairwise workshop presets are rendered. Unlisted combinations, NPC pairing, versus screen and production fit remain unverified.</p>
  <details><summary>Existing trainer notes · not a decision on this build</summary><pre>${escape(review)}</pre></details>
  <h2>Defect register</h2>${table([['ID','Issue','Reproduce','Expected','Check','Control'],...defects])}
  <h2>${panels.length} renders</h2><section>${panels.map(([label,url])=>'<figure><img src="'+url+'"><figcaption>'+escape(label)+'</figcaption></figure>').join('')}</section>
- <h2>Production registration</h2>${table([Object.keys(matrix[0]),...matrix.map(Object.values)])}`);
+ <h2>Legacy registration · independent fit unverified</h2>${table([Object.keys(matrix[0]),...matrix.map(Object.values)])}`);
  console.log(panels.length,'inspection and proof renders');
  }finally{await browser.close()}
 })();

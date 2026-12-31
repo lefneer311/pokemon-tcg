@@ -1,3 +1,4 @@
+import {requireAnatomy} from './anatomy.mjs';
 import {pack} from '../quality/package.mjs';
 import {zones,checkLayer,checkMask,materials} from "../quality/contracts.mjs";
 import {readFileSync,existsSync,lstatSync,mkdirSync,copyFileSync,writeFileSync} from 'node:fs';
@@ -59,10 +60,16 @@ for(const k of expected){
 if(points['Pupil L']?.[0]>=points['Pupil R']?.[0])issues.push('eye order');
 image('calibration/overlay.png',false);
 stage('B Anatomical registration');
-const foundation=['foundation/head.png','foundation/outfit.png'];
+const stack=json('stack.json');
+const independent=Array.isArray(stack)&&stack.includes('foundation/anatomy.png');
+const foundation=independent?['foundation/anatomy.png']:['foundation/head.png','foundation/outfit.png'];
+if(independent){
+ file('foundation/anatomy.json');
+ try{ requireAnatomy(root,record.foundationApproval) }catch(e){ issues.push(e.message) }
+}
 foundation.forEach(n=>image(n));
-stage('C Underpainting');
-const stack=json('stack.json'),required=[...foundation,...['near-eye','far-eye','near-brow','far-brow','nose','smile','front-hair','back-hair'].map(n=>'layers/'+n+'.png')];
+stage(independent?'C Underpainting':'C Legacy foundation');
+const required=[...foundation,...['near-eye','far-eye','near-brow','far-brow','nose','smile','front-hair','back-hair'].map(n=>'layers/'+n+'.png')];
 if(!Array.isArray(stack)||new Set(stack).size!==stack.length||required.some(n=>!stack.includes(n)))issues.push('incomplete layer order');
 if(Array.isArray(stack))for(const n of stack){
  if(!/^(layers|foundation)\/[a-z0-9-]+\.png$/.test(n))throw Error('Invalid layer '+n);
@@ -70,13 +77,32 @@ if(Array.isArray(stack))for(const n of stack){
 }
 stage('D Original layers');
 // Audit the reconstruction independently of the human approval record.
-if(Array.isArray(stack)&&stack.length&&files.has(master)&&required.every(n=>stack.includes(n))&&stack.every(n=>files.has(n))){
+if(independent){
+ const sources=json('validation/sources.json');
+ for(const key of ['head','outfit'])if(stack.includes('foundation/'+key+'.png'))issues.push('Legacy '+key);
+ for(const n of stack){
+   if(n==='foundation/anatomy.png')continue;
+   const item=sources[n];
+   if(!files.has(n)||item?.origin!=='independent'||item.sha256!==sha(readFileSync(path(n)))||
+      !item.evidence?.startsWith('validation/')||!file(item.evidence))issues.push('Missing independent evidence '+n);
+ }
+ if(stack.indexOf('layers/back-hair.png')>stack.indexOf('foundation/anatomy.png')||
+    stack.indexOf('layers/front-hair.png')<stack.indexOf('foundation/anatomy.png'))issues.push('Hair depth');
+ if(!stack.some(n=>/^layers\/jacket[a-z0-9-]*\.png$/.test(n)&&stack.indexOf(n)>stack.indexOf('foundation/anatomy.png')))issues.push('Missing independent jacket');
+ image('validation/hair-only.png',false);
+ image('validation/brows-only.png',false);
+ const proof=json('validation/isolation.json');
+ if(proof.stackSHA256!==sha(readFileSync(path('stack.json')))||proof.changedProtectedPixels!==0||
+    !Array.isArray(proof.protectedAreas)||!proof.protectedAreas.length||
+    !Array.isArray(proof.omissions)||stack.some(n=>n!=='foundation/anatomy.png'&&!proof.omissions.includes(n)))issues.push('Missing or failed isolation checks');
+}else if(Array.isArray(stack)&&stack.length&&files.has(master)&&required.every(n=>stack.includes(n))&&stack.every(n=>files.has(n))){
  // WebP may store arbitrary RGB in fully transparent texels. Compare every alpha
  // and all nonzero-alpha RGB, including the antialiased silhouette.
  const rgba=args=>run('convert',[...args,'-background','black','-alpha','background','-depth','8','rgba:-']);
  if(!rgba(stack.map(path).concat(['-background','none','-layers','flatten'])).equals(rgba([path(master)])))issues.push('RGBA mismatch');
 }else issues.push('missing reconstruction inputs');
-stage('E Exact reassembly');
+if(!independent)issues.push('Legacy stack lacks independent anatomy and isolation evidence');
+stage(independent?'E Independent evidence':'E Legacy reference only');
 let regions;try{regions=zones({points,pose})}catch(e){issues.push(e.message)}
 for(const n of materials){
  const fileName="masks/"+n+".png";

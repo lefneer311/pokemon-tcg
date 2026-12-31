@@ -21,5 +21,7 @@
  ["AV-020","Far cushion over nose","Both frames and noses","Hide far pad until nose removed","studies/22/perspective.cjs","f7e8102"],
  ["AV-021","Visible crown lining","Cap alone","Only bill underside visible","studies/22/perspective.cjs","f7e8102"],
  ["AV-022","Mismatched locks","Blue dye across catalog","Midtones track braid","studies/22/perspective.cjs","f7e8102"],
- ["AV-023","Tiled neck","Coast and Varsity","Identical exposed upper chest","studies/22/perspective.cjs","f7e8102"]
+ ["AV-023","Tiled neck","Coast and Varsity","Identical exposed upper chest","studies/22/perspective.cjs","f7e8102"],
+ ["AV-024","Hair repaints anatomy","Hair only on 22C, then add outfit","No feature ghosts, neck seam, fabric or tone changes","studies/22E/check.cjs","88d808d"],
+ ["AV-025","Clipped brow","Near brow without sweep","Continuous tapered tail beyond occlusion","studies/22E/controls.mjs","88d808d"]
 ]

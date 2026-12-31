@@ -33,6 +33,7 @@ jobs:
         run: |
           node quality/package-test.mjs
           node quality/regression.mjs
+          node studies/22E/check.cjs
           node studies/22D/build.mjs
           node studies/22E/check.cjs
           node quality/report.cjs

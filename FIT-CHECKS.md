@@ -147,3 +147,7 @@ Run `node studies/21/check.cjs` against a fresh workshop build. Preserve Revisio
 - Woodland 22C second fitting. Run `node studies/22C/render.cjs`. Inspect detail.png and repeat mirrored. Check both seats including (449,621), the right lining below the neck and the outside rim. Inspect the narrow straps with the outer garment removed.
 - Check the shirt against the projected sternum, shoulder slope and armhole line. Woodland's narrow.png is a negative control for the old upright neckline. Run node studies/22C/render.cjs to compare the opening just above the V and inspect the garment-free neck edges.
 - Woodland 22C. Check that the sternum ends above the V and that both lower torso guides follow the annotated slopes. Test the garment tip independently with node studies/22C/render.cjs. Compare the dressed PNG and collar detail against b1de88c.
+
+## Independent painting · AV-024 and AV-025
+
+Historical master reconstruction checks above apply only to archived studies. Follow production/FEATURE-SEPARATION.md for editable art. Run studies/22D/README.md. On bare 22C enable hair alone. Reject eye, nose, smile or brow ghosts, highlights, altered freckles, horizontal neck seams, detached collar fragments or fabric under the tie. Repeat with jacket and mirrored. Disable hair and enable each brow alone. Require a continuous tapered tip on the near side and a seated far brow. Toggle each eye, nose and smile separately. A missing control is pending.

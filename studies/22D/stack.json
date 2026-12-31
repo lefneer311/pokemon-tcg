@@ -1,21 +1,35 @@
 {
   "digest": "e6a0f4b118d9f4b77f3f430e188c949311913c443ffda5469a59d4f03528fdc1",
+  "slots": {
+    "rear-hair": null,
+    "collar": "studies/22C/rear.png",
+    "anatomy": "trainers/woodland/foundation/anatomy.png",
+    "jacket": "studies/22C/front.png",
+    "far-brow": null,
+    "near-brow": null,
+    "far-eye": "studies/22D/layers/far-eye.png",
+    "near-eye": "studies/22D/layers/near-eye.png",
+    "nose": "studies/22D/layers/nose.png",
+    "smile": "studies/22D/layers/smile.png",
+    "sweep": null,
+    "braid": null,
+    "wrap": null
+  },
   "order": [
-    "rear-hair",
     "collar",
     "anatomy",
     "jacket",
-    "far-brow",
-    "near-brow",
     "far-eye",
     "near-eye",
     "nose",
-    "smile",
+    "smile"
+  ],
+  "pending": [
+    "rear-hair",
+    "far-brow",
+    "near-brow",
     "sweep",
     "braid",
     "wrap"
-  ],
-  "anatomy": "trainers/woodland/foundation/anatomy.png",
-  "skinDelta": "finish",
-  "silhouette": "edge"
+  ]
 }

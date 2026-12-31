@@ -32,3 +32,7 @@ Keep candidates, studio and tests on artwork/avatars. Do not replace an approved
 ## Mandatory foundation review for every pose
 
 Apply production/UNDERPAINTING.md before commissioning any interchangeable component. Follow the three-image review in studies/22C/README.md. Master approval, a passing historical stack and approval of a color treatment are separate from foundation approval. No cross-pose painted substitutes in any category.
+
+## Independent components
+
+Apply production/FEATURE-SEPARATION.md before each component prompt, build and evaluation. It supersedes historical pixel matching. Require full hidden contours, independent sources, stable anatomy, protected pixel tests and removal evidence. For Woodland run studies/22D/README.md. Pending slots block artistic submission even when the historical tests pass.

@@ -15,3 +15,7 @@ Before step 3 follow production/ANATOMICAL-REGISTRATION.md and production/POSE-F
 ### Stage C for every pose
 
 Read production/UNDERPAINTING.md. Distinguish garment edges from body landmarks. Use the actual pose's foundation/anatomy.png and anatomy.json. Require the three matching views in studies/22C/README.md and a digest-bound user decision before alternate art. Inspect rear collar, body and front fabric separately. Reject imported pose parts, skin in clothing, baked equipment, tiled fills or per-outfit neck changes. A legacy validator pass cannot approve this stage.
+
+## Independent components
+
+Apply production/FEATURE-SEPARATION.md before each component prompt, build and evaluation. It supersedes historical pixel matching. Require full hidden contours, independent sources, stable anatomy, protected pixel tests and removal evidence. For Woodland run studies/22D/README.md. Pending slots block artistic submission even when the historical tests pass.
