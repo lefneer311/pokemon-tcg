@@ -23,37 +23,36 @@ for path in sys.argv[1:]:
     a.alpha_composite(b.convert("RGBA"))
 sys.stdout.buffer.write(a.tobytes())`,...ids.map(id=>get(id).path)],{cwd,maxBuffer:5e6});
 }
-function frame(name,omit=false){
-  const id='tavi-'+name;
-  const ids=get(id).inputs.filter(i=>!omit||i!=='tavi-brows-rgba');
+function frame(name,omit=''){
+  const id='sol-'+name;
+  const ids=get(id).inputs.filter(key=>key!=='sol-'+omit+'-rgba');
   const inputs={};
   for(const key of ids){
-    const owner=/^tavi-(short|sweep)/.test(key)?'front':key.startsWith('tavi-braid')?'braid':key.startsWith('tavi-jacket')?'jacket':key.startsWith('tavi-tee')?'tee':key;
+    const part=key.slice(4,-5);
+    const owner=['short','sweep'].includes(part)?'front':
+      ['plait','wrap','tail'].includes(part)?'braid':
+      ['rear','jacket'].includes(part)?'jacket':part;
     (inputs[owner]??=[]).push([key,get(key).sha256]);
   }
   const rgba=pixels(ids);
   if(!omit) assert(rgba.equals(pixels([id])),name);
   return {inputs,rgba};
 }
-const [a,b,c,d,e]=['swept4','shortlook4','free4','cropfree4','plain4'].map(n=>frame(n));
-const alpha=n=>pixels(['tavi-'+n+'-rgba']).filter((_,i)=>i%4===3);
-const locked=alpha('protect');
-const shirt=frame('shirt4'), form=frame('form3'), light=frame('light4');
+const [form,tee,clean,a,b,c,d]=['form','tee','clean','short-braid','sweep-braid','free','cropped'].map(n=>frame(n));
+const mask=n=>pixels(['sol-'+n+'-zone-rgba']).filter((_,i)=>i%4===3);
+const locked=mask('protect');
 for(const [zone,pairs] of [
-  ['tee',[[form,shirt]]],
-  ['jacket',[[shirt,e],[light,a]]],
-  ['front',[[a,b],[c,d],[e,c],[e,d]]],
-  ['braid',[[a,c],[b,d]]],
-  ['brow',[[e,frame('plain4',true)],[a,frame('swept4',true)]]]
+  ['front',[[a,b],[c,d],[clean,c],[clean,d]]],
+  ['braid',[[a,d],[b,c]]],
+  ['brow',[[clean,frame('clean','brows')],[b,frame('sweep-braid','brows')]]],
+  ['jacket',[[tee,frame('clean','drops')]]]
 ]){
-  const mask=alpha(zone+'-zone').map((x,i)=>Number(x>0&&(["tee","jacket"].includes(zone)||!locked[i])));
-  const check=(x,y)=>assertChange(x,y,mask,[zone==='brow'?'tavi-brows-rgba':zone]);
-  for(const pair of pairs) console.log(zone,check(...pair));
-  const broken={...a,rgba:Buffer.from(a.rgba)};
-  broken.rgba[3]=255;
-  assert.throws(()=>check(a,broken),/unexpected pixel/);
+  const allowed=mask(zone).map((v,i)=>Number(v>0&&(zone==='jacket'||!locked[i])));
+  const check=(x,y)=>assertChange(x,y,allowed,[zone==='brow'?'brows':zone]);
+  for(const pair of pairs)console.log(zone,check(...pair));
+  const bad={...b,rgba:Buffer.from(b.rgba)};
+  bad.rgba[3]=255;
+  assert.throws(()=>check(b,bad),/unexpected pixel/);
 }
-
-// The raised sweep must leave every pixel of both brows unobstructed.
-const sweep=alpha('sweep4'), brows=alpha('brows');
-assert(!brows.some((value,i)=>value && sweep[i]), 'sweep clips a brow');
+assert.deepEqual(frame('tee','cotton'),form);
+assert.deepEqual(frame('sweep-braid'),b);

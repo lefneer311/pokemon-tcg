@@ -5,9 +5,8 @@
     "origin": "new",
     "inputs": [],
     "sha256": "54a43a9e81e37e85d5dac9311fce76f087ac39bbd5f97ab954d1c373ef84f52e",
-    "status": "approved",
-    "notes": "Original blank canvas path study, no image inputs",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "status": "rejected",
+    "notes": "Original blank canvas path study, no image inputs"
   },
   {
     "id": "tavi-braid-zone",
@@ -15,7 +14,7 @@
     "origin": "new",
     "inputs": [],
     "sha256": "b59cf42496c8b83b5a0776db6e9d76faf5b04146572258022a990c91590d37d1",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Original blank canvas path study, no image inputs"
   },
   {
@@ -24,9 +23,8 @@
     "origin": "new",
     "inputs": [],
     "sha256": "482bae31e451aa8a78bc55639de8ea9b1a618d0f1474f9180dd006c4a9341e5c",
-    "status": "approved",
-    "notes": "Original blank canvas path study, no image inputs",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "status": "rejected",
+    "notes": "Original blank canvas path study, no image inputs"
   },
   {
     "id": "tavi-protect",
@@ -34,9 +32,8 @@
     "origin": "new",
     "inputs": [],
     "sha256": "879e55c336e7f7a4a8538135db12280da425e6077b02495b50726f3e2de3fa8d",
-    "status": "approved",
-    "notes": "Original blank canvas path study, no image inputs",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "status": "rejected",
+    "notes": "Original blank canvas path study, no image inputs"
   },
   {
     "id": "tavi-guide",
@@ -44,9 +41,8 @@
     "origin": "new",
     "inputs": [],
     "sha256": "520295116481e761d9f37840791354ccf87302a6d14375cf92bbe94770a5e52e",
-    "status": "approved",
-    "notes": "Original blank canvas path study, no image inputs",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "status": "rejected",
+    "notes": "Original blank canvas path study, no image inputs"
   },
   {
     "id": "tavi-collar-back",
@@ -54,7 +50,7 @@
     "origin": "new",
     "inputs": [],
     "sha256": "392ca7efb54fd3f1541caa0a6286019603cd0111f82ccca2548c56c194cbccca",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Original blank canvas path study, no image inputs"
   },
   {
@@ -63,7 +59,7 @@
     "origin": "new",
     "inputs": [],
     "sha256": "a576cc6eaac968826cbf713189c9151f08e6810aa0d9b7d7e9d6fe95257cdcc3",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Original blank canvas path study, no image inputs"
   },
   {
@@ -72,9 +68,8 @@
     "origin": "new",
     "inputs": [],
     "sha256": "e42ce3d7266aebb4b8922ea5c1fb007c899dcfa33959f0169433f4890a644fa4",
-    "status": "approved",
-    "notes": "Original blank canvas path study, no image inputs",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "status": "rejected",
+    "notes": "Original blank canvas path study, no image inputs"
   },
   {
     "id": "tavi-collar",
@@ -82,7 +77,7 @@
     "origin": "new",
     "inputs": [],
     "sha256": "156705617b108a3b3bb79d6d1845763f1068c6e01a6897100b546c17578db9bc",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Original blank canvas path study, no image inputs"
   },
   {
@@ -91,9 +86,8 @@
     "origin": "new",
     "inputs": [],
     "sha256": "1a952f16be7fd55cd2b85f8c7ccf4bd58848ec8a1242bfa06cb417d09e7fa3cb",
-    "status": "approved",
-    "notes": "Original blank canvas path study, no image inputs",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "status": "rejected",
+    "notes": "Original blank canvas path study, no image inputs"
   },
   {
     "id": "tavi-brows",
@@ -101,9 +95,8 @@
     "origin": "new",
     "inputs": [],
     "sha256": "d294e23b079003412d243a2e6b7e5c68cedef1fd644ae49ac253335571144163",
-    "status": "approved",
-    "notes": "Original blank canvas path study, no image inputs",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "status": "rejected",
+    "notes": "Original blank canvas path study, no image inputs"
   },
   {
     "id": "tavi-braid-root",
@@ -111,7 +104,7 @@
     "origin": "new",
     "inputs": [],
     "sha256": "dc8acccdbeaa0875bce74a2d5e9d3ee04b0b30d358aa00fc5907760fda1a624e",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Original blank canvas path study, no image inputs"
   },
   {
@@ -120,7 +113,7 @@
     "origin": "new",
     "inputs": [],
     "sha256": "ab39b9bdcb33e6e4d9bb8a8015204d489f65f1ee2d633a6d611410006678e28b",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Original blank canvas path study, no image inputs"
   },
   {
@@ -129,9 +122,8 @@
     "origin": "new",
     "inputs": [],
     "sha256": "c430f1c15575e5503a122cd0a2cfd81e691b15849039c9985efd2f6ad163d684",
-    "status": "approved",
-    "notes": "Original blank canvas path study, no image inputs",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "status": "rejected",
+    "notes": "Original blank canvas path study, no image inputs"
   },
   {
     "id": "tavi-sweep",
@@ -139,9 +131,8 @@
     "origin": "new",
     "inputs": [],
     "sha256": "04bf613aaa6ba9271431e71f76d79a3df6aee328ad5282c3c271e4c57d66533a",
-    "status": "approved",
-    "notes": "Original blank canvas path study, no image inputs",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "status": "rejected",
+    "notes": "Original blank canvas path study, no image inputs"
   },
   {
     "id": "tavi-front-zone-rgba",
@@ -151,9 +142,8 @@
       "tavi-front-zone"
     ],
     "sha256": "2e71517f77ef1e286dee27e2c1e8571401f33f96399e16996607ccf5f80951f5",
-    "status": "approved",
-    "notes": "Registered rough study export",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "status": "rejected",
+    "notes": "Registered rough study export"
   },
   {
     "id": "tavi-braid-zone-rgba",
@@ -163,7 +153,7 @@
       "tavi-braid-zone"
     ],
     "sha256": "7e15cc59552efdd536ea69204cee5e04ffaaead2d6dd30792323a6f3e42c44dd",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -174,9 +164,8 @@
       "tavi-brow-zone"
     ],
     "sha256": "58e736fc89d91dcf26686074ff3ec4ccf43b8acb899d76daa58589e63033fc55",
-    "status": "approved",
-    "notes": "Registered rough study export",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "status": "rejected",
+    "notes": "Registered rough study export"
   },
   {
     "id": "tavi-protect-rgba",
@@ -186,9 +175,8 @@
       "tavi-protect"
     ],
     "sha256": "43d53b84f5bf8442d492bb14022ec9ac17ce0535c5ee46a54f12f145ff542dd4",
-    "status": "approved",
-    "notes": "Registered rough study export",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "status": "rejected",
+    "notes": "Registered rough study export"
   },
   {
     "id": "tavi-guide-rgba",
@@ -198,7 +186,7 @@
       "tavi-guide"
     ],
     "sha256": "05bf59703194803d1510dfacd8c83590cecbe1bc8b954342d63f652a97f55c31",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -209,7 +197,7 @@
       "tavi-collar-back"
     ],
     "sha256": "20153a0a61ce0d808d2f61f80ee6b989517f7f1e96fa2bfbd1baccabc4e1e9bd",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -220,7 +208,7 @@
       "tavi-body"
     ],
     "sha256": "0e45d96529ffd4c4bbdbb01738fe9f23c7f026b42aeb0b80a4dd00110906353f",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -231,9 +219,8 @@
       "tavi-head"
     ],
     "sha256": "33fa8a018b7d29b57dae24d6be6277eb36d7d495044c88bb56d512f6d4e25a64",
-    "status": "approved",
-    "notes": "Registered rough study export",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "status": "rejected",
+    "notes": "Registered rough study export"
   },
   {
     "id": "tavi-collar-rgba",
@@ -243,7 +230,7 @@
       "tavi-collar"
     ],
     "sha256": "d367058defac7ab07c7563743698a369dcada9addefba572d29beb445a63edda",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -254,9 +241,8 @@
       "tavi-face"
     ],
     "sha256": "dc56aa054ef615038877617aebdf730db82ca0d3579bf921e4959e92f457eeae",
-    "status": "approved",
-    "notes": "Registered rough study export",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "status": "rejected",
+    "notes": "Registered rough study export"
   },
   {
     "id": "tavi-brows-rgba",
@@ -266,9 +252,8 @@
       "tavi-brows"
     ],
     "sha256": "a3abbf51ed7cc0590926b9f4d6a7300b7a473cb8bf96c77f3ae2b048a3c49147",
-    "status": "approved",
-    "notes": "Registered rough study export",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "status": "rejected",
+    "notes": "Registered rough study export"
   },
   {
     "id": "tavi-braid-root-rgba",
@@ -278,7 +263,7 @@
       "tavi-braid-root"
     ],
     "sha256": "5a9cf9370687d6502266ac80b08bf76eda87d79e982eebd31de33db2f099d653",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -289,7 +274,7 @@
       "tavi-braid-cross"
     ],
     "sha256": "89f9235d3ba2f8e1640f760226ff95695a49b622dabfe8316fed8c9104b79906",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -300,7 +285,7 @@
       "tavi-short"
     ],
     "sha256": "9dde4372ae456f51aedda912c84b0ff79e913395d9f82cb9d8cffbd8a078429b",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -311,7 +296,7 @@
       "tavi-sweep"
     ],
     "sha256": "38f03f867a6152eacfc1d6d7b1584c3d586bc700e504c15ec79e41117dfa7103",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -324,7 +309,7 @@
       "tavi-head-rgba"
     ],
     "sha256": "66910995c21578d3d983e3614ed7588fd91e4c53d9344f83c094491e3fa4aa0b",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -340,7 +325,7 @@
       "tavi-brows-rgba"
     ],
     "sha256": "5c996573dacd2d03859cdd18c0015bc940df098f6ab796e0639f647858aef0dc",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -359,7 +344,7 @@
       "tavi-braid-cross-rgba"
     ],
     "sha256": "aa24e17fe2dc8bc9706814da220a7e053a073668430a5a222abbb0ce64a668a8",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -378,7 +363,7 @@
       "tavi-braid-cross-rgba"
     ],
     "sha256": "84f012e381593eabfbb58131b43a6e88eda00d0e01b442e441af82d87a847dc4",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -395,7 +380,7 @@
       "tavi-sweep-rgba"
     ],
     "sha256": "0a06cd23063b03966d83b86e53de029a7c665a068720119b200e135e378ef75c",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -415,7 +400,7 @@
       "tavi-guide-rgba"
     ],
     "sha256": "2f713a8ba1e6a7299da8cd86cf8124f5aed37590da920fbeb274ac4907faf54b",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -432,7 +417,7 @@
       "tavi-short-rgba"
     ],
     "sha256": "29c014af346f1252bde7d8053c2908ae0946218150d29b6971aa8ebb71819301",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -448,7 +433,7 @@
       "tavi-loose"
     ],
     "sha256": "52b1aaab7cc7674c478d90441a548658cc2cbed58bb9b31355f8ae55cbea308d",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -468,7 +453,7 @@
       "tavi-braid-cross-rgba"
     ],
     "sha256": "ec996e093ae8a47cb7f942b55d64cb89eabf4636ef0db860a9d905a49066c6a8",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -479,9 +464,8 @@
       "tavi-sweep"
     ],
     "sha256": "ffac98a445955bc06017a67b7742eec5d36b797fbdcd2215370e46e0956ee53b",
-    "status": "approved",
-    "notes": "Registered rough study export",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "status": "rejected",
+    "notes": "Registered rough study export"
   },
   {
     "id": "tavi-sweep-v2-rgba",
@@ -491,7 +475,7 @@
       "tavi-sweep-v2"
     ],
     "sha256": "817e126b48da2b964cb473ec35b4c0085f0d70ae2fffafc20e9ed41979f433b1",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -502,7 +486,7 @@
       "tavi-braid-cross"
     ],
     "sha256": "22c0a90efea90f0014bfe564ee7ec1e300dfbaf92f19032572dc66476ac0790d",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -513,7 +497,7 @@
       "tavi-braid-cross-v2"
     ],
     "sha256": "075959e4842ea4844b698c031d22c63646876895104bcf6c512a9c2fc7a8e287",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -532,7 +516,7 @@
       "tavi-braid-cross-v2-rgba"
     ],
     "sha256": "fbdb8c1f0d0d7756eff1ccec229aba682d898e40e200361e3c46672757377776",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -552,7 +536,7 @@
       "tavi-guide-rgba"
     ],
     "sha256": "4d2a065129b7d3c98f2f30129f171bac308a7aab3dd49efe60212e07646aa389",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -569,7 +553,7 @@
       "tavi-sweep-v2-rgba"
     ],
     "sha256": "fe5f78f86932dac31efb2e952be4e45d02900d93928eee898c566527c41d026a",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -588,7 +572,7 @@
       "tavi-braid-cross-v2-rgba"
     ],
     "sha256": "383d27a02fbdb0b4dd28726b91393591d760973eceed2845270adda810165784",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -604,7 +588,7 @@
       "tavi-loose-v2"
     ],
     "sha256": "9ffdd5aef8a2defcc3229d4443a90825c18fa6a90bb7185bcea05e7e3e4b1574",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -616,7 +600,7 @@
       "tavi-braid-cross-v2-rgba"
     ],
     "sha256": "2dbe98430f31158a54bb8035003848ce23d598d173b2a483d84279842945c57e",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -632,7 +616,7 @@
       "tavi-collar-rgba"
     ],
     "sha256": "c360c7e69210cd73ab9bfafb25cf1641e82b2300e9eecc323d0427d581843044",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -645,7 +629,7 @@
       "tavi-loose-v2"
     ],
     "sha256": "183301c7fac8e4ccc8ba493de9362655f15ed204d5350f65a7930a941dedf106",
-    "status": "draft",
+    "status": "rejected",
     "notes": "Registered rough study export"
   },
   {
@@ -655,17 +639,16 @@
       "tavi-guide"
     ],
     "origin": "derived",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "9117d7fd63a3d852f0b9ac5c1ab9d1f9532846b8102e52f036512ed1637f7d94",
-    "notes": "R3 construction, registered coordinates",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "R3 construction, registered coordinates"
   },
   {
     "id": "tavi-tee-zone",
     "path": "assets/three-quarter/pilot/tavi/tee-zone.svg",
     "inputs": [],
     "origin": "new",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "10d551afa0ee6c57f2207da365dc5073dd55ccf56e307b79b31152138b5ac693",
     "notes": "Original r3 paths on blank canvas"
   },
@@ -674,7 +657,7 @@
     "path": "assets/three-quarter/pilot/tavi/jacket-zone.svg",
     "inputs": [],
     "origin": "new",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "16fdc5f5c28595dd927f62dbabdd12844ab0a002792173315492dffacab5180c",
     "notes": "Original r3 paths on blank canvas"
   },
@@ -683,40 +666,36 @@
     "path": "assets/three-quarter/pilot/tavi/torso3.svg",
     "inputs": [],
     "origin": "new",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "25843d8d4eb5e605666db87cab6d07da214a6c284c2a3c27fd59ea318299eb1d",
-    "notes": "Original r3 paths on blank canvas",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "Original r3 paths on blank canvas"
   },
   {
     "id": "tavi-tee3",
     "path": "assets/three-quarter/pilot/tavi/tee3.svg",
     "inputs": [],
     "origin": "new",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "97c3f3ed863293b03bfec5d6cb0a6efc985de042c77d361442c302d16ebf4070",
-    "notes": "Original r3 paths on blank canvas",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "Original r3 paths on blank canvas"
   },
   {
     "id": "tavi-jacket-back3",
     "path": "assets/three-quarter/pilot/tavi/jacket-back3.svg",
     "inputs": [],
     "origin": "new",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "5f39e61a57e8e69eb2aaf2abf6b2e6b78e8441934f362739668f827f9e3db347",
-    "notes": "Original r3 paths on blank canvas",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "Original r3 paths on blank canvas"
   },
   {
     "id": "tavi-jacket3",
     "path": "assets/three-quarter/pilot/tavi/jacket3.svg",
     "inputs": [],
     "origin": "new",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "0d74f1ffbaa6b0dcb2c186dc1fe3b1884f0306776bf4d863e64255bd23f76324",
-    "notes": "Original r3 paths on blank canvas",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "Original r3 paths on blank canvas"
   },
   {
     "id": "tavi-short3",
@@ -725,10 +704,9 @@
       "tavi-short"
     ],
     "origin": "derived",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "40da69575f9953349fe9e6d9342c4b8ca707b592f3c09328182144b02c6719fb",
-    "notes": "R3 construction, registered coordinates",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "R3 construction, registered coordinates"
   },
   {
     "id": "tavi-sweep3",
@@ -737,40 +715,36 @@
       "tavi-sweep-v2"
     ],
     "origin": "derived",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "c51ef4c3326e4545ee9d0606c97cb260d393a18145e08370b5d7db37ef2ab80a",
-    "notes": "R3 construction, registered coordinates",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "R3 construction, registered coordinates"
   },
   {
     "id": "tavi-braid3",
     "path": "assets/three-quarter/pilot/tavi/braid3.svg",
     "inputs": [],
     "origin": "new",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "1348d3e0e6c92e293440d2a1fe02c280fe4695e74fa70233e3c85f15f79f4acc",
-    "notes": "Original r3 paths on blank canvas",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "Original r3 paths on blank canvas"
   },
   {
     "id": "tavi-braid-tip3",
     "path": "assets/three-quarter/pilot/tavi/braid-tip3.svg",
     "inputs": [],
     "origin": "new",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "2ed76fef0a7b23fb538aed66c7aba26cc9bcfdbaa1ed23fb6160f43f47eb61c1",
-    "notes": "Original r3 paths on blank canvas",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "Original r3 paths on blank canvas"
   },
   {
     "id": "tavi-braid-tie3",
     "path": "assets/three-quarter/pilot/tavi/braid-tie3.svg",
     "inputs": [],
     "origin": "new",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "90605346072a5ec860f4a1d76dfae84cebab2cd5c218ed6cfa7909f86d8e9400",
-    "notes": "Original r3 paths on blank canvas",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "Original r3 paths on blank canvas"
   },
   {
     "id": "tavi-turn3-rgba",
@@ -779,7 +753,7 @@
       "tavi-turn3"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "d2c15ee7595c68f58290f22bb9294b5351f7fa3a135329bf1bee3ae1f7d42fda",
     "notes": "R3 construction, registered coordinates"
   },
@@ -790,7 +764,7 @@
       "tavi-tee-zone"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "1108eedd29df4a1f6fd1282b9a3d9ba01c1f0105f92f42fb6fe34ef27f4525c7",
     "notes": "R3 construction, registered coordinates"
   },
@@ -801,7 +775,7 @@
       "tavi-jacket-zone"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "34b9dcf95d3b0e13dc31445901d8d38ae84dcb1c4fe3e3fc425df9a9df04faa8",
     "notes": "R3 construction, registered coordinates"
   },
@@ -812,10 +786,9 @@
       "tavi-torso3"
     ],
     "origin": "derived",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "ee41000b2edc2c337862c0389934d8ee6d920e583d3b1138de0b42340588d186",
-    "notes": "R3 construction, registered coordinates",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "R3 construction, registered coordinates"
   },
   {
     "id": "tavi-tee3-rgba",
@@ -824,7 +797,7 @@
       "tavi-tee3"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "a548d4f9fd701e202589d90dd2fd46187650e977b7688d923f253dbdfeeb124e",
     "notes": "R3 construction, registered coordinates"
   },
@@ -835,10 +808,9 @@
       "tavi-jacket-back3"
     ],
     "origin": "derived",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "e9fc32424a75fb707bfd119c1ce78d94857445de88adb467b5e00cde4ac33b27",
-    "notes": "R3 construction, registered coordinates",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "R3 construction, registered coordinates"
   },
   {
     "id": "tavi-jacket3-rgba",
@@ -847,10 +819,9 @@
       "tavi-jacket3"
     ],
     "origin": "derived",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "1d28b61107646252c98380546b82034f6122a7b5c745ee4d7036664fab434bcc",
-    "notes": "R3 construction, registered coordinates",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "R3 construction, registered coordinates"
   },
   {
     "id": "tavi-short3-rgba",
@@ -859,10 +830,9 @@
       "tavi-short3"
     ],
     "origin": "derived",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "7c79af5fe253fe0002c1f652acb8d895b00fb1aa25fc02d84c75f10ae378100b",
-    "notes": "R3 construction, registered coordinates",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "R3 construction, registered coordinates"
   },
   {
     "id": "tavi-sweep3-rgba",
@@ -871,7 +841,7 @@
       "tavi-sweep3"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "e2e375de7b2df19995afc991e2fcb8b07dd11b308438826f3b434578cbf3050c",
     "notes": "R3 construction, registered coordinates"
   },
@@ -882,10 +852,9 @@
       "tavi-braid3"
     ],
     "origin": "derived",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "4cd87566728aaefc3e1cd29f1e47b234976c51e6ba4fe6d775f421e2632ce1cc",
-    "notes": "R3 construction, registered coordinates",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "R3 construction, registered coordinates"
   },
   {
     "id": "tavi-braid-tip3-rgba",
@@ -894,10 +863,9 @@
       "tavi-braid-tip3"
     ],
     "origin": "derived",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "dd1d556e425a06011db2cb0e8cdd16457ef79a9d2006d8af82a5df4d99e602e2",
-    "notes": "R3 construction, registered coordinates",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "R3 construction, registered coordinates"
   },
   {
     "id": "tavi-braid-tie3-rgba",
@@ -906,10 +874,9 @@
       "tavi-braid-tie3"
     ],
     "origin": "derived",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "92363e0a7eaf0f71247011324fb603458a1f069788b8ef23a7bc1750977e8379",
-    "notes": "R3 construction, registered coordinates",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "R3 construction, registered coordinates"
   },
   {
     "id": "tavi-form3",
@@ -921,7 +888,7 @@
       "tavi-brows-rgba"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "20b9b5d31f9c6bee8d5e6a3b66ae8fd9450b04baefd235c60a36785db332285e",
     "notes": "R3 construction, registered coordinates"
   },
@@ -936,7 +903,7 @@
       "tavi-brows-rgba"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "f7542fe7dcdf4544042596216e33195d248dbe9e70f645bd093d7b5fad7d2f29",
     "notes": "R3 construction, registered coordinates"
   },
@@ -953,7 +920,7 @@
       "tavi-brows-rgba"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "a749b89a40529c90bdb89d8e35284e0889c478156f144f815c619d5c76683266",
     "notes": "R3 construction, registered coordinates"
   },
@@ -974,7 +941,7 @@
       "tavi-short3-rgba"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "1860eb1890ac4e59ad9a5663e52a3d70532828bb9aba7ca7c31886a378589063",
     "notes": "R3 construction, registered coordinates"
   },
@@ -995,7 +962,7 @@
       "tavi-sweep3-rgba"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "2fe4b9d7d9bd749f02d7a97f96cad95d43041b94b64213d98561ca1aa47eb934",
     "notes": "R3 construction, registered coordinates"
   },
@@ -1013,7 +980,7 @@
       "tavi-sweep3-rgba"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "93e4b249c827add37d0b7d865451d85f96d699da41c4123bd364e99ce8908112",
     "notes": "R3 construction, registered coordinates"
   },
@@ -1032,7 +999,7 @@
       "tavi-sweep3-rgba"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "6736f3468cd1a8e4743f8b15381ad6825dddcc0429c87f5a1f5894d8dd47c0d2",
     "notes": "R3 construction, registered coordinates"
   },
@@ -1054,7 +1021,7 @@
       "tavi-turn3-rgba"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "1b19d39042c2afe9596bebb01065ca0815e196475e00a3fd299c2506f02eb918",
     "notes": "R3 construction, registered coordinates"
   },
@@ -1072,7 +1039,7 @@
       "tavi-short3-rgba"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "2fa5d65f8596b3f80cc7dfe21a9be89992d247214c7982f31ea2b05061c2b2b5",
     "notes": "R3 construction, registered coordinates"
   },
@@ -1091,7 +1058,7 @@
       "tavi-cropfree3"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "21748be5f5efa220e5fb1f5a3c4457db7f10c25f21893e03b66b6f3f38223885",
     "notes": "R3 construction, registered coordinates"
   },
@@ -1105,7 +1072,7 @@
       "tavi-shortlook3"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "1c673384450dec6593f475c64d0133c6bef7583e230f6916e3300b0b5c32f1dd",
     "notes": "R3 construction, registered coordinates"
   },
@@ -1124,7 +1091,7 @@
       "tavi-braid-tie3-rgba"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "1ac819aa9a719272820a35c00ef84bc611e36ee72e15f775928a156d5f90d0b0",
     "notes": "R3 construction, registered coordinates"
   },
@@ -1135,10 +1102,9 @@
       "tavi-tee3"
     ],
     "origin": "derived",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "4ef21c477307d72e892964196f8057efd97d0d341a8f86bfcfdee246c85e0a3c",
-    "notes": "R4 neckline and brow study",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "R4 neckline and brow study"
   },
   {
     "id": "tavi-tee4-rgba",
@@ -1147,10 +1113,9 @@
       "tavi-tee4"
     ],
     "origin": "derived",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "d96f22bbd7321cdecd312a6724bf652fbd642cdfa8f73f1b5ff69cbf4a3bc7a7",
-    "notes": "R4 neckline and brow study",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "R4 neckline and brow study"
   },
   {
     "id": "tavi-sweep4",
@@ -1159,10 +1124,9 @@
       "tavi-sweep3"
     ],
     "origin": "derived",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "2794da4280021414e7acce3187eda86bd7ff0c01c50e824e77917cd2732fda19",
-    "notes": "R4 neckline and brow study",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "R4 neckline and brow study"
   },
   {
     "id": "tavi-sweep4-rgba",
@@ -1171,10 +1135,9 @@
       "tavi-sweep4"
     ],
     "origin": "derived",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "b7c859e84c630289c4bb259fc23b03943627d71a61bbe90c236f270126e82cca",
-    "notes": "R4 neckline and brow study",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "R4 neckline and brow study"
   },
   {
     "id": "tavi-shirt4",
@@ -1187,10 +1150,9 @@
       "tavi-brows-rgba"
     ],
     "origin": "derived",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "4de2791b9ca6640b0407c91e68454d84e8d748c39278138fbc45278a06887931",
-    "notes": "R4 neckline and brow study",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "R4 neckline and brow study"
   },
   {
     "id": "tavi-plain4",
@@ -1205,7 +1167,7 @@
       "tavi-brows-rgba"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "8d995f8abc47efada1cfe777be1ab809f0e007b4914dde610eef406058341b2f",
     "notes": "R4 neckline and brow study"
   },
@@ -1224,10 +1186,9 @@
       "tavi-sweep4-rgba"
     ],
     "origin": "derived",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "e93dc679de5a6f88ed88d7863ce20457dace861d2ec9ec926862892043e0584b",
-    "notes": "R4 neckline and brow study",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "R4 neckline and brow study"
   },
   {
     "id": "tavi-swept4",
@@ -1246,10 +1207,9 @@
       "tavi-sweep4-rgba"
     ],
     "origin": "derived",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "819604f0de595e09fd929a7facebaf34aab15bd396370b090c3ec380407345af",
-    "notes": "R4 neckline and brow study",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "R4 neckline and brow study"
   },
   {
     "id": "tavi-shortlook4",
@@ -1268,10 +1228,9 @@
       "tavi-short3-rgba"
     ],
     "origin": "derived",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "673bcf1ae33c5615d68d325d499b42425f4afcc9d29a59560280c180a3f4876d",
-    "notes": "R4 neckline and brow study",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "R4 neckline and brow study"
   },
   {
     "id": "tavi-free4",
@@ -1287,10 +1246,9 @@
       "tavi-sweep4-rgba"
     ],
     "origin": "derived",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "152f28c136059f7f0eb80733105fc6713f53452d0aa809a8b5ead7622e742df7",
-    "notes": "R4 neckline and brow study",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "R4 neckline and brow study"
   },
   {
     "id": "tavi-cropfree4",
@@ -1306,16 +1264,15 @@
       "tavi-short3-rgba"
     ],
     "origin": "derived",
-    "status": "approved",
+    "status": "rejected",
     "sha256": "c8de83fe26d89607de3e6acbd6ea755c6d9bb2cac8a6509419fae4dd30e785be",
-    "notes": "R4 neckline and brow study",
-    "approval": "User approved R4 construction at 180089d, 2026-12-31. Construction lineage only, see reviews/01.md."
+    "notes": "R4 neckline and brow study"
   },
   {
     "id": "p1-head-source",
     "path": "assets/three-quarter/pilot/paint01/head.svg",
     "sha256": "fc3c28dc8e0343792cd6237e281b3be858ee3d477b7cc3d41592af4f712e30b7",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "tavi-head"
@@ -1326,7 +1283,7 @@
     "id": "p1-body-source",
     "path": "assets/three-quarter/pilot/paint01/body.svg",
     "sha256": "343c107cd9b76ccf3acc1a22acb4fb6ada9cf908c8627b9dd71e4c703684c670",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "tavi-torso3"
@@ -1337,7 +1294,7 @@
     "id": "p1-cotton-source",
     "path": "assets/three-quarter/pilot/paint01/cotton.svg",
     "sha256": "4f4af171d4d2b73cdc1c7e82005a50b907a64b46c8d9c76eeda87b86c3510bd2",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "tavi-tee4"
@@ -1348,7 +1305,7 @@
     "id": "p1-rear-source",
     "path": "assets/three-quarter/pilot/paint01/rear.svg",
     "sha256": "cfc4ae0bbc88416e25798461675747daa7aaf7eb8ff2983371bd005d1473d682",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "tavi-jacket-back3"
@@ -1359,7 +1316,7 @@
     "id": "p1-coat-source",
     "path": "assets/three-quarter/pilot/paint01/coat.svg",
     "sha256": "9d33a15379e693a4cd82dba5a5fd0bc21761365d91d151d3a03ac6ba1b327672",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "tavi-jacket3"
@@ -1370,7 +1327,7 @@
     "id": "p1-brows-source",
     "path": "assets/three-quarter/pilot/paint01/brows.svg",
     "sha256": "a1f6c7a782bedb59d97ad785c4131cc90b1f52db6abba84ecde4aaeb0b38ab4a",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "tavi-brows"
@@ -1381,7 +1338,7 @@
     "id": "p1-eyes-source",
     "path": "assets/three-quarter/pilot/paint01/eyes.svg",
     "sha256": "dd30bbdb0a2c3eb38b71cb174b21087c43b5f876e9e623c010af4372bb5dc74e",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "tavi-face"
@@ -1392,7 +1349,7 @@
     "id": "p1-nose-source",
     "path": "assets/three-quarter/pilot/paint01/nose.svg",
     "sha256": "7341af9eedec19c6186414ed6963560cbe269fbebce38bd3ca9b854f5b40f1bc",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "tavi-face"
@@ -1403,7 +1360,7 @@
     "id": "p1-mouth-source",
     "path": "assets/three-quarter/pilot/paint01/mouth.svg",
     "sha256": "a62c42c830586f8d89ace92aafebc3ba5a15035200608eacf089bdd84b9379df",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "tavi-face"
@@ -1414,7 +1371,7 @@
     "id": "p1-sweep-source",
     "path": "assets/three-quarter/pilot/paint01/sweep.svg",
     "sha256": "1fcd174103efcdcaf344aac5c54fff5770137fba636164fa8fb9782e48801ec1",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "tavi-sweep4"
@@ -1425,7 +1382,7 @@
     "id": "p1-contact-source",
     "path": "assets/three-quarter/pilot/paint01/contact.svg",
     "sha256": "5deefbee4b75e1c5985514a97b661ca1d879254a7ca4f17631f60a04e7161ee0",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "tavi-head",
@@ -1437,7 +1394,7 @@
     "id": "p1-head",
     "path": "assets/three-quarter/pilot/paint01/head.png",
     "sha256": "a3a320f68d71ba0aef86a17e20de38e53e24a59262e50659b9abacbff0918adf",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-head-source"
@@ -1448,7 +1405,7 @@
     "id": "p1-body",
     "path": "assets/three-quarter/pilot/paint01/body.png",
     "sha256": "48176e7ef59a7b01fb82511a7e26edc5113cb351a027bc7ca14b7f96b34cf1b7",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-body-source"
@@ -1459,7 +1416,7 @@
     "id": "p1-cotton",
     "path": "assets/three-quarter/pilot/paint01/cotton.png",
     "sha256": "4da23943e8e9c4280eae68ef751e28e8626e9f33467067e9eebba17fc2b65301",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-cotton-source"
@@ -1470,7 +1427,7 @@
     "id": "p1-rear",
     "path": "assets/three-quarter/pilot/paint01/rear.png",
     "sha256": "965de5cd3b71f7f7d371fb67e289222af6b4b9018c8ee2d374311f0cd8502d8d",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-rear-source"
@@ -1481,7 +1438,7 @@
     "id": "p1-coat",
     "path": "assets/three-quarter/pilot/paint01/coat.png",
     "sha256": "476f2ed65ab7cd9f991f9e43a8cbc601fa4fd97f992303180fa61eb911c1d563",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-coat-source"
@@ -1492,7 +1449,7 @@
     "id": "p1-brows",
     "path": "assets/three-quarter/pilot/paint01/brows.png",
     "sha256": "ec2d0cc824832c566a3afa8eb352ff672908c6f18f484ac8e2520bc964df23bf",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-brows-source"
@@ -1503,7 +1460,7 @@
     "id": "p1-eyes",
     "path": "assets/three-quarter/pilot/paint01/eyes.png",
     "sha256": "7260fcbeae251763e79a10bbdf472dd3972c3268dbd48a52794f4c52600c5539",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-eyes-source"
@@ -1514,7 +1471,7 @@
     "id": "p1-nose",
     "path": "assets/three-quarter/pilot/paint01/nose.png",
     "sha256": "2f660b7255e700a9bc47fa5e4764bd5f1efda2b741fb648bf9bb538ca329ff88",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-nose-source"
@@ -1525,7 +1482,7 @@
     "id": "p1-mouth",
     "path": "assets/three-quarter/pilot/paint01/mouth.png",
     "sha256": "b1bcc0cb6c469d3ae31490ec40f9678d38a7d48387a449e768d38b436686bd8f",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-mouth-source"
@@ -1536,7 +1493,7 @@
     "id": "p1-sweep",
     "path": "assets/three-quarter/pilot/paint01/sweep.png",
     "sha256": "37e7e1a03718816a82f152b74eb09a177965d2e8839d2ab5c41fbd3684722a25",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-sweep-source"
@@ -1547,7 +1504,7 @@
     "id": "p1-contact",
     "path": "assets/three-quarter/pilot/paint01/contact.png",
     "sha256": "bc8127a7e1ffa1c03c2f87687560b87d4a3bede795b7dae894ee8a5bdae4d00a",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-contact-source"
@@ -1558,7 +1515,7 @@
     "id": "p1-skin-off",
     "path": "assets/three-quarter/pilot/paint01/skin-off.png",
     "sha256": "d33c8c478d7768f87b8904929da61bc8325693df4974945d4bce9a77614adc1f",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-body",
@@ -1571,7 +1528,7 @@
     "id": "p1-skin-on",
     "path": "assets/three-quarter/pilot/paint01/skin-on.png",
     "sha256": "fc403d9f6235701ea621ecc27c232439268f3c96953c959db798ad9edbed95c4",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-body",
@@ -1585,7 +1542,7 @@
     "id": "p1-skin-cast",
     "path": "assets/three-quarter/pilot/paint01/skin-cast.png",
     "sha256": "79cf537b7a7a1db6030deda1d2339c4a5b92cd683514376f280f89fcd277d861",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-body",
@@ -1600,7 +1557,7 @@
     "id": "p1-brows-off",
     "path": "assets/three-quarter/pilot/paint01/brows-off.png",
     "sha256": "09c905b3529135e4c9ca7d44c4eea51da81b8ee998c25cc3d0de66e3a1d76aac",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-body",
@@ -1614,7 +1571,7 @@
     "id": "p1-brows-on",
     "path": "assets/three-quarter/pilot/paint01/brows-on.png",
     "sha256": "91929eab1ece0b0f1d3d5cdee2103b551b46639e013e404df042d0e997fd2136",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-body",
@@ -1629,7 +1586,7 @@
     "id": "p1-brows-cast",
     "path": "assets/three-quarter/pilot/paint01/brows-cast.png",
     "sha256": "4aa8585edd7c424729e231b87056204f92e8cd97e62224a9fcd4942ed36f31fb",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-body",
@@ -1645,7 +1602,7 @@
     "id": "p1-full-off",
     "path": "assets/three-quarter/pilot/paint01/full-off.png",
     "sha256": "1e86397b08fec9fdb8c2d3ab1c6580837596bac08cfc7c66fd705ff3f5196e94",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-rear",
@@ -1664,7 +1621,7 @@
     "id": "p1-full-on",
     "path": "assets/three-quarter/pilot/paint01/full-on.png",
     "sha256": "459b19d1553a92ca3d2f6fc52f35b5b44e61d29a7dff582bcd9396c2562f6d2a",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-rear",
@@ -1684,7 +1641,7 @@
     "id": "p1-full-cast",
     "path": "assets/three-quarter/pilot/paint01/full-cast.png",
     "sha256": "f8ce2fa08d68eaf4764671b5abae14b068b8041360fd1e01417d946f07253bb8",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-rear",
@@ -1705,7 +1662,7 @@
     "id": "p1-isolation",
     "path": "assets/three-quarter/pilot/paint01/isolation.png",
     "sha256": "d7242464f9da115bd4b8a35ecc1a5dfb940325616200867ff8889393f8ea8713",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-head",
@@ -1726,7 +1683,7 @@
     "id": "p1-grid",
     "path": "assets/three-quarter/pilot/paint01/grid.png",
     "sha256": "c6725e4b1399448a3b854f2d5cfe09b90e2f292cb3cc9249577acf35595b546e",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-skin-off",
@@ -1745,7 +1702,7 @@
     "id": "p1-delta",
     "path": "assets/three-quarter/pilot/paint01/delta.png",
     "sha256": "567be7b6553fe344b7ff8b5aae8cb5576c5d1ee17b908e6e75c65acf1a0d4ab2",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-full-off",
@@ -1758,7 +1715,7 @@
     "id": "p1-round",
     "path": "assets/three-quarter/pilot/paint01/round.png",
     "sha256": "6bcb63c760826b7a32095202f913c4526e46cbef6384af0f327074af1e944724",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-full-off",
@@ -1770,7 +1727,7 @@
     "id": "p1-head-b-source",
     "path": "assets/three-quarter/pilot/paint01/head-b.svg",
     "sha256": "cf32a73b82c64b342f34ea14ac79517e3bbdd5b2338855bb8c2b4e6b886fb23d",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-head-source"
@@ -1781,7 +1738,7 @@
     "id": "p1-body-b-source",
     "path": "assets/three-quarter/pilot/paint01/body-b.svg",
     "sha256": "2235ee32606d2b1f0d9e7597410c1cca738ef452f0df62ab71d5ed5f776ef1ff",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-body-source"
@@ -1792,7 +1749,7 @@
     "id": "p1-cotton-b-source",
     "path": "assets/three-quarter/pilot/paint01/cotton-b.svg",
     "sha256": "e7b73dfcc4dca00f581184fab52d52b98e80a56e2e2c2d7aa1055fefd98845fc",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-cotton-source"
@@ -1803,7 +1760,7 @@
     "id": "p1-rear-b-source",
     "path": "assets/three-quarter/pilot/paint01/rear-b.svg",
     "sha256": "22f82fe8fab5ea93f110a66567f5d991b938b723b958435691a8383746d40d8a",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-rear-source"
@@ -1814,7 +1771,7 @@
     "id": "p1-coat-b-source",
     "path": "assets/three-quarter/pilot/paint01/coat-b.svg",
     "sha256": "1d12f6ea08e478aacf57edca62ee3620996a82146ec76a6483076ccd1d165502",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-coat-source"
@@ -1825,7 +1782,7 @@
     "id": "p1-brows-b-source",
     "path": "assets/three-quarter/pilot/paint01/brows-b.svg",
     "sha256": "b5a93f7195ab275e4487f055fbf484f2ee86bdd0dadec25456e6e0d9149e550c",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-brows-source"
@@ -1836,7 +1793,7 @@
     "id": "p1-sweep-b-source",
     "path": "assets/three-quarter/pilot/paint01/sweep-b.svg",
     "sha256": "4c86b1a9b9daba6abfcb6dfcf2de4a7344bad183c9a76eae785a1dcabbe48f4e",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-sweep-source"
@@ -1847,7 +1804,7 @@
     "id": "p1-head-b",
     "path": "assets/three-quarter/pilot/paint01/head-b.png",
     "sha256": "f06b3abba61385a9d3d1353280e791407aad3756c25b8d442b7af86c00dcf114",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-head-b-source"
@@ -1858,7 +1815,7 @@
     "id": "p1-body-b",
     "path": "assets/three-quarter/pilot/paint01/body-b.png",
     "sha256": "9c08dbcd9e37892515c6a69fa138ca4e17e5ebe9a6970149e2b5291f690491a7",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-body-b-source"
@@ -1869,7 +1826,7 @@
     "id": "p1-cotton-b",
     "path": "assets/three-quarter/pilot/paint01/cotton-b.png",
     "sha256": "f5f9023159b06b1b22263cddd225141941c91b36bfdc089fc870da2e0dd6cf9e",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-cotton-b-source"
@@ -1880,7 +1837,7 @@
     "id": "p1-rear-b",
     "path": "assets/three-quarter/pilot/paint01/rear-b.png",
     "sha256": "6c41d0c47f4f238f7590b36a8c37f1a1a857e595c7ae2a093a11ecccb633f6eb",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-rear-b-source"
@@ -1891,7 +1848,7 @@
     "id": "p1-coat-b",
     "path": "assets/three-quarter/pilot/paint01/coat-b.png",
     "sha256": "c87d8e09605e615a03d6a4703730da6c5798e761bef37a83b44c0e6478735dd9",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-coat-b-source"
@@ -1902,7 +1859,7 @@
     "id": "p1-brows-b",
     "path": "assets/three-quarter/pilot/paint01/brows-b.png",
     "sha256": "c47ff3894a03df554e1bd5654b49d268e9ebb1bbd32578dca284083288c066dd",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-brows-b-source"
@@ -1913,7 +1870,7 @@
     "id": "p1-sweep-b",
     "path": "assets/three-quarter/pilot/paint01/sweep-b.png",
     "sha256": "319346daeb2649fb02f9d4459fa79f45de28f0281f2b80e1b06e1ea055c07eb2",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-sweep-b-source"
@@ -1924,7 +1881,7 @@
     "id": "p1-skin-off-b",
     "path": "assets/three-quarter/pilot/paint01/skin-off-b.png",
     "sha256": "7b5e74e6f5bf4af15986b8283de6c47ced8b117d842afe00e28f9d6b281e1045",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-body-b",
@@ -1937,7 +1894,7 @@
     "id": "p1-skin-on-b",
     "path": "assets/three-quarter/pilot/paint01/skin-on-b.png",
     "sha256": "ab5a0cb0cb7b5a6a16ff0c1d27074e5eab9153309f10290816197e0121b76663",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-body-b",
@@ -1951,7 +1908,7 @@
     "id": "p1-skin-cast-b",
     "path": "assets/three-quarter/pilot/paint01/skin-cast-b.png",
     "sha256": "f9d52581ed44c3278d36c7765a4f39af75ce4b65f489c94b603bbb970c31cc35",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-body-b",
@@ -1966,7 +1923,7 @@
     "id": "p1-brows-off-b",
     "path": "assets/three-quarter/pilot/paint01/brows-off-b.png",
     "sha256": "b7ce37b495150b59ae4b5a9b4ef13682d9e32fbabec072fcd61959147c6d478d",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-body-b",
@@ -1980,7 +1937,7 @@
     "id": "p1-brows-on-b",
     "path": "assets/three-quarter/pilot/paint01/brows-on-b.png",
     "sha256": "8ba977d038be10b8ee68c3562ecb3bfedb1ab7a3a8428ee3736cf8ab905d3c13",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-body-b",
@@ -1995,7 +1952,7 @@
     "id": "p1-brows-cast-b",
     "path": "assets/three-quarter/pilot/paint01/brows-cast-b.png",
     "sha256": "dbad967e0f5297fd103538abaa2fba1a19f5e35dfa6c53b037ca97984ea4a4ef",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-body-b",
@@ -2011,7 +1968,7 @@
     "id": "p1-full-off-b",
     "path": "assets/three-quarter/pilot/paint01/full-off-b.png",
     "sha256": "208967e9e48a8730b500b113ae7aa3831c47e5b74a19bfbbfd5bf82e7009685d",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-rear-b",
@@ -2030,7 +1987,7 @@
     "id": "p1-full-on-b",
     "path": "assets/three-quarter/pilot/paint01/full-on-b.png",
     "sha256": "0d916c3de573c35f4047cc5e1f142503951b2c98cde21e57baa263f71dd949d7",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-rear-b",
@@ -2050,7 +2007,7 @@
     "id": "p1-full-cast-b",
     "path": "assets/three-quarter/pilot/paint01/full-cast-b.png",
     "sha256": "54c4368a33376cd5e356e9b5d538a13d1c2ad360eb411219e44554629311cea3",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-rear-b",
@@ -2071,7 +2028,7 @@
     "id": "p1-isolation-b",
     "path": "assets/three-quarter/pilot/paint01/isolation-b.png",
     "sha256": "c74480cb717b6d52bd19a12b592030d443fbdd5bd37bd4c37cd36c122428f5ad",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-head-b",
@@ -2092,7 +2049,7 @@
     "id": "p1-grid-b",
     "path": "assets/three-quarter/pilot/paint01/grid-b.png",
     "sha256": "dbbb3bd92e7e991f3a187a735d37df217c310bbf2036bac1e8af3d87e9a67793",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-skin-off-b",
@@ -2111,7 +2068,7 @@
     "id": "p1-delta-b",
     "path": "assets/three-quarter/pilot/paint01/delta-b.png",
     "sha256": "81524a812a9cb768cd1757881d0c29775c9fdc26e14b1647b8b4fcc87acd7752",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-full-off-b",
@@ -2124,7 +2081,7 @@
     "id": "p1-round-b",
     "path": "assets/three-quarter/pilot/paint01/round-b.png",
     "sha256": "a821c600069c078f6592b907c0a19f8f6763341c2938f18c12a16188df9c48c9",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "p1-full-off-b",
@@ -2136,7 +2093,7 @@
     "id": "ochre-head-source",
     "path": "assets/three-quarter/pilot/ochre/head.svg",
     "sha256": "93303bbab221ff5e9b2dcf57e09e3b5b92ce4dc8f5615b1397d926aa46dc5cd2",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "tavi-head"
@@ -2147,7 +2104,7 @@
     "id": "ochre-body-source",
     "path": "assets/three-quarter/pilot/ochre/body.svg",
     "sha256": "02db0b709e2fb201a9a5160d3b0da47ab90d108bf90f6d75c04889529b6b71ad",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "tavi-torso3"
@@ -2158,7 +2115,7 @@
     "id": "ochre-cotton-source",
     "path": "assets/three-quarter/pilot/ochre/cotton.svg",
     "sha256": "e7db41ca9c80fbbdb791e5259bf088ef32fb7b7c5d6ebb1c5a4c34d49502eb4a",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "tavi-tee4"
@@ -2169,7 +2126,7 @@
     "id": "ochre-rear-source",
     "path": "assets/three-quarter/pilot/ochre/rear.svg",
     "sha256": "0b28633c0b3ea32405a965c9e6195e50fa0c25ba1a1f6f869862ac6784392fa7",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "tavi-jacket-back3"
@@ -2180,7 +2137,7 @@
     "id": "ochre-coat-source",
     "path": "assets/three-quarter/pilot/ochre/coat.svg",
     "sha256": "62e0f3d9fbc63c1fe1353bb39e39a68db25bc5c5abcf316f6ef6093c283b8fd9",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "tavi-jacket3"
@@ -2191,7 +2148,7 @@
     "id": "ochre-brows-source",
     "path": "assets/three-quarter/pilot/ochre/brows.svg",
     "sha256": "d006d1be49eb8d3b2e00fda38c8a68cafa3146971ed70f838e72e4d8a50a4d41",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "tavi-brows"
@@ -2202,7 +2159,7 @@
     "id": "ochre-eyes-source",
     "path": "assets/three-quarter/pilot/ochre/eyes.svg",
     "sha256": "ab92f418a7d4c5c67647562b3ac54cd485d838e5dad665acc52729083a55b42a",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "tavi-face"
@@ -2213,7 +2170,7 @@
     "id": "ochre-nose-source",
     "path": "assets/three-quarter/pilot/ochre/nose.svg",
     "sha256": "36c53eba0a5f3f3afbaf3495f58848fb3c9b6fa11bd64e30bdf142a8a6c3f584",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "tavi-face"
@@ -2224,7 +2181,7 @@
     "id": "ochre-mouth-source",
     "path": "assets/three-quarter/pilot/ochre/mouth.svg",
     "sha256": "2d752160a395bb30eda0001c13399b71204650b3eaf67a49800542ac732e74f7",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "tavi-face"
@@ -2235,7 +2192,7 @@
     "id": "ochre-sweep-source",
     "path": "assets/three-quarter/pilot/ochre/sweep.svg",
     "sha256": "1b0f0bd4097b8a4cbac661090c172353ad310e84323a6ab80d39edce6efeab37",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "tavi-sweep4"
@@ -2246,7 +2203,7 @@
     "id": "ochre-contact-source",
     "path": "assets/three-quarter/pilot/ochre/contact.svg",
     "sha256": "a99fce72f2672a3195cd448d957ffa74dac4a8b8774cd9660b7d5e86e93544b4",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "tavi-head",
@@ -2258,7 +2215,7 @@
     "id": "ochre-head",
     "path": "assets/three-quarter/pilot/ochre/head.png",
     "sha256": "59047148e5538bd34ca69793aa5c326b031bd1fefe79773bfcf4ab37c2bddefa",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-head-source"
@@ -2269,7 +2226,7 @@
     "id": "ochre-body",
     "path": "assets/three-quarter/pilot/ochre/body.png",
     "sha256": "4e10272110505245ab7aec3646ec0a922dad571c9f8b0924f4f2e5c5ba411bd4",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-body-source"
@@ -2280,7 +2237,7 @@
     "id": "ochre-cotton",
     "path": "assets/three-quarter/pilot/ochre/cotton.png",
     "sha256": "52419038412b15daad2e6a0702e9fb75359780f6b3d6054c477d4a6bd28a4277",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-cotton-source"
@@ -2291,7 +2248,7 @@
     "id": "ochre-rear",
     "path": "assets/three-quarter/pilot/ochre/rear.png",
     "sha256": "cb9c4c3820507ae54b93352fc940f44a80281dba90a2a7dc4ada37495ba10eac",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-rear-source"
@@ -2302,7 +2259,7 @@
     "id": "ochre-coat",
     "path": "assets/three-quarter/pilot/ochre/coat.png",
     "sha256": "429e5b1aec3749475b197d618ec01eee8195ceb08b3fd40169378498edff35f9",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-coat-source"
@@ -2313,7 +2270,7 @@
     "id": "ochre-brows",
     "path": "assets/three-quarter/pilot/ochre/brows.png",
     "sha256": "c0d8041c3319b37dcc0ec227c48dd94a728c2d033b8a54648563a4ccc449959e",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-brows-source"
@@ -2324,7 +2281,7 @@
     "id": "ochre-eyes",
     "path": "assets/three-quarter/pilot/ochre/eyes.png",
     "sha256": "fa3e3cb67d96e65d6c0fe73ff1b429cce39a1a9d8eb3ed70a21ca794deec4388",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-eyes-source"
@@ -2335,7 +2292,7 @@
     "id": "ochre-nose",
     "path": "assets/three-quarter/pilot/ochre/nose.png",
     "sha256": "7733eefa37c858aefeebc824797dd617bd45088bebd5ec29f7e778414d057310",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-nose-source"
@@ -2346,7 +2303,7 @@
     "id": "ochre-mouth",
     "path": "assets/three-quarter/pilot/ochre/mouth.png",
     "sha256": "30cbdff279c06939d29c2976b28797d6faa43c48c299e258ce0b6593a7764c97",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-mouth-source"
@@ -2357,7 +2314,7 @@
     "id": "ochre-sweep",
     "path": "assets/three-quarter/pilot/ochre/sweep.png",
     "sha256": "85392bbd3938c0c64b011a728dc355b4f01cf97ef8df0dc4e6e63de6a7937402",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-sweep-source"
@@ -2368,7 +2325,7 @@
     "id": "ochre-contact",
     "path": "assets/three-quarter/pilot/ochre/contact.png",
     "sha256": "15a6b6899cb6a622b4019f24dc17775988f92a66923055c93349628b5c26caac",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-contact-source"
@@ -2379,7 +2336,7 @@
     "id": "ochre-skin-off",
     "path": "assets/three-quarter/pilot/ochre/skin-off.png",
     "sha256": "15c23bc998a50244622512dfdc07731629765b71060b65ef8f8fd9aac661cdc1",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-body",
@@ -2392,7 +2349,7 @@
     "id": "ochre-skin-on",
     "path": "assets/three-quarter/pilot/ochre/skin-on.png",
     "sha256": "e7dc951b0e6857f90aa2badfdb773378d63f739b6514b9eec74e083094a8b89c",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-body",
@@ -2406,7 +2363,7 @@
     "id": "ochre-skin-cast",
     "path": "assets/three-quarter/pilot/ochre/skin-cast.png",
     "sha256": "c5926aba408101b46fe7d894c4f13487c5725a445a4bdf669803c3cfdd5ca163",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-body",
@@ -2421,7 +2378,7 @@
     "id": "ochre-brows-off",
     "path": "assets/three-quarter/pilot/ochre/brows-off.png",
     "sha256": "da589855099748367c1ca87c0194b9e1e8559b49a2c40316744d50ff437e4e2c",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-body",
@@ -2435,7 +2392,7 @@
     "id": "ochre-brows-on",
     "path": "assets/three-quarter/pilot/ochre/brows-on.png",
     "sha256": "eb5fedb4044aa41f324fc6afd6c6752291dd4653ef77f62a64638617cfeec5ca",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-body",
@@ -2450,7 +2407,7 @@
     "id": "ochre-brows-cast",
     "path": "assets/three-quarter/pilot/ochre/brows-cast.png",
     "sha256": "bb2da382643bf21551e323d83437ec484a4c9e00b4c18b9a8f8dade867552061",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-body",
@@ -2466,7 +2423,7 @@
     "id": "ochre-full-off",
     "path": "assets/three-quarter/pilot/ochre/full-off.png",
     "sha256": "7d938ed6d5a4b90213622d3eea889a7da12a8b3fdb454b1185faf2efb568edb9",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-rear",
@@ -2485,7 +2442,7 @@
     "id": "ochre-full-on",
     "path": "assets/three-quarter/pilot/ochre/full-on.png",
     "sha256": "798ca78f9b4a2e0bb90110b7204c7186b3cdd9fc7f24385691b506bef873e7e4",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-rear",
@@ -2505,7 +2462,7 @@
     "id": "ochre-full-cast",
     "path": "assets/three-quarter/pilot/ochre/full-cast.png",
     "sha256": "12be46bb0ca7d5b32e871154d59bc064f29b13953b2536f164b12c2e4c618945",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-rear",
@@ -2526,7 +2483,7 @@
     "id": "ochre-isolation",
     "path": "assets/three-quarter/pilot/ochre/isolation.png",
     "sha256": "5c69face0d307981e0b2c900716a57f9674352076b75c298df856e462843e1d2",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-head",
@@ -2547,7 +2504,7 @@
     "id": "ochre-grid",
     "path": "assets/three-quarter/pilot/ochre/grid.png",
     "sha256": "5d4088cef9c160e5e1fb7b8b3744f2772fb7bc877881b30e29e736dfa525fe74",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-skin-off",
@@ -2566,7 +2523,7 @@
     "id": "ochre-delta",
     "path": "assets/three-quarter/pilot/ochre/delta.png",
     "sha256": "5b27c621f8e46314cff6247a3de07573105fadd40bb49d094d89e46491577fd3",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-full-off",
@@ -2579,12 +2536,667 @@
     "id": "ochre-round",
     "path": "assets/three-quarter/pilot/ochre/round.png",
     "sha256": "3d47d94bc7d8b5c94e4ea180e588768fb28e4970a6ab48f96e4c8b8132a0f8b1",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "ochre-full-off",
       "ochre-full-cast"
     ],
     "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "sol-axes",
+    "path": "assets/front/sol/rough/axes.svg",
+    "sha256": "d278adfd110cc2e2a6f9af7058699d2aa0a931fbfa7d0bed3b8ec55074a5fbb8",
+    "status": "draft",
+    "origin": "new",
+    "inputs": [],
+    "notes": "Fresh drawing on blank registration. No image inputs."
+  },
+  {
+    "id": "sol-front-zone",
+    "path": "assets/front/sol/rough/front-zone.svg",
+    "sha256": "afb120d6a42465b3afc5641e46dcd78032c7afe7a5a44925bc9b44c977c0bb8c",
+    "status": "draft",
+    "origin": "new",
+    "inputs": [],
+    "notes": "Fresh drawing on blank registration. No image inputs."
+  },
+  {
+    "id": "sol-brow-zone",
+    "path": "assets/front/sol/rough/brow-zone.svg",
+    "sha256": "92f960623025f00d250912b5f7b103550d0855aa6dc6f609849f0e4edf5edb3e",
+    "status": "draft",
+    "origin": "new",
+    "inputs": [],
+    "notes": "Fresh drawing on blank registration. No image inputs."
+  },
+  {
+    "id": "sol-braid-zone",
+    "path": "assets/front/sol/rough/braid-zone.svg",
+    "sha256": "d701a261c2b15870e515bb762f3f8774da1e23b640e5ddcefa30e7762c465628",
+    "status": "draft",
+    "origin": "new",
+    "inputs": [],
+    "notes": "Fresh drawing on blank registration. No image inputs."
+  },
+  {
+    "id": "sol-jacket-zone",
+    "path": "assets/front/sol/rough/jacket-zone.svg",
+    "sha256": "831d78f255f7220c859a42c7e13e5f43935e083c67c9a15dbaa99c53bc59315b",
+    "status": "draft",
+    "origin": "new",
+    "inputs": [],
+    "notes": "Fresh drawing on blank registration. No image inputs."
+  },
+  {
+    "id": "sol-protect-zone",
+    "path": "assets/front/sol/rough/protect-zone.svg",
+    "sha256": "e52624ee3a416997306a37c1ea533faf6d41654b0e8f47e436e76336df66288a",
+    "status": "draft",
+    "origin": "new",
+    "inputs": [],
+    "notes": "Fresh drawing on blank registration. No image inputs."
+  },
+  {
+    "id": "sol-torso",
+    "path": "assets/front/sol/rough/torso.svg",
+    "sha256": "715c90030dfd7dfffa7f6d6fb80aa63f7c36ee9058376e4fbc42701f555a796a",
+    "status": "draft",
+    "origin": "new",
+    "inputs": [],
+    "notes": "Fresh drawing on blank registration. No image inputs."
+  },
+  {
+    "id": "sol-cotton",
+    "path": "assets/front/sol/rough/cotton.svg",
+    "sha256": "0e30d098084847b4b712393ad68cc9e4512dff662ded55427eb8cbfff1d82b24",
+    "status": "draft",
+    "origin": "new",
+    "inputs": [],
+    "notes": "Fresh drawing on blank registration. No image inputs."
+  },
+  {
+    "id": "sol-rear",
+    "path": "assets/front/sol/rough/rear.svg",
+    "sha256": "0a1abf945338c22925426e044ba345b55dfc301e8f0faee2c257fdec0c5bf8c6",
+    "status": "draft",
+    "origin": "new",
+    "inputs": [],
+    "notes": "Fresh drawing on blank registration. No image inputs."
+  },
+  {
+    "id": "sol-jacket",
+    "path": "assets/front/sol/rough/jacket.svg",
+    "sha256": "8210010ea656513fd4b17a5ce28dd02a7a517f6623f6ac4c0ad053668cb7e00f",
+    "status": "draft",
+    "origin": "new",
+    "inputs": [],
+    "notes": "Fresh drawing on blank registration. No image inputs."
+  },
+  {
+    "id": "sol-skull",
+    "path": "assets/front/sol/rough/skull.svg",
+    "sha256": "4e12538f60de08e2ecff117d7e0806863f3f0be6052368c1f22ffc08b2995700",
+    "status": "draft",
+    "origin": "new",
+    "inputs": [],
+    "notes": "Fresh drawing on blank registration. No image inputs."
+  },
+  {
+    "id": "sol-eyes",
+    "path": "assets/front/sol/rough/eyes.svg",
+    "sha256": "dd445215d88d6b248a36c8e147cc9d223a1358d829395a28b3c75df769a0c6e9",
+    "status": "draft",
+    "origin": "new",
+    "inputs": [],
+    "notes": "Fresh drawing on blank registration. No image inputs."
+  },
+  {
+    "id": "sol-brows",
+    "path": "assets/front/sol/rough/brows.svg",
+    "sha256": "eb8174d3bbefdacdddbc4305f77821e40f851048eaff80c4c16317194cb57290",
+    "status": "draft",
+    "origin": "new",
+    "inputs": [],
+    "notes": "Fresh drawing on blank registration. No image inputs."
+  },
+  {
+    "id": "sol-nose",
+    "path": "assets/front/sol/rough/nose.svg",
+    "sha256": "37ae1ea1c51cad17cf31c992a1388d803ed2a1fe7e9513b4258de071b712e7eb",
+    "status": "draft",
+    "origin": "new",
+    "inputs": [],
+    "notes": "Fresh drawing on blank registration. No image inputs."
+  },
+  {
+    "id": "sol-smile",
+    "path": "assets/front/sol/rough/smile.svg",
+    "sha256": "750187eca94d929c27074a0cc90784ec7bdec61316828fef797add7482990458",
+    "status": "draft",
+    "origin": "new",
+    "inputs": [],
+    "notes": "Fresh drawing on blank registration. No image inputs."
+  },
+  {
+    "id": "sol-drops",
+    "path": "assets/front/sol/rough/drops.svg",
+    "sha256": "28c1a70442d72ae9caf3de061f9385d215acfef73541e6d9c2c323127f278b05",
+    "status": "draft",
+    "origin": "new",
+    "inputs": [],
+    "notes": "Fresh drawing on blank registration. No image inputs."
+  },
+  {
+    "id": "sol-short",
+    "path": "assets/front/sol/rough/short.svg",
+    "sha256": "ab1ca1be1f751f6faa422ddf57f4038c7bc14149234ebad39fca958d5aefbf34",
+    "status": "draft",
+    "origin": "new",
+    "inputs": [],
+    "notes": "Fresh drawing on blank registration. No image inputs."
+  },
+  {
+    "id": "sol-sweep",
+    "path": "assets/front/sol/rough/sweep.svg",
+    "sha256": "d0461e5336c16102710eb47562b398a4f2db4b2c20dc652d2c92a45118b3adf9",
+    "status": "draft",
+    "origin": "new",
+    "inputs": [],
+    "notes": "Fresh drawing on blank registration. No image inputs."
+  },
+  {
+    "id": "sol-plait",
+    "path": "assets/front/sol/rough/plait.svg",
+    "sha256": "5db3ff70e16d6e1663573fc7e7cff41a2dcca836914b0c7d2336d16c3067441c",
+    "status": "draft",
+    "origin": "new",
+    "inputs": [],
+    "notes": "Fresh drawing on blank registration. No image inputs."
+  },
+  {
+    "id": "sol-tail",
+    "path": "assets/front/sol/rough/tail.svg",
+    "sha256": "1af59198df5d8ccca236251f0b04042afe8d249b6867ce14a319a2d13a59c6dc",
+    "status": "draft",
+    "origin": "new",
+    "inputs": [],
+    "notes": "Fresh drawing on blank registration. No image inputs."
+  },
+  {
+    "id": "sol-wrap",
+    "path": "assets/front/sol/rough/wrap.svg",
+    "sha256": "8f73e9ae5062b64f7b0b015d1b890a2bf2537e5d7614cc11bc151d7cbe03cca5",
+    "status": "draft",
+    "origin": "new",
+    "inputs": [],
+    "notes": "Fresh drawing on blank registration. No image inputs."
+  },
+  {
+    "id": "sol-axes-rgba",
+    "path": "assets/front/sol/rough/axes.png",
+    "sha256": "551544258bd933c3991a18003a643933c1dd16a3bb5baa74a811f4ce0c290c13",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-axes"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-front-zone-rgba",
+    "path": "assets/front/sol/rough/front-zone.png",
+    "sha256": "41dd515b733c2fe2ed3272674d3612c696913032ae66ebdb1fda9ec153ce7e8a",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-front-zone"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-brow-zone-rgba",
+    "path": "assets/front/sol/rough/brow-zone.png",
+    "sha256": "d6faac09ee918c168e30b78695ad5f12d387da53a116716d950b76d03c1ede23",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-brow-zone"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-braid-zone-rgba",
+    "path": "assets/front/sol/rough/braid-zone.png",
+    "sha256": "61e2762399c9aba63045b1b8e1cb1fdf64964eb15be314089f5ac3fb1342e187",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-braid-zone"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-jacket-zone-rgba",
+    "path": "assets/front/sol/rough/jacket-zone.png",
+    "sha256": "1cb71c931f149a5effeb881b02ae9b2d47c05c271f46c8db0f5f7d399b817c0e",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-jacket-zone"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-protect-zone-rgba",
+    "path": "assets/front/sol/rough/protect-zone.png",
+    "sha256": "f98970731273694aea4eebee841614a10b36ee58a0b26dd13d4c12c28c93e669",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-protect-zone"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-torso-rgba",
+    "path": "assets/front/sol/rough/torso.png",
+    "sha256": "32dc0a94f82db56b149b42cbaaeb32a1f47e45470691d27f3bfa19e5f644e216",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-torso"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-cotton-rgba",
+    "path": "assets/front/sol/rough/cotton.png",
+    "sha256": "c3f1d7f1454c318eb43c8398b6552d80f9d435ffc858a49e0a69aba2e871e2ad",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-cotton"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-rear-rgba",
+    "path": "assets/front/sol/rough/rear.png",
+    "sha256": "55af52dea9cf642626a96893ccc5c3f918b24e4319f9d79683c66464df026425",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-rear"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-jacket-rgba",
+    "path": "assets/front/sol/rough/jacket.png",
+    "sha256": "7ed8ecd379dd1d7faabe3dc859f14618fe079b41d6b853c6e29b9ad0b603ef57",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-jacket"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-skull-rgba",
+    "path": "assets/front/sol/rough/skull.png",
+    "sha256": "e2b55a88fb6fbeec21d709c31913c7e59e05114efd494e2e2317fc579274d005",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-skull"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-eyes-rgba",
+    "path": "assets/front/sol/rough/eyes.png",
+    "sha256": "e997d375ec27412bdc314e40d9953d6c57de15da38c0895dfaf13073c4f511ca",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-eyes"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-brows-rgba",
+    "path": "assets/front/sol/rough/brows.png",
+    "sha256": "28367a9b59ec11110821f10198251831b0b1ca28ed9d0e1c45602561a6b4d52c",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-brows"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-nose-rgba",
+    "path": "assets/front/sol/rough/nose.png",
+    "sha256": "69f740b1a892d0aa913add69c94bd3c33b76c27c7210f64d90c2f1b094cf4824",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-nose"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-smile-rgba",
+    "path": "assets/front/sol/rough/smile.png",
+    "sha256": "883d2dc83c7e7ab83d142dbd727e21ffdc3b5042cf3f9ba02c414b5fecb39286",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-smile"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-drops-rgba",
+    "path": "assets/front/sol/rough/drops.png",
+    "sha256": "1dadd27d169a42c31124b8660f45530b7563f2d6aeb0399593b9f3efd733b173",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-drops"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-short-rgba",
+    "path": "assets/front/sol/rough/short.png",
+    "sha256": "1bca7fc03eb90d31b0d98044b425f3a1a047c59c2a5d3af850b58c3319a8bd36",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-short"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-sweep-rgba",
+    "path": "assets/front/sol/rough/sweep.png",
+    "sha256": "60c45ff7ed437216c7d1b2bca8641b2a5bed4433c034b8853b4d840e809940b5",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-sweep"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-plait-rgba",
+    "path": "assets/front/sol/rough/plait.png",
+    "sha256": "c05f37b0fb1a386e9f8de5729c06ec10193960304475dd8e4c1469dcfc6083ad",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-plait"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-tail-rgba",
+    "path": "assets/front/sol/rough/tail.png",
+    "sha256": "c8e9a893dedcb69065333c6b6d08356ac799fc6822ed6be25004e31777b60cad",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-tail"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-wrap-rgba",
+    "path": "assets/front/sol/rough/wrap.png",
+    "sha256": "9b03183ec361d525382f35f7c6e37bfa11b225be85f127eb6afc1f07ec4ed1e0",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-wrap"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-form",
+    "path": "assets/front/sol/rough/form.png",
+    "sha256": "8f686462644d9bd37e75d5f575698c52c6ca15e388bc295b945cb6142f2f64e1",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-torso-rgba",
+      "sol-skull-rgba",
+      "sol-eyes-rgba",
+      "sol-brows-rgba",
+      "sol-nose-rgba",
+      "sol-smile-rgba"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-tee",
+    "path": "assets/front/sol/rough/tee.png",
+    "sha256": "0c6bb045cccbfefb29e1157101e1586587eabc69f476af7c763d5c3902c998c0",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-torso-rgba",
+      "sol-cotton-rgba",
+      "sol-skull-rgba",
+      "sol-eyes-rgba",
+      "sol-brows-rgba",
+      "sol-nose-rgba",
+      "sol-smile-rgba"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-clean",
+    "path": "assets/front/sol/rough/clean.png",
+    "sha256": "05c0c1152d59753a90fc352e0701346ebd29324194151703b49486ef0404c800",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-rear-rgba",
+      "sol-torso-rgba",
+      "sol-cotton-rgba",
+      "sol-jacket-rgba",
+      "sol-skull-rgba",
+      "sol-eyes-rgba",
+      "sol-brows-rgba",
+      "sol-nose-rgba",
+      "sol-smile-rgba",
+      "sol-drops-rgba"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-short-braid",
+    "path": "assets/front/sol/rough/short-braid.png",
+    "sha256": "c7db32190f0e202f88cf3602a6eee32c7c43d9a05196dc6a5d3b1a6e26620b8b",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-rear-rgba",
+      "sol-torso-rgba",
+      "sol-cotton-rgba",
+      "sol-jacket-rgba",
+      "sol-plait-rgba",
+      "sol-tail-rgba",
+      "sol-wrap-rgba",
+      "sol-skull-rgba",
+      "sol-eyes-rgba",
+      "sol-brows-rgba",
+      "sol-nose-rgba",
+      "sol-smile-rgba",
+      "sol-drops-rgba",
+      "sol-short-rgba"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-sweep-braid",
+    "path": "assets/front/sol/rough/sweep-braid.png",
+    "sha256": "14e3e077f9054d28ccd335271998aec6ac3f7d44f79f411a2ad837996040246e",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-rear-rgba",
+      "sol-torso-rgba",
+      "sol-cotton-rgba",
+      "sol-jacket-rgba",
+      "sol-plait-rgba",
+      "sol-tail-rgba",
+      "sol-wrap-rgba",
+      "sol-skull-rgba",
+      "sol-eyes-rgba",
+      "sol-brows-rgba",
+      "sol-nose-rgba",
+      "sol-smile-rgba",
+      "sol-drops-rgba",
+      "sol-sweep-rgba"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-free",
+    "path": "assets/front/sol/rough/free.png",
+    "sha256": "10551faba52979af2ca5d91121951ab35ce9c1773552e7100db048957712f23d",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-rear-rgba",
+      "sol-torso-rgba",
+      "sol-cotton-rgba",
+      "sol-jacket-rgba",
+      "sol-skull-rgba",
+      "sol-eyes-rgba",
+      "sol-brows-rgba",
+      "sol-nose-rgba",
+      "sol-smile-rgba",
+      "sol-drops-rgba",
+      "sol-sweep-rgba"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-cropped",
+    "path": "assets/front/sol/rough/cropped.png",
+    "sha256": "a435d757a91603af22ca5a472f8d7dc3e9b8260c4364d5d761b2d9ec4c5a9353",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-rear-rgba",
+      "sol-torso-rgba",
+      "sol-cotton-rgba",
+      "sol-jacket-rgba",
+      "sol-skull-rgba",
+      "sol-eyes-rgba",
+      "sol-brows-rgba",
+      "sol-nose-rgba",
+      "sol-smile-rgba",
+      "sol-drops-rgba",
+      "sol-short-rgba"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-overlay",
+    "path": "assets/front/sol/rough/overlay.png",
+    "sha256": "12cef9ee873d58f4240d0feb14f505f29abf3e2ee53a3d294284657f8d994b15",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-rear-rgba",
+      "sol-torso-rgba",
+      "sol-cotton-rgba",
+      "sol-jacket-rgba",
+      "sol-plait-rgba",
+      "sol-tail-rgba",
+      "sol-wrap-rgba",
+      "sol-skull-rgba",
+      "sol-eyes-rgba",
+      "sol-brows-rgba",
+      "sol-nose-rgba",
+      "sol-smile-rgba",
+      "sol-drops-rgba",
+      "sol-sweep-rgba",
+      "sol-axes-rgba"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-review",
+    "path": "assets/front/sol/rough/review.png",
+    "sha256": "34398d0662c8739d61ba05d0960f314d7699a595d7173cc3801b3f6b43d91621",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-form",
+      "sol-tee",
+      "sol-clean",
+      "sol-short-braid",
+      "sol-sweep-braid",
+      "sol-free",
+      "sol-cropped",
+      "sol-overlay"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-layers",
+    "path": "assets/front/sol/rough/layers.png",
+    "sha256": "638c147aada4d5b9c531621092532b35195c2a70370f174be7f127d07981439a",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-torso-rgba",
+      "sol-cotton-rgba",
+      "sol-rear-rgba",
+      "sol-jacket-rgba",
+      "sol-skull-rgba",
+      "sol-eyes-rgba",
+      "sol-brows-rgba",
+      "sol-nose-rgba",
+      "sol-smile-rgba",
+      "sol-drops-rgba",
+      "sol-short-rgba",
+      "sol-sweep-rgba",
+      "sol-plait-rgba",
+      "sol-tail-rgba",
+      "sol-wrap-rgba"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-circle",
+    "path": "assets/front/sol/rough/circle.png",
+    "sha256": "6ce280ab8fa4b3a50e8417d3c557e09bfab14d1b4d68001d4beb4378853d0e9c",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-sweep-braid",
+      "sol-short-braid",
+      "sol-free"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "sol-samples",
+    "path": "assets/front/sol/rough/samples.png",
+    "sha256": "2574e4d167f2c37030d6e33e3c1a913ac2909d2eb54cd37c5535d2d7618f8d6b",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "sol-sweep-braid"
+    ],
+    "notes": "Relaxed front, see reviews/front.md"
   }
 ]

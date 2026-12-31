@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" stroke-linecap="round" stroke-linejoin="round"><g id="axes">
+<g transform="rotate(-4 515 385)"><g id="scalp"><path fill="none" d="M337 388C284 49 742 46 694 384" stroke="#12b5c4" stroke-width="2"/>
+</g><g id="band"><path fill="none" d="M327 291Q504 64 704 286L700 313Q515 112 330 327Z" stroke="#12b5c4" stroke-width="2"/>
+</g><g id="temples"><path fill="none" d="M350 310V405M680 310V405" stroke="#12b5c4" stroke-width="2"/>
+</g><g id="center"><path fill="none" d="M515 127V626" stroke="#12b5c4" stroke-width="2"/>
+</g><g id="eyeAxis"><path fill="none" d="M309 381H722" stroke="#12b5c4" stroke-width="2"/>
+</g><g id="lids"><path fill="none" d="M379 380Q432 346 482 381M548 381Q600 346 651 380" stroke="#12b5c4" stroke-width="2"/>
+</g><g id="browTracks"><path fill="none" d="M374 339Q417 304 482 343M546 343Q612 305 657 339" stroke="#12b5c4" stroke-width="2"/>
+</g><g id="projection"><path fill="none" d="M515 405L501 467L522 475" stroke="#12b5c4" stroke-width="2"/>
+</g><g id="mouth"><path fill="none" d="M456 521L578 519" stroke="#12b5c4" stroke-width="2"/>
+</g><g id="jaw"><path fill="none" d="M352 456Q363 558 504 625L531 625Q674 552 680 456" stroke="#12b5c4" stroke-width="2"/>
+</g><g id="earRoots"><path fill="none" d="M329 368L355 489M700 368L675 489" stroke="#12b5c4" stroke-width="2"/>
+</g></g><g id="neck"><path fill="none" d="M416 542Q432 681 378 713M620 556Q599 703 660 728" stroke="#12b5c4" stroke-width="2"/>
+</g><g id="clavicles"><path fill="none" d="M292 771Q444 772 508 817L550 818Q611 777 749 789" stroke="#12b5c4" stroke-width="2"/>
+</g><g id="sternum"><path fill="none" d="M528 814L548 1024" stroke="#12b5c4" stroke-width="2"/>
+</g><g id="shoulders"><path fill="none" d="M72 827L380 712M659 725L940 862" stroke="#12b5c4" stroke-width="2"/>
+</g><g id="opening"><path fill="none" d="M369 662Q413 845 540 996Q627 861 674 681" stroke="#12b5c4" stroke-width="2"/>
+</g><circle cx="512" cy="512" r="509" stroke="#eeab39" fill="none" stroke-width="3"/></g></svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" stroke-linecap="round" stroke-linejoin="round"><g id="jacket">
+<path fill="#783f50" d="M-17 1036Q15 811 112 768L354 697L543 993L697 713L926 802Q1024 836 1044 1036Z" stroke="#33202a" stroke-width="5"/>
+<path fill="#402431" d="M53 827Q206 762 280 1040H221Q202 836 53 827M157 792L306 825L242 888L491 1034H549L761 856L832 860L799 766L528 962L310 685Z" stroke="#33202a" stroke-width="0"/>
+<path fill="#995462" d="M298 652Q320 626 379 632C359 695 451 862 543 993L235 872L304 808L155 821Q210 778 298 652ZM659 642Q716 658 731 686L856 851L721 829L781 889L543 993Q665 783 659 642Z" stroke="#33202a" stroke-width="4"/>
+<path fill="#c58075" d="M169 815L305 651L366 637L310 664ZM244 872L309 814L265 870L417 944Z" stroke="#33202a" stroke-width="0"/>
+<path stroke-dasharray="6 5" fill="none" d="M200 802L323 790L265 866L476 954M830 839L695 814L762 884L575 969M921 807Q815 937 841 1040" stroke="#542e37" stroke-width="2"/>
+<path fill="#eaa748" d="M692 889a13 13 0 1 0 26 0a13 13 0 1 0 -26 0" stroke="#33202a" stroke-width="3"/>
+</g></svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" stroke-linecap="round" stroke-linejoin="round"><g id="torso">
+<path fill="#eda56d" d="M414 530C425 602 426 678 386 700C312 743 219 755 133 790Q42 831 2 1040H1015Q992 869 903 827C807 783 726 782 653 722Q598 687 626 530Z" stroke="#33202a" stroke-width="4"/>
+<path fill="#a65438" d="M418 538L621 536L614 609Q568 687 525 690Q493 684 420 590Z" stroke="#33202a" stroke-width="0"/>
+<path fill="#b66040" d="M423 614Q428 717 503 795Q451 713 423 614M608 663Q586 751 556 814Q590 788 696 786Q604 776 577 791Z" stroke="#33202a" stroke-width="0"/>
+<path fill="none" d="M315 767Q428 762 488 806M581 793Q624 777 701 786M122 805Q212 843 219 1031M925 850Q842 920 844 1040" stroke="#833e30" stroke-width="2"/>
+</g></svg>

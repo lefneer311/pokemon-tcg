@@ -4,7 +4,7 @@ This is a new production line for original player artwork. The working Story Mod
 
 ## Start here
 
-**Current milestone · 02 / style review pending.** Construction approved at 180089d. [Ochre revision](reviews/02.md) supersedes the first finish. Review the [transparent assembly](assets/three-quarter/pilot/ochre/full-cast.png) before any expansion.
+**Current milestone · 01 reopened.** Method only approved. Tavi retired. [Relaxed front study](reviews/front.md) awaits anatomical review. Hold paint and the reverse quarter-turn.
 
 From the repository root with the project's Node version, run
 
