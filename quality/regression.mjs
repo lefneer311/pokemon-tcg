@@ -26,6 +26,8 @@ const control=spawnSync(process.execPath,['studies/20/check.cjs','previews/woodl
 assert(control.status===1&&['Focus leaks','Gentle leaks','Crop ear','ear contact','far eye obstruction'].every(s=>control.stderr.includes(s)),control.stderr||'Negative control failed');
 run('studies/22/build.cjs','reports/candidate.html');
 run('studies/22/seams.cjs','reports/candidate.html');
+run('quality/pose-test.mjs');
+run('studies/22/perspective.cjs','reports/candidate.html');
 run('studies/22/check.cjs','reports/candidate.html');
 run('studies/22/hair.cjs','reports/candidate.html');
 run('studies/22/register.cjs','reports/candidate.html','--check');

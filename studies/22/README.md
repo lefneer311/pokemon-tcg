@@ -70,3 +70,16 @@ node studies/22/seams.cjs
 ```
 
 Passing the previous preview to seams.cjs should reproduce AV-018 and AV-019 and exit unsuccessfully.
+
+### Perspective and hair pigment
+
+[Matched renders](depth.webp) show the bridge, cap, hair dye and Coast controls. Run these from the artwork root after rebuilding the preview.
+
+```sh
+git show f7e8102:previews/woodland-22.html > /tmp/previous-fit.html
+node studies/22/comparison.cjs /tmp/previous-fit.html --depth
+node studies/22/perspective.cjs
+node quality/pose-test.mjs
+```
+
+For a negative control supply /tmp/previous-fit.html to perspective.cjs. See [pose before parts](../../production/POSE-FIRST.md) before commissioning additional pieces. The current study uses existing painted sources and runtime clipping. New clothing should ship as separate front and rear panels.

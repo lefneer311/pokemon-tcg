@@ -131,3 +131,10 @@ Run `node studies/21/check.cjs` against a fresh workshop build. Preserve Revisio
 - Remove all hair before checking a replacement collar. Inspect both neck edges, the slope from the clavicles to the shirt, and the area above the rear collar. Repeat with the braid and mirrored. Compare both extreme cloth colors with the unchanged face.
 - AV-018. Pair Curls/Waves/Spruce, Wisp/Ponytail/Cap and Tousled/Waves/Artist. Mirror each, toggle the hat, and follow both contours from temple to shoulder. Reject diagonal shears, exposed scalp gaps and lost curl tips. Check bow contact separately.
 - AV-019. Strip hair from Plum coat. Compare with Laboratory at native size and both skin extremes. Trace the collar behind the neck and down to the shirt. Reject flat fills, abrupt pigment changes, missing clavicle shadows and old clothing fragments. Toggle hoops and studs to check lobe and helix contact.
+
+### Pose and depth controls
+
+- AV-020. Compare Brass and Wire with both noses, then remove the nose. The far pad disappears behind the bridge, a short rim section is hidden and the near lens stays intact. Move and reset each control, then mirror.
+- AV-021. Compare bare and curly heads under Cap. Only the bill shows an underside. Inspect the temple for exposed background at full size.
+- AV-022. Set hair to #1d6ad0 and compare each opaque hair midtone with the painted braid. Toggle the tie independently. Repeat visually with red and pale dye. Never flatten the highlight or ink to force matching colors.
+- AV-023. Compare the same neck patch under Coast and Varsity. Inspect the silhouette and clavicle under each shirt. Matching samples cannot establish that the collar shape is convincing.

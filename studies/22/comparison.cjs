@@ -7,22 +7,29 @@ const fs=require('node:fs'),{chromium}=require('playwright');
  const shots=[];
  for(const file of [process.argv[2], 'previews/woodland-22.html']){
    await p.setContent(fs.readFileSync(file,'utf8'));
-   shots.push(await p.evaluate(async()=>{
+   shots.push(await p.evaluate(async depth=>{
      await ready;
-     return [
+     return (depth?[
+       ["Brass · bridge",{...bald,Frames:"Brass"},[303,216,271,203]],
+       ["Wire · bridge",{...bald,Frames:"Wire"},[303,216,271,203]],
+       ["Cap · temple",{Hair:"Curls",Hat:"Cap"},[185,0,600,391]],
+       ["Curls · braid",{Hair:"Curls",hair:"#1d6ad0"},[155,0,788,1024]],
+       ["Crop · braid",{Hair:"Crop",hair:"#9c3738"},[155,0,788,1024]],
+       ["Coast · opening",{...bald,Outfit:"Coast"},[346,510,412,402]]
+     ]:[
        ['Plum coat · uncovered',{...bald,Outfit:'Plum coat'},[279,473,485,536]],
        ['Varsity · mirrored',{Hair:'Crop',Back:'None',Outfit:'Varsity',flip:true},[256,438,512,566]],
        ['Spruce · curls and waves',{Hair:'Curls',Hat:'Spruce',Back:'Waves'},[45,0,890,825]],
        ['Cap · wisp and ponytail',{Hair:'Wisp',Hat:'Cap',Back:'Ponytail'},[102,0,915,825]],
        ['Wire · hoops and ear studs',{...bald,Frames:'Wire',Earrings:'Hoops',Accents:'Piercings'},[295,158,467,428]],
        ['Artist · tousled and waves',{Hair:'Tousled',Hat:'Artist',Back:'Waves',flip:true},[37,0,950,840]]
-     ].map(([title,v,rect])=>{
+     ]).map(([title,v,rect])=>{
        preset(v);$('mirror').checked=!!v.flip;render();
        const c=surface();c.canvas.width=rect[2];c.canvas.height=rect[3];
        c.drawImage(out.canvas,...rect,0,0,rect[2],rect[3]);
        return [title,c.canvas.toDataURL()]
      })
-   }));
+   },process.argv.includes('--depth')));
    await p.goto('about:blank')
  }
  const data=await p.evaluate(async shots=>{
@@ -39,6 +46,6 @@ const fs=require('node:fs'),{chromium}=require('playwright');
    }
    return canvas.toDataURL('image/webp',.96)
  },shots);
- fs.writeFileSync('studies/22/comparison.webp',Buffer.from(data.split(',')[1],'base64'))
+ fs.writeFileSync(process.argv.includes('--depth')?'studies/22/depth.webp':'studies/22/comparison.webp',Buffer.from(data.split(',')[1],'base64'))
  }finally{await b.close()}
 })();

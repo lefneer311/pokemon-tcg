@@ -22,7 +22,7 @@ function rearLock(name,isolate,hat){
  if(isolate)hideBehindHead()
 }
 const headwear={
- Cap:[200,27,542,225,'M295 184Q492 153 710 211Q714 317 841 452V1024H124V460Q280 343 295 184Z'],
+ Cap:[200,27,542,225,'M295 184Q492 153 710 191Q714 317 841 452V1024H124V460Q280 343 295 184Z'],
  Artist:[232,48,540,251,'M300 194Q501 145 711 233Q738 389 879 449V1024H130V450Q284 355 300 194Z'],
  Spruce:[274,50,462,244,'M309 237Q430 171 714 207L749 372L783 439L812 600V1024H0V570L294 320Z']
 };
@@ -45,7 +45,12 @@ function hatArt(hat,hair){
    g.restore();return
  }
  if(hat==='Bow')g.drawImage(sprite(hat,'hatColor',89),263,-224,762,762);
- else if(headwear[hat])g.drawImage(sprite(hat,'hatColor',hat==='Cap'?163:82),...headwear[hat].slice(0,4))
+ else if(headwear[hat]){
+   g.save();
+   // The crown ends at its seam. Only the projecting bill shows an underside.
+   if(hat==='Cap')g.clip(new Path2D('M190 20H750V229Q725 206 631 189L566 222L190 269Z'));
+   g.drawImage(sprite(hat,'hatColor',hat==='Cap'?163:82),...headwear[hat].slice(0,4));g.restore()
+ }
 }
 function jewelry(v){
  const sizes={Gold:[313,552,27,27],Star:[301,554,47,70],Hoops:[700,470,36,63],Turquoise:[310,553,36,81]};
@@ -142,18 +147,20 @@ function chestPlate(name){
  chestCache.set(key,ctx.canvas);
  return ctx.canvas
 }
+// Full common underlay extends into the jaw shadow and below the shirt.
+// Only the foreground fabric opening varies with the garment.
 function neckline(name,clean){
- const neck=plate(clean?'clean':'head',['skin']);
+ const [left,base]=points['Neck base L'],right=points['Neck R'][0];
+ const y=base+1;
+ const opening=name==='Coast'?'M449 719Q458 713 477 708Q454 758 513 836Q578 742 633 713':
+   wardrobe[name][4];
  g.save();
- g.clip(new Path2D('M0 0H1024V550H642L627 634H454V568H411V548H0Z'));
- g.drawImage(neck,0,0);g.restore();
+ if(opening)g.clip(new Path2D(opening+'L646 620H432Z'));
+ else g.clip(new Path2D('M425 632H675V1024H425Z'));
+ g.beginPath();g.rect(420,y,260,392);g.clip();
+ if(opening)g.drawImage(chestPlate('knit'),443,683,232,214,440,y,197,234);else labFit(chestPlate('chest'));
+ g.restore();
  g.save();
- if(name==='Plum coat'){
-   g.clip(new Path2D('M425 632H675V1024H425Z'));
-   labFit(chestPlate('chest'))
- }else{
-   g.clip(new Path2D(wardrobe[name][4]+'L646 632H432Z'));
-   g.drawImage(chestPlate('knit'),443,683,232,214,440,632,197,234)
- }
- g.restore()
+ g.clip(new Path2D(`M0 0H1024V550H642L${right-2} ${y+2}H${left+2}V568H411V548H0Z`));
+ g.drawImage(plate(clean?'clean':'head',['skin']),0,0);g.restore()
 }

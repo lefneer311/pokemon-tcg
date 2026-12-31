@@ -47,3 +47,9 @@ The 31 pending IDs listed above now have individual 1024 px registrations using 
 
 Compared the [paired renders](../../../studies/22/comparison.webp) with af75d51. Plum now carries the painted Laboratory clavicle and shirt opening, and mirrored Varsity closes the rear gap. Spruce, Cap and Artist retain more of the lower painted contour. Wire sits closer to the eyes and the open hoop meets the lobe. The frozen Woodland master remains the default.
 Running node studies/22/seams.cjs against the old preview failed as expected. Boundary counts for Spruce, Cap and Artist fell from 50/202/50 to 0/9/0. Plum variation rose from 19 to 75, with mean seam change 2.21 on a 255 scale and hoop contact present. These samples cannot judge every flyaway or garment tint. Review the Academy opening, extreme dyes on Plum, the bow seat and mirrored hinges at native resolution before approval.
+
+### Depth and material study after f7e8102
+
+[Matched views](../../../studies/22/depth.webp) use the unmirrored Left pose at default offsets. The earlier build exposed the far pad, painted the crown interior and tiled the Coast opening. Run node studies/22/perspective.cjs against that preview and the rebuilt studio. The former failed all four pad cases. Current controls restore the frame on nose removal, preserve the bill, and show matching Coast and Varsity samples. On #1d6ad0 the twelve alternate median blue values changed from 89–195 to 203–207 versus braid 195. The default painting remains the reference.
+
+The common extended underlay serves eight alternate jackets. Plum keeps its own deeper chest painting. Woodland keeps the original. The current garment paths approximate foreground fabric. Inspect the temple edge, neck joins and shirt openings at native scale before accepting them. Full color and pose combinations, live game review and artistic scoring remain pending.

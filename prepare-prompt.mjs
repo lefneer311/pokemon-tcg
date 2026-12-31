@@ -1,3 +1,4 @@
+import {posePlan} from './production/pose-plan.mjs';
 // Run from the artwork branch root once per image request. No generator is called.
 import {readFileSync,writeFileSync,statSync} from 'node:fs';
 const read=path=>readFileSync(path,'utf8');
@@ -23,10 +24,11 @@ function section(text,start,end){
   return text.slice(from,to).split('\n').slice(1).join('\n').replace(/^> /gm,'').trim();
 }
 const prompt=[
+  posePlan(brief),
   read('production/PROMPT-TEMPLATE.md'),
   section(guide,'### A. Master art-direction','### B. Default exclusion'),
   section(production,'## Required direction for each prompt','## From painting'),
-  ...fields.slice(1).map(k=>k+' — '+brief[k]),
+  ...fields.filter(k=>k!=='attempt').map(k=>k+' — '+brief[k]),
   section(guide,'### B. Default exclusion','### C. NPC portrait')
 ].join('\n\n');
 const out=file.slice(0,-5)+'.prompt.txt';

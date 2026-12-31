@@ -1,0 +1,9 @@
+# Pose before parts
+
+Work at 1024 square in the unmirrored master camera. Keep the full canvas. Compare the overlay and uncovered painting at zero offsets before planning the silhouette. Guides are invisible in the output. Preserve the key light, tapered ink, paper grain and unequal shoulder heights.
+
+1. Establish the visible planes in the brief. Trace the skull, far and near temples, hairline, ear seats, bridge ridge, jaw, neck and shoulders. Distinguish inferred anchors from visible surfaces. State which edges disappear from this viewpoint. Fit at native scale before painting details. Reject a sketch that needs stretching to fit.
+2. Paint one continuous neck and upper chest for the pose extending behind the jaw and below the deepest opening. Include clavicles and jaw shadow. Put rear collars behind skin, front fabric and its contact shadow over skin. Test the widest shirt and tightest collar first. Never bake skin into a jacket or tile a skin strip.
+3. Paint front and back locks against the same scalp and ear contours. Extend roots under their neighbors. Compare shadow, body and highlight swatches with the braid before dyeing. Separate the tie. Fit hat bands to the bare skull first, then paint compressed locks emerging below the band. For Woodland show the underside of the bill only. Omit the crown interior.
+4. Register far and near lenses independently. Hide the far cushion and a short inner rim segment behind the nose ridge while leaving the near pad visible. Seat arms behind hair at the ears. Keep complete frames for the nose-off control. Check jewelry against visible ear seats.
+5. Remove each neighbor separately, mirror the assembled subject, stress extreme dyes and inspect at native and thumbnail scale. Correct the earliest failing contour or material. Recheck the same settings against the previous render. Save evidence before extending the catalog.
