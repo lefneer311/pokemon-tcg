@@ -5,7 +5,7 @@ export const restrictions = [
   {id:'noRetreat', name:'Stand firm', rule:'No manual retreats. Card effects can still switch Pokémon.'},
   {id:'activeEnergy', name:'Active only', rule:'Attach Energy from hand only to your Active Pokémon.'},
 ];
-export const bonuses = [0,10,30,60,80];
+export const bonuses = [0,5,10,25,30];
 
 export function challengeReward(base,count) {
   const percent=bonuses[count];

@@ -336,14 +336,16 @@ another story battle on the same account supersedes the previous battle.
   the 19-battle route resume after the last trainer defeated. Earlier additions
   are available as rematches. First wins give 120 coins and a booster, or 350 coins,
   a badge and the leader’s deck at a gym. Rematches pay 85 coins for trainers or
-  245 for gym leaders, without another pack or deck.
+  245 for gym leaders, without another pack or deck. Hard Mode adds 25% to
+  these amounts, rounded to the nearest coin. First wins pay 150 or 438 coins
+  and rematches pay 106 or 306 coins, respectively.
 * **Battle challenges** unlock separately after beating Gary in Standard
   and Hard Mode. Choose restrictions on a Journey rematch before starting.
   Short hand removes two opening cards before mulligan bonuses. No Trainers
   blocks playing Trainer cards from hand. Stand firm prevents manual retreats.
   Active only limits Energy attachments from hand to the Active Pokémon.
-  One, two, three or four selections add 10%, 30%, 60% or 80% to victory
-  coins. The game applies Hard Mode's multiplier first and rounds the total
+  One, two, three or four selections add 5%, 10%, 25% or 30% to victory
+  coins. The game applies the bonus to the rounded base and rounds the total
   to the nearest coin. Selections apply to one battle. Legendary rematches
   use Standard challenges. PvP and tournament payouts are unchanged.
 * **Shop** lists all 26 Classic decks in the same groups as Arcade. Each

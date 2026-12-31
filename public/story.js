@@ -452,7 +452,7 @@ export function openStory(explainCard, start, online) {
       ${champion?`<span class="earned champion">♛ Kanto Champion</span>
         <b>Hard Mode · ${hardProgress}/${route.length}</b> · Johto unlocked (coming soon)`:''}</div>
       ${badges()}
-      ${hard?'<p class="kt-hard-info">Hard Mode · Start with 5 cards against 8. Face upgraded decks for double coins and a booster per first win. Beat gyms to gild your badges.</p>':''}
+      ${hard?'<p class="kt-hard-info">Hard Mode · Start with 5 cards against 8. Face upgraded decks for 25% more coins and a booster per first win. Beat gyms to gild your badges.</p>':''}
       <p class="kt-key">Choose a trainer or gym. ✓ Cleared · Gold next · Gray locked</p>
       <div class="kt-road ${hard?"kt-hard":""}">${regionMap(progress,p.trades,p.legends)}<div class="kt-stops">${route.map((r, i) =>
         `<button ${i > progress ? 'disabled' : ''}>${portrait(r,i)}${i < progress ? '✓' : i + 1} · ${r.place}${r.badge ? ' ◆' : ''}<small>${r.name}</small></button>`).join('')}</div>
@@ -469,7 +469,7 @@ export function openStory(explainCard, start, online) {
       all('.kt-side-pin').forEach(b=>b.setAttribute('aria-pressed',false));
       index = i;
       const r = route[i], repeat = i < progress;
-      const base=winCoins(r,repeat)*(hard?2:1);
+      const base=winCoins(r,repeat,hard);
       for (const selector of ['.kt-stops button', '.kt-pin']) {
         all(selector).forEach((b, n) => b.setAttribute('aria-pressed', n === i));
       }

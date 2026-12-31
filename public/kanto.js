@@ -47,9 +47,9 @@ export const route = [
   ['Indigo Plateau', 'Champion Gary', 'psych-out', 'Beat your rival to become the Kanto Champion.'],
 ].map(([place, name, deck, text, badge, featured]) => ({ place, name, deck, text, badge:badge || undefined, featured }));
 
-export function winCoins(encounter, repeat) {
-  if (encounter.badge) return repeat ? 245 : 350;
-  return repeat ? 85 : 120;
+export function winCoins(encounter, repeat, hard = false) {
+  const standard = encounter.badge ? (repeat ? 245 : 350) : (repeat ? 85 : 120);
+  return hard ? Math.round(standard * 1.25) : standard;
 }
 
 // Purchase gates follow story progress, independently of expansion order.

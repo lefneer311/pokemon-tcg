@@ -490,7 +490,7 @@ try {
   assert.equal((await account('delete', { id: deck })).deckStyles[deck],undefined);
   for(const invalid of [null,'shortHand',['fake'],[ids[0],ids[0]],[...ids,ids[0]]])
     await assert.rejects(challenge(0,invalid));
-  for(const [n,expected] of [85,94,111,136,153].entries()) {
+  for(const [n,expected] of [85,89,94,106,111].entries()) {
     const before=(await account('profile')).coins;
     const fight=await challenge(0,ids.slice(0,n));
     const reward=victory(fight);
@@ -498,8 +498,8 @@ try {
     assert.equal((await account('profile')).coins,before+expected);
     assert.equal(victory(fight),null);
   }
-  assert.equal(victory(await challenge(expeditions[0].index,ids)).coins,153);
-  assert.equal(victory(await challenge(2,ids)).coins,441);
+  assert.equal(victory(await challenge(expeditions[0].index,ids)).coins,111);
+  assert.equal(victory(await challenge(2,ids)).coins,319);
   await account('difficulty',{hard:true});
   await assert.rejects(challenge(0,ids));
   await assert.rejects(challenge(1));
@@ -510,15 +510,18 @@ try {
     assert.equal(deckError(upgraded,upgraded,CARDS),undefined,r.name);
     if (DECKS[r.deck]) assert.notDeepEqual(upgraded,DECKS[r.deck].list,r.name);
     const reward=victory(fight);
-    assert.equal(reward.coins,r.badge?700:240);
+    assert.equal(reward.coins,r.badge?438:150);
     assert.equal(reward.upgrade,r.badge);
     assert.equal(reward.cards.length,11);
   }
-  assert.equal(victory(await challenge(0)).coins,170);
+  for(const [n,expected] of [106,111,117,133,138].entries()) {
+    const reward=victory(await challenge(0,ids.slice(0,n)));
+    assert.equal(reward.coins,expected);
+  }
   await playCampaign('ash',ids);
   const boosted=await challenge(2,ids);
   const normal=await account('difficulty',{hard:false});
-  assert.deepEqual(victory(boosted),{coins:882,challenge:{count:4,base:490,bonus:392,percent:80}});
+  assert.deepEqual(victory(boosted),{coins:398,challenge:{count:4,base:306,bonus:92,percent:30}});
   assert.equal(normal.progress,route.length);
   assert.equal(normal.regions.kanto.hardProgress,route.length);
   assert.ok(normal.achievements.includes('master'));
