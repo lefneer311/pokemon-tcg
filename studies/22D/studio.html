@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Woodland · Portrait workshop</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4ebd9;color:#233e35;font:16px system-ui}main{max-width:1240px;display:grid;grid-template-columns:1fr 300px;gap:28px;padding:24px;margin:auto}canvas{width:100%;border-radius:18px;align-self:center}h1{font:42px Georgia;margin:5px 0}small{letter-spacing:2px}button,a{font:inherit;border:0;border-radius:8px;background:#245747;color:white;padding:9px 13px;cursor:pointer;text-decoration:none}button+button{background:#81492f}label{display:block;padding:4px 0}input{accent-color:#245747}section{border-block:1px solid #c4baa6;margin:15px 0;padding:10px 0}a{display:inline-block;margin-top:15px}@media(max-width:760px){main{grid-template-columns:1fr;padding:12px}section{columns:2}}
+</style>
+<main><canvas width="1024" height="1024" aria-label="Woodland portrait"></canvas><aside>
+<small>KANTO / 22D + 22E</small><h1>Woodland</h1>
+<p>Select a plate to inspect it. Turn off Woodland scene to save a transparent PNG.</p>
+<button id="reset">Restore</button> <button id="bare">Foundation</button>
+<section></section><label>Inspect layers <select id="solo"><option value="">Full assembly</option></select></label><label><input type="checkbox" id="mirror"> Mirror trainer</label>
+<label><input type="checkbox" id="forest" checked> Woodland scene</label>
+<a download="woodland.png" href="#">Save PNG</a></aside></main>
+<script>
+const {scene,assets,order}=/*DATA*/;
+const $=q=>document.querySelector(q),canvas=$('canvas'),ctx=canvas.getContext('2d'),bg=new Image();
+const names={'Original skin finish':['finish'],'Jacket and collar':['collar','jacket'],'Far eyebrow':['far-brow'],'Near eyebrow':['near-brow'],'Far eye':['far-eye'],'Near eye':['near-eye'],Nose:['nose'],Smile:['smile'],'Woodland hairstyle':['sweep','rear-hair','braid'],'Original tie color':['wrap']};
+const controls={};
+for(const [label,ids] of Object.entries(names)){
+ const l=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.checked=true;
+ l.append(box,' '+label);$('section').append(l);for(const id of ids)controls[id]=box
+}
+for(const k of [...order,'clean-front','clean-rear'])$('#solo').add(new Option(k,k));
+for(const k of order)if(k!=='anatomy')$('#solo').add(new Option('Omit '+k,'omit:'+k));
+function compose(){
+ const selected=$('#solo').value,omit=selected.startsWith('omit:')?selected.slice(5):null;
+ if(selected&&!omit)return assets[selected].slice();
+ const pixels=new Uint8Array(assets.anatomy);
+ const dressed=controls.jacket.checked;
+ if(controls.finish.checked&&controls.sweep.checked){
+   const until=dressed?pixels.length:568*4096;
+   for(let i=0;i<until;i++)pixels[i]+=assets.finish[i]
+ }
+ if(dressed&&(!controls.sweep.checked||!controls.finish.checked)){
+   const over=(a,b)=>{
+     for(let i=0;i<a.length;i+=4){
+       const w=a[i+3]/255,v=(1-w)*b[i+3]/255;
+       if(!v)continue;
+       for(let j=0;j<3;j++)a[i+j]=Math.round((a[i+j]*w+b[i+j]*v)/(w+v));
+       a[i+3]=Math.round((w+v)*255)
+     }
+   };
+   over(pixels,assets['clean-rear']);
+   const front=assets['clean-front'].slice();over(front,pixels);pixels.set(front)
+ }
+ const dst=new Uint32Array(pixels.buffer);
+ if(controls.sweep.checked&&controls.braid.checked&&dressed){
+   for(let i=0;i<dst.length;i++)if(assets.edge[i*4+3])dst[i]=0
+ }
+ for(const id of order){
+   if((id==='jacket'||id==='collar')&&(!controls.sweep.checked||!controls.finish.checked))continue;
+   if(id===omit||id==='anatomy'||!controls[id].checked||id==='wrap'&&!controls.braid.checked)continue;
+   const src=new Uint32Array(assets[id].buffer);
+   for(let i=0;i<src.length;i++)if(src[i]>>>24)dst[i]=src[i]
+ }
+ if(controls.braid.checked&&!controls.wrap.checked){
+   // The tie remains structural. Switch its pigment independently.
+   const tie=assets.wrap;
+   for(let i=0;i<tie.length;i+=4)if(tie[i+3]){
+     pixels[i]=Math.min(255,tie[i]*1.23);pixels[i+1]=Math.min(255,tie[i+1]*1.7);
+     pixels[i+2]=tie[i+2];pixels[i+3]=tie[i+3]
+   }
+ }
+ return pixels
+}
+const plate=document.createElement('canvas');plate.width=plate.height=1024;
+function render(){
+ const rgba=compose();
+ plate.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(rgba.buffer),1024),0,0);
+ ctx.clearRect(0,0,1024,1024);
+ if($('#forest').checked)ctx.drawImage(bg,0,0,1024,1024);
+ ctx.save();if($('#mirror').checked){ctx.translate(1024,0);ctx.scale(-1,1)}
+ ctx.drawImage(plate,0,0);ctx.restore()
+}
+// Serialize straight RGBA directly. Canvas otherwise rounds translucent edges
+// when it converts to premultiplied color and back.
+async function png(rgba){
+ const u32=n=>new Uint8Array([n>>>24,n>>>16,n>>>8,n]);
+ function chunk(type,bytes){
+   const tag=new TextEncoder().encode(type);
+   let crc=-1;
+   for(const part of [tag,bytes])for(const v of part){
+     crc^=v;
+     for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);
+   }
+   return new Blob([u32(bytes.length),tag,bytes,u32(~crc)])
+ }
+ const rows=new Uint8Array(4097*1024);
+ for(let y=0;y<1024;y++)rows.set(rgba.subarray(y*4096,(y+1)*4096),4097*y+1);
+ const stream=new Blob([rows]).stream().pipeThrough(new CompressionStream('deflate'));
+ const compressed=new Uint8Array(await new Response(stream).arrayBuffer());
+ return new Blob([new Uint8Array([137,80,78,71,13,10,26,10]),
+   chunk('IHDR',new Uint8Array([...u32(1024),...u32(1024),8,6,0,0,0])),
+   chunk('IDAT',compressed),chunk('IEND',new Uint8Array())],{type:'image/png'})
+}
+const ready=(async()=>{
+ bg.src='data:image/webp;base64,'+scene;await bg.decode();
+ for(const [k,str] of Object.entries(assets)){
+   const bytes=Uint8Array.from(atob(str),ch=>ch.charCodeAt(0));
+   assets[k]=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer())
+ }
+ document.onchange=render;
+ $('#reset').onclick=()=>{$('#solo').value='';for(const box of document.querySelectorAll('input'))box.checked=box.id!=='mirror';render()};
+ $('#bare').onclick=()=>{$('#solo').value='';$('#mirror').checked=false;for(const box of Object.values(controls))box.checked=false;render()};
+ $('a').onclick=async e=>{
+   if($('#forest').checked){e.currentTarget.href=canvas.toDataURL();return}
+   e.preventDefault();
+   const bytes=compose();
+   if($('#mirror').checked){
+     const words=new Uint32Array(bytes.buffer);
+     for(let y=0;y<1024;y++)words.subarray(y*1024,(y+1)*1024).reverse()
+   }
+   const link=document.createElement('a');
+   link.download='woodland.png';link.href=URL.createObjectURL(await png(bytes));link.click();
+   setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+ };render()
+})();
+</script></html>

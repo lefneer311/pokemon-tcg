@@ -1,0 +1,21 @@
+{
+  "digest": "e6a0f4b118d9f4b77f3f430e188c949311913c443ffda5469a59d4f03528fdc1",
+  "order": [
+    "rear-hair",
+    "collar",
+    "anatomy",
+    "jacket",
+    "far-brow",
+    "near-brow",
+    "far-eye",
+    "near-eye",
+    "nose",
+    "smile",
+    "sweep",
+    "braid",
+    "wrap"
+  ],
+  "anatomy": "trainers/woodland/foundation/anatomy.png",
+  "skinDelta": "finish",
+  "silhouette": "edge"
+}

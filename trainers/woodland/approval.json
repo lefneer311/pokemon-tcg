@@ -8,5 +8,11 @@
     "digest": "955cb98db5c3ac05bf21f3ce81e44071138d2a9139b890ea9f57b59f604563a3"
   },
   "visualReview": null,
-  "userApproval": null
+  "userApproval": null,
+  "foundationApproval": {
+    "approved": true,
+    "by": "Project owner",
+    "digest": "e6a0f4b118d9f4b77f3f430e188c949311913c443ffda5469a59d4f03528fdc1",
+    "evidence": "Woodland 22C at 054468d. “This looks great! Woodland 22C is approved. Please proceed with 22D and 22E, using the new underpainting to reconstruct the original Woodland portrait.”"
+  }
 }
