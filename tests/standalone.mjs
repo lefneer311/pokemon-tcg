@@ -25,7 +25,7 @@ for (const name of Object.keys(tunes)) {
   assert.ok(data.length > 0);
   themes.add(data.toString('base64'));
 }
-assert.equal(themes.size, 13);
+assert.equal(themes.size, Object.keys(tunes).length);
 const music = new URL('/play/audio/table.mp3', base);
 const full = await fetch(music);
 assert.equal(full.headers.get('content-type'), 'audio/mpeg');

@@ -1,3 +1,4 @@
+import { musicTrack } from './music-player.js';
 import { tunes, playlist, advance } from './soundtrack.js';
 import { t } from './i18n.js';
 
@@ -24,13 +25,11 @@ function choose(list, fallback) {
 
 function loop(name) {
   if (!tracks.has(name)) {
-    const audio = new Audio('audio/' + name + '.mp3');
-    audio.onended = () => {
-      if (current !== audio || !audio.ended || activeList.mode !== 'shuffle') return;
+    const audio = musicTrack(name, () => {
+      if (current !== audio || activeList.mode !== 'shuffle') return;
       advance(activeList);
       syncMusic();
-    };
-    audio.volume = name === 'table' ? 0.28 : 0.22;
+    });
     tracks.set(name, audio);
   }
   return tracks.get(name);
@@ -52,9 +51,8 @@ function syncMusic() {
     current?.pause();
     current = track;
   }
+  if (track && !track.paused) track.resume();
   if (track?.paused) {
-    // An interrupted preload can leave the element unusable until it is reloaded.
-    if (track.error) track.load();
     track.play().catch(error => {
       // A restored match may need the next user gesture. Pausing cancels pending play.
       if (!['NotAllowedError', 'AbortError'].includes(error.name)) console.warn('Match music unavailable', error);

@@ -492,7 +492,9 @@ playing audio. Menu music initially follows your saved match music preference. T
 panel previews the track until the panel closes. Saved browser preferences,
 including mute, take precedence.
 
-Each music selector offers **Default**, **Shuffle** or any of 13 tracks.
+Each music selector offers **Default**, **Shuffle** or any of 19 tracks. Try Fernlight Café, Island Ferry or Starlit Waltz for menus,
+or Voltage Rush, Sparring Partners or Prism Pursuit for battles. Both selectors
+include all six. Supported browsers decode tracks for continuous looping.
 Default uses the Arcade and Story themes in their respective menus and
 Battle Table during matches. Choose Shuffle to open a separate checklist
 for each selector. Keep at least one song selected. Each list plays through

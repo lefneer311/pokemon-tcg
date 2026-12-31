@@ -3,6 +3,8 @@ export const tunes = {
   rooftop: 'Rooftop Rally', drift: 'Cloud Drift', circuit: 'Neon Circuit',
   lanterns: 'Paper Lanterns', summit: 'Summit Trail', midnight: 'Midnight Crossing',
   relay: 'Rocket Relay', grove: 'Hidden Grove', tide: 'Turning Tide', finale: 'Final Round',
+  fern: 'Fernlight Café', ferry: 'Island Ferry', starlit: 'Starlit Waltz',
+  voltage: 'Voltage Rush', sparring: 'Sparring Partners', pursuit: 'Prism Pursuit',
 };
 
 export function playlist(saved) {
