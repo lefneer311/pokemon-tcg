@@ -1,5 +1,20 @@
 import {loadPortraits,poster,roundButtons,stages,svgUrl,zoomPoster} from './cup-art.js';
 const $ = id => document.getElementById(id);
+import {fields,defaults} from './rematches.js';
+function showRules(rules) {
+  $('rule-fields').replaceChildren(...Object.entries(fields).map(([key,[title,,min,max]])=>{
+    const label=document.createElement('label'), input=document.createElement('input');
+    Object.assign(input,{type:'number',name:key,min,max,required:true,value:rules[key]});
+    label.append(title,input);
+    return label;
+  }));
+}
+$('rule-defaults').onclick=()=>showRules(defaults);
+$('rematch-rules').onsubmit=e=>{
+  e.preventDefault();
+  const rules=Object.fromEntries([...new FormData(e.target)].map(([k,v])=>[k,Number(v)]));
+  request('rematchRules',{rules});
+};
 const balances = [...document.querySelectorAll('#tickets input')];
 const setup = $('setup');
 const editor = $('editor'), login = $('login');
@@ -121,6 +136,11 @@ async function request(op, fields={}) {
     login.hidden = true;
     $('admin-views').hidden = $('logout').hidden = false;
     $('panel').hidden = !$('tournament-admin').hidden;
+    if (op==='rematchRules' || op==='login' || op==='list') showRules(data.rematchRules);
+    if (op==='rematchRules') {
+      message('Saved gym cooldowns and daily bonuses.');
+      return;
+    }
     players = data.users;
     const target=$('recipient').value;
     $('recipient').replaceChildren(new Option('Choose recipient',''),new Option('All players','*'),

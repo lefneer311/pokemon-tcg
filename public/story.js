@@ -1,6 +1,7 @@
 import {gameArt} from './artwork.js';
 import { equipment } from './playmat.js';
 import {headshot,editAvatar} from './avatar.js';
+import {dailyBonus,cooldowns} from './rematches.js';
 import {restrictions,bonuses,challengeReward} from './battle-challenges.js';
 import {showCup,cupRecords} from './tournament-ui.js';
 import { milestones, regions, setRank, trainerName } from './progression.js';
@@ -94,7 +95,9 @@ export function openStory(explainCard, start, online) {
   let p, page = 0, selected = 'ash', busy = false;
   const choices = () => [...p.decks.map(id => ({ ...DECKS[id], id })), ...p.custom];
   const options = () => choices().map(d => `<option value="${d.id}" ${d.id === selected ? 'selected' : ''}>${esc(d.name)}${d.format ? '' : ' · Custom'}</option>`).join('');
-  dialog.onclose = () => dialog.remove();
+  let rewardTimer, clockOffset=0;
+  const serverNow=()=>Date.now()+clockOffset;
+  dialog.onclose = () => {clearInterval(rewardTimer);dialog.remove()};
 
   let queue, queued=false;
   function queueStatus(active) {
@@ -161,6 +164,7 @@ export function openStory(explainCard, start, online) {
     dialog.setAttribute('aria-busy', 'true');
     try {
       p = await storyRequest(op, { ...fields, cup:page===10, board:page===8, demand:page===2 });
+      clockOffset=(p.serverTime ?? Date.now())-Date.now();
       setArcadeAvatar(p.avatar);
       if (['register','login','logout'].includes(op)) window.dispatchEvent(new Event('trainer-session'));
       if (op === 'delete' || op === 'logout') editingDeck = false;
@@ -234,6 +238,7 @@ export function openStory(explainCard, start, online) {
     el('#kt-theme')?.setAttribute('aria-pressed',String(dark));
   }
   function render(reward) {
+    clearInterval(rewardTimer);
     const collection=collectionPages.includes(page);
     const tab=(i,label,active)=>`<button data-page="${i}" aria-pressed="${active}">${label}</button>`;
     dialog.innerHTML = `
@@ -307,7 +312,7 @@ export function openStory(explainCard, start, online) {
       if (busy) return;
       page=Number(b.dataset.page);
       editingDeck=false;
-      if ([2,6,7,8,9,10].includes(page)) refresh();
+      if ([0,2,5,6,7,8,9,10].includes(page)) refresh();
       else render();
     });
     [journey, shop, () => library(false), editingDeck ? () => library(true) : deckPicker, promoGallery, sideQuests, league, gallery,
@@ -331,6 +336,7 @@ export function openStory(explainCard, start, online) {
         <button>Continue</button><h3>${reward.pvp ? (reward.pvp==='win'?'Multiplayer victory':'Match complete')+' · +'+reward.coins+' coins' : reward.proceeds ? 'Sold · +'+reward.proceeds+' coins' : reward.coins ? 'Victory! +' + reward.coins + ' coins' : reward.count ? reward.cards.length + ' cards added' : 'Added to collection'}</h3>
         ${reward.pvp ? `<p>${baseCoins} completion coins${reward.pvp==='win'?' + '+(winnerCoins-baseCoins)+' win bonus':''}</p>
           ${reward.bonuses.length ? '<b>Monthly bonuses · '+reward.bonuses.join(' · ')+'</b>':''}` : ''}
+        ${reward.daily ? `<p>★ Daily rematch bonus · +${reward.daily} coins</p>` : ''}
         ${reward.challenge ? `<p>Battle challenges · ${reward.challenge.base} base coins + ${reward.challenge.bonus} bonus coins (+${reward.challenge.percent}%)</p>` : ''}
         ${reward.champion ? `<p>♛ ${reward.champion} · Equip your new title in Achievements.</p>` : ''}
         ${reward.upgrade ? `<p>★ ${reward.upgrade} Badge upgraded</p>` : ''}
@@ -414,6 +420,21 @@ export function openStory(explainCard, start, online) {
     el('#kt-title').onchange=e=>refresh('title',{id:e.target.value});
   }
 
+  function dailyLabel(id,kind) {
+    return `<small class="kt-daily" data-id="${esc(id)}" data-kind="${kind}"></small>`;
+  }
+  function updateDaily() {
+    for (const label of all('.kt-daily')) {
+      const {id,kind}=label.dataset;
+      const amount=dailyBonus(p.rematches,p.rematchRules,id,kind,serverNow());
+      if (label.dataset.amount===String(amount)) continue;
+      label.dataset.amount=amount;
+      label.textContent=amount ? '★ Daily bonus +'+amount+' coins · resets at 00:00 UTC' :
+        p.rematchRules[kind] ? 'Daily bonus claimed · resets at 00:00 UTC' : '';
+      const picker=label.parentElement.querySelector('.kt-challenges');
+      if (picker) updateTotal(picker);
+    }
+  }
   function challengePicker(base,hard) {
     const progress=hard?p.regions.kanto.hardProgress:p.progress;
     if(progress<route.length) return '';
@@ -430,10 +451,14 @@ export function openStory(explainCard, start, online) {
   dialog.addEventListener('change',e=>{
     const picker=e.target.closest('.kt-challenges');
     if(!picker) return;
+    updateTotal(picker);
+  });
+  function updateTotal(picker) {
+    const daily=Number(picker.parentElement.querySelector('.kt-daily')?.dataset.amount || 0);
     const count=chosenRules(picker).length;
     const {coins}=challengeReward(Number(picker.dataset.base),count);
-    picker.querySelector('summary span').textContent=`${count} selected · +${bonuses[count]}% · ${coins} coins`;
-  });
+    picker.querySelector('summary span').textContent=`${count} selected · +${bonuses[count]}% · ${coins+daily} coins${daily?" incl. daily bonus":""}`;
+  }
 
   function journey() {
     const {hard,hardProgress,champion}=p.regions.kanto;
@@ -453,7 +478,7 @@ export function openStory(explainCard, start, online) {
         <b>Hard Mode · ${hardProgress}/${route.length}</b> · Johto unlocked (coming soon)`:''}</div>
       ${badges()}
       ${hard?'<p class="kt-hard-info">Hard Mode · Start with 5 cards against 8. Face upgraded decks for 25% more coins (rounded to the nearest 5) and a booster per first win. Beat gyms to gild your badges.</p>':''}
-      <p class="kt-key">Choose a trainer or gym. ✓ Cleared · Gold next · Gray locked</p>
+      <p class="kt-key">Choose a trainer or gym. ✓ Cleared · Gold next · Gray locked · ◷ Resting</p>
       <div class="kt-road ${hard?"kt-hard":""}">${regionMap(progress,p.trades,p.legends)}<div class="kt-stops">${route.map((r, i) =>
         `<button ${i > progress ? 'disabled' : ''}>${portrait(r,i)}${i < progress ? '✓' : i + 1} · ${r.place}${r.badge ? ' ◆' : ''}<small>${r.name}</small></button>`).join('')}</div>
       <div class="kt-encounter"></div></div>`;
@@ -464,6 +489,37 @@ export function openStory(explainCard, start, online) {
       const panel=el('.kt-encounter');
       panel.classList.toggle('with-art',!!url);
       panel.style.setProperty('--scene',url?`url("${url}")`:'none');
+    }
+    const pins=all('.kt-pin'), stops=all('.kt-stops button');
+    function tick() {
+      updateDaily();
+      const now=serverNow();
+      for (let i=0;i<progress;i++) {
+        const {badge}=route[i];
+        if (!badge) continue;
+        const {leader,global}=cooldowns(p.rematches,p.rematchRules,badge,now);
+        const resting=!!(leader || global);
+        for (const b of [pins[i],stops[i]]) {
+          if (b.classList.contains('resting')===resting) continue;
+          b.classList.toggle('resting',resting);
+          b.dataset.label ??= b.getAttribute('aria-label') || b.textContent;
+          b.setAttribute('aria-label',b.dataset.label+(resting?' · Resting':''));
+        }
+        const info=el('.kt-rest');
+        if (i!==index || !info) continue;
+        el('.kt-encounter .primary').disabled=resting;
+        info.hidden=!resting;
+        if (!resting) continue;
+        const describe=(title,item,unit)=>{
+          if (!item) return '';
+          const seconds=Math.ceil((item.until-now)/1000);
+          const time=Math.floor(seconds/60)+'m '+String(seconds%60).padStart(2,'0')+'s';
+          return `<div><b>${esc(title)} · ${time}</b> · ${item.done}/${item.goal} complete<br>${unit}</div>`;
+        };
+        info.firstElementChild.innerHTML=describe(route[i].name,leader,'Refresh early with wins over different trainers or completed league matches.')+
+          describe('All gyms',global,'Refresh early with wins over different trainers.')+
+          (leader && global ? 'Both cooldowns must clear.' : '');
+      }
     }
     function focus(i) {
       all('.kt-side-pin').forEach(b=>b.setAttribute('aria-pressed',false));
@@ -481,11 +537,23 @@ export function openStory(explainCard, start, online) {
         <p>${r.text}</p><b>${base} ${progress>=route.length?'base ':''}coins${repeat ? '' : ' + ' + (r.badge && !hard ? esc(DECKS[r.deck].name) : rewardSet(i).name + ' booster')}</b>
         ${r.badge && repeat ? `<div class="kt-goal">${preview(r.badge)} <b>${r.badge} card back</b> · ${p.styles.unlocked.includes(r.badge)?'✓ Unlocked':'Win a rematch with '+esc(DECKS[r.deck].name)+' and let '+r.name+' take at most '+rematchLimit+' prizes.'}</div>` : ''}
         ${Object.values(promos).filter(c=>c.index===i).map(c=>`<div class="kt-goal"><b>★ #${c.number} ${esc(c.name)}</b> · ${(p.promos.includes(c.id)?'✓ Repeat · ':'')+objective(c)}</div>`).join('')}
+        ${repeat?dailyLabel(r.badge || r.name,r.badge?'gym':'trainer'):''}
         ${challengePicker(base,hard)}
+        ${repeat && r.badge && p.rematchRules.globalMinutes ? `<small class="kt-streak">Gym rematch streak · ${p.rematches?.streak || 0}/${p.rematchRules.streak} wins before all gyms rest. A trainer win resets the streak.</small>` : ''}
+        ${repeat && r.badge?'<div class="kt-rest" hidden><div></div><button type="button">View available trainers</button></div>':''}
         <div class="kt-controls"><label>Battle deck <select>${options()}</select></label>
         <button class="primary">${repeat ? 'Rematch' : 'Battle'}</button></div>`;
       el('select').onchange = e => selected = e.target.value;
-      el('.kt-encounter button').onclick = () => {
+      tick();
+      const trainers=el('.kt-rest button');
+      if (trainers) trainers.onclick=()=>{
+        const target=route.findIndex((candidate,j)=>j<=progress && !candidate.badge &&
+          !p.rematches?.leaders[r.badge]?.trainers.includes(candidate.name) &&
+          !p.rematches?.global?.trainers.includes(candidate.name));
+        focus(Math.max(0,target));
+        switchView(false);
+      };
+      el('.kt-encounter .primary').onclick = () => {
         if (busy) return;
         dialog.close();
         start(selected, { name: p.name, index, dark:p.dark, challenges:chosenRules(el('.kt-encounter')) }, reward => {
@@ -527,6 +595,7 @@ export function openStory(explainCard, start, online) {
     });
     focus(index);
     switchView(mapMode);
+    rewardTimer=setInterval(tick,1000);
   }
   function confirmExchange(title, description, submit, accept) {
     if (busy || el('.kt-confirm')) return;
@@ -589,7 +658,7 @@ export function openStory(explainCard, start, online) {
     return `<div class="kt-side"><b class="kt-quest-name">${portrait(CARDS[q.id])}${CARDS[q.id].name} · ${q.place}</b>
       ${art(q.id,true)}<small>${q.story}</small>
       <small>${done?'✓ Holo claimed · '+winCoins({},true)+' coins per win':'Win one holo · Retry losses freely'}</small>
-      ${done?challengePicker(winCoins({},true),false):''}
+      ${done?dailyLabel(q.id,'legend')+challengePicker(winCoins({},true),false):''}
       <button data-quest="${q.index}" ${locked?'disabled':''}>
         ${done?'Rematch':locked?'Defeat '+q.gate:'Battle'}</button></div>`;
   }
@@ -623,8 +692,10 @@ export function openStory(explainCard, start, online) {
       <p>Each trainer trades once. Choose any spare printing of the requested card.</p>
       <div class="kt-cards kt-quests kt-trades">${trades.map(t=>tradePanel(t,free)).join('')}</div>`;
     bindQuests();
+    rewardTimer=setInterval(updateDaily,1000);
   }
   function bindQuests() {
+    updateDaily();
     const deck = el('#kt-expedition');
     if (deck) deck.onchange = e => selected=e.target.value;
     all('.kt-side select').forEach(select=>select.onchange=()=>{

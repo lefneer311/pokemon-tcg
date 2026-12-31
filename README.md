@@ -348,6 +348,28 @@ another story battle on the same account supersedes the previous battle.
   coins. The game applies the bonus to the rounded base and rounds the total
   to the nearest 5 coins in both modes. Selections apply to one battle. Legendary rematches
   use Standard challenges. PvP and tournament payouts are unchanged.
+* **Gym rematches** share cooldowns across Standard and Hard Mode. After a
+  rematch win, that leader rests for 60 minutes. Refresh early with three
+  wins over different non-gym Journey opponents. Each completed Story league
+  PvP match also counts as one step toward each resting leader, win or lose.
+  Three consecutive gym rematch wins put all gym rematches on hold for 30
+  minutes or until you beat two different trainers. A trainer win breaks
+  the streak. Both timers run together and both must clear. A trainer can
+  count once toward each active timer. Legendary battles, losses to CPU
+  opponents, concessions and disconnects give no progress. First clears
+  stay available and losing a gym battle allows an immediate retry.
+  Select a clock on the Journey map or a resting leader in Battle List
+  for the countdown and progress.
+* **Daily bonuses** are awarded on the first rematch victory against each
+  opponent per UTC day, shared across difficulties. Add 50 coins for a
+  trainer, 75 for a gym leader or 50 for a legendary encounter after
+  challenge rounding. Midnight UTC resets eligibility without clearing timers.
+* **Administration** → **Accounts** → **Story Mode · Gym cooldowns and daily
+  bonuses** controls both durations, both early refresh goals, the streak
+  limit and all three bonuses. Set minutes or bonus coins to zero to disable
+  that reward or timer. Load defaults fills the form. Save reward settings
+  writes to the Story database and takes effect without redeployment.
+  Reopen Journey to refresh an already open preview.
 * **Shop** lists all 26 Classic decks in the same groups as Arcade. Each
   group shows how many you own. Ash is the starter and eight decks are gym
   rewards. The other 17 are available for purchase as you progress. The anime

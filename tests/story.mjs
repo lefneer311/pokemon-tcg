@@ -71,6 +71,11 @@ for(const hard of [false,true]) {
 }
 
 process.env.STORY_DB = ':memory:';
+// Advance the server clock between repeat gym fixtures without delaying workers.
+const realNow=Date.now;
+let offset=0;
+Date.now=()=>realNow()+offset;
+function rest(){offset+=61*60000}
 const server = createServer((req, res) => (req.url === '/story' ? story : matchmaking)(req, res));
 server.listen(0, '127.0.0.1');
 await once(server, 'listening');
@@ -237,8 +242,9 @@ try {
   const old = await challenge(0);
   const latest = await challenge(0);
   assert.equal(victory(old), null);
-  victory(latest);
+  const initial=victory(latest);
   assert.equal(victory(latest), null);
+  if (!initial.daily) assert.deepEqual(victory(await challenge(0)),{coins:135,daily:50});
   assert.deepEqual(victory(await challenge(0)), { coins: 85 });
   let trainers = 0;
   for (const r of route) {
@@ -271,8 +277,9 @@ try {
     if (route[i].badge) {
       assert.equal(reward.deck, route[i].deck);
       assert.equal(reward.coins, 350);
-      assert.deepEqual(victory(await challenge(i)), { coins: 245 });
-      const rematch=()=>battle({headers:{cookie}},route[i].deck,i);
+      assert.deepEqual(victory(await challenge(i)), { coins: 320, daily:75 });
+      await assert.rejects(challenge(i),/cooling down/);
+      const rematch=()=>{rest();return battle({headers:{cookie}},route[i].deck,i)};
       assert.equal(victory(await rematch(),3).design,undefined);
       assert.ok(victory(await rematch(),2).design);
       assert.equal(victory(await rematch(),1).design,undefined);
@@ -359,14 +366,14 @@ try {
     assert.equal(Object.values(attempt.enemy.list).reduce((a,b)=>a+b),60);
     assert.equal(victory(attempt).received,q.id);
     assert.equal(victory(attempt),null);
-    assert.deepEqual(victory(await challenge(q.index)),{coins:85});
+    assert.deepEqual(victory(await challenge(q.index)),{coins:135,daily:50});
     const next=await account('profile');
     assert.equal(next.owned[q.id],(previous.owned[q.id]||0)+1);
     assert.equal(next.progress,previous.progress);
   }
   await account('reserve',{reserve:0});
   // Buy two copies to guarantee spare printings regardless of pack rolls.
-  for (let i=0;i<10;i++) victory(await challenge(2));
+  for (let i=0;i<10;i++) {rest();victory(await challenge(2))}
   for (const id of ['zap','thunderstorm','water-blast']) {
     await account('deck',{id});
     await account('deck',{id});
@@ -392,10 +399,14 @@ try {
   for(const c of challenges.filter(c=>[31,53].includes(c.number))) assert.equal(route[c.index].name,'Champion Gary');
   assert.equal(new Set(challenges.map(c=>c.id)).size,53);
   const prior=(await account('profile')).owned['basep-3'] || 0;
+  rest();
   assert.equal(victory(await challenge(2),2).promos,undefined);
+  rest();
   const wrong = await battle({headers:{cookie}},'gym-brock',2);
   assert.equal(victory(wrong,1).promos,undefined);
+  rest();
   assert.deepEqual(victory(await challenge(2),1).promos,['basep-3']);
+  rest();
   assert.deepEqual(victory(await challenge(2),1).promos,['basep-3']);
   const repeated=await account('profile');
   assert.equal(repeated.owned['basep-3'],prior+2);
@@ -408,6 +419,7 @@ try {
   assert.match(deckError(five,five,CARDS),/four/);
   for (const c of challenges) {
     assert.equal(CARDS[c.id].name,c.name);
+    if (route[c.index].badge) rest();
     const attempt = await battle({headers:{cookie}},c.deck,c.index);
     victory(attempt,c.limit);
   }
@@ -490,6 +502,9 @@ try {
   assert.equal((await account('delete', { id: deck })).deckStyles[deck],undefined);
   for(const invalid of [null,'shortHand',['fake'],[ids[0],ids[0]],[...ids,ids[0]]])
     await assert.rejects(challenge(0,invalid));
+  // Begin a new UTC day with challenges unlocked.
+  offset+=86400000-Date.now()%86400000;
+  assert.deepEqual(victory(await challenge(0,ids)),{coins:160,daily:50,challenge:{base:85,count:4,bonus:25,percent:30}});
   for(const [n,expected] of [85,90,95,105,110].entries()) {
     const before=(await account('profile')).coins;
     const fight=await challenge(0,ids.slice(0,n));
@@ -498,8 +513,9 @@ try {
     assert.equal((await account('profile')).coins,before+expected);
     assert.equal(victory(fight),null);
   }
-  assert.equal(victory(await challenge(expeditions[0].index,ids)).coins,110);
-  assert.deepEqual(victory(await challenge(2,ids)),{coins:320,challenge:{count:4,base:245,bonus:75,percent:30}});
+  assert.equal(victory(await challenge(expeditions[0].index,ids)).coins,160);
+  assert.deepEqual(victory(await challenge(2,ids)),{coins:395,daily:75,challenge:{count:4,base:245,bonus:75,percent:30}});
+  await assert.rejects(challenge(2),/cooling down/);
   await account('difficulty',{hard:true});
   await assert.rejects(challenge(0,ids));
   await assert.rejects(challenge(1));
@@ -511,6 +527,7 @@ try {
     if (DECKS[r.deck]) assert.notDeepEqual(upgraded,DECKS[r.deck].list,r.name);
     const reward=victory(fight);
     assert.equal(reward.coins,r.badge?440:150);
+    if (i===2) await assert.rejects(challenge(2),/cooling down/);
     assert.equal(reward.upgrade,r.badge);
     assert.equal(reward.cards.length,11);
   }
@@ -530,5 +547,6 @@ try {
   assert.deepEqual(await account('profile'), {});
   console.log('Story battle, accounts, economy, progression, deck rules and custom matchmaking passed');
 } finally {
+  Date.now=realNow;
   server.close();
 }

@@ -1985,3 +1985,8 @@ dialog.cup-zoom {width:96vw;max-width:96vw;max-height:96dvh;box-sizing:border-bo
 .kt-wrapper.gym1 { color:#ffe594; font-family:Georgia,serif; }
 .kt-wrapper.gym2 { color:#ffc4a1; font-style:italic; }
 .kt-welcome .kt-scene .kt-portrait { border:3px solid #ffdb88; border-radius:50%; width:128px; aspect-ratio:1; object-fit:cover; }
+.kanto .kt-pin.resting::after {content:'◷';background:#ffdc88;color:#392c17;font-size:16px}
+.kanto .kt-stops button.resting small::after {content:' · ◷ Resting'}
+.kanto .kt-daily:not(:empty) {display:block;margin:6px 0;font-weight:700}
+.kanto .kt-rest:not([hidden]) {padding:10px;margin:8px 0;border-left:4px solid #db9d22;background:#e6aa291c;line-height:1.5}
+.kanto .kt-rest button {margin-top:6px}

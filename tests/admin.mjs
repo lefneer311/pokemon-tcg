@@ -46,6 +46,14 @@ try {
   await call('admin',{...credentials,password:player.password},'',401);
   const old = await call('admin',credentials);
   const {cookie,data} = await call('admin',credentials);
+  const rules={...data.rematchRules,gymMinutes:12,trainer:15};
+  assert.equal(data.rematchRules.gymMinutes,60);
+  await call('admin',{op:'rematchRules',rules},existing.cookie,401);
+  for(const invalid of [{},{...rules,streak:0},{...rules,legend:-5},{...rules,gymWins:1.5}])
+    await call('admin',{op:'rematchRules',rules:invalid},cookie,400);
+  await call('admin',{op:'rematchRules',rules},cookie);
+  assert.deepEqual((await call('admin',list,cookie)).data.rematchRules,rules);
+  assert.deepEqual((await call('story',{op:'profile'},existing.cookie)).data.rematchRules,rules);
   await call('admin',list,old.cookie,401);
   await call('admin',list,cookie,403,false);
   assert.deepEqual(Object.keys(data.users[0]).sort(),['coins','name','progress','suspended','tickets']);

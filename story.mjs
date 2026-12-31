@@ -15,7 +15,13 @@ import { DECKS, CARDS } from './public/cards.js';
 import { slotsFor, finish } from './public/boosters.js';
 import { eliteDecks, route, rewardSet, winCoins, stock, prices, bundles, deckError } from './public/kanto.js';
 
+import {defaults,validRules,cooldowns,recordWin,creditPvP} from './public/rematches.js';
+
 let db;
+function rematchRules() {
+  const row=db.prepare('SELECT rules FROM rematch_settings WHERE id=1').get();
+  return row ? JSON.parse(row.rules) : defaults;
+}
 async function connect() {
   if (db) return;
   const { DatabaseSync } = await import('node:sqlite');
@@ -36,6 +42,7 @@ async function connect() {
     CREATE INDEX IF NOT EXISTS offers_expiry ON offers(expires);
     CREATE TABLE IF NOT EXISTS ledger(id INTEGER PRIMARY KEY, name TEXT, stamp INTEGER, event TEXT, delta INTEGER, balance INTEGER, cards TEXT);
     CREATE INDEX IF NOT EXISTS ledger_player ON ledger(name,id);
+    CREATE TABLE IF NOT EXISTS rematch_settings(id INTEGER PRIMARY KEY CHECK(id=1), rules TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS administrator(id INTEGER PRIMARY KEY CHECK(id=1), verifier TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, name TEXT, expires INTEGER);`);
   db = conn;
@@ -146,6 +153,7 @@ export function settleMatch(players, views) {
       if (!db.prepare('SELECT 1 FROM sessions WHERE name=? AND token=? AND expires>?').get(name,token,Date.now())) return;
       const p=read(name);
       const reward=award(p,views[i].result,month);
+      creditPvP(p.rematches,rematchRules(),Date.now());
       save(name,p);
       record(name,['Multiplayer',reward.pvp,...reward.bonuses].join(' · '),reward.coins,p.coins,{});
       views[i].reward=reward;
@@ -236,6 +244,10 @@ export async function battle(req, key, index, challenges=[]) {
   }
   if (quest) check(p.progress >= quest.unlock);
   else check(Number.isInteger(index) && index >= 0 && index <= (hard ? hardProgress : p.progress) && route[index]);
+  if (!quest && route[index].badge && index < (hard ? hardProgress : p.progress)) {
+    const locks=cooldowns(p.rematches,rematchRules(),route[index].badge,Date.now());
+    check(!locks.global && !locks.leader,'Gym rematch cooling down. Check Journey for remaining time and trainer wins.');
+  }
   const id = randomUUID();
   p.active = id;
   save(name, p);
@@ -258,6 +270,7 @@ export function victory({ name, id, index, deck, hard, challenges=[] }, prizesTa
     if (p.progress < quest.unlock) return null;
     if (p.legends.includes(quest.id)) {
       const reward=challengeReward(winCoins({},true),challenges.length);
+      recordWin(p,rematchRules(),quest.id,'legend',false,reward,Date.now());
       p.coins+=reward.coins;
       settle(name,p,quest.place+' rematch',reward.coins,{});
       return reward;
@@ -275,6 +288,7 @@ export function victory({ name, id, index, deck, hard, challenges=[] }, prizesTa
     else p.progress++;
   }
   const reward=challengeReward(winCoins(r,!first,hard),challenges.length);
+  recordWin(p,rematchRules(),r.badge || r.name,r.badge?'gym':'trainer',first,reward,Date.now());
   const {coins}=reward;
   p.coins+=coins;
   if (!first && r.badge && deck===r.deck && prizesTaken<=rematchLimit && !p.styles.unlocked.includes(r.badge)) {
@@ -735,7 +749,7 @@ export async function story(req, res) {
     }
     if (!name) return res.end('{}');
     const { active, ...profile } = read(name);
-    res.end(JSON.stringify({ name, ...profile, reward, tournament:data.cup ? cup.view(bracket(),name,Date.now()) : undefined, demand:data.demand===true ? wishlistCounts(name) : undefined, board:data.board===true ? tradeBoard(name) : undefined }));
+    res.end(JSON.stringify({ name, ...profile, rematchRules:rematchRules(),serverTime:Date.now(), reward, tournament:data.cup ? cup.view(bracket(),name,Date.now()) : undefined, demand:data.demand===true ? wishlistCounts(name) : undefined, board:data.board===true ? tradeBoard(name) : undefined }));
   } catch (err) {
     const userError = err instanceof RangeError || err instanceof SyntaxError;
     if (!userError) console.error(err);
@@ -843,6 +857,9 @@ export async function admin(req,res) {
       operator = null;
       setSession(req,res,'admin','',0);
       return res.end('{}');
+    } else if (data.op==='rematchRules') {
+      check(validRules(data.rules),'Invalid cooldown or daily bonus.');
+      db.prepare('INSERT OR REPLACE INTO rematch_settings VALUES(1,?)').run(JSON.stringify(data.rules));
     } else if (data.op==='announce') {
       return res.end(JSON.stringify({sent:announce(data)}));
     } else if (data.op==='cupMonitor') {
@@ -906,7 +923,7 @@ export async function admin(req,res) {
       } catch (err) { db.exec('ROLLBACK'); throw err; }
     } else check(data.op === 'list');
     const users = db.prepare('SELECT name FROM users ORDER BY name').all().map(row=>summary(row.name));
-    res.end(JSON.stringify({users,cup:bracket()?.phase,remaining:operator.until-Date.now()}));
+    res.end(JSON.stringify({users,rematchRules:rematchRules(),cup:bracket()?.phase,remaining:operator.until-Date.now()}));
   } catch (err) {
     if (err instanceof RangeError || err instanceof SyntaxError) return fail(400,err instanceof RangeError ? err.message : 'Invalid JSON.');
     console.error(err);

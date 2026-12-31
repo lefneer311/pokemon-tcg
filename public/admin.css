@@ -52,3 +52,8 @@ dialog.cup-zoom {width:96vw;max-width:96vw;max-height:96dvh;box-sizing:border-bo
 .cup-rounds {display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
 #report-list {margin:24px 0;overflow-wrap:anywhere}
 #report-list p {white-space:pre-wrap;border-bottom:1px solid #bccbe0;padding-bottom:16px}
+#economy {grid-column:1/-1}
+#economy summary {cursor:pointer;font-weight:650;padding:12px;border-radius:10px;background:#dceaff}
+#rule-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 20px}
+#rule-fields label {margin:8px 0}
+#rematch-rules button {margin-top:12px}
