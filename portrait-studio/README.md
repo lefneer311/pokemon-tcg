@@ -4,7 +4,7 @@ This is a new production line for original player artwork. The working Story Mod
 
 ## Start here
 
-**01B · Raster fit trials.** Mira and the separate coat are approved. The vector assemblies are rejected. Review the [shirt, knit and coat combinations](reviews/raster.md#wardrobe-review) before expanding.
+**01B · Raster fit trials.** Mira, coat, shirt and revised knit are approved. Review the [torso and rear collar](reviews/raster.md#torso-fit-review) before expanding. Keep 02 on hold.
 
 From the repository root with the project's Node version, run
 

@@ -4069,8 +4069,9 @@
       "mira-coat-wash-01"
     ],
     "sha256": "9520bf29a4bd3e2c87dc0d150e069e8da07058ff0d1bb1a78ee09aa518b4f93f",
-    "status": "draft",
-    "notes": "Wardrobe fit. See reviews/raster.md."
+    "status": "approved",
+    "notes": "Wardrobe fit. See reviews/raster.md.",
+    "approval": "2026-12-31 user approval at d79bb56 — “The shirt and vest are approved.” Revised vest used for fit."
   },
   {
     "id": "mira-vest-wash-01",
@@ -4129,8 +4130,9 @@
       "mira-coat-wash-01"
     ],
     "sha256": "a01d6bbdd25b2c6b274bcc2112386bb396ba5685fadf36fef5314a18ed81cc6c",
-    "status": "draft",
-    "notes": "Wardrobe fit. See reviews/raster.md."
+    "status": "approved",
+    "notes": "Wardrobe fit. See reviews/raster.md.",
+    "approval": "2026-12-31 user approval at d79bb56 — “The shirt and vest are approved.” Revised vest used for fit."
   },
   {
     "id": "mira-inner-wash-01",
@@ -4155,5 +4157,132 @@
     "sha256": "d11277107fc05e3485f0aa2f19cb813de6567d476e577ed9f5495ea846f8ab83",
     "status": "draft",
     "notes": "Wardrobe fit. See reviews/raster.md."
+  },
+  {
+    "id": "mira-torso-wash-01",
+    "path": "assets/front/mira/wash/torso.png",
+    "inputs": [
+      "mira-forward-01",
+      "mira-shirt-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "27ce9a84b7018dbb7e0ab9ddcdafa45c3b5d788df7114a458e60b6b553653aa3",
+    "notes": "See reviews/raster.md torso and lining."
+  },
+  {
+    "id": "mira-lining-wash-01",
+    "path": "assets/front/mira/wash/lining.png",
+    "inputs": [
+      "mira-forward-01",
+      "mira-coat-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "571a7dade5db6a7ce9f42a66a8f81deb7ac8b33bbd8591e030f38572b7c22eae",
+    "notes": "See reviews/raster.md torso and lining."
+  },
+  {
+    "id": "mira-body-wash-01",
+    "path": "assets/front/mira/wash/body.png",
+    "inputs": [
+      "mira-forward-01",
+      "mira-shirt-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "0f69f8e880c2be5ad3c33c92bf6339225f23d8c96d6d7328339d5c97a3eb883c",
+    "notes": "See reviews/raster.md torso and lining."
+  },
+  {
+    "id": "mira-facing-wash-01",
+    "path": "assets/front/mira/wash/facing.png",
+    "inputs": [
+      "mira-forward-01",
+      "mira-coat-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "d871b9f7d3a4904bf06378013fe0e379d0f68607e19c3a79466c5ffd05273a2d",
+    "notes": "See reviews/raster.md torso and lining."
+  },
+  {
+    "id": "mira-back-wash-01",
+    "path": "assets/front/mira/wash/back.png",
+    "inputs": [
+      "mira-forward-01",
+      "mira-coat-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "b4bee60f0c9d821f9789c10ca26bce0689d5c94170248f4a5317a704b255872f",
+    "notes": "See reviews/raster.md torso and lining."
+  },
+  {
+    "id": "mira-front-wash-01",
+    "path": "assets/front/mira/wash/front.png",
+    "inputs": [
+      "mira-coat-wash-01",
+      "mira-body-wash-01",
+      "mira-shirt-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "5e1d83120ef77860ab6a64717e4cbaf2a8d1e346d567f3619f677fefa76c6bbe",
+    "notes": "See reviews/raster.md torso and lining."
+  },
+  {
+    "id": "mira-base-wash-01",
+    "path": "assets/front/mira/wash/base.png",
+    "inputs": [
+      "mira-body-wash-01",
+      "mira-shirt-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "2d3061ddce0684ae288ca90375124202f8f28dd946df44c4aaa8d679696cb6da",
+    "notes": "See reviews/raster.md torso and lining."
+  },
+  {
+    "id": "mira-sweater-wash-01",
+    "path": "assets/front/mira/wash/sweater.png",
+    "inputs": [
+      "mira-body-wash-01",
+      "mira-shirt-wash-01",
+      "mira-rib-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "b58117bb22527551624e71c42de60e5cf56bbd216eed271e880f4008da4b6d65",
+    "notes": "See reviews/raster.md torso and lining."
+  },
+  {
+    "id": "mira-jacket-wash-01",
+    "path": "assets/front/mira/wash/jacket.png",
+    "inputs": [
+      "mira-facing-wash-01",
+      "mira-body-wash-01",
+      "mira-shirt-wash-01",
+      "mira-front-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "8d10a207ca98cc3b409b4d35112d05ff2a9a94b8ed811aad19edef6aadaf9a3c",
+    "notes": "See reviews/raster.md torso and lining."
+  },
+  {
+    "id": "mira-complete-wash-01",
+    "path": "assets/front/mira/wash/complete.png",
+    "inputs": [
+      "mira-facing-wash-01",
+      "mira-body-wash-01",
+      "mira-shirt-wash-01",
+      "mira-rib-wash-01",
+      "mira-front-wash-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "a460daac4a69e042d0b85de3caf3e8b97b469112c75cb52e8af0bf19c900ce25",
+    "notes": "See reviews/raster.md torso and lining."
   }
 ]

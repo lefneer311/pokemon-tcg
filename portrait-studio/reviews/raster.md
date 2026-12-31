@@ -43,3 +43,48 @@ Native 1254 square, transparent. Each assembly uses ImageMagick convert with the
 Keep the first vest, knit and outer trials only as failed collar evidence. The revised knit clears the far collar and exposes the button. The coat preserves the lit near shoulder and the far sleeve drops away. Check the lowered far strap with the coat off, where it sits below the shoulder. The knit is darker olive in the light. The white space between shirt and rear collar still needs depth behind the neck. No torso or back lining is present in these trials. Review drape against [Mira](../assets/front/mira/illustration/forward-01.png) before continuing.
 
 wash.mjs verifies native overlays after PNG32 quantization, half-opacity outer edges from row 820 through the bottom, and no knit at half opacity above row 1000 from column 820 rightwards. These checks do not establish anatomical fit or artistic acceptance. Hold 02.
+
+## Torso and lining • 2026-12-31
+
+User approved the shirt and vest at d79bb56. Use mira-rib-wash-01 as worn in the review. Keep the earlier vest as trial evidence. For Mira forward, paint warm skin and the concealed shoulder girdle using only mira-forward-01 for anatomy and mira-shirt-wash-01 for coverage. No collar or head on torso. Paint the dark mulberry back facing separately using mira-forward-01 and mira-coat-wash-01. Keep it behind skin and inside the coat, absent with coat off. Inspect shirt alone and full stack, each with knit on and off. ImageGen transparent PNG, model and seed unknown.
+
+### Initial torso prompt
+
+Paint a single transparent animation cel, the neck and shoulders base ONLY of this adult woman, exactly registered to the first square watercolor anime illustration. Image 2 is the shirt that will overlay later, do NOT include it. Keep upper 46 percent of square totally empty transparency. No head, no chin, no face or hair, no jewelry, no shirt or jacket or collar. Neck begins at x43% to 64% y46% under absent jaw with a smooth curved top. Precisely match first image's rich warm amber skin, triangular russet cast shadow of the absent jaw down to x55% y63%, golden lit left edge, elegant neck tendons, tiny offset collarbone hollow at (60%,74%). Neck edges at x43% and x61% at y58%, then slope gently outward into slim asymmetric turned shoulders. Important keep entire body INSIDE bounds of absent shirt. Near shoulder slopes left down to (28%,72%) then narrow arm to (18%,100%). Far shoulder slopes steeply right down to (78%,83%) then (84%,100%). Continue to bottom crop, wear discreet strapless tan bandeau covering bust below y90% fully hidden under future shirt. No cleavage. Keep all above y46% EMPTY. Retain exact pose, scale, lighting, fine broken brown ink and delicate hand painted Japanese watercolor cel shading from image 1, textured pigment. No background, labels or guides.
+
+### Lining prompt
+
+Create one tiny isolated hand painted watercolor animation cel on the same transparent square. Only paint the missing BACK INSIDE LINING connecting the two raised collar wings of the plum coat in reference 2, which goes BEHIND the neck in reference 1. One small solid shallow sloping curved band of dark aubergine shadowed fabric with a narrow muted mulberry folded rim along top, fine brown ink, soft granulated Japanese watercolor. Entirely contained within x34% to 69%, y51% to 70%. Absolute registration crucial. Start at x34% y51% on left, run slightly downhill through x52% y53% to x68% y59% on right, then down to x68% y70%, across to x34% y64% and close. No hole, no gap, no wings, no lapels, no rest of coat, no shirt, no figure or skin. Just a small dark shadow fabric band behind the missing neck. Leave over 94 percent of canvas empty transparent including entire top half and bottom quarter. No text, guides or background.
+
+mira-torso-wash-01 crosses the left sleeve at row 910. Retry with the same two approved inputs and a more tucked near arm.
+
+### Second torso prompt
+
+Paint a single transparent animation cel, the neck and shoulders base ONLY of this adult woman, exactly registered to the first square watercolor anime illustration. Image 2 is the shirt that will overlay later, do NOT include it. Keep upper 46 percent of square totally empty transparency. No head, no chin, no face or hair, no jewelry, no shirt or jacket or collar. Neck begins at x43% to 64% y46% under absent jaw with a smooth curved top. Precisely match first image's rich warm amber skin, triangular russet cast shadow of the absent jaw down to x55% y63%, golden lit left edge, elegant neck tendons, tiny offset collarbone hollow at (60%,74%). Neck edges at x43% and x62% at y58%, then slope gently outward into slim asymmetric turned shoulders. Important keep entire body INSIDE bounds of absent shirt. Near shoulder slopes DOWN steeply to (32%,74%) then narrow upper arm to (22%,100%). Entire leftmost 22 percent is EMPTY, do not extend to left edge. Keep upper arm tucked well inside shirt. Left neck edge stays vertical until y63%. Far shoulder slopes steeply right down to (78%,83%) then (84%,100%). Continue to bottom crop, wear discreet strapless tan bandeau covering bust below y90% fully hidden under future shirt. No cleavage. Keep all above y46% EMPTY. Retain exact pose, scale, lighting, fine broken brown ink and delicate hand painted Japanese watercolor cel shading from image 1, textured pigment. No background, labels or guides.
+
+mira-body-wash-01 clears the sleeve but the coat point crosses the neck. mira-lining-wash-01 starts too low at left. Repeat each with its original approved inputs. Narrow the neck slightly at right and raise the left rim.
+
+### Raised facing prompt
+
+Create one tiny isolated hand painted watercolor animation cel on the same transparent square. Only paint the missing BACK INSIDE LINING connecting the two raised collar wings of the plum coat in reference 2, which goes BEHIND the neck in reference 1. One small solid shallow sloping curved band of dark aubergine shadowed fabric with a narrow muted mulberry folded rim along top, fine brown ink, soft granulated Japanese watercolor. Entirely contained within x34% to 69%, y50% to 70%. Absolute registration crucial. Start at x34% y50% on left, run slightly downhill through x52% y52% to x68% y59% on right, then down to x68% y70%, across to x34% y64% and close. No hole, no gap, no wings, no lapels, no rest of coat, no shirt, no figure or skin. Just a small dark shadow fabric band behind the missing neck. Leave over 94 percent of canvas empty transparent including entire top half and bottom quarter. No text, guides or background. The top passes precisely through (490,638) at the left in 1254 square.
+
+mira-facing-wash-01 exposes its left corner. Try a narrower band with the same inputs. Keep the second torso's neck width from Mira and instead put the coat behind exposed skin using body alpha outside shirt coverage as a depth mask.
+
+### Narrow facing prompt
+
+Create one tiny isolated hand painted watercolor animation cel on the same transparent square. Only paint the missing BACK INSIDE LINING connecting the two raised collar wings of the plum coat in reference 2, which goes BEHIND the neck in reference 1. One small solid shallow sloping curved band of dark aubergine shadowed fabric with a narrow muted mulberry folded rim along top, fine brown ink, soft granulated Japanese watercolor. Entirely contained within x37% to 69%, y50.5% to 70%. Absolute registration crucial. Start at x37% y50.5% on left, run slightly downhill through x52% y52% to x68% y59% on right, then down to x68% y70%, across to x37% y64% and close. No hole, no gap, no wings, no lapels, no rest of coat, no shirt, no figure or skin. Just a small dark shadow fabric band behind the missing neck. Leave over 94 percent of canvas empty transparent including entire top half and bottom quarter. No text, guides or background. The top passes precisely through (490,639) at the left in 1254 square.
+
+mira-back-wash-01 landed too low. Retained mira-facing-wash-01 for review. Its upper left corner rises roughly seven pixels above the coat seam. Check this junction when the hair is available. The first torso and both unused lining trials are excluded from assembly.
+
+### Torso fit review
+
+Each name below denotes mira-NAME-wash-01 in assets.json with exact input digests in the corresponding rows. Default pigments only. ImageMagick PNG32 source-over at 1254 square. The front export uses coat DstOut (body DstOut shirt) so the far point sits behind the exposed neck. No edits to the approved files. Run node portrait-studio/wash.mjs to reproduce the depth and overlay comparisons. The review PNGs are single painted layers or assemblies. Pigment and jaw shadow remain baked into the torso trial. The hidden lower edge has a neutral modesty band.
+
+| View | Back to front |
+|---|---|
+| [Shirt](../assets/front/mira/wash/base.png) | body, shirt |
+| [Vest](../assets/front/mira/wash/sweater.png) | body, shirt, rib |
+| [Coat](../assets/front/mira/wash/jacket.png) | facing, body, shirt, front |
+| [All](../assets/front/mira/wash/complete.png) | facing, body, shirt, rib, front |
+
+The shoulder line follows the approved clothing. Check the offset collarbone hollow and raised left rim. The curved neck top is an overlap for the future jaw. No head fit or production approval implied.

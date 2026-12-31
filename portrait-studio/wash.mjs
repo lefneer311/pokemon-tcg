@@ -44,9 +44,32 @@ for(const [bottom,top,result] of [
   assert(pixels(bottom,top).equals(pixels(result)),result+' differs from native overlay');
 }
 const dressed=alpha('mira-dressed-wash-01','draft');
-const rib=alpha('mira-rib-wash-01','draft');
+const rib=alpha('mira-rib-wash-01','approved');
 for(let y=0;y<1000;y++)assert.equal(near(rib(y).subarray(820)),-1,'far collar overlap');
 for(let y=820;y<width;y++){
   for(const edge of [near,far])assert.equal(edge(dressed(y)),edge(coat(y)),'shoulder row '+y);
 }
 console.log('Wardrobe overlays, far collar clearance and shoulder edges passed.');
+
+// The approved coat wraps behind the exposed neck. Keep its original bytes.
+const pathFor=name=>rows.find(r=>r.id==='mira-'+name+'-wash-01').path;
+const front=execFileSync('convert',[pathFor('coat'),'(',pathFor('body'),pathFor('shirt'),
+  '-compose','DstOut','-composite',')','-compose','DstOut','-composite','PNG32:-'],{cwd,maxBuffer:7e6});
+assert(execFileSync('convert',['png:-','-depth','8','rgba:-'],{input:front,maxBuffer:7e6}).equals(execFileSync('convert',[pathFor('front'),'-depth','8','rgba:-'],{cwd,maxBuffer:7e6})));
+const shirt=alpha('mira-shirt-wash-01','approved');
+for(const [name,layers] of Object.entries({
+  base:['body','shirt'],sweater:['body','shirt','rib'],
+  jacket:['facing','body','shirt','front'],complete:['facing','body','shirt','rib','front']
+})){
+  assert(pixels(...layers).equals(pixels(name)),name+' overlay mismatch');
+  const frame=alpha('mira-'+name+'-wash-01','draft');
+  const garment=layers.includes('front')?coat:shirt;
+  for(let y=820;y<width;y++){
+    for(const edge of [near,far])assert.equal(edge(frame(y)),edge(garment(y)),name+' row '+y);
+    assert(frame(y).subarray(575,y<860?800:850).every(a=>a>245),name+' neckline gap '+y);
+  }
+  if(garment===coat)for(let y=660;y<735;y++){
+    assert(frame(y).subarray(455,560).every(a=>a>245),'rear collar gap '+y);
+  }
+}
+console.log('Four torso assemblies, depth mask, sleeve edges and opening coverage passed.');
