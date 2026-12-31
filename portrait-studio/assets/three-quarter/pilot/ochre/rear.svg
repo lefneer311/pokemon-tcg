@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" stroke-linecap="round" stroke-linejoin="round">
+<g id="ground">
+<path fill="#203138" d="M275 795L271 652Q443 565 679 643L727 790Z" stroke="#34232a" stroke-width="0" opacity="1"/>
+</g>
+<defs><clipPath id="fit"><path d="M275 795L271 652Q443 565 679 643L727 790Z"/></clipPath></defs><g clip-path="url(#fit)"><path fill="#385359" d="M273 655Q469 580 670 646Q408 604 273 684Z" stroke="#34232a" stroke-width="0" opacity="1"/>
+</g><g id="edge">
+<path fill="none" d="M275 795L271 652Q443 565 679 643L727 790Z" stroke="#34232a" stroke-width="4" opacity="1"/>
+</g>
+</svg>

@@ -2131,5 +2131,460 @@
       "p1-full-cast-b"
     ],
     "notes": "Tavi paint 01, fixed registration. See reviews/02.md."
+  },
+  {
+    "id": "ochre-head-source",
+    "path": "assets/three-quarter/pilot/ochre/head.svg",
+    "sha256": "93303bbab221ff5e9b2dcf57e09e3b5b92ce4dc8f5615b1397d926aa46dc5cd2",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "tavi-head"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-body-source",
+    "path": "assets/three-quarter/pilot/ochre/body.svg",
+    "sha256": "02db0b709e2fb201a9a5160d3b0da47ab90d108bf90f6d75c04889529b6b71ad",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "tavi-torso3"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-cotton-source",
+    "path": "assets/three-quarter/pilot/ochre/cotton.svg",
+    "sha256": "e7db41ca9c80fbbdb791e5259bf088ef32fb7b7c5d6ebb1c5a4c34d49502eb4a",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "tavi-tee4"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-rear-source",
+    "path": "assets/three-quarter/pilot/ochre/rear.svg",
+    "sha256": "0b28633c0b3ea32405a965c9e6195e50fa0c25ba1a1f6f869862ac6784392fa7",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "tavi-jacket-back3"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-coat-source",
+    "path": "assets/three-quarter/pilot/ochre/coat.svg",
+    "sha256": "62e0f3d9fbc63c1fe1353bb39e39a68db25bc5c5abcf316f6ef6093c283b8fd9",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "tavi-jacket3"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-brows-source",
+    "path": "assets/three-quarter/pilot/ochre/brows.svg",
+    "sha256": "d006d1be49eb8d3b2e00fda38c8a68cafa3146971ed70f838e72e4d8a50a4d41",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "tavi-brows"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-eyes-source",
+    "path": "assets/three-quarter/pilot/ochre/eyes.svg",
+    "sha256": "ab92f418a7d4c5c67647562b3ac54cd485d838e5dad665acc52729083a55b42a",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "tavi-face"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-nose-source",
+    "path": "assets/three-quarter/pilot/ochre/nose.svg",
+    "sha256": "36c53eba0a5f3f3afbaf3495f58848fb3c9b6fa11bd64e30bdf142a8a6c3f584",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "tavi-face"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-mouth-source",
+    "path": "assets/three-quarter/pilot/ochre/mouth.svg",
+    "sha256": "2d752160a395bb30eda0001c13399b71204650b3eaf67a49800542ac732e74f7",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "tavi-face"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-sweep-source",
+    "path": "assets/three-quarter/pilot/ochre/sweep.svg",
+    "sha256": "1b0f0bd4097b8a4cbac661090c172353ad310e84323a6ab80d39edce6efeab37",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "tavi-sweep4"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-contact-source",
+    "path": "assets/three-quarter/pilot/ochre/contact.svg",
+    "sha256": "a99fce72f2672a3195cd448d957ffa74dac4a8b8774cd9660b7d5e86e93544b4",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "tavi-head",
+      "tavi-sweep4"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-head",
+    "path": "assets/three-quarter/pilot/ochre/head.png",
+    "sha256": "59047148e5538bd34ca69793aa5c326b031bd1fefe79773bfcf4ab37c2bddefa",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-head-source"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-body",
+    "path": "assets/three-quarter/pilot/ochre/body.png",
+    "sha256": "4e10272110505245ab7aec3646ec0a922dad571c9f8b0924f4f2e5c5ba411bd4",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-body-source"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-cotton",
+    "path": "assets/three-quarter/pilot/ochre/cotton.png",
+    "sha256": "52419038412b15daad2e6a0702e9fb75359780f6b3d6054c477d4a6bd28a4277",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-cotton-source"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-rear",
+    "path": "assets/three-quarter/pilot/ochre/rear.png",
+    "sha256": "cb9c4c3820507ae54b93352fc940f44a80281dba90a2a7dc4ada37495ba10eac",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-rear-source"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-coat",
+    "path": "assets/three-quarter/pilot/ochre/coat.png",
+    "sha256": "429e5b1aec3749475b197d618ec01eee8195ceb08b3fd40169378498edff35f9",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-coat-source"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-brows",
+    "path": "assets/three-quarter/pilot/ochre/brows.png",
+    "sha256": "c0d8041c3319b37dcc0ec227c48dd94a728c2d033b8a54648563a4ccc449959e",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-brows-source"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-eyes",
+    "path": "assets/three-quarter/pilot/ochre/eyes.png",
+    "sha256": "fa3e3cb67d96e65d6c0fe73ff1b429cce39a1a9d8eb3ed70a21ca794deec4388",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-eyes-source"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-nose",
+    "path": "assets/three-quarter/pilot/ochre/nose.png",
+    "sha256": "7733eefa37c858aefeebc824797dd617bd45088bebd5ec29f7e778414d057310",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-nose-source"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-mouth",
+    "path": "assets/three-quarter/pilot/ochre/mouth.png",
+    "sha256": "30cbdff279c06939d29c2976b28797d6faa43c48c299e258ce0b6593a7764c97",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-mouth-source"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-sweep",
+    "path": "assets/three-quarter/pilot/ochre/sweep.png",
+    "sha256": "85392bbd3938c0c64b011a728dc355b4f01cf97ef8df0dc4e6e63de6a7937402",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-sweep-source"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-contact",
+    "path": "assets/three-quarter/pilot/ochre/contact.png",
+    "sha256": "15a6b6899cb6a622b4019f24dc17775988f92a66923055c93349628b5c26caac",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-contact-source"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-skin-off",
+    "path": "assets/three-quarter/pilot/ochre/skin-off.png",
+    "sha256": "15c23bc998a50244622512dfdc07731629765b71060b65ef8f8fd9aac661cdc1",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-body",
+      "ochre-cotton",
+      "ochre-head"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-skin-on",
+    "path": "assets/three-quarter/pilot/ochre/skin-on.png",
+    "sha256": "e7dc951b0e6857f90aa2badfdb773378d63f739b6514b9eec74e083094a8b89c",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-body",
+      "ochre-cotton",
+      "ochre-head",
+      "ochre-sweep"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-skin-cast",
+    "path": "assets/three-quarter/pilot/ochre/skin-cast.png",
+    "sha256": "c5926aba408101b46fe7d894c4f13487c5725a445a4bdf669803c3cfdd5ca163",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-body",
+      "ochre-cotton",
+      "ochre-head",
+      "ochre-contact",
+      "ochre-sweep"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-brows-off",
+    "path": "assets/three-quarter/pilot/ochre/brows-off.png",
+    "sha256": "da589855099748367c1ca87c0194b9e1e8559b49a2c40316744d50ff437e4e2c",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-body",
+      "ochre-cotton",
+      "ochre-head",
+      "ochre-brows"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-brows-on",
+    "path": "assets/three-quarter/pilot/ochre/brows-on.png",
+    "sha256": "eb5fedb4044aa41f324fc6afd6c6752291dd4653ef77f62a64638617cfeec5ca",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-body",
+      "ochre-cotton",
+      "ochre-head",
+      "ochre-brows",
+      "ochre-sweep"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-brows-cast",
+    "path": "assets/three-quarter/pilot/ochre/brows-cast.png",
+    "sha256": "bb2da382643bf21551e323d83437ec484a4c9e00b4c18b9a8f8dade867552061",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-body",
+      "ochre-cotton",
+      "ochre-head",
+      "ochre-contact",
+      "ochre-brows",
+      "ochre-sweep"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-full-off",
+    "path": "assets/three-quarter/pilot/ochre/full-off.png",
+    "sha256": "7d938ed6d5a4b90213622d3eea889a7da12a8b3fdb454b1185faf2efb568edb9",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-rear",
+      "ochre-body",
+      "ochre-cotton",
+      "ochre-head",
+      "ochre-coat",
+      "ochre-eyes",
+      "ochre-nose",
+      "ochre-mouth",
+      "ochre-brows"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-full-on",
+    "path": "assets/three-quarter/pilot/ochre/full-on.png",
+    "sha256": "798ca78f9b4a2e0bb90110b7204c7186b3cdd9fc7f24385691b506bef873e7e4",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-rear",
+      "ochre-body",
+      "ochre-cotton",
+      "ochre-head",
+      "ochre-coat",
+      "ochre-eyes",
+      "ochre-nose",
+      "ochre-mouth",
+      "ochre-brows",
+      "ochre-sweep"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-full-cast",
+    "path": "assets/three-quarter/pilot/ochre/full-cast.png",
+    "sha256": "12be46bb0ca7d5b32e871154d59bc064f29b13953b2536f164b12c2e4c618945",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-rear",
+      "ochre-body",
+      "ochre-cotton",
+      "ochre-head",
+      "ochre-coat",
+      "ochre-contact",
+      "ochre-eyes",
+      "ochre-nose",
+      "ochre-mouth",
+      "ochre-brows",
+      "ochre-sweep"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-isolation",
+    "path": "assets/three-quarter/pilot/ochre/isolation.png",
+    "sha256": "5c69face0d307981e0b2c900716a57f9674352076b75c298df856e462843e1d2",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-head",
+      "ochre-body",
+      "ochre-cotton",
+      "ochre-rear",
+      "ochre-coat",
+      "ochre-brows",
+      "ochre-eyes",
+      "ochre-nose",
+      "ochre-mouth",
+      "ochre-sweep",
+      "ochre-contact"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-grid",
+    "path": "assets/three-quarter/pilot/ochre/grid.png",
+    "sha256": "5d4088cef9c160e5e1fb7b8b3744f2772fb7bc877881b30e29e736dfa525fe74",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-skin-off",
+      "ochre-skin-on",
+      "ochre-skin-cast",
+      "ochre-brows-off",
+      "ochre-brows-on",
+      "ochre-brows-cast",
+      "ochre-full-off",
+      "ochre-full-on",
+      "ochre-full-cast"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-delta",
+    "path": "assets/three-quarter/pilot/ochre/delta.png",
+    "sha256": "5b27c621f8e46314cff6247a3de07573105fadd40bb49d094d89e46491577fd3",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-full-off",
+      "ochre-full-on",
+      "ochre-full-cast"
+    ],
+    "notes": "Tavi ochre study, see review 02"
+  },
+  {
+    "id": "ochre-round",
+    "path": "assets/three-quarter/pilot/ochre/round.png",
+    "sha256": "3d47d94bc7d8b5c94e4ea180e588768fb28e4970a6ab48f96e4c8b8132a0f8b1",
+    "status": "draft",
+    "origin": "derived",
+    "inputs": [
+      "ochre-full-off",
+      "ochre-full-cast"
+    ],
+    "notes": "Tavi ochre study, see review 02"
   }
 ]

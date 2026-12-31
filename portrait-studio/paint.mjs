@@ -21,7 +21,6 @@ assert im.size==(1024,1024)
 sys.stdout.buffer.write(im.convert("RGBA").tobytes())`,r.path],{cwd,maxBuffer:5e6}));
   return {pixels:cache.get(id),sha256:r.sha256,id};
 }
-const revision=n=>['eyes','nose','mouth','contact'].includes(n)?n:n+'-b';
 const depth=['rear','body','cotton','head','coat','contact','eyes','nose','mouth','brows','sweep'];
 export const views={
   skin:['body','cotton','head'],
@@ -33,7 +32,7 @@ export function render(selected){
   for(const n of selected)assert(depth.includes(n),n);
   for(const n of depth){
     if(!selected.includes(n))continue;
-    const {pixels:s,id,sha256}=load('p1-'+revision(n));
+    const {pixels:s,id,sha256}=load('ochre-'+n);
     ids.push(id);
     const owner=['rear','coat'].includes(n)?'jacket':n==='contact'?'sweep':n;
     (inputs[owner]??=[]).push([id,sha256]);
@@ -54,13 +53,13 @@ function verify(){
   for(const [name,base] of Object.entries(views)){
     const off=render(base),on=render([...base,'sweep']),cast=render([...base,'sweep','contact']);
     for(const [label,frame] of [['off',off],['on',on],['cast',cast]]){
-      const id='p1-'+name+'-'+label+'-b';
+      const id='ochre-'+name+'-'+label;
       assert.deepEqual(rows.find(r=>r.id===id).inputs,frame.ids);
       const ref=load(id).pixels;
       let max=0;
       for(let i=0;i<ref.length;i++)max=Math.max(max,Math.abs(ref[i]-frame.rgba[i]));
       assert(max===0,id+' independent blend error '+max);
-      assert.deepEqual(render([...frame.ids].reverse().map(i=>i.slice(3).replace(/-b$/,''))).rgba,frame.rgba);
+      assert.deepEqual(render([...frame.ids].reverse().map(i=>i.slice(6))).rgba,frame.rgba);
       console.log(id,'max channel error',max);
     }
     console.log(name,'hair',assertChange(off,on,zone('front'),['sweep']),'shadow',assertChange(on,cast,zone('front'),['sweep']));

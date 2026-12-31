@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" stroke-linecap="round" stroke-linejoin="round">
+<g id="pigment">
+<path fill="#38242a" d="M334 399Q387 345 478 388Q488 395 492 407Q406 365 334 399M587 411Q589 394 602 390Q673 354 705 408Q670 376 587 411" stroke="#34232a" stroke-width="1.6" opacity="1"/>
+</g>
+<g id="brush">
+<path fill="#704038" d="M345 392Q399 355 457 384Q399 362 345 392M610 389Q666 363 691 397Q655 369 610 389" stroke="#34232a" stroke-width="0" opacity="1"/>
+<path fill="none" d="M485 403l-13 -16M479 400l-16 -16M468 395l-11 -11M594 404l8 -13M601 402l9 -13M608 397l11 -12" stroke="#97604a" stroke-width="1" opacity="1"/>
+</g>
+</svg>
