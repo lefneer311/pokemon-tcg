@@ -4203,9 +4203,10 @@
       "mira-coat-wash-01"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "d871b9f7d3a4904bf06378013fe0e379d0f68607e19c3a79466c5ffd05273a2d",
-    "notes": "See reviews/raster.md torso and lining."
+    "notes": "See reviews/raster.md torso and lining.",
+    "approval": "User granted fit approval for both revised coat assemblies at e828804. Preserve constituent paintings as worn, for layering and masking only."
   },
   {
     "id": "mira-back-wash-01",
@@ -4800,9 +4801,10 @@
       "mira-coat-wash-01"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "49040fbc30587068a4269bab41a98bab44576767144f383b58dd40aac9f9a3a9",
-    "notes": "See reviews/coat.md"
+    "notes": "See reviews/coat.md",
+    "approval": "User granted fit approval for both revised coat assemblies at e828804. Preserve constituent paintings as worn, for layering and masking only."
   },
   {
     "id": "mira-fixed-coat-shirt-02",
@@ -4814,9 +4816,10 @@
       "mira-coat-wash-01"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "521c2b22d9f12ebc459bfb94f4a88b5362ac98d61c21b81f22027f51a860539b",
-    "notes": "See reviews/coat.md"
+    "notes": "See reviews/coat.md",
+    "approval": "User granted fit approval for both revised coat assemblies at e828804. Preserve constituent paintings as worn, for layering and masking only."
   },
   {
     "id": "mira-fixed-coat-vest-02",
@@ -4828,8 +4831,9 @@
       "mira-coat-wash-01"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "e399427bdb363d58e16c3205e9070aca82e25a9786adddb8457dcf8462fb2b0e",
-    "notes": "See reviews/coat.md"
+    "notes": "See reviews/coat.md",
+    "approval": "User granted fit approval for both revised coat assemblies at e828804. Preserve constituent paintings as worn, for layering and masking only."
   }
 ]
