@@ -37,7 +37,9 @@ for(const [group,ids] of Object.entries({badges,stickers:stickerIds,scenes:versu
 }
 assert.ok(regionMap(0).includes('art/maps/kanto-terrain.webp'));
 await access('public/art/maps/kanto-terrain.webp');
-for (const place of ['Viridian Forest','Viridian Forest exit','Route 3','Mt. Moon']) {
+assert.equal(environment({place:'S.S. Anne'}),'art/buildings/ss-anne.webp');
+for (const place of ['Viridian Forest','Viridian Forest exit','Route 3','Mt. Moon',
+  'Route 4','Route 6','Rock Tunnel','Lavender Town','Route 8','Cycling Road','Safari Zone']) {
   const url=environment({place});
   assert.ok(url.startsWith('art/routes/'));
   await access('public/'+url);

@@ -63,7 +63,7 @@ and check mounted artwork behavior with `node tests/artwork.mjs`.
 See the [VS screen](artwork/versus-review.jpg) with a sample mounted Ranger May
 portrait and the [badge and sticker proof sheet](artwork/collection-review.jpg).
 The [four additional venues](artwork/venues.jpg) and pavilion each have a 20% chance per human vs human introduction. Each client draws independently and repeats are possible. The enamel pins adapt the supplied badge reference. The scenes, pins and fox, owl and otter stickers are AI-generated
-illustrations exported as WebP in `public/art`. All 45 ship with the app.
+illustrations exported as WebP in `public/art`. All 53 ship with the app.
 Replace any one through the mount using its matching filename stem. Keep lettering,
 player portraits, deck boxes and sticker captions out of the images. Check the
 center of the pavilion at phone width and check the pins at 27 px.
@@ -77,3 +77,9 @@ Story introductions reuse the encounter and playmat environment, including
 [mounted or bundled gym interiors](artwork/gyms.jpg). Arcade CPU battles,
 tournament bots and encounters without scenery use the academy hall
 (`scenes/academy.webp`). Only human opponents use the five randomized venues.
+
+The [second Journey set](artwork/routes-2.jpg) covers Route 4, Route 6,
+S.S. Anne, Rock Tunnel, Lavender Town, Route 8, Cycling Road and the Safari Zone
+in reading order. These AI-generated paintings appear in the encounter panel,
+VS introduction and battle. Override S.S. Anne in `buildings/ss-anne.webp`
+and the other seven locations in `routes/`.

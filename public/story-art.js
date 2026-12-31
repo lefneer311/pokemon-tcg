@@ -17,13 +17,18 @@ export function portrait(r) {
 }
 
 const paintedGyms = new Set(['brock','misty','lt-surge','erika','koga','sabrina','blaine','giovanni']);
-const paintedRoutes = new Set(['viridian-forest','viridian-forest-exit','route-3','mt-moon']);
+const paintedRoutes = new Set([
+  'viridian-forest','viridian-forest-exit','route-3','mt-moon','route-4','route-6',
+  'rock-tunnel','lavender-town','route-8','cycling-road','safari-zone'
+]);
+const paintedBuildings = new Set(['ss-anne']);
 export function environment({place,name,badge}) {
   const location=slug(place);
   const gym=badge && (storyImages['gyms-'+slug(name)] || storyImages['gyms-'+location] || storyImages['gyms-'+slug(badge)]);
   return gym || storyImages['buildings-'+location] || storyImages['routes-'+location] ||
     (location==='viridian-forest-exit' && storyImages['routes-viridian-forest']) ||
     (badge && paintedGyms.has(slug(name)) && gameArt('gyms',slug(name))) ||
+    (paintedBuildings.has(location) && gameArt('buildings',location)) ||
     (paintedRoutes.has(location) ? gameArt('routes',location) : '');
 }
 
