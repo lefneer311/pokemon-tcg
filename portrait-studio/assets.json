@@ -4524,9 +4524,10 @@
       "mira-shirt-wash-01"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "86b9c101d2e7c4f9fe609f5ed23a66128e98b66c5417cafac98516da7da4b37d",
-    "notes": "See reviews/shirt.md"
+    "notes": "See reviews/shirt.md",
+    "approval": "User approved the shirt assembly at 31e5e14 for layering and masking only. Preserve this constituent in that assembly."
   },
   {
     "id": "mira-fixed-lawn",
@@ -4559,9 +4560,10 @@
       "mira-fixed-batiste"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "d2348c3fb9f9478d382b0d414b174a45b769569f80170c7bc6b79178d4739145",
-    "notes": "See reviews/shirt.md"
+    "notes": "See reviews/shirt.md",
+    "approval": "User approved the shirt assembly at 31e5e14 for layering and masking only. Preserve this constituent in that assembly."
   },
   {
     "id": "mira-fixed-depth",
@@ -4570,9 +4572,10 @@
       "mira-fixed-batiste"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "3d13c89e3f3997640de3acef34fa8e81d44db8c996e7f6a516d51e281013c8b3",
-    "notes": "See reviews/shirt.md"
+    "notes": "See reviews/shirt.md",
+    "approval": "User approved the shirt assembly at 31e5e14 for layering and masking only. Preserve this constituent in that assembly."
   },
   {
     "id": "mira-fixed-review",
@@ -4595,9 +4598,10 @@
       "mira-fixed-batiste"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "6f4783f30fe8a0ae97235d09c801b89b9e7e994068f4c63219b3ccb935a36753",
-    "notes": "Second shirt review in reviews/shirt.md"
+    "notes": "Second shirt review in reviews/shirt.md",
+    "approval": "User approved the shirt assembly at 31e5e14 for layering and masking only. Preserve this constituent in that assembly."
   },
   {
     "id": "mira-fixed-review-02",
@@ -4610,8 +4614,70 @@
       "mira-fixed-far"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "9ce1e4d8ce5562569e30f9682a90840061b094535961ebc050ea8c0fc79361b8",
-    "notes": "Second shirt review in reviews/shirt.md"
+    "notes": "Second shirt review in reviews/shirt.md",
+    "approval": "User approved the shirt assembly at 31e5e14 for layering and masking only. Preserve this constituent in that assembly."
+  },
+  {
+    "id": "mira-fixed-knit01",
+    "path": "assets/front/mira/fixed/knit01.png",
+    "inputs": [
+      "mira-forward-01",
+      "mira-fixed-review-02"
+    ],
+    "origin": "derived",
+    "status": "rejected",
+    "sha256": "f243c69f64b0274f80edfecb23bef215bfa768b048ed503e425b7692feceb4be",
+    "notes": "See reviews/vest.md"
+  },
+  {
+    "id": "mira-fixed-knit02",
+    "path": "assets/front/mira/fixed/knit02.png",
+    "inputs": [
+      "mira-forward-01",
+      "mira-fixed-review-02"
+    ],
+    "origin": "derived",
+    "status": "rejected",
+    "sha256": "c722f2f5203ec393f666d2d92a5c16f233fbb132782c041e268db0f8b3d08652",
+    "notes": "See reviews/vest.md"
+  },
+  {
+    "id": "mira-fixed-knit03",
+    "path": "assets/front/mira/fixed/knit03.png",
+    "inputs": [
+      "mira-forward-01",
+      "mira-fixed-review-02"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "b20264aa38ca138af07d38ec7ae9459227ed9a798460d36323c5c0b57e218924",
+    "notes": "See reviews/vest.md"
+  },
+  {
+    "id": "mira-fixed-vest-review",
+    "path": "assets/front/mira/fixed/vest-review.png",
+    "inputs": [
+      "mira-fixed-review-02",
+      "mira-fixed-knit03"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "4833a69813a53238118994ef1ea79ccf6c6f42223c4af07f506c0629c6a8f6c6",
+    "notes": "See reviews/vest.md"
+  },
+  {
+    "id": "mira-fixed-krita",
+    "path": "assets/front/mira/fixed/Mira.kra",
+    "inputs": [
+      "mira-fixed-review-02",
+      "mira-fixed-knit03",
+      "mira-fixed-vest-review"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "91005603c5167b2d612d47418e83dd67ef18c5d280f62b2e8284df4570e585a3",
+    "notes": "See reviews/vest.md"
   }
 ]

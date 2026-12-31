@@ -25,4 +25,21 @@ Keep the shoulder cap and the turn below the sampled band in manual review. Chec
 
    For irregular outlines, [OpenCV connected components and distance transforms](https://docs.opencv.org/4.x/d7/d1b/group__imgproc__misc.html) can measure gaps and distances to approved boundaries. Use [contour analysis](https://docs.opencv.org/4.x/d3/dc0/group__imgproc__shape.html) for silhouette checks. Keep masks in the original grid. Never use alignment or warping to reduce the measured error.
 
-Krita and OpenCV are optional workflow references. No hosted API or new dependency is required. Batch checks flag defects for review. They cannot approve a new design or recognize every duplicated anatomical feature.
+
+## Native batch
+
+Use Node, ImageMagick 6 and Python 3.12. On Linux with Krita 5.2.9, its Python plugin, PyQt5, Xvfb, xauth and dbus-run-session installed, run from the repository root with a fresh output path each time.
+
+```sh
+python3 -m venv /tmp/portrait-env
+/tmp/portrait-env/bin/pip install -r portrait-studio/tools/requirements.txt
+export STUDIO_PYTHON=/tmp/portrait-env/bin/python
+node portrait-studio/batch.mjs /tmp/mira-quick
+node portrait-studio/batch.mjs /tmp/mira-krita --krita
+```
+
+The quick pass exports six registered BGRA planes. The full pass creates a separate temporary Krita profile and virtual display, installs the batch plugin there, saves Mira.kra and reopens it. It verifies layer order and compares each exported plane byte for byte, including alpha. Run the plugin only through the launcher. It exits its dedicated process after closing the document. The desktop profile is untouched.
+
+Both paths reassemble shirt.png and vest.png through ImageMagick and compare decoded RGBA against the registry. OpenCV writes fit.json with connected knit regions, pixels outside shirt support, collar changes, changes outside knit coverage and distances from sampled shirt shoulder edges to the knit. Require a single knit region of at least 16 pixels, no leaks and contacts within two pixels. A negative control removes near contact in memory. The sampled spans and four collar probes apply to this cut only. Inspect collar edges, sleeve volume and button overlap by eye.
+
+The KRA is a review copy with six locked paint layers. Visibility masks are applied to alpha on export. The reversible sources remain the registered PNGs and Node mask code. Toggle 5-vest to compare looks. Do not resave this file over an input. The two checked PNGs are authoritative for compositing because application previews can round differently. Keep temporary batch artifacts outside the studio. For another garment, add its registered native plane and contact profile before running a new batch.

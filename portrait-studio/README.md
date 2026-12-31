@@ -4,7 +4,7 @@ This is a new production line for original player artwork. The working Story Mod
 
 ## Start here
 
-**01B · Shirt approval pending.** [Full-size shirt on the original torso](assets/front/mira/fixed/review-02.png) and [fit record](reviews/shirt.md). The previous shirt at 58f93ea failed review. See [fit checks and tooling](FIT.md). No vest work before explicit shirt approval. Hold 02.
+**01B · Vest fit pending.** Shirt approved at 31e5e14 for layering and masking only. See the [vest study](reviews/vest.md) and [batch workflow](FIT.md#native-batch). Stop before coat assembly or 02.
 
 From the repository root with the project's Node version, run
 
@@ -12,13 +12,14 @@ From the repository root with the project's Node version, run
 node portrait-studio/check.mjs
 node --test portrait-studio/check.test.mjs portrait-studio/fit.test.mjs
 node portrait-studio/shirt.mjs
+node portrait-studio/vest.mjs
 ```
 
 The first checks catalog structure, registered file integrity and declared lineage. The second exercises registry and shirt regressions. Neither command draws a portrait. Review [the production plan](PLAN.md), [the review instructions](REVIEW.md) and [the Academy text guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written style and scoring guidance. Begin with fresh studio examples, without importing any images from the guide or game.
 
 ### Current work order
 
-Compare individual raster paintings to the approved image at native scale. Check drape, shoulder slope and chest opening before expanding. Require assembled fit approval before 02. Historical proof.mjs and paint.mjs reference rejected studies. The third check requires ImageMagick 6 and verifies fixed registration and the shirt assembly. wash.mjs covers historical trials only.
+Compare individual raster paintings to the approved image at native scale. Check drape, shoulder slope and chest opening before expanding. Require assembled fit approval before 02. Historical proof.mjs and paint.mjs reference rejected studies. The vest check compares both on and off with the registered images. The third check requires ImageMagick 6 and verifies fixed registration and the shirt assembly. wash.mjs covers historical trials only.
 
 ## What lives here
 

@@ -16,10 +16,10 @@ function path(id){
 }
 const base=path('mira-torso-wash-01');
 const pins=JSON.parse(readFileSync(cwd+'registration.json'));
-for(const id of ['mira-forward-01','mira-coat-wash-01','mira-torso-wash-01','mira-fixed-batiste','mira-fixed-far','mira-fixed-insert']){
+for(const id of Object.keys(pins)){
   const row=rows.find(r=>r.id===id);
   assert.equal(row.sha256,pins[id],id+' changed since registration');
-  if(!id.startsWith('mira-fixed-'))assert.equal(row.status,'approved');
+  assert.equal(row.status,'approved');
   const dimensions=execFileSync('identify',['-format','%wx%h',path(id)],{cwd,encoding:'utf8'});
   assert.equal(dimensions,'1254x1254',id);
 }
@@ -100,3 +100,7 @@ for(let y=775;y<size;y++){
   }
 }
 console.log('Native shirt review matches. Collar mask, arm coverage and neck checks passed.');
+
+// Expose the exact checked planes to the offline studio exporters.
+export const shirtLayers={rear,facing,skin,sleeve,front};
+export {review, size, convert, rgba, path, frame};
