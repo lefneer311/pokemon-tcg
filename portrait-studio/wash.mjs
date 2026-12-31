@@ -16,7 +16,7 @@ function alpha(id,status){
   return y=>bytes.subarray(y*width,(y+1)*width);
 }
 const original=alpha('mira-forward-01','approved');
-const coat=alpha('mira-coat-wash-01','draft');
+const coat=alpha('mira-coat-wash-01','approved');
 const near=row=>row.findIndex(v=>v>=128);
 const far=row=>row.findLastIndex(v=>v>=128);
 for(let y=0;y<620;y++)assert.equal(near(coat(y)),-1);
@@ -31,3 +31,22 @@ for(const [name,edge,start] of [['near',near,820],['far',far,740]]){
   offsets.sort((a,b)=>a-b);
   console.log(name,'rows',offsets.length,'median',offsets[Math.floor(offsets.length/2)],'p95',offsets[Math.floor(offsets.length*.95)],'max',offsets.at(-1));
 }
+
+// Verify each review image against its two unmodified sources, including alpha.
+function pixels(...names){
+  const paths=names.map(name=>rows.find(r=>r.id==='mira-'+name+'-wash-01').path);
+  const input=execFileSync('convert',[...paths,'-background','none','-layers','flatten','PNG32:-'],{cwd,maxBuffer:7e6});
+  return execFileSync('convert',['png:-','-depth','8','rgba:-'],{input,maxBuffer:7e6});
+}
+for(const [bottom,top,result] of [
+  ['shirt','rib','inner'],['shirt','coat','unvested'],['inner','coat','dressed']
+]){
+  assert(pixels(bottom,top).equals(pixels(result)),result+' differs from native overlay');
+}
+const dressed=alpha('mira-dressed-wash-01','draft');
+const rib=alpha('mira-rib-wash-01','draft');
+for(let y=0;y<1000;y++)assert.equal(near(rib(y).subarray(820)),-1,'far collar overlap');
+for(let y=820;y<width;y++){
+  for(const edge of [near,far])assert.equal(edge(dressed(y)),edge(coat(y)),'shoulder row '+y);
+}
+console.log('Wardrobe overlays, far collar clearance and shoulder edges passed.');

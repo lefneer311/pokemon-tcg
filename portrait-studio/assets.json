@@ -4056,7 +4056,104 @@
       "mira-forward-01"
     ],
     "sha256": "939b951bbbc0e0a5cd88ac0e0c5638f7e2fe3bb1d5a0fb6cd3b8499f2a1eb7be",
+    "status": "approved",
+    "notes": "Isolated coat material and silhouette study. See reviews/raster.md.",
+    "approval": "2026-12-31 user approval of coat at 12a42a5 — “This coat is also approved. Proceed.”"
+  },
+  {
+    "id": "mira-shirt-wash-01",
+    "path": "assets/front/mira/wash/shirt.png",
+    "origin": "derived",
+    "inputs": [
+      "mira-forward-01",
+      "mira-coat-wash-01"
+    ],
+    "sha256": "9520bf29a4bd3e2c87dc0d150e069e8da07058ff0d1bb1a78ee09aa518b4f93f",
     "status": "draft",
-    "notes": "Isolated coat material and silhouette study. See reviews/raster.md."
+    "notes": "Wardrobe fit. See reviews/raster.md."
+  },
+  {
+    "id": "mira-vest-wash-01",
+    "path": "assets/front/mira/wash/vest.png",
+    "origin": "derived",
+    "inputs": [
+      "mira-forward-01",
+      "mira-coat-wash-01"
+    ],
+    "sha256": "07a8ea2923ab524db3483baaff5922251424281e760609acc5658a9e01772f57",
+    "status": "draft",
+    "notes": "Wardrobe fit. See reviews/raster.md."
+  },
+  {
+    "id": "mira-knit-wash-01",
+    "path": "assets/front/mira/wash/knit.png",
+    "origin": "derived",
+    "inputs": [
+      "mira-shirt-wash-01",
+      "mira-vest-wash-01"
+    ],
+    "sha256": "aafd7df5ca9bed2a6313e386b37507e22bb49ede2a816e5fb8c36bbb346bd38b",
+    "status": "draft",
+    "notes": "Wardrobe fit. See reviews/raster.md."
+  },
+  {
+    "id": "mira-outer-wash-01",
+    "path": "assets/front/mira/wash/outer.png",
+    "origin": "derived",
+    "inputs": [
+      "mira-knit-wash-01",
+      "mira-coat-wash-01"
+    ],
+    "sha256": "d91a391c5b0e0b668d1a1ed7bc8fe07c58ef5c7ed771f8579d6058bd346c191a",
+    "status": "draft",
+    "notes": "Wardrobe fit. See reviews/raster.md."
+  },
+  {
+    "id": "mira-unvested-wash-01",
+    "path": "assets/front/mira/wash/unvested.png",
+    "origin": "derived",
+    "inputs": [
+      "mira-shirt-wash-01",
+      "mira-coat-wash-01"
+    ],
+    "sha256": "b336cdeca40973198611dcd3eab2dd5ee4da19fb02b8d6fee5dc64aa49f0635e",
+    "status": "draft",
+    "notes": "Wardrobe fit. See reviews/raster.md."
+  },
+  {
+    "id": "mira-rib-wash-01",
+    "path": "assets/front/mira/wash/rib.png",
+    "origin": "derived",
+    "inputs": [
+      "mira-forward-01",
+      "mira-coat-wash-01"
+    ],
+    "sha256": "a01d6bbdd25b2c6b274bcc2112386bb396ba5685fadf36fef5314a18ed81cc6c",
+    "status": "draft",
+    "notes": "Wardrobe fit. See reviews/raster.md."
+  },
+  {
+    "id": "mira-inner-wash-01",
+    "path": "assets/front/mira/wash/inner.png",
+    "origin": "derived",
+    "inputs": [
+      "mira-shirt-wash-01",
+      "mira-rib-wash-01"
+    ],
+    "sha256": "260d01265340d0eb8eec668b7fc29c2fb72f5e1983b606c49529616014999b40",
+    "status": "draft",
+    "notes": "Wardrobe fit. See reviews/raster.md."
+  },
+  {
+    "id": "mira-dressed-wash-01",
+    "path": "assets/front/mira/wash/dressed.png",
+    "origin": "derived",
+    "inputs": [
+      "mira-inner-wash-01",
+      "mira-coat-wash-01"
+    ],
+    "sha256": "d11277107fc05e3485f0aa2f19cb813de6567d476e577ed9f5495ea846f8ab83",
+    "status": "draft",
+    "notes": "Wardrobe fit. See reviews/raster.md."
   }
 ]
