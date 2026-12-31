@@ -1,6 +1,6 @@
 import {rivalHeadshot} from './rival-avatar.js';
 import { theme, coverImage } from './deck-covers.js';
-import {trainerImage,slug} from './artwork.js';
+import {trainerImage,slug,gameArt} from './artwork.js';
 import { storyImages, DECKS, CARDS } from './cards.js';
 // Unmodified OpenMoji SVGs. See vendor/openmoji for attribution and license.
 export function illustration(code) {
@@ -61,4 +61,6 @@ const insignia = {
   Volcano: '<path fill="#ef5033" d="M17 1Q20 10 13 14L8 7Q-5 28 16 31Q35 28 26 10L23 15Z"/><path fill="#ffda44" d="M16 16Q4 29 16 30Q27 29 16 16Z"/>',
   Earth: '<path fill="#41c287" d="M4 28Q0 9 29 2Q28 31 4 28Z"/><path fill="none" d="M2 31 25 7M9 24v-9m6 3h9m-8-2V9"/>',
 };
-export const badgeIcon = name => `<svg width="27" height="27" viewBox="0 0 32 32" stroke="#253858" stroke-width="1.3" aria-hidden="true">${insignia[name]}</svg>`;
+export const badgeIcon = (name, embedded=false) => !embedded
+  ? `<svg width="27" height="27" viewBox="0 0 32 32" aria-hidden="true"><image href="${gameArt('badges',slug(name))}" width="32" height="32"/></svg>`
+  : `<svg width="27" height="27" viewBox="0 0 32 32" stroke="#253858" stroke-width="1.3" aria-hidden="true">${insignia[name]}</svg>`;

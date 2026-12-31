@@ -1,3 +1,4 @@
+import {gameArt} from './artwork.js';
 // Wire IDs are stable. Each player sees the caption in their own language.
 const packs = [
   ['Greetings','Saludos','あいさつ','Selamlar'],
@@ -28,27 +29,9 @@ export const stickerDelay = 3000;
 export const validSticker = id => typeof id === 'string' && Object.hasOwn(stickers,id);
 const ids = Object.keys(stickers);
 
-// Three original die-cut faces with six expressions each.
+export {ids as stickerIds};
 function face(id) {
-  const i = ids.indexOf(id), group = Math.floor(i/6);
-  const shape = [
-    'M9 39Q7 9 40 9T71 39Q71 69 40 69T9 39Z',
-    'M5 44Q3 30 23 28Q44 25 47 5Q73 20 72 44Q70 70 39 70T5 44Z',
-    'M40 4L52 21L74 24L65 46L69 69L40 61L12 69L15 46L5 24L27 21Z'
-  ][group];
-  const eyes = ['M28 34v5M52 34v5','M22 38q6-11 12 0M46 38q6-11 12 0',
-    'M25 32l7 6-7 3M55 32l-7 6 7 3','M22 38h11M47 38h11','M23 32l10 5M57 32l-10 5','M28 35v4M47 37h10'];
-  const mouths = ['M30 47q10 11 20 0','M31 47h18q-9 17-18 0Z','M35 51a5 6 0 1 0 10 0a5 6 0 1 0-10 0',
-    'M32 52q8-9 16 0','M35 50h10','M29 46q6 9 11 1q5 8 11-1'];
-  const eye = [0,5,1,0,3,1,0,5,2,2,0,3,5,4,1,3,4,2][i];
-  const mouth = [1,0,5,3,4,1,2,3,3,1,4,0,5,1,0,5,0,1][i];
-  return `<svg viewBox="0 0 80 80" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="${shape}" stroke="white" stroke-width="9"/>
-    <g stroke="#202448" stroke-width="4">
-    <path d="${shape}" fill="${['#ffcb48','#60e2e9','#ff96b7'][group]}"/>
-    <path d="${eyes[eye]}" stroke-width="5"/><path d="${mouths[mouth]}" fill="${[1,2].includes(mouth)?'#903452':'none'}"/>
-    </g><path d="M19 45h4M57 45h4" stroke="#f16d60" stroke-width="5"/>
-    <path d="M9 8v12M3 14h12" stroke="#ffdc65" stroke-width="4"/></svg>`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><image href="${gameArt('stickers',id)}" width="100" height="100"/></svg>`;
 }
 
 export function stickerChat(send, lang, mine, other) {

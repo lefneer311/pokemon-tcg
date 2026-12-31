@@ -1919,27 +1919,27 @@ dialog.cup-zoom {width:96vw;max-width:96vw;max-height:96dvh;box-sizing:border-bo
 }
 
 /* Battle introduction */
-.versus { position:fixed; inset:0; margin:0; padding:0; max-width:none; max-height:none; width:100%; height:100%; border:0; overflow:hidden; background:#080b20; color:white; }
+.versus { position:fixed; inset:0; margin:0; padding:0; max-width:none; max-height:none; width:100%; height:100%; border:0; overflow:hidden; background:#080b20 center / cover; color:white; }
 .versus[open] { display:grid; grid-template-columns:45% 10% 45%; isolation:isolate; }
-.versus::before,.versus::after { content:""; position:absolute; inset:0; z-index:-2; background:repeating-linear-gradient(112deg,transparent 0 21px,#fff1 22px 25px,transparent 26px 54px),radial-gradient(circle at 24% 42%,#19d9ff,#1e4cba 31%,#090d31 56%); }
-.versus::after { transform:scaleX(-1); filter:hue-rotate(148deg); clip-path:polygon(0 0,46% 0,54% 100%,0 100%); }
+.versus::before { content:""; position:absolute; inset:0; z-index:-2; background:linear-gradient(0deg,#111429c9,transparent 65%),linear-gradient(90deg,#07333e66,transparent 42% 58%,#672a1659); }
+.vs-side strong { box-sizing:border-box; background:#103f47ed; border-block:2px solid #f6ca7b; padding:.12em .8em; color:#fff3d5; }
+.vs-side:nth-child(3) strong { background:#832f1bec; }
 .vs-side { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:1.5dvh; text-align:center; animation:vs-slide .42s ease-out both; }
 .vs-side:nth-child(3) { --from:100%; }
-.vs-face { width:min(32vw,37dvh,340px); border:clamp(3px,.6vw,8px) solid white; border-radius:50%; overflow:hidden; box-shadow:0 0 0 5px #101732,0 14px 40px #050a38aa; }
+.vs-face { width:min(32vw,37dvh,340px); border:clamp(3px,.6vw,8px) solid #ffda91; border-radius:50%; overflow:hidden; box-shadow:0 0 0 5px #312023,0 14px 40px #050a38aa; }
 .vs-face > * { display:block; width:100%; aspect-ratio:1; object-fit:cover; }
 .vs-face .vs-legend { transform:scale(1.65); object-position:50% 0; }
-.vs-side strong,.vs-side span { max-width:90%; line-height:1.1; overflow-wrap:anywhere; text-shadow:0 3px 0 #080f37,0 0 12px #070821; }
+.vs-side strong,.vs-side span { max-width:80%; line-height:1.1; overflow-wrap:anywhere; text-shadow:0 3px 0 #080f37,0 0 12px #070821; }
 .vs-side strong { font:italic 900 min(4vw,5dvh) / 1.05 "Baloo 2",sans-serif; }
 .vs-side span { font-size:min(3.6vw,3dvh,26px); font-weight:bold; }
 .vs-box { margin:1dvh 0; }
 .vs-box :is(.kt-retail,.deck-case) { width:min(17vw,14dvh); height:min(23vw,19dvh); object-fit:contain; }
 .vs-bolt { display:grid; place-items:center; position:relative; }
-.vs-bolt::before { content:""; position:absolute; inset:0 -38%; background:linear-gradient(90deg,#ffd532,#fff 50%,#ffce18); clip-path:polygon(66% 0,83% 0,53% 41%,80% 34%,24% 100%,14% 100%,43% 56%,15% 64%); animation:vs-spark .65s ease-in-out alternate infinite; }
-.vs-bolt b { position:absolute; font:italic 1000 min(13vw,18dvh)/1 sans-serif; letter-spacing:-.11em; padding-right:.1em; color:#ffdb40; -webkit-text-stroke:.055em #131129; paint-order:stroke fill; text-shadow:0 .055em #131129; transform:rotate(-10deg); animation:vs-pop .24s .35s backwards; }
+.vs-bolt::before { content:""; position:absolute; inset:5% 48%; background:linear-gradient(transparent,#ffe8ad 35% 65%,transparent); }
+.vs-bolt b { position:absolute; font:italic 900 min(8vw,13dvh)/1 Georgia,serif; display:grid; place-items:center; width:1.9em; aspect-ratio:1; border-radius:50%; border:.055em double #ffda86; background:#212a37; box-shadow:0 0 0 4px #422416,0 7px 24px #26140099; letter-spacing:-.09em; padding-right:.15em; color:#ffdf9a; text-shadow:0 .045em #9a4520; transform:rotate(-10deg); animation:vs-pop .24s .35s backwards; }
 .versus button { position:absolute; bottom:10px; right:12px; background:#090e29ce; color:white; font-size:13px; padding:5px 12px; }
 @keyframes vs-slide { from { transform:translateX(var(--from,-100%)); opacity:0; } }
 @keyframes vs-pop { from { transform:scale(2.4); opacity:0; } }
-@keyframes vs-spark { to { opacity:.68; } }
 @media(prefers-reduced-motion:reduce) { .versus *,.vs-bolt::before { animation:none; } }
 @media(max-width:700px) {
   .kt-bar:has(#kt-avatar) { display:grid; grid-template-columns:1fr auto auto; }

@@ -5,12 +5,26 @@ import {join} from 'node:path';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {createServer} from 'node:net';
-import {portrait,environment,deckBox,product} from '../public/story-art.js';
+import {access} from 'node:fs/promises';
+import {gameArt} from '../public/artwork.js';
+import {stickerIds} from '../public/stickers.js';
+import {regionMap} from '../public/kanto-map.js';
+import {route} from '../public/kanto.js';
+import {badgeIcon,portrait,environment,deckBox,product} from '../public/story-art.js';
 import {CARDS,storyImages} from '../public/cards.js';
 import {equipment,trainerKit} from '../public/playmat.js';
 import {backArt,coinArt} from '../public/league.js';
 import {appearance,headshot,validAvatar} from '../public/avatar.js';
 import {preview,poster,setPortraits} from '../public/cup-art.js';
+
+const badges=route.filter(r=>r.badge).map(r=>r.badge.toLowerCase());
+assert.equal(badges.length,8);
+assert.equal(stickerIds.length,18);
+for(const [group,ids] of Object.entries({badges,stickers:stickerIds,scenes:['versus']})) {
+  for(const id of ids) await access('public/'+gameArt(group,id));
+}
+assert.match(regionMap(0),/kt-landmark/);
+assert.match(badgeIcon('Boulder'), /art\/badges\/boulder.webp/);
 
 // Every face can turn both ways, including the over-the-shoulder views.
 for(let face=0;face<6;face++) {
@@ -45,7 +59,8 @@ try {
     if (chunk.toString().includes('http://localhost:')) break;
   }
   assert.deepEqual(await index(),{});
-  for (const key of ['base1/4','base1/4_high_res','trainers/champion-gary','trainers/bug-catcher-sam','routes/route-3',
+  for (const key of ['badges/boulder','stickers/hello','scenes/versus','maps/kanto-terrain',
+    'base1/4','base1/4_high_res','trainers/champion-gary','trainers/bug-catcher-sam','routes/route-3',
     'buildings/laboratory','gyms/brock','coins/bug-catcher-sam-coin','decks/bug-catcher-sam-box','coins/mint-spire',
     'sleeves/print-spire','sleeves/boulder','decks/ash','packs/base1']) {
     await mkdir(join(tmp,key.split('/')[0]),{recursive:true});
@@ -58,6 +73,13 @@ try {
   for(const [id,image] of Object.entries(images)) storyImages[id]=image.small;
   assert.equal((await get('/card-art/coins/symlink.png')).status,404);
   assert.equal((await get('/card-art/coins/invalid.svg')).status,404);
+  assert.match(badgeIcon('Boulder'),/card-art.*boulder.png/);
+  assert.doesNotMatch(badgeIcon('Boulder',true),/<image/);
+  assert.equal(gameArt('stickers','hello'),'/card-art/stickers/hello.png');
+  assert.equal(gameArt('stickers','gg'),'art/stickers/gg.webp');
+  assert.equal(gameArt('scenes','versus'),'/card-art/scenes/versus.png');
+  assert.match(regionMap(0),/kanto-terrain.png/);
+  assert.doesNotMatch(regionMap(0),/kt-landmark/);
   assert.match(portrait({name:'Gary'}),/champion-gary.png/);
   assert.match(deckBox('ash'),/ash.png/);
   assert.match(product('base1',true),/base1.png/);

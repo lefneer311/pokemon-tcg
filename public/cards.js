@@ -82,8 +82,8 @@ deckKeys.forEach((key, i) => {
 });
 for (const row of await loadJSON("./data/classic-prints.json")) CARDS[row.id] = prepare(printing(row, CARDS));
 for (const row of await loadJSON('./data/black-star.json')) CARDS[row.id] = prepare(promoPrinting(row));
-import {folders} from './artwork.js';
-export const storyImages = {};
+import {folders,storyImages} from './artwork.js';
+export {storyImages};
 export const promos = Object.fromEntries(challenges.map(c => [c.id, {...c, img:promoFace(c)}]));
 if (typeof window !== 'undefined' && /^https?:$/.test(location.protocol)) {
   const art = await fetch('/api/card-art').then(r => r.ok ? r.json() : {}).catch(() => ({}));

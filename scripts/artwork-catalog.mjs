@@ -7,17 +7,23 @@ import {trades,expeditions} from '../public/exchanges.js';
 import {skins,trainerKit} from '../public/league.js';
 import {bots} from '../public/tournaments.js';
 
+import {stickerIds} from '../public/stickers.js';
+
 const rows=new Map();
 function add(folder,key,label) {
   const name=folder+'/'+slug(key)+'.png';
   if (!rows.has(name)) rows.set(name,label);
 }
+add('scenes','versus','Battle introduction');
+add('maps','kanto-terrain','Kanto terrain beneath live routes');
+for(const id of stickerIds) add('stickers',id,'Chat · '+id);
 add('buildings','laboratory','Professor’s lab introduction');
 for(const [i,r] of route.entries()) {
   add('trainers',r.name,r.name);
   const kit=trainerKit(i,r.name);
   add('coins',kit.coin,r.name+' coin');
   add('decks',kit.box,r.name+' box');
+  if (r.badge) add('badges',r.badge,r.badge+' badge');
   if (r.badge) add('gyms',r.name,r.place+' · '+r.name);
 }
 for(const r of [...route,...trades,...expeditions]) {

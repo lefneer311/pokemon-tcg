@@ -150,5 +150,5 @@ export function backArt(id) {
     <g fill="#${light}" opacity=".22">${rays}</g>
     <g stroke="#${light}" stroke-width="4" fill="none"><rect x="9" y="9" width="182" height="262" rx="9"/>
     <circle cx="100" cy="140" r="78"/><circle cx="100" cy="140" r="68" fill="#${dark}"/></g>
-    ${badge ? `<g transform="translate(46 86) scale(4)">${badgeIcon(badge)}</g>` : `<text x="100"  y="171" font-size="95" text-anchor="middle" fill="#${light}">${symbol}</text>`}</svg>`);
+    ${badge ? `<g transform="translate(46 86) scale(4)">${badgeIcon(badge,true)}</g>` : `<text x="100"  y="171" font-size="95" text-anchor="middle" fill="#${light}">${symbol}</text>`}</svg>`);
 }

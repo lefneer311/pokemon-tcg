@@ -8,6 +8,10 @@ files directly inside the folder, without nested subdirectories.
 
 | Folder | Example filename | Where it appears | Suggested canvas |
 | --- | --- | --- | --- |
+| scenes | versus.webp | Battle introduction, center cropped on narrow screens | 16∶9 |
+| badges | boulder.webp | Journey and reward icons | 256 × 256 transparent |
+| stickers | hello.webp | Multiplayer chat | 224 × 224 transparent |
+| maps | kanto-terrain.webp | Terrain beneath the interactive routes and pins | 800 × 600 grid |
 | trainers | champion-gary.png | Journey, VS and CPU tournament portraits | 512 × 512 |
 | routes | viridian-forest.png | Journey encounters and story playmat | 1920 × 1080 |
 | buildings | laboratory.png | Professor’s introduction | 1280 × 720 |
@@ -53,3 +57,18 @@ Rename or remove obsolete copies with a different extension.
 
 Developers can regenerate the catalog with `node scripts/artwork-catalog.mjs`
 and check mounted artwork behavior with `node tests/artwork.mjs`.
+
+## Sunlit Analog Adventure review
+
+See the [VS screen](artwork/versus-review.jpg) with a sample mounted Ranger May
+portrait and the [badge and sticker proof sheet](artwork/collection-review.jpg).
+The pavilion, enamel pins and fox, owl and otter stickers are original AI-generated
+illustrations exported as WebP in `public/art`. All 27 ship with the app.
+Replace any one through the mount using its matching filename stem. Keep lettering,
+player portraits, deck boxes and sticker captions out of the images. Check the
+center of the pavilion at phone width and check the pins at 27 px.
+The self-contained SVG card back fallback keeps its vector insignia.
+
+The map still uses built-in terrain by default. Align replacement terrain to
+the roads in `public/kanto-map.js`. Include landmarks in the painting and
+leave roads, labels and encounter buttons to the game.
