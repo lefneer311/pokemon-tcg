@@ -56,3 +56,17 @@ After rebuilding and registering, run these from the branch root.
     node .agents/skills/avatar-review/check.mjs review woodland
 
 The evidence command refreshes the Woodland validation pictures. The isolates command renders every registered plate over dark, light and teal surfaces under reports/. Inspect the source transparency and final composition together. Re-run review after documenting any changes. Only the existing master has artistic approval.
+
+### 22F fitting comparison
+
+[Previous and revised pairs](comparison.webp) cover two openings, three bulky hairstyles under hats and the wire frames with jewelry. Each pair uses matching settings. Use [all coats](coats.webp), [hair combinations](locks.webp) and [details](details.webp) for broader checks.
+
+From the repository root after building the preview, run
+
+```sh
+git show af75d51:previews/woodland-22.html > /tmp/woodland-before.html
+node studies/22/comparison.cjs /tmp/woodland-before.html
+node studies/22/seams.cjs
+```
+
+Passing the previous preview to seams.cjs should reproduce AV-018 and AV-019 and exit unsuccessfully.

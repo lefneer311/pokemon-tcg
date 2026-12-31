@@ -299,23 +299,30 @@ function render(isolate=false){
    g.restore()
  }
  g.save();
- if(headwear[v.Hat]){
+ if(headwear[v.Hat]&&braid){
    g.clip(new Path2D('M0 340L314 231Q520 135 716 220L1024 305V1024H0Z'));
  }
  if(braid)drawPlait(sweep,v.Hat,isolate);
- else if(rearFits[v.Back])rearLock(v.Back,isolate);
+ else if(rearFits[v.Back])rearLock(v.Back,isolate,v.Hat);
  g.restore();
- g.save();capClip(v.Hat);
- if(sweep&&!braid){
-   g.save();
-   g.clip(new Path2D('M0 0H1024V528H803Q791 532 779 541L783 525Q771 527 750 520L743 529Q744 501 709 480Q688 463 654 462L646 495Q664 498 678 485Q671 501 642 503H0Z'));
-   g.drawImage(plate('back-hair',['hair','accessory','skin']),0,0);g.restore()
- }
- if(sweep&&v.Frames!=='None'&&!adj.frames[2]){
+ tuckedRoots(v.Hair,v.Hat);
+ if(v.Hair!=='None'&&v.Frames!=='None'&&!adj.frames[2]){
    // Pass the arm beneath the sweep while leaving the hinges above it.
    g.save();g.translate(...adj.frames.slice(0,2));
    g.beginPath();g.rect(575,0,449,1024);g.clip();
    g.drawImage(frameArt(v.Frames),0,0);g.restore()
+ }
+ g.save();capClip(v.Hat);
+ // Fold the outer curls inward beneath the band while keeping the
+ // eye and ear landmarks in the original pose.
+ const tuckedWidth={Curls:.79,Tousled:.80,Undercut:.78,Breeze:.86,Wisp:.88,Fringe:.88}[v.Hair];
+ if(headwear[v.Hat]&&tuckedWidth){
+   g.translate(512,0);g.scale(tuckedWidth,1);g.translate(-512,0)
+ }
+ if(sweep&&!braid){
+   g.save();
+   g.clip(new Path2D('M0 0H1024V528H803Q791 532 779 541L783 525Q771 527 750 520L743 529Q744 501 709 480Q688 463 654 462L646 495Q664 498 678 485Q671 501 642 503H0Z'));
+   g.drawImage(plate('back-hair',['hair','accessory','skin']),0,0);g.restore()
  }
  if(sweep){
    if(v.Outfit!=='Woodland')g.clip(new Path2D('M0 0H1024V1024H450V565H380V1024H0Z'));
@@ -323,10 +330,10 @@ function render(isolate=false){
  }else if(v.Hair!=='None')styleHair(v.Hair,isolate);
  g.restore();
  jewelry(v);
- hatArt(v.Hat);
+ hatArt(v.Hat,v.Hair);
  if(v.Frames!=='None'&&!adj.frames[2]){
    g.save();g.translate(...adj.frames.slice(0,2));
-   if(sweep){g.beginPath();g.rect(0,0,575,1024);g.clip()}
+   if(v.Hair!=='None'){g.beginPath();g.rect(0,0,575,1024);g.clip()}
    g.drawImage(frameArt(v.Frames),0,0);g.restore()
  }
  }
