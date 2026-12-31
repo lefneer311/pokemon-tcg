@@ -1,0 +1,20 @@
+{
+  "attempt": "woodland18",
+  "target": "Edit FIRST image only, Woodland trainer, stage C. One complete transparent square UNDERPAINTING of that same clothed figure without hair or facial features.",
+  "references": [
+    "trainers/woodland/master/portrait.webp",
+    "references/nine-portraits.png",
+    "references/approved-11/assembled.png",
+    "references/approved-11/plain.png",
+    "references/approved-11/bare.png",
+    "trainers/woodland/validation/assembly.png",
+    "trainers/woodland/calibration/overlay.png"
+  ],
+  "observation": "First image is exact target. Next four only finish benchmarks. Sixth is original with forest. Last shows registration dots to omit.",
+  "change": "Erase ALL hair, braid, wisps, eyes, lashes, brows, nose and mouth completely. Leave an entirely blank smooth bald head with the same light peach skin, sparse freckles, jaw, exposed right ear and neck. Reconstruct scalp and the olive vest and shoulder strap under the braid. Retain existing clothing exactly.",
+  "registration": "Trace first image precisely. 1024 square. Chin (445,562), ear (670,402), crown (540,69), left temple (328,285). Same left-facing turn. Keep entire bust identical, fixed crop.",
+  "overlap": "Keep jaw shadow. Restore right pocket and backpack strap. No headgear. No hair.",
+  "palette": "Original warm cel color and ochre light.",
+  "reject": "No background, face marks except freckles, lettering, dots, panels or hair. True transparency.",
+  "evaluation": "One blank bald clothed bust on transparent canvas matching attachment 1."
+}

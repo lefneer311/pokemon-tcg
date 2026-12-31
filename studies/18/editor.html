@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Woodland • Trainer Studio</title>
+<style>
+*{box-sizing:border-box}body{background:#eee9dc;color:#263a30;margin:0;font:16px system-ui}main{max-width:1250px;margin:auto;padding:3vw;display:grid;grid-template-columns:1.65fr 1fr;gap:3vw}
+h1{font:normal 48px Georgia;margin:.2em 0}small{font-weight:700;letter-spacing:2px;color:#865233}section{position:sticky;top:3vw;align-self:start}canvas{width:100%;display:block;border-radius:20px;box-shadow:0 7px 25px #523b221c}article{display:grid;grid-template-columns:1fr 1fr;gap:12px}button,select{font:inherit;border:0;border-radius:10px;background:#fffaf0;color:inherit;padding:10px;cursor:pointer}select{width:100%;margin-top:4px}button:hover{background:#dfcfad}#export{background:#255043;color:white}footer{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}label,summary{font-weight:600;font-size:14px}summary{cursor:pointer;margin:18px 0}#paints label{display:flex;align-items:center;justify-content:space-between}input[type=color]{padding:0;width:48%;height:31px;border:0;background:none;cursor:pointer}input[type=range]{width:100%}details{border-top:1px solid #c6c3ad;margin-top:20px}p{font-size:14px}button[aria-pressed=true]{background:#a34c28;color:white}
+@media(max-width:760px){main{display:block;padding:16px}section{position:relative;top:0}h1{font-size:34px}}
+</style>
+<main><section><canvas id="art" width="1024" height="1024"></canvas>
+<footer><button id="compare" aria-pressed="false">Original</button><button id="foundation">Underpainting</button><button id="reset">Restore</button><button id="export">Save PNG</button></footer>
+<label><input id="mirror" type=checkbox> Mirror trainer</label></section>
+<aside><small>TRAINER STUDIO　 /　 18</small><h1>Woodland</h1>
+<p>Choose a look, then adjust individual features. Compare with the original at any time.</p>
+<footer id="looks"></footer>
+<article id="choices"></article>
+<details open><summary>Paint colors</summary><article id="paints"></article></details>
+<details><summary>Facial calibration</summary><select id="part"></select><p id="readout"></p>
+<label>Horizontal<input type=range id="dx" min="-18" max="18"></label>
+<label>Vertical<input type=range id="dy" min="-18" max="18"></label>
+<label><input id="off" type=checkbox> Hide selected feature</label></details>
+</aside></main>
+<script>
+const urls=/*ASSETS*/,images={},$=id=>document.getElementById(id);
+const keys=['far-eye','near-eye','far-brow','near-brow','nose','smile'];
+const options={Hair:['Side sweep','Curls','Feather','Crop','None'],Back:['Braid','None'],Eyes:['Original','Focus','Gentle','None'],Brows:['Original','Soft','Arched','None'],Nose:['Original','None'],Mouth:['Original','Quiet smile','Grin','Calm','None'],Hat:['None','Bow','Spruce'],Frames:['None','Brass'],Outfit:['Woodland','Coast'],Scene:['Woodland','Study','Coast']};
+const palette={skin:'#ffc18b',hair:'#a44a28',brows:'#703521',iris:'#683c28',accessory:'#b7572a',primary:'#786441',secondary:'#e5b996',metal:'#d3984c'};
+const labels={accessory:'Braid tie',primary:'Vest',secondary:'Linen',metal:'Buttons'};
+for(const [k,v] of Object.entries(options)){
+ $('choices').insertAdjacentHTML('beforeend','<label>'+k+'<select id="'+k+'"></select></label>');
+ for(const name of v)$(k).add(new Option(name,name));
+}
+for(const [k,v] of Object.entries(palette))$('paints').insertAdjacentHTML('beforeend','<label>'+(labels[k]||k[0].toUpperCase()+k.slice(1))+'<input id="'+k+'" type=color value="'+v+'"></label>');
+const surface=()=>{const c=document.createElement('canvas');c.width=c.height=1024;return c.getContext('2d',{willReadFrequently:true})};
+const g=surface(),tmp=surface(),out=$('art').getContext('2d'),masks={},adj={};
+for(const k of keys){$('part').add(new Option(k.replace('-',' '),k));adj[k]=[0,0,false]}
+let compare=false;
+const rgb=v=>v.slice(1).match(/../g).map(x=>parseInt(x,16));
+function plate(name,channels){
+ const edits=channels.filter(c=>$(c)&&$(c).value!==palette[c]);
+ if(!edits.length)return images[name];
+ tmp.clearRect(0,0,1024,1024);tmp.drawImage(images[name],0,0);
+ const pixels=tmp.getImageData(0,0,1024,1024),d=pixels.data;
+ for(const channel of edits){
+   const color=rgb($(channel).value),ref=rgb(palette[channel]),mask=masks[(name==="clean"?"clean-":"")+channel];
+   const ramp=ref.map((a,c)=>Uint8ClampedArray.from({length:256},(_,x)=>x<a?x*color[c]/a:color[c]+(255-color[c])*(x-a)/(255-a)));
+   for(let i=0;i<d.length;i+=4){
+     if(!d[i+3]||!mask[i+3]||name==='smile'&&i<485*4096)continue;
+     if(channel==='skin'&&name.endsWith('-hair')&&(masks.hair[i+3]||masks.accessory[i+3]))continue;
+     for(let c=0;c<3;c++)d[i+c]=ramp[c][d[i+c]];
+   }
+ }
+ tmp.putImageData(pixels,0,0);return tmp.canvas
+}
+function sprite(name,channel,mid){
+ if($(channel).value===palette[channel])return images[name];
+ const img=images[name],w=img.width,h=img.height;
+ tmp.clearRect(0,0,1024,1024);tmp.drawImage(img,0,0);
+ const pixels=tmp.getImageData(0,0,w,h),d=pixels.data,color=rgb($(channel).value);
+ for(let i=0;i<d.length;i+=4){
+   if(!d[i+3])continue;
+   const v=.28*d[i]+.58*d[i+1]+.14*d[i+2];
+   if(v<25||channel==='iris'&&(v>114||d[i]>d[i+2]*1.9))continue;
+   for(let c=0;c<3;c++)d[i+c]=v<mid?color[c]*v/mid:color[c]+(255-color[c])*(v-mid)/(255-mid)
+ }
+ const tile=document.createElement('canvas');tile.width=w;tile.height=h;tile.getContext('2d').putImageData(pixels,0,0);return tile
+}
+function render(){
+ const v=Object.fromEntries(Object.keys(options).map(k=>[k,$(k).value]));
+ const sweep=v.Hair==='Side sweep',braid=v.Back==='Braid';
+ const clean=!sweep||!braid;
+ $('compare').ariaPressed=String(compare);
+ g.clearRect(0,0,1024,1024);
+ if(compare)g.drawImage(images.original,0,0);
+ else{
+ if(clean)g.drawImage(plate('clean',['skin','primary','secondary','metal']),0,0);
+ else{
+  g.drawImage(plate('outfit',['primary','secondary','metal']),0,0);
+  g.drawImage(plate('head',['skin']),0,0)
+ }
+ if(v.Outfit==='Coast'){
+   g.save();g.translate(542,578);g.rotate(.05);
+   g.drawImage(images.Coast,-568,0,1172,506);g.restore()
+ }
+ for(const k of keys){
+   const [x,y,hide]=adj[k],far=k.startsWith('far'),eye=k.endsWith('eye'),brow=k.endsWith('brow');
+   const opt=eye?v.Eyes:brow?v.Brows:k==='nose'?v.Nose:v.Mouth;
+   if(hide||opt==='None')continue;
+   g.save();g.translate(x,y);
+   if(opt==='Original')g.drawImage(plate(k,[eye?'iris':brow?'brows':'skin']),0,0);
+   else if(eye||brow){
+    const [cx,cy,w,h]=eye?(far?[362,325,60,55]:[510,296,100,65]):(far?[362,280,65,31]:[486,245,107,33]);
+    g.translate(cx,cy);g.rotate(-.11);g.drawImage(sprite(opt+(far?'L':'R'),eye?'iris':'brows',eye?85:68),-w/2,-h/2,w,h);
+   }else{
+    const [w,h]=opt==='Grin'?[110,60]:opt==='Calm'?[90,12]:[99,20];
+    g.translate(449,437);g.rotate(-.12);g.drawImage(images[opt],-w/2,-h*.28,w,h)
+   }
+   g.restore()
+ }
+ if(v.Outfit==='Coast'){
+   g.save();g.clip(new Path2D('M455 569L638 540L623 651L577 677L544 721L502 674L454 631Z'));
+   g.drawImage(plate('head',['skin']),0,0);g.restore();
+   g.save();g.clip(new Path2D('M455 619L623 600L621 687L582 718L545 773L488 711Z'));
+   g.drawImage(plate('clean',['skin']),457,611,155,39,452,609,177,172);g.restore()
+ }
+ if(braid)g.drawImage(plate('back-hair',['hair','accessory','skin']),0,0);
+ g.save();
+ if(v.Hat==='Spruce'){
+   g.clip(new Path2D('M313 269Q430 194 714 236L749 372L783 439L812 600V1024H0V570L296 355Z'))
+ }
+ if(sweep&&!braid){
+   g.save();
+   g.clip(new Path2D('M0 0H1024V540H761Q742 521 742 484Q738 526 674 550Q702 528 697 514L637 527H0Z'));
+   g.drawImage(plate('back-hair',['hair','accessory','skin']),0,0);g.restore()
+ }
+ if(sweep)g.drawImage(plate('front-hair',['hair','skin']),0,0);
+ else if(v.Hair!=='None'){
+   const box={Curls:[148,12,674,506],Feather:[166,19,640,470],Crop:[285,47,521,401]}[v.Hair];
+   if(v.Hair==='Curls'||v.Hair==='Feather'){
+     g.save();g.globalCompositeOperation='destination-over';g.drawImage(sprite(v.Hair,'hair',87),...box);g.restore();
+     g.clip(new Path2D('M0 0H1024V580H753Q726 357 638 305Q587 194 492 206Q371 199 316 289L287 430L228 514H0Z'));
+     g.translate(1000,0);g.scale(-1,1)
+   } if(v.Hair==='Crop')g.clip(new Path2D('M0 0H1024V325L710 382H0Z'));g.drawImage(sprite(v.Hair,'hair',87),...box)
+ }
+ g.restore();
+ if(v.Hat==='Bow')g.drawImage(images.Bow,263,-224,762,762);
+ if(v.Hat==='Spruce')g.drawImage(images.Spruce,286,34,480,271);
+ if(v.Frames==='Brass'){
+   g.save();g.translate(316,258);g.rotate(-.095);
+   g.clip(new Path2D('M0 0H337V128H0Z M14 57L80 98L78 83L15 46Z'),'evenodd');
+   g.drawImage(images.Brass,0,0,325,121);g.restore();
+ }
+ }
+ out.drawImage(images[v.Scene.toLowerCase()],0,0);
+ out.save();if($('mirror').checked){out.translate(1024,0);out.scale(-1,1)}
+ out.drawImage(g.canvas,0,0);out.restore();
+ $('readout').textContent=adj[$('part').value].slice(0,2).join(' / ')+' px';
+}
+function sync(){const [x,y,h]=adj[$('part').value];$('dx').value=x;$('dy').value=y;$('off').checked=h}
+function preset(values={}){
+ for(const k in options)$(k).value=values[k]||options[k][0];
+ for(const k in palette)$(k).value=values[k]||palette[k];
+ for(const k of keys)adj[k]=[0,0,false];
+ compare=false;$('mirror').checked=false;sync();render()
+}
+const bald={Hair:'None',Back:'None'};
+const looks={Trail:{},Autumn:{hair:'#4c3032',iris:'#497340',accessory:'#246766',primary:'#8c3941',Mouth:'Quiet smile',Scene:'Coast'},Scout:{Hair:'Curls',Back:'None',Mouth:'Grin',Scene:'Study'},Alpine:{Hair:'Crop',Back:'None',Hat:'Spruce',Scene:'Coast'},Bald:bald};
+for(const [k,v] of Object.entries(looks)){const b=document.createElement('button');b.textContent=k;b.onclick=()=>preset(v);$('looks').append(b)}
+$('foundation').onclick=()=>preset({...bald,Eyes:'None',Brows:'None',Mouth:'None',Nose:'None'});
+$('compare').onclick=()=>{compare=!compare;render()};
+$('reset').onclick=()=>preset();
+$('export').onclick=()=>{const a=document.createElement('a');a.download='woodland.png';a.href=$('art').toDataURL();a.click()};
+document.oninput=e=>{
+ compare=false;
+ if(e.target.id==='part')sync();
+ else adj[$('part').value]=[+$('dx').value,+$('dy').value,$('off').checked];
+ render()
+};
+const ready=Promise.all(Object.entries(urls).map(async([k,url])=>{const im=new Image();im.src=url;await im.decode();images[k]=im})).then(()=>{
+ for(const k of [...Object.keys(palette),'clean-skin','clean-primary','clean-secondary','clean-metal']){tmp.clearRect(0,0,1024,1024);tmp.drawImage(images['m'+k],0,0);masks[k]=tmp.getImageData(0,0,1024,1024).data}
+ preset()
+});
+</script></html>

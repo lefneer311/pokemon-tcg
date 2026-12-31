@@ -1,4 +1,6 @@
 # Painted player avatars
+**[Revision 18 · Woodland artistic review](studies/18/README.md)** · [Offline workshop](previews/woodland-18.html) · [Proof sheet](studies/18/proof.png)
+
 [Production lifecycle and validation](production/README.md) · [Woodland status](trainers/woodland/README.md)
 
 

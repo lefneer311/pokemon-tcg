@@ -11,7 +11,7 @@ const run=(mode,expected)=>{
  assert.equal(r.status,expected,r.stderr+r.stdout);
  return r.stdout;
 };
-assert.match(run('--promote',1),/Underpainting · BLOCKED/);
+assert.match(run('--promote',1),/Master approved · BLOCKED/);
 assert(!existsSync(cwd+'/avatars'));
 const a=JSON.parse(readFileSync(base+'approval.json'));
 const sign=digest=>({approved:true,by:'fixture',date:'2000-01-01',digest,evidence:'synthetic'});

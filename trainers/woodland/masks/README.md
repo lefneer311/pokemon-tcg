@@ -1,1 +1,1 @@
-Pending independent pigment masks. The early renderer uses color thresholds and does not qualify.
+Native registration alpha masks for painted layers. The clean- variants follow the uncovered base. Apply the appropriate mask only to its owning plate. Accessory controls the braid tie. Alternate frame masks remain pending.

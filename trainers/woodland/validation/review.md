@@ -1,5 +1,18 @@
-# Internal assessment · held for revision
+# Revision 18 · Artistic review of the Woodland master
 
-The nine panels show the original assembly, cleared features and extreme colors, followed by removal of the far brow, near brow, far eye, near eye, nose and smile. Each toggle changes the image. Restoring all six matches the original browser render. The clear face retains surrounding hair and minor residual edges. Extreme recoloring shows hair and skin boundary artifacts. A cheek texture sample cannot supply the missing scalp or vest.
+The original gaze, laugh, freckles and plait remain intact. The transparent assembly matches every alpha value and every visible RGB channel. RGB stored under zero alpha in WebP is undefined and excluded from comparison. The default Chromium export matches the original assembled PNG exactly. Both sides of the neck and the vest continue below the exposed ear in the uncovered plate.
 
-The six layer exports support diagnostic comparison only. Complete the hidden anatomy, restore the vest and strap beneath the braid, isolate the tie, eliminate fringes and test with hair removed. Repeat the transparent full stack comparison before fitting alternate features. No final Academy score or user approval has been recorded.
+The registration overlay records inferred points. The earlier removals sheet documents the six original feature toggles. The current test repeats the toggles and checks restoration, mirroring, every displayed choice and each pigment control. Review proof.png in studies/18 for the updated stress colors and swaps.
+
+| Academy criterion | Master assessment |
+| --- | --- |
+| Style | 2 · original contours and cel shadows retained |
+| Palette | 2 · native upper-left sunlight and warm hair |
+| Identity | 2 · matching gaze, freckle pattern and smile |
+| Composition | 2 · shoulder turn and braid read at portrait scale |
+| Technical | 2 · 1024-square visible pixels verified |
+| Readability | Pending actual game integration. Offline thumbnail and versus comparison supplied |
+| Provenance | 2 · project original and generated underpainting recorded |
+| Visual QA | 1 · alternate fit and pigment edges need further work |
+
+**Decision requested for the original Woodland master only.** No production sign-off. Close inspection of extreme dyes can reveal fine edge fringes. Check the brow tail without bangs, the coat opening and hair under hats before accepting variants. The alternate hair, frame and garment trials reuse existing artwork. Remaining catalog combinations require dedicated pose work and independent review. No user approval has been recorded.

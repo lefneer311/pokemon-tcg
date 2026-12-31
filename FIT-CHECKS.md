@@ -95,3 +95,7 @@ Run `node ensemble-test.mjs` after building. Toggle each feature over a contrast
 ## Full catalog gate
 
 On each face check the empty head first. Cycle the entire catalog and compare its IDs with Laboratory. Inspect all turns with and without mirror, hat with long hair, braid over every garment, nape behind both ears, concealed far ear, both suspenders and both sides of the zipped collar. Stress skin with orange and hair with blue, then reverse. Inspect lip and eye edges, nostrils, ear lobes, hairline, neck and chest at full size. A single mismatched skin island fails the part. Change tie color independently. Keep alternate mouth samples from Revision 14 out of all selectors.
+
+## Woodland
+
+Compare the registered plates with the original both before and after browser decoding. Check every visible color channel and every alpha value. Keep lossless WebP decoding consistent between the reference and assembly. Inspect the exposed ear, far eyebrow, tip of the loose curl, tie, and the strap and pocket uncovered by the braid. Check for cast shadows that survive removal, clipped hair, a dangling curl under the beanie, holes through the braid on a contrasting jacket, and dye on the tongue or tooth band.

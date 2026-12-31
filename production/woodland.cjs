@@ -6,6 +6,8 @@ const {chromium}=require('playwright'),fs=require('node:fs');
  const page=await browser.newPage({offline:true});
  await page.setContent(fs.readFileSync('previews/woodland.html','utf8'));
  const points=JSON.parse(fs.readFileSync("trainers/woodland/landmarks.json")).points;
+ const archive='studies/17/';
+ for(const dir of ['validation','calibration','layers'])fs.mkdirSync(archive+dir,{recursive:true});
  const result=await page.evaluate(async(points)=>{
   await ready;
   const proof={'validation/assembly':$('portrait').toDataURL()};
@@ -33,6 +35,6 @@ const {chromium}=require('playwright'),fs=require('node:fs');
   }
   proof['validation/removals']=sheet.toDataURL();const overlay=surface();overlay.drawImage(source.canvas,0,0);for(const [x,y] of Object.values(points)){overlay.beginPath();overlay.arc(x,y,4,0,Math.PI*2);overlay.fillStyle="cyan";overlay.fill();overlay.stroke()}proof["calibration/overlay"]=overlay.canvas.toDataURL();return proof;
  },points);
- for(const [name,url] of Object.entries(result))fs.writeFileSync('trainers/woodland/'+name+'.png',Buffer.from(url.split(',')[1],'base64'));
+ for(const [name,url] of Object.entries(result))fs.writeFileSync(archive+name+'.png',Buffer.from(url.split(',')[1],'base64'));
  }finally{await browser.close()}
 })();

@@ -67,10 +67,13 @@ if(Array.isArray(stack))for(const n of stack){
  if(!foundation.includes(n))image(n);
 }
 stage('D Original layers');
-if(!blocked){
- const rgba=args=>run('convert',[...args,'-depth','8','rgba:-']);
+// Audit the reconstruction independently of the human approval record.
+if(Array.isArray(stack)&&stack.length&&files.has(master)&&required.every(n=>stack.includes(n))&&stack.every(n=>files.has(n))){
+ // WebP may store arbitrary RGB in fully transparent texels. Compare every alpha
+ // and all nonzero-alpha RGB, including the antialiased silhouette.
+ const rgba=args=>run('convert',[...args,'-background','black','-alpha','background','-depth','8','rgba:-']);
  if(!rgba(stack.map(path).concat(['-background','none','-layers','flatten'])).equals(rgba([path(master)])))issues.push('RGBA mismatch');
-}else issues.push('requires A–D');
+}else issues.push('missing reconstruction inputs');
 stage('E Exact reassembly');
 for(const n of ['skin','hair','brows','iris','frames','metal','primary','secondary','accessory'])image('masks/'+n+'.png');
 const alternatives=json('alternatives.json');
