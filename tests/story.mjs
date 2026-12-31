@@ -490,7 +490,7 @@ try {
   assert.equal((await account('delete', { id: deck })).deckStyles[deck],undefined);
   for(const invalid of [null,'shortHand',['fake'],[ids[0],ids[0]],[...ids,ids[0]]])
     await assert.rejects(challenge(0,invalid));
-  for(const [n,expected] of [85,89,94,106,111].entries()) {
+  for(const [n,expected] of [85,90,95,105,110].entries()) {
     const before=(await account('profile')).coins;
     const fight=await challenge(0,ids.slice(0,n));
     const reward=victory(fight);
@@ -498,8 +498,8 @@ try {
     assert.equal((await account('profile')).coins,before+expected);
     assert.equal(victory(fight),null);
   }
-  assert.equal(victory(await challenge(expeditions[0].index,ids)).coins,111);
-  assert.equal(victory(await challenge(2,ids)).coins,319);
+  assert.equal(victory(await challenge(expeditions[0].index,ids)).coins,110);
+  assert.deepEqual(victory(await challenge(2,ids)),{coins:320,challenge:{count:4,base:245,bonus:75,percent:30}});
   await account('difficulty',{hard:true});
   await assert.rejects(challenge(0,ids));
   await assert.rejects(challenge(1));

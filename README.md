@@ -346,7 +346,7 @@ another story battle on the same account supersedes the previous battle.
   Active only limits Energy attachments from hand to the Active Pokémon.
   One, two, three or four selections add 5%, 10%, 25% or 30% to victory
   coins. The game applies the bonus to the rounded base and rounds the total
-  to the nearest 5 coins in Hard Mode or the nearest coin in Standard. Selections apply to one battle. Legendary rematches
+  to the nearest 5 coins in both modes. Selections apply to one battle. Legendary rematches
   use Standard challenges. PvP and tournament payouts are unchanged.
 * **Shop** lists all 26 Classic decks in the same groups as Arcade. Each
   group shows how many you own. Ash is the starter and eight decks are gym
