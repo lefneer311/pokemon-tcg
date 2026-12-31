@@ -25,7 +25,7 @@ if(mode){
   }
   console.log('Krita verified all six native layers.');
 }
-for(const [name,count,expected] of [['shirt',5,review],['vest',6,rgba(path('mira-fixed-vest-review'))]]){
+for(const [name,count,expected] of [['shirt',5,review],['vest',6,rgba(path('mira-fixed-vest-review-02'))]]){
   const raw=Buffer.concat(names.slice(0,count).map(n=>readFileSync(join(dir,n+(mode?'.check':'.bgra')))));
   const out=join(dir,name+'.png');
   convert([...frame,'bgra:-','-background','none','-flatten','PNG32:'+out],raw);

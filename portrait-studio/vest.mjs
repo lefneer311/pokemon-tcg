@@ -1,7 +1,8 @@
+import {inspectVest} from './vest-fit.mjs';
 import {shirtLayers,review,size,convert,rgba,path,frame} from './shirt.mjs';
 import assert from 'node:assert/strict';
 
-const knit=rgba(path('mira-fixed-knit03'));
+const knit=rgba(path('mira-fixed-knit08'));
 const visible=Buffer.from(knit);
 // Registration samples on the lower ink edge of each folded collar.
 // Only the jersey's alpha changes. The cotton remains a complete layer.
@@ -27,9 +28,10 @@ for(let x=0;x<size;x++){
     visible[a]=Math.round(knit[a]*exposed*review[a]/255);
   }
 }
+assert.deepEqual(inspectVest(visible),[]);
 export const layers={...shirtLayers,vest:visible};
 const png=convert([...frame,'rgba:-','-background','none','-flatten','PNG32:-'],Buffer.concat(Object.values(layers)));
-const expected=rgba(path('mira-fixed-vest-review'));
+const expected=rgba(path('mira-fixed-vest-review-02'));
 assert(expected.equals(convert(['png:-','-depth','8','rgba:-'],png)), 'vest changed');
 const off=convert(['png:-','-depth','8','rgba:-'],convert([...frame,'rgba:-','-background','none','-flatten','PNG32:-'],
   Buffer.concat(Object.values(layers).slice(0,-1))));

@@ -4,13 +4,13 @@ This is a new production line for original player artwork. The working Story Mod
 
 ## Start here
 
-**01B · Vest fit pending.** Shirt approved at 31e5e14 for layering and masking only. See the [vest study](reviews/vest.md) and [batch workflow](FIT.md#native-batch). Stop before coat assembly or 02.
+**01B · Vest fit pending.** Shirt approved at 31e5e14 for layering and masking only. See the [second vest fit](reviews/vest.md#second-fit) and [batch workflow](FIT.md#native-batch). Stop before coat assembly or 02.
 
 From the repository root with the project's Node version, run
 
 ```sh
 node portrait-studio/check.mjs
-node --test portrait-studio/check.test.mjs portrait-studio/fit.test.mjs
+node --test portrait-studio/check.test.mjs portrait-studio/fit.test.mjs portrait-studio/vest-fit.test.mjs
 node portrait-studio/shirt.mjs
 node portrait-studio/vest.mjs
 ```

@@ -4651,7 +4651,7 @@
       "mira-fixed-review-02"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "b20264aa38ca138af07d38ec7ae9459227ed9a798460d36323c5c0b57e218924",
     "notes": "See reviews/vest.md"
   },
@@ -4663,7 +4663,7 @@
       "mira-fixed-knit03"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "4833a69813a53238118994ef1ea79ccf6c6f42223c4af07f506c0629c6a8f6c6",
     "notes": "See reviews/vest.md"
   },
@@ -4676,8 +4676,93 @@
       "mira-fixed-vest-review"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "91005603c5167b2d612d47418e83dd67ef18c5d280f62b2e8284df4570e585a3",
+    "notes": "See reviews/vest.md"
+  },
+  {
+    "id": "mira-fixed-knit04",
+    "path": "assets/front/mira/fixed/knit04.png",
+    "inputs": [
+      "mira-forward-01",
+      "mira-fixed-review-02"
+    ],
+    "origin": "derived",
+    "status": "rejected",
+    "sha256": "cb16addb6ae5cdd72ffe294ab89847597209822a101747a6281a310a6181ce54",
+    "notes": "See reviews/vest.md"
+  },
+  {
+    "id": "mira-fixed-knit05",
+    "path": "assets/front/mira/fixed/knit05.png",
+    "inputs": [
+      "mira-forward-01",
+      "mira-fixed-review-02"
+    ],
+    "origin": "derived",
+    "status": "rejected",
+    "sha256": "7937a10b4d2cac0f8c4f0ab4f8438c1c78581047390e2c8301d36ac65bfea228",
+    "notes": "See reviews/vest.md"
+  },
+  {
+    "id": "mira-fixed-knit06",
+    "path": "assets/front/mira/fixed/knit06.png",
+    "inputs": [
+      "mira-forward-01",
+      "mira-fixed-review-02"
+    ],
+    "origin": "derived",
+    "status": "rejected",
+    "sha256": "9dd3e41b25b66e85da20c51bc8a26868bd3326efb0dcc1ce1c7aa710f7b131c1",
+    "notes": "See reviews/vest.md"
+  },
+  {
+    "id": "mira-fixed-knit07",
+    "path": "assets/front/mira/fixed/knit07.png",
+    "inputs": [
+      "mira-forward-01",
+      "mira-fixed-review-02"
+    ],
+    "origin": "derived",
+    "status": "rejected",
+    "sha256": "1ec788465af759d5a65238c6ec182678cedce950e6fc84482bc1711161b75be4",
+    "notes": "See reviews/vest.md"
+  },
+  {
+    "id": "mira-fixed-knit08",
+    "path": "assets/front/mira/fixed/knit08.png",
+    "inputs": [
+      "mira-forward-01",
+      "mira-fixed-review-02"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "a47a933c1e948e5a2416ead81dab7c8254503f88f6e2fb01d1a6403edd36b6d0",
+    "notes": "See reviews/vest.md"
+  },
+  {
+    "id": "mira-fixed-vest-review-02",
+    "path": "assets/front/mira/fixed/vest-review-02.png",
+    "inputs": [
+      "mira-fixed-review-02",
+      "mira-fixed-knit08"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "308a55b4705dbe990a8e801e3e75777a41f9e893129ca6156eba818f3cdda3bc",
+    "notes": "See reviews/vest.md"
+  },
+  {
+    "id": "mira-fixed-vest-02",
+    "path": "assets/front/mira/fixed/vest-02.kra",
+    "inputs": [
+      "mira-fixed-review-02",
+      "mira-fixed-knit08",
+      "mira-fixed-vest-review-02"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "0dd8a6a515d6044fc89c2fa0df511fc6cafdb8c20588df1421fe718464634c43",
     "notes": "See reviews/vest.md"
   }
 ]
