@@ -1,4 +1,12 @@
 # Painted player avatars
+## Repository skills
+
+For avatar tasks read the relevant SKILL.md files below even if automatic discovery is unavailable. Follow each applicable step in order. Start at fitting for renderer-only work or review for an evaluation. Repeat the artwork skill before every image request.
+
+- [$avatar-artwork](.agents/skills/avatar-artwork/SKILL.md) prepares references and a fresh prompt.
+- [$avatar-fitting](.agents/skills/avatar-fitting/SKILL.md) registers components and tests combinations.
+- [$avatar-review](.agents/skills/avatar-review/SKILL.md) checks evidence, artistic quality and release eligibility.
+
 **[Revision 20 · Woodland fit checks](studies/20/README.md)** · [Offline workshop](previews/woodland-20.html) · [Eye and frame proof](studies/20/proof.png)
 
 **[Revision 19 · Woodland hair fittings](studies/19/README.md)** · [Offline workshop](previews/woodland-19.html) · [Brow comparisons](studies/19/brows.png)

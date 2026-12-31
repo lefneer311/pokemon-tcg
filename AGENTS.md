@@ -1,4 +1,12 @@
 # Mandatory instructions for every avatar artwork prompt
+## Repository skills
+
+For avatar tasks read the relevant SKILL.md files below even if automatic discovery is unavailable. Follow each applicable step in order. Start at fitting for renderer-only work or review for an evaluation. Repeat the artwork skill before every image request.
+
+- [$avatar-artwork](.agents/skills/avatar-artwork/SKILL.md) prepares references and a fresh prompt.
+- [$avatar-fitting](.agents/skills/avatar-fitting/SKILL.md) registers components and tests combinations.
+- [$avatar-review](.agents/skills/avatar-review/SKILL.md) checks evidence, artistic quality and release eligibility.
+
 
 Before each image call or retry read every guide linked in [production](production/README.md). Run the lifecycle audit for the target and address the earliest incomplete stage. Only promote through the documented release command.
 Before every artwork request, open all three frozen Revision 11 portraits at full size in [approved-11](references/approved-11/). Attach assembled.png, plain.png and bare.png to every prompt alongside the approved nine. Preserve the painted expression and spacing. Follow [Revision 12 calibration](studies/lab-12/README.md) for registration. Never overwrite these originals.
