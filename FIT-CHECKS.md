@@ -103,3 +103,16 @@ Compare the registered plates with the original both before and after browser de
 ### Woodland hair registration
 
 Run the Revision 19 fitting sheet. With Side sweep selected, cycle every brow including None, move the far brow and inspect the exposed temple against the forest. No brow tails should travel with the hair. Toggle the braid on the uncovered scalp and inspect the crown, behind the ear and down the neck. A level cut, exposed strand ending on the neck or a change in neck pigment fails. Check the same join with each fringe, Spruce, a contrasting tie and the mirror enabled.
+
+### Woodland regression checks (Revision 20)
+Before sharing a Woodland workshop revision, run the offline Chromium checks in
+[studies/20](studies/20/README.md) against the candidate. Inspect the proof at 100%.
+For another pose, measure its own pupils, ear root and brow clearances first.
+- Switch each eye on and off with Brows set to None and then each available brow.
+  Inspect lid creases separately from brow ink. Check both eyes at default calibration.
+- Hide rear hair. Inspect the entire ear perimeter against transparency with each hat.
+  The ear outline must stay visible with continuous hair behind it.
+- Toggle glasses over every eye style. Check the far arm behind the face, pupil clearance,
+  hinge continuity and temple contact with the ear. Repeat mirrored.
+Record failures before adjusting placement. Keep the preceding failed example as a
+negative control. Passing sample points never replaces inspection of the full silhouette.
