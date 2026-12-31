@@ -19,9 +19,10 @@ export function portrait(r) {
 const paintedGyms = new Set(['brock','misty','lt-surge','erika','koga','sabrina','blaine','giovanni']);
 const paintedRoutes = new Set([
   'viridian-forest','viridian-forest-exit','route-3','mt-moon','route-4','route-6',
-  'rock-tunnel','lavender-town','route-8','cycling-road','safari-zone'
+  'rock-tunnel','lavender-town','route-8','cycling-road','safari-zone',
+  'route-15','route-12','route-19','seafoam-islands','route-21','route-22'
 ]);
-const paintedBuildings = new Set(['ss-anne']);
+const paintedBuildings = new Set(['ss-anne','silph-co','cinnabar-lab']);
 export function environment({place,name,badge}) {
   const location=slug(place);
   const gym=badge && (storyImages['gyms-'+slug(name)] || storyImages['gyms-'+location] || storyImages['gyms-'+slug(badge)]);
