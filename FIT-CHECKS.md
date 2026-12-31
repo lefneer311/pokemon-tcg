@@ -124,3 +124,4 @@ Run `node studies/21/check.cjs` against a fresh workshop build. Preserve Revisio
 - AV-011. With skin unchanged, switch only the hair to indigo. Sample the exposed ear, then trace the entire curl, hairline and neck in both orientations. Repeat with warm hair and dark skin.
 - AV-012. Darken skin without dyeing brows. Check for light seams around the original brow, lid, cheek, lip edges and jaw. Preserve sclera, enamel and tongue. Change the braid wrap independently.
 - AV-013. Compare Coast with and without rear hair, especially the left shoulder, collar lining and opening down to the shirt V. The old vest must disappear. Inspect dark skin separately. A clear sample does not certify the entire contour.
+- AV-014. Toggle Brass on the side sweep. Follow the arm from the hinge into the locks. The hidden end must leave the hair unchanged. Remove both hair layers to inspect contact above the ear. Repeat mirrored with contrasting frame dye.

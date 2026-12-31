@@ -1,0 +1,30 @@
+{
+  "eyes": {
+    "Gentle": "layers/22-Gentle.png",
+    "Focus": "layers/22-Focus.png"
+  },
+  "brows": {
+    "Arched": "layers/22-Arched.png",
+    "Soft": "layers/22-Soft.png"
+  },
+  "nose": {
+    "Sculpted": "layers/22-Sculpted.png"
+  },
+  "mouth": {
+    "Laugh": "layers/22-Laugh.png",
+    "Quiet smile": "layers/22-Quiet smile.png",
+    "Grin": "layers/22-Grin.png",
+    "Calm": "layers/22-Calm.png"
+  },
+  "glasses": {
+    "Brass": "layers/22-Brass.png"
+  },
+  "headwear": {
+    "Bow": "layers/22-Bow.png",
+    "Spruce": "layers/22-Spruce.png"
+  },
+  "jacket": {
+    "Woodland": "layers/22-Woodland.png",
+    "Coast": "layers/22-Coast.png"
+  }
+}

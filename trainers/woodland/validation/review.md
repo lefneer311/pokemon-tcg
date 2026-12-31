@@ -16,3 +16,9 @@ The registration overlay records inferred points. The earlier removals sheet doc
 | Visual QA | 1 · alternate fit and pigment edges need further work |
 
 **Decision requested for the original Woodland master only.** No production sign-off. Close inspection of extreme dyes can reveal fine edge fringes. Check the brow tail without bangs, the coat opening and hair under hats before accepting variants. The alternate hair, frame and garment trials reuse existing artwork. Remaining catalog combinations require dedicated pose work and independent review. No user approval has been recorded.
+
+## Revision 22 development checkpoint
+
+The earlier decision request is historical. The project owner approved the Revision 21 master as recorded in approval.json. A–E pass. F has 14 registered candidates and 36 missing choices. The earlier validation images do not cover this catalog.
+
+[Fit proof](../../../studies/22/fit.webp) shows original, dyed Brass and mirrored bare head with guides. The first render exposed the temple over the side sweep. After splitting the draw order at the hinge, the arm disappears behind the hair. AV-014 samples that area and the bare-head regression checks ear contact. Frame pigment isolation, removal and guide exclusion from export passed. Full variant review and game-size acceptance remain open.
