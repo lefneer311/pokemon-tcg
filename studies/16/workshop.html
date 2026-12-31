@@ -1,0 +1,105 @@
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Woodland · Portrait workshop</title>
+<style>body{background:#f6eddf;color:#342518;font:16px system-ui;margin:4vw;display:flex;gap:3vw;flex-wrap:wrap;justify-content:center}canvas#portrait{width:min(92vw,70vh,660px);border-radius:18px}aside{width:min(92vw,315px)}h1{font:42px Georgia;margin:10px 0}label{display:flex;justify-content:space-between;align-items:center;margin:8px 0}button,select{font:inherit;background:#264b41;color:white;border:none;border-radius:9px;padding:10px;margin:3px}small{letter-spacing:2px}#status{color:#35584b}input{max-width:135px}</style>
+<section><canvas id="portrait" width="1024" height="1024"></canvas></section>
+<aside><small>PORTRAIT WORKSHOP / 16</small><h1>Woodland</h1>
+<button id="master">Original</button><button id="assembled">Assembly</button><button id="bare">Clear face</button>
+<div id="colors"></div><label>Mirror trainer<input type=checkbox id="flip"></label>
+<hr><strong>Feature registration</strong><br><select id="part"></select>
+<label>Show feature<input type=checkbox id="show"></label>
+<label>Horizontal<input id="dx" type=range min=-30 max=30></label>
+<label>Vertical<input id="dy" type=range min=-30 max=30></label>
+<p id="status"></p><button id="reset">Reset</button><button id="save">Save PNG</button>
+<p>Facial layer study. Hair and outfit stay in place. Original shows the untouched painting.</p></aside>
+<script>
+const $=id=>document.getElementById(id),N=1024;
+function surface(){const c=document.createElement('canvas');c.width=c.height=N;return c.getContext('2d',{willReadFrequently:true})}
+const output=$('portrait').getContext('2d'),source=surface(),figure=surface();
+const paths={
+ 'Far brow':'M190 152 L203 149 L226 161 L236 186 L220 171 L192 166Z',
+ 'Near brow':'M249 147 L274 132 L288 131 L303 140 L280 146 L250 160Z',
+ 'Far eye':'M195 173 L216 169 L234 186 L228 203 L202 211 L200 194Z',
+ 'Near eye':'M266 160 L294 149 L329 161 L329 177 L304 194 L272 195Z',
+ Nose:'M219 211 L238 191 L254 226 L236 239 L218 229Z',
+ Smile:'M228 249 Q267 235 302 244 L298 265 L269 300 L253 298Z'
+};
+const skin='M190 169 Q200 95 226 98 L247 83 Q218 152 260 178 Q230 153 256 103 Q270 136 327 151 Q347 220 365 213 C358 233 316 245 360 283 C325 243 394 236 382 213 L395 208 Q451 233 383 270 L376 262 L365 409 L383 441 L386 480 L334 473 L322 418 L264 370 L267 331 L250 328 Q191 253 200 210Z';
+const braid='M381 195 Q425 220 391 267 L370 289 L373 385 L405 419 L430 482 L446 517 L466 552 L450 600 H542 L491 524 L488 449 L485 427 L505 358 L524 235Z';
+const hair='M0 0 H600 V452 L482 430 L465 393 L374 381 L378 267 L357 284 L374 259 L376 340 L266 336 L268 330 L221 299 L189 384 L0 390Z';
+const tie='M459 530 Q471 520 493 524 L500 548 Q480 542 465 556Z';
+const names=Object.keys(paths),controls={Skin:'#ffc18b',Hair:'#9c4425',Tie:'#a64222',Iris:'#693b25'};
+let original=false,features=[],bg,raw,base,materials;
+function mask(path){
+ const g=surface();g.scale(N/600,N/600);g.fill(new Path2D(path));return g.getImageData(0,0,N,N).data
+}
+function separate(){
+ raw=source.getImageData(0,0,N,N);base=source.getImageData(0,0,N,N);
+ const d=raw.data,face=mask(skin),locks=mask(hair),plait=mask(braid),wrap=mask(tie);
+ materials=new Uint8Array(N*N);
+ for(let i=3;i<d.length;i+=4){
+   if(!d[i])continue;
+   const x=(i/4%N)*600/N,y=(i>>12)*600/N,r=d[i-3],g=d[i-2],b=d[i-1];
+   const warm=r>g*1.35&&g>b*1.08;
+   const strand=locks[i]>120||plait[i]>120;
+   materials[i>>2]=wrap[i]>120?3:face[i]>120?1:strand&&warm?2:0;
+ }
+ features=names.map((label,k)=>{
+   const m=mask(paths[label]),layer=surface(),pixels=layer.createImageData(N,N);
+   for(let i=3;i<d.length;i+=4){
+     if(m[i]<128)continue;
+     const r=d[i-3],g=d[i-2],b=d[i-1],x=(i>>2)%N,y=i>>12;
+
+     if(r>226&&g>131&&b<r*.665&&g>r*.575&&!(k===0&&x>375&&g<166))continue;
+     if(k===0&&x<326||k===1&&y<.74*x-136||k===2&&x<329+(y-295)*.29)continue;
+     pixels.data.set(d.subarray(i-3,i+1),i-3);
+     const sample=4*((375+y%19)*N+452+x%26);
+     base.data.set(d.subarray(sample,sample+4),i-3);
+     materials[i>>2]=1;
+   }
+   layer.putImageData(pixels,0,0);
+   $('part').add(new Option(label,k));
+   return {label,layer,pixels,x:0,y:0,visible:true}
+ });
+}
+const rgb=s=>s.slice(1).match(/../g).map(v=>parseInt(v,16));
+function render(){
+ const ramps=[null,...Object.entries(controls).map(([k,v])=>{
+   if($(k).value===v)return null;
+   const target=rgb($(k).value);
+   return rgb(v).map((mid,c)=>Uint8ClampedArray.from({length:256},(_,a)=>a<mid?target[c]*a/mid:target[c]+(255-target[c])*(a-mid)/(255-mid)))
+ })];
+ const copy=new ImageData(base.data.slice(),N,N);
+ function tint(d,i,idx){const ramp=ramps[idx];if(ramp)for(let c=0;c<3;c++)d[i+c]=ramp[c][d[i+c]]}
+ for(let i=0;i<copy.data.length;i+=4)tint(copy.data,i,materials[i>>2]);
+ figure.putImageData(copy,0,0);
+ for(const [k,f] of features.entries()){
+   if(!f.visible)continue;
+   if(k===2||k===3){
+     const p=new ImageData(f.pixels.data.slice(),N,N);
+     for(let y=275;y<355;y++)for(let x=340;x<510;x++){
+       const i=4*(y*N+x);
+       if(p.data[i+3]&&p.data[i]<161&&(((x-358)/10)**2+((y-328)/22)**2<1||((x-485)/15)**2+((y-302)/23)**2<1))tint(p.data,i,4)
+     }
+     f.layer.putImageData(p,0,0)
+   }
+   figure.drawImage(f.layer.canvas,f.x,f.y)
+ }
+ output.drawImage(bg,0,0);output.save();if($('flip').checked){output.translate(N,0);output.scale(-1,1)}
+ output.drawImage(original?source.canvas:figure.canvas,0,0);output.restore();
+ const f=current();$('status').textContent=(original?'Original painting':'Layered portrait')+' · '+f.label+' ('+f.x+', '+f.y+')';
+}
+function current(){return features[+$('part').value]}
+function sync(){const f=current();$('show').checked=f.visible;$('dx').value=f.x;$('dy').value=f.y;render()}
+const ready=(async()=>{
+ const art=new Image();bg=new Image();art.src='MASTER';bg.src='FOREST';await Promise.all([art.decode(),bg.decode()]);
+ source.drawImage(art,0,0);separate();
+ for(const [k,v] of Object.entries(controls))$('colors').insertAdjacentHTML('beforeend','<label>'+k+'<input type=color id="'+k+'" value="'+v+'"></label>');
+ $('master').onclick=()=>{original=true;render()};
+ $('assembled').onclick=()=>{original=false;features.forEach(f=>f.visible=true);sync()};
+ $('bare').onclick=()=>{original=false;features.forEach(f=>f.visible=false);sync()};
+ $('reset').onclick=()=>location.reload();
+ $('save').onclick=()=>{const a=document.createElement('a');a.download='woodland.png';a.href=$('portrait').toDataURL();a.click()};
+ document.oninput=e=>{original=false;const f=current();if(e.target.id!=='part'){f.visible=$('show').checked;f.x=+$('dx').value;f.y=+$('dy').value}sync()};
+ sync()
+})();
+</script>
