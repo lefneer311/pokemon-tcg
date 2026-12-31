@@ -113,8 +113,8 @@ the corresponding portraits when new posters are generated.
 
 The complete [route trainer](artwork/portraits-routes.jpg),
 [League](artwork/portraits-leaders.jpg) and [optional encounter](artwork/portraits-quests.jpg)
-sheets show the default circular crops. Nine portraits come from
-`trainer-assignments.zip`. The remaining additions are AI-generated original
+sheets show the default circular crops. Eight portraits come from
+`trainer-assignments.zip`. The updated Cerulean Gym portrait replaces the archived Misty design. Remove or replace any older `trainers/misty.webp` override to see it. The remaining additions are AI-generated original
 role and elemental designs. The golden crane, blue-and-white condor, volcanic vulture and
 gray panther represent the four legendary battles. Reward cards remain
 visible separately. Use the trainer filenames in the catalog to substitute
