@@ -304,3 +304,18 @@ This guide governs newly commissioned/original artwork. It supplements, not repl
 
 The guide is a proposed creative synthesis of the user-supplied visual references, including proposed swatches, sizes, quality thresholds and workflow. Finalize these choices after approval of calibration images. Any major change to character anatomy, line weight, color system, product view or background technique should increment guide version and be evaluated against existing approved assets before production continues.
 
+
+### Legendary portrait review
+
+Before generating a revision, attach the four trade partner portraits as the
+style reference. Use the previous creature designs for anatomy and color only.
+Group feathers into broad shapes like the trainers’ hair. Use tapered ink,
+decisive cel shadows and small eye highlights. Reserve detailed brushwork for
+the location. Reject realistic fur, individually rendered feather barbs,
+glossy modeling and decorative additions absent from the brief.
+
+Render all four alongside the trade partners in the [circular portrait sheet](artwork/portraits-quests.jpg).
+Compare line weight, shadow edges, eye treatment, grain and silhouette at VS
+and quest sizes. Check each animal against its design brief. Record any
+remaining concerns with the submission. File and browser tests verify delivery
+and cropping. Artistic approval requires separate visual review by the user.
