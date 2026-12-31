@@ -5,7 +5,8 @@ import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {planes} from './coat.mjs';
-const layers=planes(true,true);
+import {portrait,outfits} from './head.mjs';
+const layers=portrait(true,true);
 import {size,rgba,path,convert,frame} from './shirt.mjs';
 
 const cwd=fileURLToPath(new URL('.',import.meta.url));
@@ -24,17 +25,18 @@ if(mode){
   for(const [i,name] of names.entries()){
     assert(readFileSync(join(dir,name+'.check')).equals(readFileSync(files[i])),name+' pixel drift');
   }
-  console.log('Krita verified all nine native layers.');
+  console.log('Krita verified all ten native layers.');
 }
-for(const [name,knit,outer,id] of [
-  ['shirt',false,false,'review-02'],['vest',true,false,'vest-review-02'],
-  ['coat-shirt',false,true,'coat-shirt-02'],['coat-vest',true,true,'coat-vest-02']
-]){
+for(const [outfit,knit,outer,base] of outfits){
+ for(const enabled of [false,true]){
+  const name=enabled?'head-'+outfit:outfit;
+  const id=enabled?name:base;
   const expected=rgba(path('mira-fixed-'+id));
-  const active=Object.keys(planes(knit,outer)).map(key=>names[Object.keys(layers).indexOf(key)]);
+  const active=Object.keys(enabled?portrait(knit,outer):planes(knit,outer)).map(key=>names[Object.keys(layers).indexOf(key)]);
   const raw=Buffer.concat(active.map(n=>readFileSync(join(dir,n+(mode?'.check':'.bgra')))));
   const out=join(dir,name+'.png');
   convert([...frame,'bgra:-','-background','none','-flatten','PNG32:'+out],raw);
   assert(rgba(out).equals(expected),name+' round trip');
+}
 }
 execFileSync(process.env.STUDIO_PYTHON || 'python3',['-I','tools/inspect_fit.py',dir],{cwd,stdio:'inherit'});

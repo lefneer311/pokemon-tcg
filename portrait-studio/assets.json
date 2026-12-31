@@ -4835,5 +4835,64 @@
     "sha256": "e399427bdb363d58e16c3205e9070aca82e25a9786adddb8457dcf8462fb2b0e",
     "notes": "See reviews/coat.md",
     "approval": "User granted fit approval for both revised coat assemblies at e828804. Preserve constituent paintings as worn, for layering and masking only."
+  },
+  {
+    "id": "mira-fixed-head",
+    "path": "assets/front/mira/fixed/head.png",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "12d75e022563dda9a291c0e827a8ed229eb904d67451824726c27f633f3c1f74",
+    "notes": "See reviews/head.md"
+  },
+  {
+    "id": "mira-fixed-head-shirt",
+    "path": "assets/front/mira/fixed/head-shirt.png",
+    "inputs": [
+      "mira-fixed-review-02",
+      "mira-fixed-head"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "bc7c1a078fb2f4676a6d3dc2895f8923fc34428ca3c8713825e0fc2198e40137",
+    "notes": "See reviews/head.md"
+  },
+  {
+    "id": "mira-fixed-head-vest",
+    "path": "assets/front/mira/fixed/head-vest.png",
+    "inputs": [
+      "mira-fixed-vest-review-02",
+      "mira-fixed-head"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "c68d75e4c85228e00d8376dc2667e8b3595942a2a8f35a1f9961c33b35132342",
+    "notes": "See reviews/head.md"
+  },
+  {
+    "id": "mira-fixed-head-coat-shirt",
+    "path": "assets/front/mira/fixed/head-coat-shirt.png",
+    "inputs": [
+      "mira-fixed-coat-shirt-02",
+      "mira-fixed-head"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "f908288b7ff8b271488571a4d1aed9e17d288dc82b3f2ccf4f1fa02351f40c34",
+    "notes": "See reviews/head.md"
+  },
+  {
+    "id": "mira-fixed-head-coat-vest",
+    "path": "assets/front/mira/fixed/head-coat-vest.png",
+    "inputs": [
+      "mira-fixed-coat-vest-02",
+      "mira-fixed-head"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "4dbd7871534f3334e487ea323aab66848f3664bdd6c16b69dc62bb2ed92385a7",
+    "notes": "See reviews/head.md"
   }
 ]
