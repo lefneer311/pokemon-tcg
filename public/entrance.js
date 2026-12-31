@@ -1,3 +1,4 @@
+import { brockSources, pewterScene } from './brock.js';
 import { CARDS, DECKS, TYPES, storyImages } from './cards.js';
 import { gameArt, slug } from './artwork.js';
 import { environment } from './story-art.js';
@@ -43,7 +44,23 @@ function layer(parent, className, url, fallback) {
 }
 
 export function showEntrance(dialog, scene, art) {
-  const panel = add(dialog, 'section', 'league-entry');
+  if (scene.name === 'Brock') {
+    const sources = brockSources(art.cards, storyImages);
+    if (sources.every(Boolean)) {
+      const panel = pewterScene({...art, badge:gameArt('badges','boulder')}, sources, () => {
+        if (panel.parentNode !== dialog || panel.className !== 'pewter') return;
+        panel.replaceChildren();
+        standardEntrance(panel, scene, art, true);
+      });
+      dialog.append(panel);
+      return panel;
+    }
+  }
+  return standardEntrance(add(dialog, 'section', 'league-entry'), scene, art);
+}
+
+function standardEntrance(panel, scene, art, cardsOnly=false) {
+  panel.className = 'league-entry';
   panel.style.backgroundImage = 'url("' + art.background + '")';
   layer(panel, 'entry-fans' + (art.flip ? ' flipped' : ''), art.fans);
   layer(panel, 'entry-hero', art.trainer);
@@ -57,7 +74,7 @@ export function showEntrance(dialog, scene, art) {
     slot.style.setProperty('--element', TYPES[card.type].color);
     const frame = add(slot, 'div', 'entry-art');
     // A supplied transparent painting takes precedence over the card illustration.
-    const painting = storyImages['entrances-' + card.id];
+    const painting = !cardsOnly && storyImages['entrances-' + card.id];
     if (painting) {
       slot.classList.add('painted-member');
       layer(frame, 'entry-painting', painting);

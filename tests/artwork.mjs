@@ -7,6 +7,7 @@ import {once} from 'node:events';
 import {createServer} from 'node:net';
 import {access} from 'node:fs/promises';
 import {gameArt,versusArt,versusScenes} from '../public/artwork.js';
+import {brockSources, cast} from '../public/brock.js';
 import {stickerIds} from '../public/stickers.js';
 import {regionMap} from '../public/kanto-map.js';
 import {expeditions,trades} from '../public/exchanges.js';
@@ -180,7 +181,7 @@ try {
   assert.equal((await get(misty,{headers:{'If-None-Match':tag}})).status,304);
   assert.equal((await get(misty,{headers:{'If-None-Match':'"old"'}})).status,200);
   for (const key of ['badges/boulder','stickers/hello','scenes/versus','maps/kanto-terrain',
-    'base1/4','base1/4_high_res','trainers/champion-gary','trainers/bug-catcher-sam','routes/route-3',
+    'gym1/002_hires','gym1/2','gym1/40','gym1/69','entrances/gym1-69','base1/4','base1/4_high_res','trainers/champion-gary','trainers/bug-catcher-sam','routes/route-3',
     'buildings/laboratory','gyms/brock','coins/bug-catcher-sam-coin','decks/bug-catcher-sam-box','coins/mint-spire','coins/boulder-coin',
     'sleeves/print-spire','sleeves/boulder','decks/ash','packs/base1']) {
     await mkdir(join(tmp,key.split('/')[0]),{recursive:true});
@@ -191,6 +192,14 @@ try {
   const images=await index();
   assert.equal(images['base1-4'].large,'/card-art/base1/4_high_res.png');
   for(const [id,image] of Object.entries(images)) storyImages[id]=image.small;
+  const lineup=cast.map(({id})=>({id,img:images[id].small,imgLarge:images[id].large}));
+  assert.deepEqual(brockSources(lineup,storyImages),[
+    {url:'/card-art/entrances/gym1-69.png',painting:true},
+    {url:'/card-art/gym1/40.png',painting:false},
+    {url:'/card-art/gym1/002_hires.png',painting:false},
+  ]);
+  assert.equal(brockSources(lineup.slice(0,2),storyImages)[2],null);
+  assert.equal(brockSources([{id:'gym1-2',img:'img/cards/gym1/2.webp'}],{})[2],null);
   assert.equal((await get('/card-art/coins/symlink.png')).status,404);
   assert.equal((await get('/card-art/coins/invalid.svg')).status,404);
   assert.match(badgeIcon('Boulder'),/card-art.*boulder.png/);

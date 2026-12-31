@@ -158,3 +158,17 @@ the full composition at 16:9 and 9:16, including readability above the Skip butt
 | Agatha | agatha | fans-4 | Haunter (base3-6), Gengar (base3-5), Golbat (base3-34) |
 | Lance | lance | fans-5 | Dragonair (base1-18), Dragonite (base3-4), Gyarados (base1-6) |
 | Champion Gary | champion-gary | fans-5 | Wigglytuff (base4-19), Wartortle (base4-63), Kadabra (base4-46) |
+
+### Pewter City composition study
+
+Visit `/play/brock-review.html` on the game server to hold the scene open, switch aspect ratios and save the original mounted scans. For a portable copy run `node scripts/brock-review.mjs path/to/Brock.html`. The portable file embeds the venue, trainer, cheering pair and badge. Load the scans or transparent paintings locally on each visit. Neither version writes to the asset library.
+
+| Layer | Full scan under the asset root | Transparent painting |
+| --- | --- | --- |
+| Rear, Onix | `gym1/69_hires.png` | `entrances/gym1-69.webp` |
+| Near left, Graveler | `gym1/40_hires.png` | `entrances/gym1-40.webp` |
+| Near right, Rhydon | `gym1/2_hires.png` | `entrances/gym1-2.webp` |
+
+Standard numbered filenames and other supported image formats also work. Each painting takes precedence over its scan. The scan preview assumes a full portrait-format Gym Heroes card. It masks the printed art window and retains scenery inside it. A finished layer needs a separately painted transparent silhouette. Check that the rear figure clears both supporters, the near figures clear Brock’s face and title, and no card borders or text remain at 16:9 and 9:16. Compare ink, cel shadows, grain and warm skylight with the trainer at actual play size.
+
+In battle the cinematic version requires all three mounted sources. Missing or unreadable files fall back to the regular introduction. Dashed guides only appear in review mode.

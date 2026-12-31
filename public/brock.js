@@ -1,0 +1,58 @@
+// Depth order and placement are specific to Pewter's venue and portrait.
+export const cast = [
+  { id:'gym1-69', name:'Onix', role:'rear' },
+  { id:'gym1-40', name:'Graveler', role:'middle' },
+  { id:'gym1-2', name:'Rhydon', role:'front' },
+];
+
+export function brockSources(cards, paintings) {
+  return cast.map(({id}) => {
+    const painting = paintings['entrances-' + id];
+    if (painting) return {url:painting, painting:true};
+    const card = cards.find(c=>c.id===id);
+    // Only use the player's library for the full-size source layers.
+    const url = [card?.imgLarge, card?.img].find(path=>path?.startsWith('/card-art/'));
+    return url ? {url, painting:false} : null;
+  });
+}
+
+export function pewterScene(art, sources, failed) {
+  const panel = document.createElement('section');
+  panel.className = 'pewter';
+  panel.innerHTML = `
+    <div class="pw-light"></div>
+    <div class="pw-caption">
+      <div><small>Pewter City Gym</small><strong>Brock</strong></div>
+    </div>
+    <div class="pw-roster">Rhydon <b>✦</b> Graveler <b>✦</b> Onix</div>`;
+  function image(parent, cls, path, alt='') {
+    const img = new Image();
+    img.className = cls;
+    img.alt = alt;
+    img.onerror = () => { img.remove(); failed?.(alt || cls); };
+    img.src = path;
+    parent.append(img);
+  }
+  image(panel,'pw-venue',art.background);
+  image(panel,'pw-fans',art.fans);
+  image(panel,'pw-leader',art.trainer);
+  image(panel.querySelector('.pw-caption'),'pw-badge',art.badge);
+  cast.forEach(({name,role},i)=>{
+    const layer = document.createElement('div');
+    layer.className = 'pw-member pw-' + role;
+    panel.append(layer);
+    const src = sources[i];
+    if (!src) {
+      layer.classList.add('pw-guide');
+      layer.textContent = name;
+    } else if (src.painting) {
+      image(layer,'pw-cutout',src.url,name);
+    } else {
+      const window = document.createElement('div');
+      window.className = 'pw-window';
+      layer.append(window);
+      image(window,'pw-card',src.url,name);
+    }
+  });
+  return panel;
+}

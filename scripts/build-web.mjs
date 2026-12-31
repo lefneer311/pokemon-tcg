@@ -80,7 +80,7 @@ await esbuild.build({
   entryPoints: [join(play, 'ui.js')], bundle: true, format: 'esm', platform: 'browser', target: 'es2022',
   external: ['node:*'], minify: true, legalComments: 'none', outfile: join(play, 'app.js'), logLevel: 'warning',
 });
-for (const f of await readdir(play)) if (f.endsWith('.js') && f !== 'app.js') await rm(join(play, f));
+for (const f of await readdir(play)) if (f.endsWith('.js') && f !== 'app.js' && f !== 'brock.js') await rm(join(play, f));
 await rm(join(play, 'i18n'), { recursive: true, force: true });
 
 for (const css of ['style.css', 'rps.css']) {

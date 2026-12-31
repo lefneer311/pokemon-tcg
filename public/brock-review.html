@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pewter City Gym • Composition study</title>
+<link rel="stylesheet" href="brock.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#151416;color:#fff4db;font:16px/1.45 system-ui,sans-serif}
+main{width:min(94%,1260px);margin:1.5em auto}
+header,.tools,nav{display:flex;align-items:center;justify-content:space-between;gap:.7em;flex-wrap:wrap}
+h1{font:italic bold clamp(22px,3vw,36px) Georgia,serif;margin:0}
+button,label{display:inline-block;background:#352c27;border:1px solid #755842;border-radius:6px;color:#ffdfa9;padding:.55em .85em;cursor:pointer;font:600 14px system-ui}
+button:hover,label:hover,label:focus-within{border-color:#ffdfa9}
+section#stage{position:relative;width:100%;aspect-ratio:16/9;margin:18px auto;border-radius:9px;overflow:hidden}
+section#stage.phone{width:min(100%,42vh);aspect-ratio:9/16}
+input{position:absolute;width:1px;height:1px;opacity:0}
+p,small{color:#d4c5b8}nav{justify-content:start}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.7em;margin-top:1em}
+#list div{border-top:1px solid #635044;padding:12px 0}small{display:block}a{color:#ffcf84;font-size:.85em}
+</style>
+<main>
+<header><h1>Pewter City Gym · Composition study</h1><nav><button id="format">Portrait</button><button id="reset">Reset</button></nav></header>
+<section id="stage" aria-label="Brock battle introduction"></section>
+<div class="tools"><nav>
+<label>Load card scans<input id="scans" type="file" accept="image/*" multiple></label>
+<label>Load transparent paintings<input id="art" type="file" accept="image/*" multiple></label>
+</nav><strong id="status" role="status"></strong></div>
+<p>Choose full Gym Heroes scans numbered 2, 40 and 69 or drop them on the scene. High-resolution suffixes are supported. Use the painting button for transparent cutouts named gym1-2, gym1-40 and gym1-69. Files stay in this browser session.</p>
+<div id="list"></div>
+</main>
+<script type="module">
+import {cast,pewterScene,brockSources} from './brock.js';
+const artwork = {background:'art/gyms/brock.webp', trainer:'art/entrances/brock.webp', fans:'art/entrances/fans-0.webp', badge:'art/badges/boulder.webp'};
+const get = id=>document.getElementById(id);
+const stage=get('stage'), status=get('status');
+const index = location.protocol.startsWith('http') ? await fetch('/api/card-art').then(r=>r.ok?r.json():{}).catch(()=>({})) : {};
+for(const [key,id] of Object.entries({trainer:'entrances-brock',fans:'entrances-fans-0',badge:'badges-boulder',background:'gyms-brock'})){
+  artwork[key]=index[id]?.small||artwork[key];
+}
+const cards=cast.map(({id})=>({id,img:index[id]?.small,imgLarge:index[id]?.large}));
+const paintings=Object.fromEntries(cast.map(({id})=>['entrances-'+id,index['entrances-'+id]?.small]));
+const initial=brockSources(cards,paintings);
+let sources=initial.slice();
+function render(){
+  const panel=pewterScene(artwork,sources,name=>{
+    if(panel.isConnected) status.textContent='Could not display '+name;
+  });
+  stage.replaceChildren(panel);
+  get('list').replaceChildren();
+  const count=sources.filter(Boolean).length;
+  status.textContent=count+' / 3 loaded'+(count<3?' · Dashed areas show placement':'');
+  cast.forEach(({name,id},i)=>{
+    const div=document.createElement('div'), item=sources[i];
+    div.textContent=name+' · '+id;
+    const desc=document.createElement('small');
+    desc.textContent=!item?'Placement guide':item.painting?'Independent painting':'Card illustration crop';
+    div.append(desc);
+    const src=cards[i].imgLarge||cards[i].img;
+    if(src){
+      const link=document.createElement('a');
+      link.href=src;link.download=src.split('/').pop();link.textContent='Save original scan';
+      div.append(link);
+    }
+    get('list').append(div);
+  });
+}
+function release(item){if(item?.url.startsWith('blob:')) URL.revokeObjectURL(item.url)}
+async function load(files,painting){
+  const selected=new Map();
+  for(const f of files){
+    const m=f.name.match(/^(?:gym1-)?0*(2|40|69)(_hires|_high_res|_highres)?\.(png|webp|jpe?g)$/i);
+    if(!m)continue;
+    const i=cast.findIndex(c=>c.id==='gym1-'+m[1]);
+    if(!selected.has(i)||m[2])selected.set(i,f);
+  }
+  if(!selected.size){status.textContent='Choose files numbered 2, 40 or 69.';return}
+  for(const [i,file] of selected){
+    const img=new Image();img.src=URL.createObjectURL(file);
+    try{await img.decode()}catch{URL.revokeObjectURL(img.src);status.textContent='Cannot read '+file.name;return}
+    release(sources[i]);sources[i]={url:img.src,painting};
+  }
+  render();
+}
+for(const id of ['scans','art'])get(id).onchange=e=>{load([...e.target.files],id==='art');e.target.value=''};
+stage.ondragover=e=>e.preventDefault();
+stage.ondrop=e=>{e.preventDefault();load(e.dataTransfer.files,false)};
+get('format').onclick=e=>{e.target.textContent=stage.classList.toggle('phone')?'Landscape':'Portrait'};
+get('reset').onclick=()=>{sources.forEach(release);sources=initial.slice();render()};
+render();
+</script>
+</html>

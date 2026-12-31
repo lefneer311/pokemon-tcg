@@ -1,0 +1,47 @@
+.pewter {
+  position:absolute; inset:0; overflow:hidden; isolation:isolate; container-type:size;
+  background:#382217; color:#fff4cf; text-align:left; pointer-events:none;
+}
+.pewter img { display:block; max-width:none; max-height:none }
+.pewter .pw-venue,.pw-light,.pewter::before,.pewter::after { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.pewter::before,.pewter::after { content:"" }
+.pewter::before { z-index:1; background:linear-gradient(100deg,#20151776,transparent 65%),linear-gradient(0deg,#30141766,transparent 62%) }
+.pw-light { z-index:6; background:linear-gradient(121deg,transparent 18%,#ffd69321 22%,transparent 31%,#ffd69317 32%,transparent 42%),radial-gradient(ellipse at 38% 0,#ffd89a66,transparent 46%); mix-blend-mode:screen }
+.pewter::after { z-index:7; background:linear-gradient(0deg,#160e14c9,transparent 22%),radial-gradient(ellipse 67% 47% at 5% 101%,#110e16 14%,#200f15b5 52%,transparent 96%) }
+.pw-fans,.pw-leader,.pw-member { position:absolute; object-fit:contain; object-position:bottom; filter:drop-shadow(0 1cqh 1.5cqh #30100966) }
+.pw-fans { z-index:2; width:33%; height:32%; bottom:26%; left:0; mask-image:linear-gradient(black 63%,transparent 100%) }
+.pw-leader { z-index:4; height:97%; width:56%; bottom:0; left:31%; mask-image:linear-gradient(90deg,transparent,black 10% 90%,transparent) }
+.pw-member { display:grid; grid-template-columns:100%; place-items:center }
+.pw-rear { z-index:3; width:50%; height:56%; left:-1%; top:-1% }
+.pw-middle { z-index:5; width:31%; height:43%; left:27%; bottom:0 }
+.pw-front { z-index:5; width:39%; height:57%; right:-2%; bottom:0 }
+.pw-cutout { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:bottom }
+.pw-rear .pw-cutout { object-position:center }
+.pw-window {
+  width:100%; aspect-ratio:1.54; position:relative; overflow:hidden;
+  mask-image:radial-gradient(ellipse closest-side,black 51%,#000e 69%,transparent 100%);
+}
+/* Isolate the illustration area of a standard full Gym Heroes scan. */
+.pw-window .pw-card { position:absolute; width:131%; left:-15.5%; top:-34% }
+.pw-guide { z-index:9; font:italic bold min(2.4cqw,4cqh) Georgia,serif; color:#fff3d2; text-shadow:0 1px 5px #170b04 }
+.pw-guide::before { position:absolute; content:""; inset:15% 9%; border-radius:50%; background:#41210b40; border:1px dashed #ffebbdcc; z-index:-1 }
+.pw-caption,.pw-roster { position:absolute; z-index:8; left:4.3%; text-shadow:0 .15em .5em #241308 }
+.pw-caption { bottom:11%; display:flex; gap:1.4cqw; align-items:center }
+.pw-caption .pw-badge { width:min(7.6cqw,13cqh); filter:drop-shadow(0 .5cqh .55cqh #100712) }
+.pw-caption small { font:700 min(1.13cqw,2.1cqh)/1.5 sans-serif; text-transform:uppercase; letter-spacing:.27em; color:#ffd694 }
+.pw-caption strong { display:block; font:bold italic min(8cqw,14cqh)/.96 Georgia,serif; letter-spacing:-.055em }
+.pw-roster { bottom:5%; width:max-content; border-top:1px solid #e7b277a6; padding-top:1.2cqh; font:600 min(1.06cqw,2cqh)/1.2 sans-serif; text-transform:uppercase; letter-spacing:.17em }
+.pw-roster b { margin:0 .6em; color:#f4ba64 }
+@container (max-aspect-ratio: 1/1) {
+  .pw-leader { width:89%; height:69%; left:17%; bottom:15%; mask-image:linear-gradient(black 74%,transparent) }
+  .pw-fans { width:53%; bottom:37%; left:-9% }
+  .pw-rear { width:86%; height:39%; top:-2%; left:-9% }
+  .pw-middle { width:50%; left:-3%; bottom:17%; height:26% }
+  .pw-front { width:60%; right:-8%; bottom:9%; height:32% }
+  .pw-caption { bottom:10%; gap:2.5cqw }
+  .pw-caption .pw-badge { width:13cqw }
+  .pw-caption small { font-size:2cqw }
+  .pw-caption strong { font-size:12cqw }
+  .pw-roster { bottom:4.7%; font-size:1.94cqw }
+  .pw-guide { font-size:4cqw }
+}
