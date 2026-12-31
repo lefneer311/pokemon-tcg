@@ -1,28 +1,29 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=require('playwright');
 const root='trainers/woodland/';
-const choices={
- hair:{Part:'Side sweep',Crop:'Crop',Feather:'Feather',Curls:'Curls'},
- length:{Braid:'Braid'},
- eyes:{Gentle:'Original',Focus:'Focus'},
- brows:{Arched:'Original',Soft:'Soft'},
- nose:{Sculpted:'Original'},
- mouth:{Laugh:'Original','Quiet smile':'Quiet smile',Grin:'Grin',Calm:'Calm'},
- glasses:{Brass:'Brass'},headwear:{Bow:'Bow',Spruce:'Spruce'},
- jacket:{Woodland:'Woodland',Coast:'Coast'}
-};
 (async()=>{
+ const choices=await require('./catalog.cjs')();
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium'});
  try{
  const page=await browser.newPage({offline:true});
  await page.setContent(fs.readFileSync(process.argv[2]||'previews/woodland-22.html','utf8'));
  const files=await page.evaluate(async choices=>{
    await ready;
-   const files={},controls={hair:'Hair',length:'Back',eyes:'Eyes',brows:'Brows',nose:'Nose',mouth:'Mouth',glasses:'Frames',headwear:'Hat'};
+   const files={},controls={hair:'Hair',length:'Back',eyes:'Eyes',brows:'Brows',nose:'Nose',mouth:'Mouth',glasses:'Frames',headwear:'Hat',earrings:'Earrings',piercings:'Accents'};
    const blank={...bald,Eyes:'None',Brows:'None',Nose:'None',Mouth:'None'};
    for(const [category,opts] of Object.entries(choices))for(const [name,value] of Object.entries(opts)){
      preset({...blank,[controls[category]]:value});
      render(true);
      if(category==='jacket')drawOutfit(value);
+     // Resampling thin opaque paint can reduce peak coverage by 1–2
+     // levels. Restore the opaque core without hardening translucent edges.
+     const pixels=g.getImageData(0,0,1024,1024),d=pixels.data;
+     let peak=0;
+     for(let i=3;i<d.length;i+=4)peak=Math.max(peak,d[i]);
+     if(peak<253)throw Error(name+' lacks opaque paint, peak '+peak);
+     if(peak<255){
+       for(let i=3;i<d.length;i+=4)if(d[i]===peak)d[i]=255;
+       g.putImageData(pixels,0,0);
+     }
      files['layers/22-'+name+'.png']=g.canvas.toDataURL();
    }
    files['masks/frames.png']=images.brassFit.toDataURL();

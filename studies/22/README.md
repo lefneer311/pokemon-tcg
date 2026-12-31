@@ -1,4 +1,4 @@
-# Woodland 22 · registration in progress
+# Woodland 22 · pose registration
 
 [Fit comparison](fit.webp) · [Offline workshop](../../previews/woodland-22.html)
 
@@ -23,7 +23,7 @@ node quality/report.cjs
 node .agents/skills/avatar-review/check.mjs review woodland
 ```
 
-Omitting --check writes the candidate plates, mask and registration index. Extend the index in register.cjs before regenerating. Check reports/matrix.json for gaps. The final command must block until coverage is complete.
+Omitting --check writes the candidate plates, mask and registration index. The option list comes from catalog.mjs via catalog.cjs. Check reports/matrix.json for gaps. The review command checks coverage independently of human approval.
 
 ### Hair fitting pass
 
@@ -32,3 +32,27 @@ Omitting --check writes the candidate plates, mask and registration index. Exten
 Run `node studies/22/hair.cjs` for the Revision 21 negative control and current checks. Run `node studies/22/hair-proof.cjs` for the contact sheet. Use the HTML workshop for live comparisons. The exported PNGs document single-option coverage against the uncovered pose. Preserve the renderer's rear and foreground passes for combinations. Flattening the two hair PNGs together would lose the ear occlusion and exact master path.
 
 The sweep uses the original occluded arch. With the sweep removed the renderer uses the painted BoldR taper for the exposed arch. The exported Arched registration shows that exposed variant. Confirm the change in brow appearance during art review. Check nape, ear, fringe, hat fit and hair pigment at native size. No variant promotion.
+
+### Complete Woodland catalog fitting
+
+| Inspection sheet | Contents |
+| --- | --- |
+| [Front and rear hair](locks.webp) | 20 combinations, alternating normal and mirrored views with caps and berets |
+| [Face and jewelry](details.webp) | 18 close-ups with all eye and frame styles, including removals |
+| [Clothing](coats.webp) | Every outfit with and without the braid |
+
+Use the offline workshop above for the full 50-choice catalog. Under **Paint colors**, Hat dye is independent of the braid wrap. Ear accents and earrings can be combined on the visible ear. The eye and brow menus retain the earlier workshop experiments alongside Original. The public Gentle and Arched defaults still refer to Original.
+
+The source paintings are existing project assets from avatars/kit and avatars/poses/forward. build.cjs lists the sources. fitting.js and editor.html register these parts specifically for the left-facing Woodland pose. The other profiles have no implied approval. In particular, keep the full renderer for occlusion, garment openings, ear placement and recoloring. The exported plates alone do not encode those operations.
+
+After rebuilding and registering, run these from the branch root.
+
+    node studies/22/check.cjs
+    node studies/22/wardrobe.cjs
+    node studies/22/isolate.cjs
+    node studies/22/evidence.cjs
+    node quality/package-test.mjs
+    node quality/regression.mjs && node quality/report.cjs
+    node .agents/skills/avatar-review/check.mjs review woodland
+
+The evidence command refreshes the Woodland validation pictures. The isolates command renders every registered plate over dark, light and teal surfaces under reports/. Inspect the source transparency and final composition together. Re-run review after documenting any changes. Only the existing master has artistic approval.

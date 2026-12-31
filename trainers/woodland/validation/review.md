@@ -32,3 +32,13 @@ The earlier decision request is historical. The project owner approved the Revis
 - `node .agents/skills/avatar-review/check.mjs review woodland` stops at F. Remaining choices include Undercut, Breeze, Fringe, Tousled, Wisp, Short, Bob, Waves, Ponytail, Attentive, Poised, Lifted, Bold, Button, Smirk, Wire, Hoops, Gold, Turquoise, Star, Piercings, Plum coat, Varsity, Bluff, Academy, Ranger, Harbor, Meadow, Pass, Artist and Cap.
 
 Manual review of the exposed brow weight, contours under every hat, extreme dyes, NPC and in-game comparisons remains open. No artistic score or release decision.
+
+### 22F full catalog fitting · development candidate
+
+The 31 pending IDs listed above now have individual 1024 px registrations using existing project artwork. This supersedes the earlier partial inventory. The 50 entries apply to Woodland only. No new master, generation or production promotion.
+
+- [Face details](../../../studies/22/details.webp) and [clothing](../../../studies/22/coats.webp) show the near ear, eye depths, bridge, hinges and garment openings. The original Poised samples carried brow strokes. The unclipped control in studies/22/check.cjs reproduces the error in both corridors. The candidate clears both. The laboratory piercing crop included skin when inspected on teal. Two isolated gold studs now follow the visible helix. Check the wire temple and jewelry seat at native resolution.
+- [Hair and hats](../../../studies/22/locks.webp) show both orientations. Undercut, Breeze, Tousled, Wisp and Cap initially crossed protected samples. Placement was revised with the original exclusions in place. Inspection of brim edges with bulky waves, the nape on Short and fine strands on Fringe remains a manual task.
+- Native garment checks revealed old vest pixels and a repeated shadow. The revised neck samples below the jaw shadow and follows an opening per garment. Check the join at the clavicles on Academy, Bluff and Plum coat and the secondary dye on light fabric. Color separation on alternate garments uses source swatches and is approximate.
+- The first export failed the opacity requirement on small or resampled parts. Registration now rejects peak alpha below 253 and restores only the highest coverage level to 255 on near-opaque parts. The validator thresholds are unchanged.
+- studies/22/evidence.cjs compares the default with the master, checks reset and removals, exercises each selector and pigment, and records the 96 px crop and the laboratory pairing. The versus sheet is a studio comparison. Live game review, independent scoring and artistic approval are pending.

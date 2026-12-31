@@ -21,9 +21,20 @@ h1{font:normal 48px Georgia;margin:.2em 0}small{font-weight:700;letter-spacing:2
 <script>
 const urls=/*ASSETS*/,images={},$=id=>document.getElementById(id);
 const keys=['far-eye','near-eye','far-brow','near-brow','nose','smile'];
-const options={Hair:['Side sweep','Curls','Feather','Crop','None'],Back:['Braid','None'],Eyes:['Original','Focus','Gentle','None'],Brows:['Original','Soft','Arched','None'],Nose:['Original','None'],Mouth:['Original','Quiet smile','Grin','Calm','None'],Hat:['None','Bow','Spruce'],Frames:['None','Brass'],Outfit:['Woodland','Coast'],Scene:['Woodland','Study','Coast']};
-const palette={frames:'#ce9a47',skin:'#ffc18b',hair:'#a44a28',brows:'#703521',iris:'#683c28',accessory:'#b7572a',primary:'#786441',secondary:'#e5b996',metal:'#d3984c'};
-const labels={accessory:'Braid tie',primary:'Vest',secondary:'Linen',metal:'Buttons'};
+const options={
+ Hair:['Side sweep','Curls','Feather','Crop','Undercut','Breeze','Fringe','Tousled','Wisp','None'],
+ Back:['Braid','Short','Bob','Waves','Ponytail','None'],
+ Eyes:['Original','Focus','Gentle','Attentive','Poised','None'],
+ Brows:['Original','Soft','Arched','Lifted','Bold','None'],
+ Nose:['Original','Button','None'],Mouth:['Original','Quiet smile','Grin','Calm','Smirk','None'],
+ Hat:['None','Bow','Spruce','Artist','Cap'],Frames:['None','Brass','Wire'],
+ Earrings:['None','Gold','Hoops','Star','Turquoise'],Accents:['None','Piercings'],
+ Outfit:['Woodland','Coast','Plum coat','Varsity','Bluff','Academy','Ranger','Harbor','Meadow','Pass'],
+ Scene:['Woodland','Study','Coast']
+};
+/*FITTING*/
+const palette={hatColor:'#9b5332',frames:'#ce9a47',skin:'#ffc18b',hair:'#a44a28',brows:'#703521',iris:'#683c28',accessory:'#b7572a',primary:'#786441',secondary:'#e5b996',metal:'#d3984c'};
+const labels={accessory:'Braid tie',hatColor:'Hat dye',primary:'Primary cloth',secondary:'Secondary cloth',metal:'Metal'};
 for(const [k,v] of Object.entries(options)){
  $('choices').insertAdjacentHTML('beforeend','<label>'+k+'<select id="'+k+'"></select></label>');
  for(const name of v)$(k).add(new Option(name,name));
@@ -112,11 +123,11 @@ function sprite(name,channel,mid){
  if(channel!=="hair"&&$(channel).value===palette[channel])return images[name];
  const img=images[name],w=img.width,h=img.height;
  tmp.clearRect(0,0,1024,1024);tmp.drawImage(img,0,0);
- const pixels=tmp.getImageData(0,0,w,h),d=pixels.data,color=rgb($(channel).value);
+ const pixels=tmp.getImageData(0,0,w,h),d=pixels.data,color=rgb($(channel).value),hairRef=rgb(palette.hair);
  for(let i=0;i<d.length;i+=4){
    if(!d[i+3])continue;
    if(channel==='hair'){
-     tint(d,i,channel,color,rgb(palette.hair));
+     tint(d,i,channel,color,hairRef);
      continue
    }
    const v=.28*d[i]+.58*d[i+1]+.14*d[i+2];
@@ -154,6 +165,8 @@ function drawPlait(sweep,hat,isolate){
 // Source-space boundaries between painted brows and lid creases.
 // Register the exposed eyes by pupil, independent of the sprite margins.
 const eyeFit={
+ AttentiveL:['M0 0H122',55,48,.48,.55],AttentiveR:['M0 0H195',65,61,.52,.55],
+ PoisedL:['M0 17L30 18L60 24L86 37L108 50L122 58',56,61,.49,.55],PoisedR:['M0 58L32 47L61 43L93 30L130 22L175 18L222 22',83,75,.48,.52],
  FocusL:['M0 24L30 20L60 30L70 34L90 51L119 73',58,73,.51,.64],
  FocusR:['M0 69L30 51L60 36L100 25L150 21L210 32',73,77,.49,.63],
  GentleL:['M0 31H112',53,80,.53,.56],
@@ -168,13 +181,17 @@ function fittedEye(name,far){
 }
 function styleHair(name,isolate){
  const hair=sprite(name,'hair',87);
+ const reverse=['Breeze','Fringe','Wisp'].includes(name);
  if(name==='Feather'){g.save();g.globalCompositeOperation='destination-over';g.clip(new Path2D('M281 161H391V330H283Z'));g.drawImage(hair,262,28,570,455);g.restore()}
  const [x,y,w,h]={
    Curls:[135,7,670,462],
    Feather:[209,17,585,487],
+   Undercut:[135,5,597,375],Breeze:[212,8,591,431],
+   Fringe:[217,18,617,467],Tousled:[159,4,636,387],Wisp:[163,8,614,450],
    Crop:[284,48,491,426]
  }[name];
  g.save();
+ if(reverse){g.translate(1024,0);g.scale(-1,1)}
  g.globalCompositeOperation='destination-over';
  g.drawImage(hair,x,y,w,h);
  if(name==='Curls'){
@@ -192,11 +209,13 @@ function styleHair(name,isolate){
  // Place fringe and temples above the skin, leaving the ear uncovered.
  g.save();
  g.clip(new Path2D('M0 0H1024V319L722 364Q672 293 629 364Q596 310 594 295L414 291L326 308L294 455H0Z'));
+ if(reverse){g.translate(1024,0);g.scale(-1,1)}
  g.drawImage(hair,x,y,w,h);
  g.restore();
 }
 function drawOutfit(value){
- if(value==='Woodland')g.drawImage(images.outfit,0,0);
+ if(wardrobe[value])garment(value);
+ else if(value==='Woodland')g.drawImage(images.outfit,0,0);
  else{
    g.save();g.translate(542,578);g.rotate(.05);
    g.drawImage(images.Coast,-568,0,1172,506);g.restore();
@@ -239,7 +258,7 @@ function render(isolate=false){
    // Carry the temple under the outer brow when the arch moves.
    g.drawImage(plate('clean',['skin']),342,251,23,42,322,251,23,42);
  }
- if(v.Outfit==='Coast'){
+ if(wardrobe[v.Outfit]){garment(v.Outfit);neckline(v.Outfit,clean)}else if(v.Outfit==='Coast'){
    drawOutfit(v.Outfit);
    // Use the neckline of the inner shirt as the occlusion boundary.
    g.save();
@@ -268,43 +287,47 @@ function render(isolate=false){
    if(k==='near-brow'&&opt==='Original'&&!sweep){
      g.drawImage(sprite('BoldR','brows',68),430,224,112,42);
    }else if(opt==='Original')g.drawImage(plate(k,[eye?'iris':brow?'brows':'skin']),0,0);
+   else if(k==='nose')g.drawImage(images.Button,12,11,50,38,374,359,43,33);
    else if(eye)fittedEye(opt+(far?'L':'R'),far);
    else if(brow){
     const [cx,cy,w,h]=far?[362,280,65,31]:[486,245,107,33];
     g.translate(cx,cy);g.rotate(-.11);g.drawImage(sprite(opt+(far?'L':'R'),'brows',68),-w/2,-h/2,w,h);
    }else{
-    const [w,h]=opt==='Grin'?[110,60]:opt==='Calm'?[90,12]:[99,20];
+    const [w,h]=opt==='Grin'?[110,60]:opt==='Smirk'?[101,26]:opt==='Calm'?[90,12]:[99,20];
     g.translate(449,437);g.rotate(-.12);g.drawImage(images[opt],-w/2,-h*.28,w,h)
    }
    g.restore()
  }
- if(braid)drawPlait(sweep,v.Hat,isolate);
  g.save();
- if(v.Hat==='Spruce'){
-   g.clip(new Path2D('M309 237Q430 171 714 207L749 372L783 439L812 600V1024H0V570L294 320Z'))
+ if(headwear[v.Hat]){
+   g.clip(new Path2D('M0 340L314 231Q520 135 716 220L1024 305V1024H0Z'));
  }
+ if(braid)drawPlait(sweep,v.Hat,isolate);
+ else if(rearFits[v.Back])rearLock(v.Back,isolate);
+ g.restore();
+ g.save();capClip(v.Hat);
  if(sweep&&!braid){
    g.save();
    g.clip(new Path2D('M0 0H1024V528H803Q791 532 779 541L783 525Q771 527 750 520L743 529Q744 501 709 480Q688 463 654 462L646 495Q664 498 678 485Q671 501 642 503H0Z'));
    g.drawImage(plate('back-hair',['hair','accessory','skin']),0,0);g.restore()
  }
- if(sweep&&v.Frames==='Brass'&&!adj.frames[2]){
+ if(sweep&&v.Frames!=='None'&&!adj.frames[2]){
    // Pass the arm beneath the sweep while leaving the hinges above it.
    g.save();g.translate(...adj.frames.slice(0,2));
    g.beginPath();g.rect(575,0,449,1024);g.clip();
-   g.drawImage(plate('brassFit',['frames']),0,0);g.restore()
+   g.drawImage(frameArt(v.Frames),0,0);g.restore()
  }
  if(sweep){
-   if(v.Outfit==='Coast')g.clip(new Path2D('M0 0H1024V1024H450V565H380V1024H0Z'));
+   if(v.Outfit!=='Woodland')g.clip(new Path2D('M0 0H1024V1024H450V565H380V1024H0Z'));
    g.drawImage(plate('front-hair',['hair','skin']),0,0);
  }else if(v.Hair!=='None')styleHair(v.Hair,isolate);
  g.restore();
- if(v.Hat==='Bow')g.drawImage(images.Bow,263,-224,762,762);
- if(v.Hat==='Spruce')g.drawImage(images.Spruce,286,34,480,271);
- if(v.Frames==='Brass'&&!adj.frames[2]){
+ jewelry(v);
+ hatArt(v.Hat);
+ if(v.Frames!=='None'&&!adj.frames[2]){
    g.save();g.translate(...adj.frames.slice(0,2));
    if(sweep){g.beginPath();g.rect(0,0,575,1024);g.clip()}
-   g.drawImage(plate('brassFit',['frames']),0,0);g.restore()
+   g.drawImage(frameArt(v.Frames),0,0);g.restore()
  }
  }
  out.drawImage(images[v.Scene.toLowerCase()],0,0);
@@ -332,10 +355,14 @@ document.oninput=e=>{
  else adj[$('part').value]=[+$('dx').value,+$('dy').value,$('off').checked];
  render()
 };
+function frameArt(name){
+ return name==='Wire'?sprite('wireFit','frames',145):plate('brassFit',['frames'])
+}
 const ready=Promise.all(Object.entries(urls).map(async([k,url])=>{const im=new Image();im.src=url;await im.decode();images[k]=im})).then(()=>{
+ const wire=surface();fitWire(wire);images.wireFit=wire.canvas;
  const fit=surface();fitBrass(fit);images.brassFit=fit.canvas;
  images.mframes=fit.canvas;
- for(const k of [...Object.keys(palette),'clean-skin','clean-primary','clean-secondary','clean-metal']){tmp.clearRect(0,0,1024,1024);tmp.drawImage(images['m'+k],0,0);masks[k]=tmp.getImageData(0,0,1024,1024).data}
+ for(const k of [...Object.keys(palette).filter(k=>k!=='hatColor'),'clean-skin','clean-primary','clean-secondary','clean-metal']){tmp.clearRect(0,0,1024,1024);tmp.drawImage(images['m'+k],0,0);masks[k]=tmp.getImageData(0,0,1024,1024).data}
  preset()
 });
 </script></html>

@@ -1,39 +1,74 @@
 {
   "hair": {
+    "Undercut": "layers/22-Undercut.png",
+    "Breeze": "layers/22-Breeze.png",
     "Part": "layers/22-Part.png",
+    "Curls": "layers/22-Curls.png",
     "Crop": "layers/22-Crop.png",
-    "Feather": "layers/22-Feather.png",
-    "Curls": "layers/22-Curls.png"
+    "Fringe": "layers/22-Fringe.png",
+    "Tousled": "layers/22-Tousled.png",
+    "Wisp": "layers/22-Wisp.png",
+    "Feather": "layers/22-Feather.png"
   },
   "length": {
-    "Braid": "layers/22-Braid.png"
+    "Short": "layers/22-Short.png",
+    "Bob": "layers/22-Bob.png",
+    "Waves": "layers/22-Waves.png",
+    "Braid": "layers/22-Braid.png",
+    "Ponytail": "layers/22-Ponytail.png"
   },
   "eyes": {
-    "Gentle": "layers/22-Gentle.png",
-    "Focus": "layers/22-Focus.png"
+    "Attentive": "layers/22-Attentive.png",
+    "Poised": "layers/22-Poised.png",
+    "Focus": "layers/22-Focus.png",
+    "Gentle": "layers/22-Gentle.png"
   },
   "brows": {
+    "Lifted": "layers/22-Lifted.png",
+    "Soft": "layers/22-Soft.png",
     "Arched": "layers/22-Arched.png",
-    "Soft": "layers/22-Soft.png"
+    "Bold": "layers/22-Bold.png"
   },
   "nose": {
-    "Sculpted": "layers/22-Sculpted.png"
+    "Sculpted": "layers/22-Sculpted.png",
+    "Button": "layers/22-Button.png"
   },
   "mouth": {
-    "Laugh": "layers/22-Laugh.png",
     "Quiet smile": "layers/22-Quiet smile.png",
+    "Laugh": "layers/22-Laugh.png",
     "Grin": "layers/22-Grin.png",
-    "Calm": "layers/22-Calm.png"
+    "Calm": "layers/22-Calm.png",
+    "Smirk": "layers/22-Smirk.png"
   },
   "glasses": {
-    "Brass": "layers/22-Brass.png"
+    "Brass": "layers/22-Brass.png",
+    "Wire": "layers/22-Wire.png"
+  },
+  "earrings": {
+    "Hoops": "layers/22-Hoops.png",
+    "Gold": "layers/22-Gold.png",
+    "Turquoise": "layers/22-Turquoise.png",
+    "Star": "layers/22-Star.png"
+  },
+  "piercings": {
+    "Piercings": "layers/22-Piercings.png"
+  },
+  "jacket": {
+    "Plum coat": "layers/22-Plum coat.png",
+    "Varsity": "layers/22-Varsity.png",
+    "Bluff": "layers/22-Bluff.png",
+    "Academy": "layers/22-Academy.png",
+    "Woodland": "layers/22-Woodland.png",
+    "Ranger": "layers/22-Ranger.png",
+    "Harbor": "layers/22-Harbor.png",
+    "Meadow": "layers/22-Meadow.png",
+    "Coast": "layers/22-Coast.png",
+    "Pass": "layers/22-Pass.png"
   },
   "headwear": {
     "Bow": "layers/22-Bow.png",
-    "Spruce": "layers/22-Spruce.png"
-  },
-  "jacket": {
-    "Woodland": "layers/22-Woodland.png",
-    "Coast": "layers/22-Coast.png"
+    "Spruce": "layers/22-Spruce.png",
+    "Artist": "layers/22-Artist.png",
+    "Cap": "layers/22-Cap.png"
   }
 }

@@ -45,7 +45,7 @@ const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;');
    for(const k of [...keys,'front-hair','back-hair','head','outfit'])add(k,images[k]);
    preset();$('stress').click();add('Contrast');$('mirror').checked=true;render();add('Mirror stress');
    for(const n of [512,256,96]){preset();add(n+' px',out.canvas,n)}
-   for(const [a,b] of [['Eyes','Brows'],['Hair','Back'],['Hair','Hat'],['Frames','Eyes'],['Outfit','Hair'],['Mouth','Nose']]){
+   for(const [a,b] of [['Eyes','Brows'],['Hair','Back'],['Hair','Hat'],['Frames','Eyes'],['Outfit','Hair'],['Mouth','Nose'],['Earrings','Accents'],['Outfit','Back'],['Hat','Back'],['Frames','Brows'],['Earrings','Outfit']]){
      for(const x of options[a])for(const y of options[b]){
        preset({[a]:x,[b]:y});add(a+' '+x+' / '+b+' '+y)
      }
