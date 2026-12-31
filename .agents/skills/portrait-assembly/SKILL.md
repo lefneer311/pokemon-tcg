@@ -1,0 +1,13 @@
+---
+name: portrait-assembly
+description: Use for the offline avatar compositor, layer order, selection model, palette swaps, clipping, depth, mirroring or export.
+---
+
+# Assemble the registered pieces
+
+Read AGENTS.md, portrait-studio/PLAN.md and REVIEW.md. Run the registry check. Load only declared studio IDs for the exact view and family. Missing or rejected inputs must be reported. Keep unrelated game data outside the renderer.
+
+1. Resolve each saved choice to an ordered group of depth pieces. Publish the actual owner-to-input trace including asset IDs, digests, masks and material choices. Keep owner names stable even if an option has several depth pieces.
+2. Start from empty pixels each time. Use ordinary source-over and registered coordinates. Apply local clipping, skin-safe contact shadows and shared pigment ramps. Separate far and near glasses and braid segments where depth changes. No whole-image replacement, pixel patches or hidden asset switches.
+3. Draw the subject separately from the scene. Mirror the subject only when allowed. Preserve transparent export and add independent controls for inspection, including off states, shadow suppression and select-one-layer views.
+4. Return the raw RGBA frame and input trace alongside the preview. Verify a second independent stack from the same default-color exports. Test click-order independence, local changes and exposed surfaces with portrait-review.

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "canvas": [1024, 1024],
+  "views": ["three-quarter", "front", "front-up", "three-quarter-up", "over-shoulder", "over-shoulder-up"],
+  "choicesPerView": { "min": 5, "max": 10 },
+  "slots": ["eyes", "brows", "nose", "mouth", "hair-front", "hair-rear", "eyewear", "earrings", "headwear", "outfit"],
+  "shared": ["background"],
+  "materials": ["skin", "iris", "hair", "brows", "frames", "tie", "headwear", "accessory", "primary", "secondary"],
+  "pilot": {
+    "brows": ["off", "tapered", "arched"],
+    "hair-front": ["off", "sweep", "short"],
+    "hair-rear": ["off", "nape", "braid"],
+    "outfit": ["base", "open-collar"],
+    "remainingFace": ["off", "on"]
+  }
+}

@@ -1,0 +1,13 @@
+---
+name: portrait-review
+description: Use for player avatar regression tests, rendered evidence, milestone handoff, artistic review and recording a real approval or rejection.
+---
+
+# Verify a submission
+
+Read AGENTS.md and portrait-studio/REVIEW.md. Identify the current milestone and what the studio actually renders.
+
+1. Run both commands in portrait-studio/README.md. Check provenance against source files and actual tool inputs. A passing registry cannot detect false declarations or hidden dependencies inside an editable file.
+2. Run the milestone-specific swaps in the actual preview whenever available. Record configuration IDs, changed areas, traces, isolated layers and visible failures. Count planned and rendered cases separately. An empty registry or synthetic suite provides no artistic evidence.
+3. Inspect near/far perspective, identity, exposed joins, eyebrow tails, collar, compressed hair, color continuity, cast shadows and small-size readability. Compare at matched head scale. Verify the tests fail on a controlled broken copy.
+4. Report technical results, your visual assessment, unresolved work and the next smallest action separately. Cite the actual reviewer decision before recording approval. Keep future tasks and rejected artwork out of approved inputs. Update the milestone handoff with evidence only.
