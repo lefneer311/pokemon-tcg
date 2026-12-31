@@ -5,6 +5,9 @@ description: Use before any player component drawing, image generation, in-place
 
 # Draw a component in context
 
+**01A takes precedence.** Do not begin this work until the user approves the specific finished illustration. Use that approved reference for fit, drawing each hidden surface independently.
+
+
 Read AGENTS.md, the handoff and the relevant row of portrait-studio/PLAN.md. Check the registry and milestone. For roughs use current construction. For finished work verify the design decision and source revision. Missing guides go to portrait-pose.
 
 1. Record the choice, view, depth pieces, materials, controls it may affect, prohibited regions and two contrasting neighbors. List the exact local inputs before any tool call that produces art.

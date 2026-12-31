@@ -1,8 +1,12 @@
 # Evidence required for a review
 
+## 01A · Whole illustration only
+
+Show the original at full size. Evaluate the neck joining the shoulder girdle, unequal shoulder slopes, head balance, natural gaze, clothing drape and Academy finish. Log version, prompt, source, review status and limitations. A chat-only result must be preserved as exact bytes and registered before any later use. Record explicit user approval against its revision. No guide, segmentation, component tests or extraction at this stage. Later recomposition should preserve the approved visual character. Draw occluded surfaces independently.
+
 ## Register inputs before using them
 
-Start with an empty registry. For each new file under `portrait-studio/assets/`, add an entry to assets.json. Paths are relative to the studio. Use a new ID and path for each revision. The following example describes the fields only. Replace the sample values with real observations.
+Keep existing records and exclude rejected inputs. For each new file under `portrait-studio/assets/`, add an entry to assets.json. Paths are relative to the studio. Use a new ID and path for each revision. The following example describes the fields only. Replace the sample values with real observations.
 
 ```json
 {

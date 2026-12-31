@@ -5,6 +5,9 @@ description: Use for player avatar regression tests, rendered evidence, mileston
 
 # Verify a submission
 
+**01A takes precedence.** Review the whole portrait per REVIEW.md and run the two handoff checks. Wait for explicit image approval. Defer all component evidence and swaps until later milestones.
+
+
 Read AGENTS.md and portrait-studio/REVIEW.md. Identify the current milestone and what the studio actually renders.
 
 1. Run both commands in portrait-studio/README.md. Check provenance against source files and actual tool inputs. A passing registry cannot detect false declarations or hidden dependencies inside an editable file.

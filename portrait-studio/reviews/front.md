@@ -1,3 +1,5 @@
+**Rejected by the user for shoulder anatomy. Archived only.**
+
 # Sol • relaxed forward • anatomy 01
 
 2026-12-31, workspace clock. User revoked anatomy approval and retained the layered method. Tavi and descendants retired. The new user-specified frontal pose supersedes the initial mild turn. Separate future pose — torso turned away, head looking back in reverse quarter view. Reconstruct the far orbit, neck rotation, ears, clavicles and braid depth for that view.

@@ -2548,7 +2548,7 @@
     "id": "sol-axes",
     "path": "assets/front/sol/rough/axes.svg",
     "sha256": "d278adfd110cc2e2a6f9af7058699d2aa0a931fbfa7d0bed3b8ec55074a5fbb8",
-    "status": "draft",
+    "status": "rejected",
     "origin": "new",
     "inputs": [],
     "notes": "Fresh drawing on blank registration. No image inputs."
@@ -2557,7 +2557,7 @@
     "id": "sol-front-zone",
     "path": "assets/front/sol/rough/front-zone.svg",
     "sha256": "afb120d6a42465b3afc5641e46dcd78032c7afe7a5a44925bc9b44c977c0bb8c",
-    "status": "draft",
+    "status": "rejected",
     "origin": "new",
     "inputs": [],
     "notes": "Fresh drawing on blank registration. No image inputs."
@@ -2566,7 +2566,7 @@
     "id": "sol-brow-zone",
     "path": "assets/front/sol/rough/brow-zone.svg",
     "sha256": "92f960623025f00d250912b5f7b103550d0855aa6dc6f609849f0e4edf5edb3e",
-    "status": "draft",
+    "status": "rejected",
     "origin": "new",
     "inputs": [],
     "notes": "Fresh drawing on blank registration. No image inputs."
@@ -2575,7 +2575,7 @@
     "id": "sol-braid-zone",
     "path": "assets/front/sol/rough/braid-zone.svg",
     "sha256": "d701a261c2b15870e515bb762f3f8774da1e23b640e5ddcefa30e7762c465628",
-    "status": "draft",
+    "status": "rejected",
     "origin": "new",
     "inputs": [],
     "notes": "Fresh drawing on blank registration. No image inputs."
@@ -2584,7 +2584,7 @@
     "id": "sol-jacket-zone",
     "path": "assets/front/sol/rough/jacket-zone.svg",
     "sha256": "831d78f255f7220c859a42c7e13e5f43935e083c67c9a15dbaa99c53bc59315b",
-    "status": "draft",
+    "status": "rejected",
     "origin": "new",
     "inputs": [],
     "notes": "Fresh drawing on blank registration. No image inputs."
@@ -2593,7 +2593,7 @@
     "id": "sol-protect-zone",
     "path": "assets/front/sol/rough/protect-zone.svg",
     "sha256": "e52624ee3a416997306a37c1ea533faf6d41654b0e8f47e436e76336df66288a",
-    "status": "draft",
+    "status": "rejected",
     "origin": "new",
     "inputs": [],
     "notes": "Fresh drawing on blank registration. No image inputs."
@@ -2602,7 +2602,7 @@
     "id": "sol-torso",
     "path": "assets/front/sol/rough/torso.svg",
     "sha256": "715c90030dfd7dfffa7f6d6fb80aa63f7c36ee9058376e4fbc42701f555a796a",
-    "status": "draft",
+    "status": "rejected",
     "origin": "new",
     "inputs": [],
     "notes": "Fresh drawing on blank registration. No image inputs."
@@ -2611,7 +2611,7 @@
     "id": "sol-cotton",
     "path": "assets/front/sol/rough/cotton.svg",
     "sha256": "0e30d098084847b4b712393ad68cc9e4512dff662ded55427eb8cbfff1d82b24",
-    "status": "draft",
+    "status": "rejected",
     "origin": "new",
     "inputs": [],
     "notes": "Fresh drawing on blank registration. No image inputs."
@@ -2620,7 +2620,7 @@
     "id": "sol-rear",
     "path": "assets/front/sol/rough/rear.svg",
     "sha256": "0a1abf945338c22925426e044ba345b55dfc301e8f0faee2c257fdec0c5bf8c6",
-    "status": "draft",
+    "status": "rejected",
     "origin": "new",
     "inputs": [],
     "notes": "Fresh drawing on blank registration. No image inputs."
@@ -2629,7 +2629,7 @@
     "id": "sol-jacket",
     "path": "assets/front/sol/rough/jacket.svg",
     "sha256": "8210010ea656513fd4b17a5ce28dd02a7a517f6623f6ac4c0ad053668cb7e00f",
-    "status": "draft",
+    "status": "rejected",
     "origin": "new",
     "inputs": [],
     "notes": "Fresh drawing on blank registration. No image inputs."
@@ -2638,7 +2638,7 @@
     "id": "sol-skull",
     "path": "assets/front/sol/rough/skull.svg",
     "sha256": "4e12538f60de08e2ecff117d7e0806863f3f0be6052368c1f22ffc08b2995700",
-    "status": "draft",
+    "status": "rejected",
     "origin": "new",
     "inputs": [],
     "notes": "Fresh drawing on blank registration. No image inputs."
@@ -2647,7 +2647,7 @@
     "id": "sol-eyes",
     "path": "assets/front/sol/rough/eyes.svg",
     "sha256": "dd445215d88d6b248a36c8e147cc9d223a1358d829395a28b3c75df769a0c6e9",
-    "status": "draft",
+    "status": "rejected",
     "origin": "new",
     "inputs": [],
     "notes": "Fresh drawing on blank registration. No image inputs."
@@ -2656,7 +2656,7 @@
     "id": "sol-brows",
     "path": "assets/front/sol/rough/brows.svg",
     "sha256": "eb8174d3bbefdacdddbc4305f77821e40f851048eaff80c4c16317194cb57290",
-    "status": "draft",
+    "status": "rejected",
     "origin": "new",
     "inputs": [],
     "notes": "Fresh drawing on blank registration. No image inputs."
@@ -2665,7 +2665,7 @@
     "id": "sol-nose",
     "path": "assets/front/sol/rough/nose.svg",
     "sha256": "37ae1ea1c51cad17cf31c992a1388d803ed2a1fe7e9513b4258de071b712e7eb",
-    "status": "draft",
+    "status": "rejected",
     "origin": "new",
     "inputs": [],
     "notes": "Fresh drawing on blank registration. No image inputs."
@@ -2674,7 +2674,7 @@
     "id": "sol-smile",
     "path": "assets/front/sol/rough/smile.svg",
     "sha256": "750187eca94d929c27074a0cc90784ec7bdec61316828fef797add7482990458",
-    "status": "draft",
+    "status": "rejected",
     "origin": "new",
     "inputs": [],
     "notes": "Fresh drawing on blank registration. No image inputs."
@@ -2683,7 +2683,7 @@
     "id": "sol-drops",
     "path": "assets/front/sol/rough/drops.svg",
     "sha256": "28c1a70442d72ae9caf3de061f9385d215acfef73541e6d9c2c323127f278b05",
-    "status": "draft",
+    "status": "rejected",
     "origin": "new",
     "inputs": [],
     "notes": "Fresh drawing on blank registration. No image inputs."
@@ -2692,7 +2692,7 @@
     "id": "sol-short",
     "path": "assets/front/sol/rough/short.svg",
     "sha256": "ab1ca1be1f751f6faa422ddf57f4038c7bc14149234ebad39fca958d5aefbf34",
-    "status": "draft",
+    "status": "rejected",
     "origin": "new",
     "inputs": [],
     "notes": "Fresh drawing on blank registration. No image inputs."
@@ -2701,7 +2701,7 @@
     "id": "sol-sweep",
     "path": "assets/front/sol/rough/sweep.svg",
     "sha256": "d0461e5336c16102710eb47562b398a4f2db4b2c20dc652d2c92a45118b3adf9",
-    "status": "draft",
+    "status": "rejected",
     "origin": "new",
     "inputs": [],
     "notes": "Fresh drawing on blank registration. No image inputs."
@@ -2710,7 +2710,7 @@
     "id": "sol-plait",
     "path": "assets/front/sol/rough/plait.svg",
     "sha256": "5db3ff70e16d6e1663573fc7e7cff41a2dcca836914b0c7d2336d16c3067441c",
-    "status": "draft",
+    "status": "rejected",
     "origin": "new",
     "inputs": [],
     "notes": "Fresh drawing on blank registration. No image inputs."
@@ -2719,7 +2719,7 @@
     "id": "sol-tail",
     "path": "assets/front/sol/rough/tail.svg",
     "sha256": "1af59198df5d8ccca236251f0b04042afe8d249b6867ce14a319a2d13a59c6dc",
-    "status": "draft",
+    "status": "rejected",
     "origin": "new",
     "inputs": [],
     "notes": "Fresh drawing on blank registration. No image inputs."
@@ -2728,7 +2728,7 @@
     "id": "sol-wrap",
     "path": "assets/front/sol/rough/wrap.svg",
     "sha256": "8f73e9ae5062b64f7b0b015d1b890a2bf2537e5d7614cc11bc151d7cbe03cca5",
-    "status": "draft",
+    "status": "rejected",
     "origin": "new",
     "inputs": [],
     "notes": "Fresh drawing on blank registration. No image inputs."
@@ -2737,7 +2737,7 @@
     "id": "sol-axes-rgba",
     "path": "assets/front/sol/rough/axes.png",
     "sha256": "551544258bd933c3991a18003a643933c1dd16a3bb5baa74a811f4ce0c290c13",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-axes"
@@ -2748,7 +2748,7 @@
     "id": "sol-front-zone-rgba",
     "path": "assets/front/sol/rough/front-zone.png",
     "sha256": "41dd515b733c2fe2ed3272674d3612c696913032ae66ebdb1fda9ec153ce7e8a",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-front-zone"
@@ -2759,7 +2759,7 @@
     "id": "sol-brow-zone-rgba",
     "path": "assets/front/sol/rough/brow-zone.png",
     "sha256": "d6faac09ee918c168e30b78695ad5f12d387da53a116716d950b76d03c1ede23",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-brow-zone"
@@ -2770,7 +2770,7 @@
     "id": "sol-braid-zone-rgba",
     "path": "assets/front/sol/rough/braid-zone.png",
     "sha256": "61e2762399c9aba63045b1b8e1cb1fdf64964eb15be314089f5ac3fb1342e187",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-braid-zone"
@@ -2781,7 +2781,7 @@
     "id": "sol-jacket-zone-rgba",
     "path": "assets/front/sol/rough/jacket-zone.png",
     "sha256": "1cb71c931f149a5effeb881b02ae9b2d47c05c271f46c8db0f5f7d399b817c0e",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-jacket-zone"
@@ -2792,7 +2792,7 @@
     "id": "sol-protect-zone-rgba",
     "path": "assets/front/sol/rough/protect-zone.png",
     "sha256": "f98970731273694aea4eebee841614a10b36ee58a0b26dd13d4c12c28c93e669",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-protect-zone"
@@ -2803,7 +2803,7 @@
     "id": "sol-torso-rgba",
     "path": "assets/front/sol/rough/torso.png",
     "sha256": "32dc0a94f82db56b149b42cbaaeb32a1f47e45470691d27f3bfa19e5f644e216",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-torso"
@@ -2814,7 +2814,7 @@
     "id": "sol-cotton-rgba",
     "path": "assets/front/sol/rough/cotton.png",
     "sha256": "c3f1d7f1454c318eb43c8398b6552d80f9d435ffc858a49e0a69aba2e871e2ad",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-cotton"
@@ -2825,7 +2825,7 @@
     "id": "sol-rear-rgba",
     "path": "assets/front/sol/rough/rear.png",
     "sha256": "55af52dea9cf642626a96893ccc5c3f918b24e4319f9d79683c66464df026425",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-rear"
@@ -2836,7 +2836,7 @@
     "id": "sol-jacket-rgba",
     "path": "assets/front/sol/rough/jacket.png",
     "sha256": "7ed8ecd379dd1d7faabe3dc859f14618fe079b41d6b853c6e29b9ad0b603ef57",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-jacket"
@@ -2847,7 +2847,7 @@
     "id": "sol-skull-rgba",
     "path": "assets/front/sol/rough/skull.png",
     "sha256": "e2b55a88fb6fbeec21d709c31913c7e59e05114efd494e2e2317fc579274d005",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-skull"
@@ -2858,7 +2858,7 @@
     "id": "sol-eyes-rgba",
     "path": "assets/front/sol/rough/eyes.png",
     "sha256": "e997d375ec27412bdc314e40d9953d6c57de15da38c0895dfaf13073c4f511ca",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-eyes"
@@ -2869,7 +2869,7 @@
     "id": "sol-brows-rgba",
     "path": "assets/front/sol/rough/brows.png",
     "sha256": "28367a9b59ec11110821f10198251831b0b1ca28ed9d0e1c45602561a6b4d52c",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-brows"
@@ -2880,7 +2880,7 @@
     "id": "sol-nose-rgba",
     "path": "assets/front/sol/rough/nose.png",
     "sha256": "69f740b1a892d0aa913add69c94bd3c33b76c27c7210f64d90c2f1b094cf4824",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-nose"
@@ -2891,7 +2891,7 @@
     "id": "sol-smile-rgba",
     "path": "assets/front/sol/rough/smile.png",
     "sha256": "883d2dc83c7e7ab83d142dbd727e21ffdc3b5042cf3f9ba02c414b5fecb39286",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-smile"
@@ -2902,7 +2902,7 @@
     "id": "sol-drops-rgba",
     "path": "assets/front/sol/rough/drops.png",
     "sha256": "1dadd27d169a42c31124b8660f45530b7563f2d6aeb0399593b9f3efd733b173",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-drops"
@@ -2913,7 +2913,7 @@
     "id": "sol-short-rgba",
     "path": "assets/front/sol/rough/short.png",
     "sha256": "1bca7fc03eb90d31b0d98044b425f3a1a047c59c2a5d3af850b58c3319a8bd36",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-short"
@@ -2924,7 +2924,7 @@
     "id": "sol-sweep-rgba",
     "path": "assets/front/sol/rough/sweep.png",
     "sha256": "60c45ff7ed437216c7d1b2bca8641b2a5bed4433c034b8853b4d840e809940b5",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-sweep"
@@ -2935,7 +2935,7 @@
     "id": "sol-plait-rgba",
     "path": "assets/front/sol/rough/plait.png",
     "sha256": "c05f37b0fb1a386e9f8de5729c06ec10193960304475dd8e4c1469dcfc6083ad",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-plait"
@@ -2946,7 +2946,7 @@
     "id": "sol-tail-rgba",
     "path": "assets/front/sol/rough/tail.png",
     "sha256": "c8e9a893dedcb69065333c6b6d08356ac799fc6822ed6be25004e31777b60cad",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-tail"
@@ -2957,7 +2957,7 @@
     "id": "sol-wrap-rgba",
     "path": "assets/front/sol/rough/wrap.png",
     "sha256": "9b03183ec361d525382f35f7c6e37bfa11b225be85f127eb6afc1f07ec4ed1e0",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-wrap"
@@ -2968,7 +2968,7 @@
     "id": "sol-form",
     "path": "assets/front/sol/rough/form.png",
     "sha256": "8f686462644d9bd37e75d5f575698c52c6ca15e388bc295b945cb6142f2f64e1",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-torso-rgba",
@@ -2984,7 +2984,7 @@
     "id": "sol-tee",
     "path": "assets/front/sol/rough/tee.png",
     "sha256": "0c6bb045cccbfefb29e1157101e1586587eabc69f476af7c763d5c3902c998c0",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-torso-rgba",
@@ -3001,7 +3001,7 @@
     "id": "sol-clean",
     "path": "assets/front/sol/rough/clean.png",
     "sha256": "05c0c1152d59753a90fc352e0701346ebd29324194151703b49486ef0404c800",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-rear-rgba",
@@ -3021,7 +3021,7 @@
     "id": "sol-short-braid",
     "path": "assets/front/sol/rough/short-braid.png",
     "sha256": "c7db32190f0e202f88cf3602a6eee32c7c43d9a05196dc6a5d3b1a6e26620b8b",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-rear-rgba",
@@ -3045,7 +3045,7 @@
     "id": "sol-sweep-braid",
     "path": "assets/front/sol/rough/sweep-braid.png",
     "sha256": "14e3e077f9054d28ccd335271998aec6ac3f7d44f79f411a2ad837996040246e",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-rear-rgba",
@@ -3069,7 +3069,7 @@
     "id": "sol-free",
     "path": "assets/front/sol/rough/free.png",
     "sha256": "10551faba52979af2ca5d91121951ab35ce9c1773552e7100db048957712f23d",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-rear-rgba",
@@ -3090,7 +3090,7 @@
     "id": "sol-cropped",
     "path": "assets/front/sol/rough/cropped.png",
     "sha256": "a435d757a91603af22ca5a472f8d7dc3e9b8260c4364d5d761b2d9ec4c5a9353",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-rear-rgba",
@@ -3111,7 +3111,7 @@
     "id": "sol-overlay",
     "path": "assets/front/sol/rough/overlay.png",
     "sha256": "12cef9ee873d58f4240d0feb14f505f29abf3e2ee53a3d294284657f8d994b15",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-rear-rgba",
@@ -3136,7 +3136,7 @@
     "id": "sol-review",
     "path": "assets/front/sol/rough/review.png",
     "sha256": "34398d0662c8739d61ba05d0960f314d7699a595d7173cc3801b3f6b43d91621",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-form",
@@ -3154,7 +3154,7 @@
     "id": "sol-layers",
     "path": "assets/front/sol/rough/layers.png",
     "sha256": "638c147aada4d5b9c531621092532b35195c2a70370f174be7f127d07981439a",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-torso-rgba",
@@ -3179,7 +3179,7 @@
     "id": "sol-circle",
     "path": "assets/front/sol/rough/circle.png",
     "sha256": "6ce280ab8fa4b3a50e8417d3c557e09bfab14d1b4d68001d4beb4378853d0e9c",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-sweep-braid",
@@ -3192,11 +3192,20 @@
     "id": "sol-samples",
     "path": "assets/front/sol/rough/samples.png",
     "sha256": "2574e4d167f2c37030d6e33e3c1a913ac2909d2eb54cd37c5535d2d7618f8d6b",
-    "status": "draft",
+    "status": "rejected",
     "origin": "derived",
     "inputs": [
       "sol-sweep-braid"
     ],
     "notes": "Relaxed front, see reviews/front.md"
+  },
+  {
+    "id": "mira-forward-01",
+    "path": "assets/front/mira/illustration/forward-01.png",
+    "origin": "new",
+    "inputs": [],
+    "status": "draft",
+    "sha256": "e36a8e1000de92295f4f3a76a5e57e5e3d35fa887c5b43a9d9e64e4df2319f3b",
+    "notes": "Text-only generation. Plum-coat inspiration described in words. See reviews/forward.md."
   }
 ]

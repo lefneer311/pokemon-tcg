@@ -6,7 +6,8 @@
 
 | Step | Produce | Decision before expanding |
 |---|---|---|
-| 01 · Construction | Original three-quarter rough, fresh style samples, boundaries, overlaps and swaps from the first work order | Do the eyes follow the head turn, both fringes fit, and braid and collar meet the shoulder? Review the geometry before painting. |
+| 01A · Illustration | One finished transparent portrait in the Academy style. Resolve expression, anatomy, garment weight and lighting in the complete image. | Stop for explicit approval of this exact illustration. Revise the whole portrait if declined. |
+| 01B · Registration | After approval, study that image for axes, landmarks, boundaries and depth. Construct new guides, complete hidden surfaces and rough swaps. | Compare the assembly to the approved illustration at equal scale. Obtain fit approval before production layers. |
 | 02 · Independence | Approved construction painted in layers. Add a pair of eyes, nose, mouth and a complete brow pair. Build a minimal offline compositor and the six views in REVIEW. | Are the hidden surfaces complete? Does the same brow work bald and under the fringe? Verify the actual exported stack. |
 | 03 · Swaps | Add a second brow pair and a short nape. Finish both fringes and the braid. Render 108 diagnostic states and individual facial omissions. | Review visible changes, empty slots and reversibility. Repair the affected layer and rerun. |
 | 04 · Intersections | Fitted cap, glasses, earrings, second nose, high collar, contrasting pigments and two fresh scenes | Test the full high-risk groups listed in REVIEW. Resolve geometry before adding more styles. |
@@ -16,9 +17,9 @@
 
 Update the handoff when review evidence warrants it. Preserve rejected studies as rejected records, never as inputs to the next job.
 
-## The drawing system
+## The drawing system after illustration approval
 
-- Design the same person in every pose. Start with a mild turn to expose near/far problems. Later add frontal, upward and over-shoulder views. Mirror an assembled subject only where light, handedness and other asymmetry permit it. Leave scenes, UI and lettering fixed. A mirror shortcut must not change the player's identity.
+- Design the same person in every pose. Start relaxed and forward-facing. Repeat illustration approval separately for the reverse quarter-turn and subsequent views. Mirror an assembled subject only where light, handedness and other asymmetry permit it. Leave scenes, UI and lettering fixed. A mirror shortcut must not change the player's identity.
 - Use one 1024 × 1024 registration per pose and anatomy, origin at top left, x right, y down, in unmirrored pixels. A larger working drawing may export through a common scale. Do not trim and recenter parts individually. Keep hair and hats inside the intended square and check a circular crop.
 - Construct new geometry with editable paths and named marks. Define a scalp curve, hair overlap band, temples, eye axis, eyelid and brow tracks, nose bridge and projection, mouth axis, jaw, ear roots, neck edges, clavicles, sternum direction, unequal shoulder slopes and collar opening. Record depth as well as position. Store intended coverage and protected regions separately from candidate paint.
 - Draw the entire scalp, ears, jaw, neck, shoulders, upper arms and a modest neutral base garment. Preserve the jaw shadow on the anatomy. Complete the shoulder underneath long hair. Split the collar into rear and foreground. Use the same anatomy for every outfit in that view.

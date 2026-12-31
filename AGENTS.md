@@ -2,6 +2,8 @@
 
 These instructions apply to the new painted player avatar project. Other Story Mode work retains its existing workflow.
 
+**Illustration first.** For each pose present one fully rendered original portrait for explicit artistic approval. Stop there. Approval of workflow alone never authorizes registration, masks, layers or swaps. After approval derive registration from that exact illustration and draw complete independent surfaces. Never cut up the reference.
+
 1. Start with [the studio handoff](portrait-studio/README.md), its current milestone and the Academy art guide sections listed there. Run `node portrait-studio/check.mjs` from the repository root. Report missing inputs or a failed baseline before building on it.
 2. Use the repository skills under `.agents/skills/`. Read the relevant SKILL.md before each task, including revisions. Read them directly if the client does not auto-discover them.
    - New character, registration or pose → [portrait-pose](.agents/skills/portrait-pose/SKILL.md)

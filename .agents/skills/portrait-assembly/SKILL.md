@@ -5,6 +5,9 @@ description: Use for the offline avatar compositor, layer order, selection model
 
 # Assemble the registered pieces
 
+**01A takes precedence.** Do not begin this work until the user approves the specific finished illustration. Use that approved reference for fit, drawing each hidden surface independently.
+
+
 Read AGENTS.md, portrait-studio/PLAN.md and REVIEW.md. Run the registry check. Load only declared studio IDs for the exact view and family. Missing or rejected inputs must be reported. Keep unrelated game data outside the renderer.
 
 1. Resolve each saved choice to an ordered group of depth pieces. Publish the actual owner-to-input trace including asset IDs, digests, masks and material choices. Keep owner names stable even if an option has several depth pieces.
