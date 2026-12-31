@@ -1,3 +1,4 @@
+import { entrance, showEntrance } from './entrance.js';
 import { watchNotices } from './notices.js';
 import { equipment, trainerKit } from './playmat.js';
 import { backArt } from './league.js';
@@ -2534,7 +2535,19 @@ function versus(names, intro, encounter) {
   scene.innerHTML=side(0)+'<div class="vs-bolt"><b>VS</b></div>'+side(1)+'<button>Skip ›</button>';
   document.body.append(scene);
   return new Promise(resolve=>{
-    const timer=setTimeout(()=>scene.close(),2800);
+    const art = entrance(encounter);
+    let timer;
+    const matchup = () => { timer = setTimeout(()=>scene.close(), 2800); };
+    if (art) {
+      scene.classList.add('introducing');
+      const panel = showEntrance(scene, encounter, art);
+      timer = setTimeout(()=>{
+        if (!scene.open) return;
+        panel.remove();
+        scene.classList.remove('introducing');
+        matchup();
+      }, 4200);
+    } else matchup();
     scene.onclose=()=>{
       clearTimeout(timer);
       scene.remove();

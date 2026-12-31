@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { tunes, battleTheme, playlist, advance } from '../public/soundtrack.js';
 
 const all = Object.keys(tunes);
-assert.equal(all.length, 31);
+assert.equal(all.length, 36);
 assert.equal(playlist().mode, 'default');
 assert.deepEqual(playlist({songs:['unknown']}).songs, all);
 const allowed = ['story','summit','grove','relay'];
@@ -45,7 +45,7 @@ for (const beats of [64,72]) {
 let element;
 globalThis.Audio=class {
   constructor(url) { element=this; this.url=url; }
-  play() { this.paused=false; }
+  async play() { this.paused=false; }
   pause() { this.paused=true; }
   load() { this.error=null; }
 };
@@ -57,20 +57,51 @@ assert.equal(element.loop,true);
 track.pause();
 assert.ok(track.paused);
 element.error=true;
-track.loop=false;
+
 await track.play();
 assert.equal(element.error,null);
 assert.equal(track.paused,false);
+const shuffle=musicTrack('iron',()=>{ ended=true; },3);
+await shuffle.play();
 assert.equal(element.loop,false);
+for(let i=0;i<2;i++) {
+  element.onended();
+  assert.equal(ended,false);
+  assert.equal(element.currentTime,0);
+}
 element.onended();
 assert.ok(ended);
 delete globalThis.Audio;
 console.log('Loop boundary and fallback playback passed');
 
-const leaders = route.filter(scene => scene.badge);
+const leaders = route.filter(scene => scene.badge || scene.featured || scene.name==="Champion Gary");
 const themes = [...leaders, ...expeditions].map(battleTheme);
-assert.equal(new Set(themes).size, 12);
+assert.equal(new Set(themes).size, 17);
 assert.ok(themes.every(id => id !== 'table' && all.includes(id)));
 assert.deepEqual(expeditions.map(battleTheme), ['thunderhead','whiteout','sunfall','singularity']);
 assert.equal(battleTheme(), 'table');
-for (const scene of route.filter(scene => !scene.badge)) assert.equal(battleTheme(scene), 'table');
+for (const scene of route.filter(scene => !leaders.includes(scene))) assert.equal(battleTheme(scene), 'table');
+
+// A pause during pass two must preserve both elapsed passes and the position.
+let clock, source;
+globalThis.fetch = async () => ({ok:true,arrayBuffer:async()=>new ArrayBuffer(0)});
+globalThis.AudioContext = class {
+  constructor() { clock=this; this.currentTime=10; this.state='running'; }
+  decodeAudioData() { return {numberOfChannels:0,length:64000,sampleRate:8000,duration:8}; }
+  createGain() { return {gain:{},connect(){}}; }
+  createBufferSource() {
+    source={connect:node=>node,start(_,offset){this.offset=offset;},stop(time){this.until=time;},disconnect(){}};
+    return source;
+  }
+};
+const run=musicTrack('willow',()=>{},3);
+await run.play();
+assert.equal(source.loop,true);
+assert.equal(source.until,34);
+clock.currentTime=21;
+run.pause();
+clock.currentTime=50;
+await run.play();
+assert.equal(source.offset,3);
+assert.equal(source.until,63);
+console.log('Shuffle plays three times across pauses');

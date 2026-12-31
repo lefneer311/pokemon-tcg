@@ -6,33 +6,28 @@ import { t } from './i18n.js';
 const music = document.querySelector('#opt-music');
 const menu = document.querySelector('#opt-menu-music');
 const effects = document.querySelector('#opt-effects');
-const tracks = new Map();
+const tracks = new WeakMap();
 function loadList(key) {
   try { return playlist(JSON.parse(localStorage.getItem(key))); }
   catch { return playlist(); }
 }
 const lists = { match: loadList('match-playlist'), menu: loadList('menu-playlist') };
-let current, activeList;
+let current;
 
 function choose(list, fallback) {
   const id = list.mode === 'default' ? fallback :
     list.mode === 'shuffle' ? list.last || advance(list) : list.mode;
-  const audio = loop(id);
-  audio.loop = list.mode !== 'shuffle' || list.songs.length === 1;
-  activeList = list;
+  // Keep each playlist's progress independent, even when both use the same song.
+  const plays = list.mode === 'shuffle' && list.songs.length > 1 ? 3 : Infinity;
+  const prior = tracks.get(list);
+  if (prior?.id === id && prior.plays === plays) return prior.audio;
+  const audio = musicTrack(id, () => {
+    if (current !== audio || list.mode !== 'shuffle') return;
+    advance(list);
+    syncMusic();
+  }, plays);
+  tracks.set(list, { id, plays, audio });
   return audio;
-}
-
-function loop(name) {
-  if (!tracks.has(name)) {
-    const audio = musicTrack(name, () => {
-      if (current !== audio || activeList.mode !== 'shuffle') return;
-      advance(activeList);
-      syncMusic();
-    });
-    tracks.set(name, audio);
-  }
-  return tracks.get(name);
 }
 const clips = new Map();
 let playing = false;
@@ -63,7 +58,6 @@ function syncMusic() {
 
 export function matchAudio(active, scene) {
   matchTheme = battleTheme(scene);
-  if (active && !playing && lists.match.mode === 'shuffle') advance(lists.match);
   playing = active;
   syncMusic();
 }

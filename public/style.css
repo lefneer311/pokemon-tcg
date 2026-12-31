@@ -1990,3 +1990,64 @@ dialog.cup-zoom {width:96vw;max-width:96vw;max-height:96dvh;box-sizing:border-bo
 .kanto .kt-daily:not(:empty) {display:block;margin:6px 0;font-weight:700}
 .kanto .kt-rest:not([hidden]) {padding:10px;margin:8px 0;border-left:4px solid #db9d22;background:#e6aa291c;line-height:1.5}
 .kanto .kt-rest button {margin-top:6px}
+
+/* Story battle introduction. The original matchup follows in the same dialog. */
+.versus.introducing > :is(.vs-side,.vs-bolt) { display:none }
+.versus.introducing button { z-index:2 }
+.league-entry {
+  position:absolute; inset:0; background:center / cover;
+  isolation:isolate; overflow:hidden; color:#fff7de;
+  --unit:min(1vw,1.75dvh);
+}
+.league-entry::before,.league-entry::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+}
+.league-entry::before { background:linear-gradient(110deg,#091628e8,transparent 66%) }
+.league-entry::after { background:linear-gradient(transparent 65%,#081323eb),linear-gradient(90deg,#0b122438,transparent 70%); }
+.entry-hero,.entry-fans { position:absolute; bottom:0; object-fit:contain; object-position:bottom }
+.entry-hero { width:55%; height:96%; right:1%; filter:drop-shadow(-8px 4px 16px #0a0f214d) }
+.entry-fans { left:2%; width:45%; height:auto; bottom:16%; mask-image:linear-gradient(black 56%,transparent 99%) }
+.entry-fans.flipped { transform:scaleX(-1) }
+.entry-title { position:absolute; top:10%; left:5%; text-shadow:0 .12em .45em #16111a; font-size:calc(1.4 * var(--unit)); }
+.entry-badge { float:left; width:5.7em; margin-right:1em; filter:drop-shadow(0 4px 4px #17101bb3) }
+.entry-place { font:bold 1em/1.6 sans-serif; letter-spacing:.22em; text-transform:uppercase; color:#ffdc90; white-space:nowrap }
+.entry-title strong { display:block; font:italic bold 4em/1.12 Georgia,serif; letter-spacing:-.045em; white-space:nowrap }
+.entry-team { display:flex; position:absolute; bottom:6%; left:4%; gap:1vw; width:46%; z-index:1 }
+.entry-member {
+  flex:1; min-width:0; text-align:center; background:#142239; border:2px solid #f2d493; border-radius:.65em;
+  box-shadow:0 5px 18px #090b1c85; overflow:hidden; font:bold calc(1.45 * var(--unit))/1.85 Georgia,serif;
+}
+.entry-art { position:relative; overflow:hidden; aspect-ratio:1.52; display:grid; place-items:center; background:radial-gradient(ellipse at top,var(--element),#152238); border-bottom:1px solid #f2d493 }
+.entry-print,.entry-painting { position:absolute; display:block; }
+.entry-art .ei { position:absolute; top:12%; width:36%; height:auto; aspect-ratio:1; background:var(--element); box-shadow:inset 0 2px 4px #fff7,0 3px 5px #10162d99; border:1px solid #ffdfa3 }
+.entry-art .ei i { width:68%; height:68% }
+.entry-art small { position:absolute; bottom:0; color:#ffe2ac; font:bold .86em/1.8 sans-serif; letter-spacing:.08em }
+.entry-print { visibility:hidden; width:127%; max-width:none; top:-31%; left:-13.5% }
+.entry-print.loaded { visibility:visible }
+.entry-painting { inset:0; width:100%; height:100%; object-fit:contain }
+@media (max-aspect-ratio: 6/5) {
+  .league-entry { --unit: min(1.85vw,1.45dvh) }
+  .entry-title { top:5%; left:6% }
+  .entry-hero { height:73%; width:80%; right:-6%; bottom:10% }
+  .entry-fans { width:58%; left:-6%; bottom:26% }
+  .entry-member { font-size:min(3.2vw,2.1dvh) }
+  .entry-team { width:92%; bottom:9%; gap:2vw }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .entry-hero { --from:15%; animation:vs-slide .52s ease-out backwards }
+  .entry-title { --from:-12%; animation:vs-slide .35s ease-out backwards }
+  .entry-member { --from:-25%; animation:vs-slide .35s .2s ease-out backwards }
+  .entry-member:nth-child(2) { animation-delay:.3s }
+  .entry-member:nth-child(3) { animation-delay:.4s }
+}
+
+@media (max-aspect-ratio: 2/3) {
+  .entry-hero { width:101%; right:-14%; bottom:15% }
+  .entry-fans { width:68%; left:-7%; bottom:19%; z-index:1 }
+  .entry-title { font-size:3.3vw; top:9% }
+  .entry-title strong { font-size:3.55em }
+}
+.entry-member.painted-member { background:none; border-color:transparent; box-shadow:none; overflow:visible }
+.painted-member .entry-art { overflow:visible; background:none; border:none }
+.painted-member .entry-painting { top:auto; height:150%; object-position:bottom; filter:drop-shadow(0 3px 5px #10162d99) }
+.painted-member span { display:block; background:#142239; border:1px solid #f2d493; border-radius:2em }

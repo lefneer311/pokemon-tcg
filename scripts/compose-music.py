@@ -122,6 +122,13 @@ def render(name, score):
             if name not in charts and (i==0 or (fight and (i==2 or voice=="pulse"))): play(pos,0,2,'kick',.54 if fight else .25)
             if i%2 and voice!='flute': play(pos,0,1.6,'snare',.25 if fight else .09,-.13)
         if name in charts:
+            if name in ("glacier","iron","willow","wyrm","laurel"):
+                # A second voice answers the lead, opening into harmony at the midpoint.
+                for j in range(4):
+                    if bar%2 or bar>=8:
+                        play(start+j*4+2,notes[(bar+j)%3]+12,2.9,"flute" if bar<8 else "strings",.125,.35)
+                if bar%8==7:
+                    for j in range(4): play(start+12+j,notes[j%3]+12,1,"spark",.16,-.3)
             for hit in charts[name][3]:
                 play(start+hit,0,2,"kick",.52)
             if name in ("whiteout","singularity","sunfall","thunderhead"):

@@ -32,8 +32,8 @@ async function decode(ctx, id) {
 }
 
 let context;
-export function musicTrack(id, ended) {
-  let source, fallback, start, offset=0, generation=0, repeat=true, paused=true;
+export function musicTrack(id, ended, plays=Infinity) {
+  let source, fallback, start, offset=0, generation=0, completed=0, paused=true;
   const volume = id==='table' ? .28 : .22;
   function finish() {
     paused=true;
@@ -43,11 +43,6 @@ export function musicTrack(id, ended) {
   }
   return {
     get paused() { return fallback ? fallback.paused : paused; },
-    set loop(value) {
-      repeat=value;
-      if (source) source.loop=value;
-      if (fallback) fallback.loop=value;
-    },
     resume() {
       if (!fallback && context && context.state!=='running') context.resume().catch(()=>{});
     },
@@ -65,20 +60,30 @@ export function musicTrack(id, ended) {
         if (version!==generation) return;
         source=context.createBufferSource();
         source.buffer=buffer;
-        source.loop=repeat;
+        source.loop=true;
         const level=context.createGain();
         level.gain.value=volume;
         source.connect(level).connect(context.destination);
         source.onended=finish;
         start=context.currentTime-offset;
-        source.start(0,offset);
+        // Schedule the whole run on the audio clock so intermediate joins are gapless.
+        source.start(0,offset % buffer.duration);
+        if (Number.isFinite(plays)) source.stop(start + buffer.duration * plays);
       } catch {
         if (version!==generation) return;
         // Local app schemes and older browsers may only support media elements.
         fallback=new Audio('audio/'+id+'.mp3');
         fallback.volume=volume;
-        fallback.loop=repeat;
-        fallback.onended=finish;
+        fallback.loop=plays===Infinity;
+        fallback.onended=()=>{
+          if (++completed >= plays) {
+            completed=0;
+            finish();
+          } else {
+            fallback.currentTime=0;
+            fallback.play().catch(()=>{});
+          }
+        };
         return fallback.play();
       }
     },
@@ -87,7 +92,7 @@ export function musicTrack(id, ended) {
       if (fallback) return fallback.pause();
       paused=true;
       if (source) {
-        offset=(context.currentTime-start)%source.buffer.duration;
+        offset=context.currentTime-start;
         source.onended=null;
         source.stop();
         source.disconnect();

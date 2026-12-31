@@ -241,3 +241,26 @@ try {
   server.kill();
   await rm(tmp,{recursive:true,force:true});
 }
+
+// Each introduction must depict the actual opponent and three members of its deck.
+const {entrance} = await import('../public/entrance.js');
+const {eliteDecks} = await import('../public/kanto.js');
+const featuredBattles = route.filter(r=>r.badge || r.featured || r.name==='Champion Gary');
+assert.equal(featuredBattles.length,13);
+for (const scene of [...route,...expeditions]) {
+  const art = entrance(scene);
+  if (!featuredBattles.includes(scene)) {
+    assert.equal(art,undefined);
+    continue;
+  }
+  const list = eliteDecks[scene.deck] || DECKS[scene.deck].list;
+  assert.equal(new Set(art.cards).size,3);
+  for (const card of art.cards) {
+    assert.equal(card.kind,'pokemon');
+    assert.ok(list[card.id]>0,scene.name+' / '+card.name);
+  }
+  assert.equal(art.background,environment(scene));
+  for (const src of [art.fans,art.trainer]) await access('public/'+src);
+}
+assert.equal(entrance(),undefined);
+console.log('All 13 league introductions have valid deck members and layers');

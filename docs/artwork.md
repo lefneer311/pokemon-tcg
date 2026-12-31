@@ -130,3 +130,31 @@ role and elemental designs. The golden crane, blue-and-white condor, volcanic vu
 gray panther represent the four legendary battles. Reward cards remain
 visible separately. Use the trainer filenames in the catalog to substitute
 your own artwork. Trade portraits use the full trainer name, including the role.
+
+## League battle entrances
+
+The encounter venue, fans, trainer and three deck members are independent layers.
+Keep the original square portraits for the VS screen. The optional mounted
+`entrances/` folder accepts transparent WebP or PNG files using the IDs below.
+Match the trainer's face, hair, wardrobe, and expression to the corresponding
+`public/art/trainers/` reference. Use a centered chest-up cutout with the entire
+head in frame and a level shoulder crop at the bottom. Supporter pairs use a
+2:1 canvas. A deck member painting occupies a roughly square, bottom-aligned
+area above the nameplate. Leave transparent space around extremities. Check
+the full composition at 16:9 and 9:16, including readability above the Skip button.
+
+| Opponent | Trainer ID | Fan ID | Deck member IDs |
+| --- | --- | --- | --- |
+| Brock | brock | fans-0 | Brock's Rhydon (gym1-2), Brock's Graveler (gym1-40), Brock's Onix (gym1-69) |
+| Misty | misty | fans-1 | Misty's Starmie (gym1-56), Misty's Poliwhirl (gym1-53), Misty's Tentacruel (gym1-10) |
+| Lt. Surge | lt-surge | fans-2 | Lt. Surge's Magneton (gym1-8), Lt. Surge's Raticate (gym1-51), Lt. Surge's Pikachu (gym1-81) |
+| Erika | erika | fans-3 | Erika's Vileplume (gym1-5), Erika's Exeggutor (gym1-44), Erika's Gloom (gym1-46) |
+| Koga | koga | fans-4 | Koga's Beedrill (gym2-9), Koga's Weezing (gym2-50), Koga's Kakuna (gym2-47) |
+| Sabrina | sabrina | fans-4 | Sabrina's Alakazam (gym2-16), Sabrina's Haunter (gym2-55), Sabrina's Kadabra (gym2-58) |
+| Blaine | blaine | fans-0 | Blaine's Arcanine (gym2-1), Blaine's Charmeleon (gym2-31), Blaine's Dodrio (gym2-32) |
+| Giovanni | giovanni | fans-5 | Giovanni's Machoke (gym2-42), Giovanni's Nidorina (gym2-44), Giovanni's Nidorino (gym2-45) |
+| Lorelei | lorelei | fans-1 | Articuno (base3-2), Dewgong (base1-25), Lapras (base3-10) |
+| Bruno | bruno | fans-2 | Hitmonchan (base1-7), Machamp (base1-8), Hitmonlee (base3-7) |
+| Agatha | agatha | fans-4 | Haunter (base3-6), Gengar (base3-5), Golbat (base3-34) |
+| Lance | lance | fans-5 | Dragonair (base1-18), Dragonite (base3-4), Gyarados (base1-6) |
+| Champion Gary | champion-gary | fans-5 | Wigglytuff (base4-19), Wartortle (base4-63), Kadabra (base4-46) |

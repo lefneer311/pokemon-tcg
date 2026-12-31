@@ -492,14 +492,24 @@ playing audio. Menu music initially follows your saved match music preference. T
 panel previews the track until the panel closes. Saved browser preferences,
 including mute, take precedence.
 
-Each music selector offers **Default**, **Shuffle** or any of 31 tracks. Try Fernlight Café, Island Ferry or Starlit Waltz for menus,
+Each music selector offers **Default**, **Shuffle** or any of 36 tracks. Try Fernlight Café, Island Ferry or Starlit Waltz for menus,
 or Voltage Rush, Sparring Partners or Prism Pursuit for battles. Both selectors
-include all 31. Supported browsers decode tracks for continuous looping.
+include all 36. Supported browsers decode tracks for continuous looping.
 Default uses the Arcade and Story themes in their respective menus and
-a unique theme for each of the eight gym leaders and four legendary encounters. Other matches use Battle Table. Choose Shuffle to open a separate checklist
-for each selector. Keep at least one song selected. Each list plays through
-its selections before repeating. You can also change these choices in
+a unique theme for each of the eight gym leaders, four Elite Four members, the Kanto Champion and four legendary encounters. Other matches use Battle Table. Choose Shuffle to open a separate checklist
+for each selector. Keep at least one song selected. Shuffle plays each song three times before drawing another. Each list resumes independently after interruptions and cycles through its selections before repeating. You can also change these choices in
 match settings.
+
+Gym leaders, the Elite Four and the Champion get a skippable entrance before the VS screen.
+Each scene layers the venue, cheering fans, trainer and three featured deck members.
+The game uses the illustration window of each card, falling back to type and HP for
+unavailable or text-only prints. To supply a transparent character painting, put
+a PNG or WebP named for its card ID in the optional `entrances` folder of
+`CARD_ASSETS` (for example `entrances/gym1-56.webp`). Use a centered subject with
+transparent margins. The same folder accepts individual trainer cutouts such as
+`misty.webp` and supporter pairs named `fans-0.webp` through `fans-5.webp`.
+These cutouts are independent of the square portraits used in the VS screen.
+
 Creating a trainer account opens a short introduction to the starter deck,
 first battle and badges. Select **Replay introduction** in Story Mode to
 view it again without changing progress.
