@@ -9,6 +9,7 @@ import {access} from 'node:fs/promises';
 import {gameArt,versusArt,versusScenes} from '../public/artwork.js';
 import {stickerIds} from '../public/stickers.js';
 import {regionMap} from '../public/kanto-map.js';
+import {expeditions,trades} from '../public/exchanges.js';
 import {route} from '../public/kanto.js';
 import {matchupArt,badgeIcon,portrait,environment,deckBox,product} from '../public/story-art.js';
 import {CARDS,storyImages} from '../public/cards.js';
@@ -24,11 +25,21 @@ assert.equal(solo,'art/scenes/academy.webp');
 await access('public/'+solo);
 const pvpScene=matchupArt({npc:false});
 assert.ok(versusScenes.some(id=>gameArt('scenes',id)===pvpScene));
-for(const encounter of route) {
+const battles=[...route,...expeditions];
+assert.equal(new Set(battles.map(environment)).size,battles.length);
+for(const encounter of [...battles,...trades,{place:'Laboratory'}]) {
+  assert.ok(environment(encounter),encounter.place);
   const url=matchupArt({npc:true},encounter);
   assert.equal(url,environment(encounter)||solo);
   if(encounter.badge) assert.ok(url.startsWith('art/gyms/'));
   await access('public/'+url);
+}
+for(const q of expeditions.filter(q=>q.chamber)) {
+  const key='routes-'+q.chamber;
+  storyImages[key]='/card-art/routes/'+q.chamber+'.png';
+  assert.equal(environment(q),storyImages[key]);
+  assert.notEqual(environment(route.find(r=>r.place===q.place)),storyImages[key]);
+  delete storyImages[key];
 }
 assert.equal(stickerIds.length,18);
 assert.equal(new Set(Array.from({length:5}, (_,i)=>versusArt(()=>(i+.5)/5))).size,5);

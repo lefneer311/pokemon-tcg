@@ -44,11 +44,11 @@ export const trades = [
 // Side encounters use the normal server battle flow, outside the route sequence.
 export const expeditions = [
   ['Power Plant','Koga','base3-15',100,20,58,'Follow the power lines across Route 10 after earning Surf.'],
-  ['Seafoam Islands','Explorer Sol','base3-2',102,41,65,'Take the lower passage past the boulders to reach the frozen chamber.'],
-  ['Victory Road','Giovanni','base3-12',98,36,60,'With all eight badges, descend into the fire cavern before the League.'],
+  ['Seafoam Islands','Explorer Sol','base3-2',102,41,65,'Take the lower passage past the boulders to reach the frozen chamber.','seafoam-islands-frozen-chamber'],
+  ['Victory Road','Giovanni','base3-12',98,36,60,'With all eight badges, descend into the fire cavern before the League.','victory-road-fire-cavern'],
   ['Cerulean Cave','Champion Gary','base1-10',101,31,49,'Return to Cerulean as Champion and explore the deepest chamber.'],
-].map(([place,gate,id,energy,a,b,story],i)=>({
-  place,gate,id,story,unlock:after(gate),index:route.length+i,
+].map(([place,gate,id,energy,a,b,story,chamber],i)=>({
+  place,gate,id,story,chamber,unlock:after(gate),index:route.length+i,
   enemy:{lead:id,list:{[id]:4,['base1-'+a]:4,['base1-'+b]:4,['base1-'+energy]:24,
     'base1-91':4,'base1-94':4,'base1-95':4,'base1-93':4,'base1-92':4,'base1-88':4}},
 }));

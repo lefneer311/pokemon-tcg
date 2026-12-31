@@ -206,7 +206,7 @@ export function openStory(explainCard, start, online) {
     let step=0;
     function show() {
       const [title,image,text]=pages[step];
-      const lab=environment({place:'Laboratory'}) || environment({place:'Professor Oak Lab'});
+      const lab=environment({place:'Laboratory'});
       intro.innerHTML=`<small>PALLET TOWN · PROFESSOR’S LAB · ${step+1} / ${pages.length}</small>
         <div class="kt-scene" ${lab?`style="background:center/cover url('${lab}')"`:''}>${image}</div>
         <div aria-live="polite"><h2 id="kt-welcome-title">${title}</h2><p>${text}</p></div>

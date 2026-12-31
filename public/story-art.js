@@ -20,12 +20,20 @@ const paintedGyms = new Set(['brock','misty','lt-surge','erika','koga','sabrina'
 const paintedRoutes = new Set([
   'viridian-forest','viridian-forest-exit','route-3','mt-moon','route-4','route-6',
   'rock-tunnel','lavender-town','route-8','cycling-road','safari-zone',
-  'route-15','route-12','route-19','seafoam-islands','route-21','route-22'
+  'route-15','route-12','route-19','seafoam-islands','route-21','route-22',
+  'victory-road','indigo-plateau','cerulean-cave','route-2','cerulean-city','vermilion-city','cinnabar-island'
 ]);
-const paintedBuildings = new Set(['ss-anne','silph-co','cinnabar-lab']);
-export function environment({place,name,badge}) {
+const paintedBuildings = new Set([
+  'ss-anne','silph-co','cinnabar-lab','power-plant','viridian-gym-entrance',
+  'elite-four-i','elite-four-ii','elite-four-iii','elite-four-iv'
+]);
+export function environment({place,name,badge,chamber}) {
   const location=slug(place);
   const gym=badge && (storyImages['gyms-'+slug(name)] || storyImages['gyms-'+location] || storyImages['gyms-'+slug(badge)]);
+  // Shared locations can have a separate expedition backdrop.
+  if (chamber) return gameArt('routes',chamber);
+  if (location==='laboratory') return storyImages['buildings-laboratory'] ||
+    storyImages['routes-laboratory'] || storyImages['buildings-professor-oak-lab'] || storyImages['routes-professor-oak-lab'] || gameArt('buildings',location);
   return gym || storyImages['buildings-'+location] || storyImages['routes-'+location] ||
     (location==='viridian-forest-exit' && storyImages['routes-viridian-forest']) ||
     (badge && paintedGyms.has(slug(name)) && gameArt('gyms',slug(name))) ||

@@ -29,6 +29,7 @@ for(const [i,r] of route.entries()) {
 }
 for(const r of [...route,...trades,...expeditions]) {
   if (r.badge) continue;
+  if (r.chamber) add('routes',r.chamber,r.place+' · '+CARDS[r.id].name);
   const indoor=/Lab|Silph|Gym|Elite Four|Anne|Power Plant/.test(r.place);
   add(indoor?'buildings':'routes',r.place,r.place);
 }
