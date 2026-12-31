@@ -4,7 +4,7 @@ This is a new production line for original player artwork. The working Story Mod
 
 ## Start here
 
-**Current milestone · 01 / construction review pending.** [Tavi evidence and open issues](reviews/01.md) now includes R3. Review the turned torso, tee, detachable jacket, ear and braid in the [new study](assets/three-quarter/pilot/tavi/study3.png). Earlier studies superseded. No paint approved.
+**Current milestone · 01 / construction review pending.** [R4 review](reviews/01.md) covers the rounded tee neckline and exposed brows. Await artistic approval before painting.
 
 From the repository root with the project's Node version, run
 

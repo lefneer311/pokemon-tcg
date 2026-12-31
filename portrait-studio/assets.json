@@ -1094,5 +1094,178 @@
     "status": "draft",
     "sha256": "1ac819aa9a719272820a35c00ef84bc611e36ee72e15f775928a156d5f90d0b0",
     "notes": "R3 construction, registered coordinates"
+  },
+  {
+    "id": "tavi-tee4",
+    "path": "assets/three-quarter/pilot/tavi/tee4.svg",
+    "inputs": [
+      "tavi-tee3"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "4ef21c477307d72e892964196f8057efd97d0d341a8f86bfcfdee246c85e0a3c",
+    "notes": "R4 neckline and brow study"
+  },
+  {
+    "id": "tavi-tee4-rgba",
+    "path": "assets/three-quarter/pilot/tavi/tee4.png",
+    "inputs": [
+      "tavi-tee4"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "d96f22bbd7321cdecd312a6724bf652fbd642cdfa8f73f1b5ff69cbf4a3bc7a7",
+    "notes": "R4 neckline and brow study"
+  },
+  {
+    "id": "tavi-sweep4",
+    "path": "assets/three-quarter/pilot/tavi/sweep4.svg",
+    "inputs": [
+      "tavi-sweep3"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "2794da4280021414e7acce3187eda86bd7ff0c01c50e824e77917cd2732fda19",
+    "notes": "R4 neckline and brow study"
+  },
+  {
+    "id": "tavi-sweep4-rgba",
+    "path": "assets/three-quarter/pilot/tavi/sweep4.png",
+    "inputs": [
+      "tavi-sweep4"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "b7c859e84c630289c4bb259fc23b03943627d71a61bbe90c236f270126e82cca",
+    "notes": "R4 neckline and brow study"
+  },
+  {
+    "id": "tavi-shirt4",
+    "path": "assets/three-quarter/pilot/tavi/shirt4.png",
+    "inputs": [
+      "tavi-torso3-rgba",
+      "tavi-tee4-rgba",
+      "tavi-head-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "4de2791b9ca6640b0407c91e68454d84e8d748c39278138fbc45278a06887931",
+    "notes": "R4 neckline and brow study"
+  },
+  {
+    "id": "tavi-plain4",
+    "path": "assets/three-quarter/pilot/tavi/plain4.png",
+    "inputs": [
+      "tavi-jacket-back3-rgba",
+      "tavi-torso3-rgba",
+      "tavi-tee4-rgba",
+      "tavi-jacket3-rgba",
+      "tavi-head-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "8d995f8abc47efada1cfe777be1ab809f0e007b4914dde610eef406058341b2f",
+    "notes": "R4 neckline and brow study"
+  },
+  {
+    "id": "tavi-light4",
+    "path": "assets/three-quarter/pilot/tavi/light4.png",
+    "inputs": [
+      "tavi-torso3-rgba",
+      "tavi-tee4-rgba",
+      "tavi-braid3-rgba",
+      "tavi-braid-tip3-rgba",
+      "tavi-braid-tie3-rgba",
+      "tavi-head-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba",
+      "tavi-sweep4-rgba"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "e93dc679de5a6f88ed88d7863ce20457dace861d2ec9ec926862892043e0584b",
+    "notes": "R4 neckline and brow study"
+  },
+  {
+    "id": "tavi-swept4",
+    "path": "assets/three-quarter/pilot/tavi/swept4.png",
+    "inputs": [
+      "tavi-jacket-back3-rgba",
+      "tavi-torso3-rgba",
+      "tavi-tee4-rgba",
+      "tavi-jacket3-rgba",
+      "tavi-braid3-rgba",
+      "tavi-braid-tip3-rgba",
+      "tavi-braid-tie3-rgba",
+      "tavi-head-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba",
+      "tavi-sweep4-rgba"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "819604f0de595e09fd929a7facebaf34aab15bd396370b090c3ec380407345af",
+    "notes": "R4 neckline and brow study"
+  },
+  {
+    "id": "tavi-shortlook4",
+    "path": "assets/three-quarter/pilot/tavi/shortlook4.png",
+    "inputs": [
+      "tavi-jacket-back3-rgba",
+      "tavi-torso3-rgba",
+      "tavi-tee4-rgba",
+      "tavi-jacket3-rgba",
+      "tavi-braid3-rgba",
+      "tavi-braid-tip3-rgba",
+      "tavi-braid-tie3-rgba",
+      "tavi-head-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba",
+      "tavi-short3-rgba"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "673bcf1ae33c5615d68d325d499b42425f4afcc9d29a59560280c180a3f4876d",
+    "notes": "R4 neckline and brow study"
+  },
+  {
+    "id": "tavi-free4",
+    "path": "assets/three-quarter/pilot/tavi/free4.png",
+    "inputs": [
+      "tavi-jacket-back3-rgba",
+      "tavi-torso3-rgba",
+      "tavi-tee4-rgba",
+      "tavi-jacket3-rgba",
+      "tavi-head-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba",
+      "tavi-sweep4-rgba"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "152f28c136059f7f0eb80733105fc6713f53452d0aa809a8b5ead7622e742df7",
+    "notes": "R4 neckline and brow study"
+  },
+  {
+    "id": "tavi-cropfree4",
+    "path": "assets/three-quarter/pilot/tavi/cropfree4.png",
+    "inputs": [
+      "tavi-jacket-back3-rgba",
+      "tavi-torso3-rgba",
+      "tavi-tee4-rgba",
+      "tavi-jacket3-rgba",
+      "tavi-head-rgba",
+      "tavi-face-rgba",
+      "tavi-brows-rgba",
+      "tavi-short3-rgba"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "c8de83fe26d89607de3e6acbd6ea755c6d9bb2cac8a6509419fae4dd30e785be",
+    "notes": "R4 neckline and brow study"
   }
 ]
