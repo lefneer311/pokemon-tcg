@@ -101,6 +101,17 @@ try {
   const modern = Object.keys(DECKS).filter(k => DECKS[k].format === 'modern' && MODERN_GROUPS.includes(DECKS[k].group));
   assert.deepEqual([...classic, ...modern].sort(), Object.keys(DECKS).sort());
   const map = regionMap(2);
+  const types = ['Rock','Water','Electric','Grass','Poison','Psychic','Fire','Ground'];
+  const gymPins = progress => regionMap(progress).match(/<button class="kt-pin gym [\s\S]*?<\/button>/g);
+  const gyms = route.flatMap((r,i)=>r.badge ? [i] : []);
+  assert.equal(gyms.length, types.length);
+  gyms.forEach((index,n)=>{
+    const next = gymPins(index)[n];
+    assert.ok(next.includes(route[index].name+' · '+types[n]+' Gym · Next'));
+    assert.doesNotMatch(next,/disabled/);
+    assert.match(gymPins(index-1)[n],/Locked.*disabled/);
+    assert.match(gymPins(index+1)[n],/gym Cleared/);
+  });
   const images = [
     map, ...route.map(portrait),
     ...stock.map(s => product(s.id, true)), ...classic.map(key => product(key)),

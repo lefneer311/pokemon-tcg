@@ -50,9 +50,27 @@ const places = {
   'Indigo Plateau': [98, 90, 'Gary', 0, 39],
 };
 
+// Regional specialties differ from the energy types in the leaders' decks.
+const gyms = {
+  Boulder: ['Rock','#753c23','#f4ab56','<path d="M2 15 7 6l9-2 6 11-5 5H7Z"/><path fill="#ffdb94" d="m7 6 5 5 4-7Z"/><path fill="#b96232" d="m12 11 10 4-5 5H7Z"/>'],
+  Cascade: ['Water','#055578','#4adfff','<path d="M12 2Q4 11 4 14a8 8 0 0 0 16 0q0-3-8-12Z"/><path d="M7 14q0 3 3 4" fill="none" stroke="white" stroke-width="2"/>'],
+  Thunder: ['Electric','#282260','#ffe139','<path d="M12 2h8l-7 8h7L5 23l5-10H4Z"/>'],
+  Rainbow: ['Grass','#07543e','#95ee53','<path d="M5 19Q0 7 21 3q0 20-16 16Z"/><path d="M3 22 16 9m-6 6v-5m2 3h4" stroke="#206332"/>'],
+  Soul: ['Poison','#502063','#ed97ff','<path d="M3 11a9 9 0 1 1 18 0q0 5-5 6v4H8v-4q-5-1-5-6Z"/><g fill="#401646" stroke="none"><circle cx="8" cy="11" r="2.6"/><circle cx="16" cy="11" r="2.6"/><path d="m12 13 2 3h-4Z"/></g><path d="M11 21v-3m2 3v-3" stroke="#401646"/>'],
+  Marsh: ['Psychic','#91205f','#ffadce','<path d="M1 12Q12-4 23 12 12 28 1 12Z"/><circle cx="12" cy="12" r="5" fill="#641755"/><circle cx="11" cy="10" r="2" fill="white" stroke="none"/>'],
+  Volcano: ['Fire','#871e17','#ff6327','<path d="M11 1q7 4 6 10l3-3C29 25-3 27 5 9l2 3q5-4 4-11Z"/><path d="M12 11Q4 21 12 21t0-10" fill="#ffec6b" stroke="none"/>'],
+  Earth: ['Ground','#69301f','#e79551','<path d="M2 16 12 21l10-5M2 11l10 5 10-5" fill="none" stroke-width="2.6"/><path d="m2 7 10-5 10 5-10 5Z"/><path d="m10 4 4 2-4 2 3 2" stroke="#753916" fill="none"/>'],
+};
+
+function gymEmblem([,ground,ink,shape]) {
+  return `<svg viewBox="-4 -4 32 32" aria-hidden="true">
+    <circle cx="12" cy="12" r="15" fill="${ground}" stroke="#ffce72" stroke-width="1.6"/>
+    <g fill="${ink}" stroke="#ffe8a8" stroke-linejoin="round" stroke-linecap="round">${shape}</g>
+  </svg>`;
+}
+
 const icons = {
   trainer: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0ZM5 7h14v2H5Z"/>',
-  gym: '<path d="M1 9 12 2l11 7v2H1Zm2 11h18v2H3Zm2-8h3v7H5Zm6 0h2v7h-2Zm5 0h3v7h-3Z"/>',
   league: '<path d="M6 3h12v3h5q0 9-7 9l-3 2v3h5v2H6v-2h5v-3l-3-2Q1 15 1 6h5Zm0 5H3q0 4 4 5Zm12 0-1 5q4-1 4-5Z" fill-rule="evenodd"/>',
 };
 
@@ -64,10 +82,11 @@ export function regionMap(progress, completedTrades = [], legends = []) {
     const [x,y] = locations[i];
     const kind = r.badge ? 'gym' : r.place === 'Indigo Plateau' ? 'league' : 'trainer';
     const state = i < progress ? 'Cleared' : i === progress ? 'Next' : 'Locked';
-    const title = `${i+1}. ${r.place} · ${r.name} · ${state}`;
+    const gym = gyms[r.badge];
+    const title = `${i+1}. ${r.place} · ${r.name}${gym ? " · "+gym[0]+" Gym" : ""} · ${state}`;
     return `<button class="kt-pin ${kind} ${state}" style="left:${x/8}%;top:${y/6}%"
       title="${title}" aria-label="${title}" ${i > progress ? 'disabled' : ''}>
-      <svg viewBox="0 0 24 24" aria-hidden="true">${r.featured ? `<text x="12" y="18" text-anchor="middle" font-size="16" font-weight="bold">${r.place.split(" ").at(-1)}</text>` : icons[kind]}</svg></button>`;
+      ${gym ? gymEmblem(gym) : `<svg viewBox="0 0 24 24" aria-hidden="true">${r.featured ? `<text x="12" y="18" text-anchor="middle" font-size="16" font-weight="bold">${r.place.split(" ").at(-1)}</text>` : icons[kind]}</svg>`}</button>`;
   }).join('');
   const optional = [...trades, ...expeditions].map(q => {
     const [x,y] = optionalPlaces[q.place];
