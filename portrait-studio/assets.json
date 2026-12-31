@@ -4968,5 +4968,68 @@
     "status": "draft",
     "sha256": "c15a6a3a621b0a3befcf0b68ca12a6b2148d48e99d013fb848df43a5896c292f",
     "notes": "See reviews/head.md"
+  },
+  {
+    "id": "mira-fixed-head03",
+    "path": "assets/front/mira/fixed/head03.png",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "f21625bf07050a7f45bd0b45ff397403150f778c2482c02343f70eb0a576ec0d",
+    "notes": "See reviews/head.md"
+  },
+  {
+    "id": "mira-fixed-head03-shirt",
+    "path": "assets/front/mira/fixed/head03-shirt.png",
+    "inputs": [
+      "mira-fixed-review-02",
+      "mira-fixed-shade",
+      "mira-fixed-head03"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "79839aa8cbbdb3fb34f5fe7bbd13a7876e0badf9e2e06f8d800f72eabd8853cb",
+    "notes": "See reviews/head.md"
+  },
+  {
+    "id": "mira-fixed-head03-vest",
+    "path": "assets/front/mira/fixed/head03-vest.png",
+    "inputs": [
+      "mira-fixed-vest-review-02",
+      "mira-fixed-shade",
+      "mira-fixed-head03"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "3b9cb2f6ad9ff17ae44352d116ed82cea9d7a2cd883f4682c1d2eb107764c9cc",
+    "notes": "See reviews/head.md"
+  },
+  {
+    "id": "mira-fixed-head03-coat-shirt",
+    "path": "assets/front/mira/fixed/head03-coat-shirt.png",
+    "inputs": [
+      "mira-fixed-coat-shirt-02",
+      "mira-fixed-shade",
+      "mira-fixed-head03"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "eff0bca34556a8e1c73e4c426841bb1b8774d7a3d10fec17177d38e69343d76f",
+    "notes": "See reviews/head.md"
+  },
+  {
+    "id": "mira-fixed-head03-coat-vest",
+    "path": "assets/front/mira/fixed/head03-coat-vest.png",
+    "inputs": [
+      "mira-fixed-coat-vest-02",
+      "mira-fixed-shade",
+      "mira-fixed-head03"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "013b1be812312a297342a8a39f83b190a2ae4ee63c1abeca75091a4a0bd3a864",
+    "notes": "See reviews/head.md"
   }
 ]

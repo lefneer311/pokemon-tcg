@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {planes} from './coat.mjs';
 import {size,rgba,path,convert,frame} from './shirt.mjs';
 
-const head=rgba(path('mira-fixed-head02'));
+const head=rgba(path('mira-fixed-head03'));
 assert.equal(head.length,size*size*4);
 // Remove the faint transparent wash outside the head, including over clothing.
 for(let a=3;a<head.length;a+=4) if(head[a]<=3) head[a]=0;
@@ -29,11 +29,11 @@ export const outfits=[
   ['coat-shirt',false,true,'coat-shirt-02'],['coat-vest',true,true,'coat-vest-02']
 ];
 
-// Lower contour samples from the approved portrait, in native pixels.
-for(const [x,y] of [[490,588],[545,643],[620,690],[705,723],[795,655],[850,547]]){
+// Exact selected source registration before compositing.
+for(const [x,y] of [[490,592],[545,648],[620,701],[705,726],[795,653],[850,545]]){
   let bottom=size-1;
   while(bottom>=0 && head[(bottom*size+x)*4+3]<128) bottom--;
-  assert(Math.abs(bottom-y)<=8,'head landmark drift at '+x);
+  assert(bottom===y,'head landmark drift at '+x);
 }
 
 // The original fit passed a seam check despite a high crown and short shadow.
@@ -41,7 +41,7 @@ function inspectProfile(raw){
   const failures=[];
   const alpha=(x,y)=>raw[4*(y*size+x)+3];
   if(alpha(800,185)>127 || alpha(700,200)<128) failures.push('crown');
-  if(alpha(538,640)>127 || alpha(545,635)<128) failures.push('jaw');
+  if(alpha(536,640)>127 || alpha(545,635)<128) failures.push('jaw');
   if(raw[4*(780*size+685)]>200 || raw[4*(800*size+685)]<205) failures.push('shadow');
   return failures;
 }
@@ -58,7 +58,7 @@ for(const [name,knit,outer,id] of outfits){
   const png=convert([...frame,'rgba:-','-background','none','-flatten','PNG32:-'],
     Buffer.concat(Object.values(stack)));
   const raw=convert(['png:-','-depth','8','rgba:-'],png);
-  assert(raw.equals(rgba(path('mira-fixed-head02-'+name))),name+' changed');
+  assert(raw.equals(rgba(path('mira-fixed-head03-'+name))),name+' changed');
   checkJoin(raw);
   assert.deepEqual(inspectProfile(raw),[]);
   assert.deepEqual(inspectProfile(rgba(path("mira-fixed-head-"+name))),["crown","jaw","shadow"]);

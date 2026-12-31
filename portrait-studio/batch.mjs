@@ -30,7 +30,7 @@ if(mode){
 for(const [outfit,knit,outer,base] of outfits){
  for(const enabled of [false,true]){
   const name=enabled?'head-'+outfit:outfit;
-  const id=enabled?'head02-'+outfit:base;
+  const id=enabled?'head03-'+outfit:base;
   const expected=rgba(path('mira-fixed-'+id));
   const active=Object.keys(enabled?portrait(knit,outer):planes(knit,outer)).map(key=>names[Object.keys(layers).indexOf(key)]);
   const raw=Buffer.concat(active.map(n=>readFileSync(join(dir,n+(mode?'.check':'.bgra')))));

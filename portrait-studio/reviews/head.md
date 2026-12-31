@@ -42,3 +42,25 @@ Prompts above in order. Trials one and two missed the jaw. Trial three is mira-f
 [Shirt](../assets/front/mira/fixed/head02-shirt.png) · [Vest](../assets/front/mira/fixed/head02-vest.png) · [Coat](../assets/front/mira/fixed/head02-coat-shirt.png) · [All](../assets/front/mira/fixed/head02-coat-vest.png)
 
 Toggle 7-shadow and 8-head together to restore any approved outfit. Hide just 7-shadow to see the original torso shading. The new wash is clipped to the exposed neck under the jaw. The original neckline and shoulder girdle are fixed. At x=545 the jaw now ends at y=643 instead of 650. At x=705 it ends at 725 versus the estimated 723. The cast shadow reaches y=792. Compare the softer crown under the implied curls, ear height, jaw turn and visible neck to the original. Scalp contour is inferred and the far ear sits slightly farther out. Await fit review.
+
+## Selected head
+
+The user selected the fifth generation from the second fit above, originally saved as exec-96dfff38-d405-4297-8712-3a89f9446dc0.png. This supersedes the trial selection. Use [the exact painting](../assets/front/mira/fixed/head03.png) as mira-fixed-head03. Source digest f21625bf07050a7f45bd0b45ff397403150f778c2482c02343f70eb0a576ec0d. No other head is a fallback. Fit remains pending. Use mira-fixed-shade and the same four registered garment stacks as the second fit, with all garment, skin and collar registrations protected.
+
+### Native measurements before any placement change
+
+Compare [reference](../assets/front/mira/illustration/forward-01.png), [first](../assets/front/mira/fixed/head-coat-vest.png), [second](../assets/front/mira/fixed/head02-coat-vest.png) and [selected](../assets/front/mira/fixed/head03-coat-vest.png) at 1254 square. These are vertical distances in pixels, measured between row coordinates. Use alpha ≥128 for isolated edges and visual ink boundaries for obscured joins. The bottom crop is row boundary 1254. Actual coat hem and reference scalp are hidden.
+
+| Span | Reference | First | Second | Selected |
+|---|---:|---:|---:|---:|
+| Bare crown to chin | unknown | 617 | 551 | 606 |
+| Left ear at x=420 to chin | ≈266 | 277 | 260 | 277 |
+| Chin to inner end of right clavicle stroke | ≈212 | ≈223 | ≈225 | ≈223 |
+| Jaw to shirt at x=550 | ≈83 | ≈74 | ≈84 | ≈75 |
+| Exposed right neck edge above coat | ≈56 | ≈3 | ≈0 | ≈4 |
+| Coat to crop at x=800 | 534 | 552 | 552 | 552 |
+| Coat to crop at x=900 | 496 | 497 | 497 | 497 |
+
+Reference chin around y=723 and right clavicle stroke y≈935. Assembly stroke y≈950. Reference right neck meets jaw near (790,658), coat near (780,714). Selected meets jaw near (764,686), stand near (762,690). Right skin boundary at y=700/720/740/760 lies at x=783/779/775/771 versus 759/756/752/748. The narrower far neck intersects a lower part of the jaw. The raised rear stand closes the remaining space. The unbacked wing at x=800 begins around y=722. The approved stand brings this to 702. No head translation. Review the far neck and stand together before changing either.
+
+[Shirt](../assets/front/mira/fixed/head03-shirt.png) · [Vest](../assets/front/mira/fixed/head03-vest.png) · [Coat](../assets/front/mira/fixed/head03-coat-shirt.png) · [All](../assets/front/mira/fixed/head03-coat-vest.png)
