@@ -1,0 +1,18 @@
+{
+  "attempt": "rev15-hats",
+  "target": "TRANSPARENT GAME COMPONENT SHEET ONLY. 2 by 2 square grid, four separate HATS ONLY floating, viewed from slight three quarter facing viewer LEFT, for the heads in first reference. Top left navy ribbed beanie as #9. Top right warm red beret. Bottom left flexfit gold baseball cap with bill projecting toward viewer left. Bottom right three quarter view of fine brass round glasses like #7 for same angle, with smaller far lens on left and near lens on right. Transparent inside lenses. No heads, hair, skin or faces.",
+  "change": "Paint only the requested isolated parts with real transparency. Equally spaced cells, no grid lines, lettering, contact or overlap. Maximize each part inside its cell with clear margins.",
+  "observation": "Final attached image is the character registration sheet in exact order, first is design guide, laboratory images are finish guides only.",
+  "references": [
+    "references/nine-portraits.png",
+    "references/approved-11/assembled.png",
+    "references/approved-11/plain.png",
+    "references/approved-11/bare.png",
+    "studies/ensemble/nine.jpg"
+  ],
+  "registration": "Use individual isolated parts as specified, in grid reading order. Match the final sheet. Respect the shoulder angle and head direction specified above.",
+  "overlap": "Preserve finished edges at overlaps. Omit every unrequested feature and scenery.",
+  "palette": "Warm light upper left, dark local contours, matte cloth and painted hair glints, subtle pigment texture.",
+  "reject": "No complete portraits, no unintended parts, no touching or clipped sprites.",
+  "evaluation": "Check clean silhouettes, proportions and perspective at native size and gameplay scale."
+}

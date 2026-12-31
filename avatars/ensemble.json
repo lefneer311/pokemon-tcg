@@ -1,367 +1,152 @@
 {
   "Bluff": {
+    "scene": "Bluff",
     "id": 1,
-    "profile": "poses/right/bluff",
+    "origin": [
+      291.4033971291866,
+      104.52090909090909
+    ],
+    "factor": 1.3047846889952153,
     "base": "Boy",
     "pose": "Right",
-    "scene": "Bluff",
+    "profile": "studio15/Bluff",
     "visible": "L",
     "points": {
-      "Pupil L": [
-        603,
-        331
-      ],
-      "Outer L": [
-        523,
-        307
-      ],
-      "Inner L": [
-        627,
-        344
-      ],
-      "Pupil R": [
-        725,
-        360
-      ],
-      "Outer R": [
-        741,
-        349
-      ],
-      "Inner R": [
-        699,
-        352
-      ],
-      "Brow L": [
-        581,
-        275
-      ],
-      "Brow R": [
-        731,
-        320
-      ],
-      "Bridge": [
-        696,
-        352
-      ],
-      "Nose tip": [
-        731,
-        405
-      ],
-      "Lip L": [
-        571,
-        451
-      ],
-      "Lip R": [
-        709,
-        477
-      ],
-      "Mouth": [
-        640,
-        469
-      ],
       "Crown": [
-        517,
-        72
-      ],
-      "Hairline": [
-        667,
-        213
-      ],
-      "Temple L": [
-        440,
-        320
-      ],
-      "Temple R": [
-        757,
-        293
-      ],
-      "Lobe L": [
-        403,
-        456
-      ],
-      "Lobe R": [
-        736,
-        408
-      ],
-      "Jaw L": [
-        461,
-        536
-      ],
-      "Jaw R": [
-        739,
-        539
+        515,
+        107
       ],
       "Chin": [
-        659,
-        616
-      ],
-      "Neck L": [
-        373,
-        608
-      ],
-      "Neck R": [
-        635,
-        629
-      ],
-      "Clavicle": [
-        445,
-        757
-      ],
-      "Shoulder L": [
-        69,
-        867
-      ],
-      "Shoulder R": [
-        925,
-        763
-      ],
-      "Ear top L": [
-        333,
-        344
-      ],
-      "Bow": [
-        645,
-        155
-      ]
-    },
-    "bindings": {
-      "jacket": [
-        "Shoulder L",
-        "Shoulder R",
-        "Clavicle"
-      ],
-      "skin": [
-        "Neck L",
-        "Neck R"
-      ],
-      "hair": [
-        "Temple L",
-        "Temple R",
-        "Hairline"
-      ],
-      "eyes": [
-        "Pupil L",
-        "Pupil R"
-      ],
-      "brows": [
-        "Brow L",
-        "Brow R"
-      ],
-      "nose": [
-        "Nose tip",
-        "Bridge"
-      ],
-      "mouth": [
-        "Lip L",
-        "Lip R",
-        "Mouth"
-      ],
-      "earrings": [
-        "Lobe L",
-        "Lobe R"
-      ],
-      "headwear": [
-        "Temple L",
-        "Temple R",
-        "Bow"
-      ]
-    },
-    "choices": {
-      "earrings": [
-        "None",
-        "Gold",
-        "Turquoise",
-        "Star",
-        "Hoops"
-      ],
-      "headwear": [
-        "None",
-        "Bow"
-      ],
-      "eyes": [
-        "Original",
-        "Coast"
-      ],
-      "brows": [
-        "Original",
-        "Coast"
-      ],
-      "mouth": [
-        "Original",
-        "Coast"
-      ]
-    },
-    "colors": {
-      "Skin": "#ef995f",
-      "Hair": "#3e3135",
-      "Primary": "#485a87",
-      "Secondary": "#eac39c",
-      "Iris": "#593727"
-    },
-    "layers": {
-      "jacket": "poses/right/bluff/jacket.webp",
-      "skin": "poses/right/bluff/skin.webp",
-      "hair": "poses/right/bluff/hair.webp",
-      "eye L": "poses/right/bluff/eye-l.webp",
-      "eye R": "poses/right/bluff/eye-r.webp",
-      "brow L": "poses/right/bluff/brow-l.webp",
-      "brow R": "poses/right/bluff/brow-r.webp",
-      "nose": "poses/right/bluff/nose.webp",
-      "mouth": "poses/right/bluff/mouth.webp"
-    },
-    "limits": {
-      "scale": [
-        0.83,
-        1.18
-      ],
-      "degrees": 12,
-      "offset": 35
-    }
-  },
-  "Academy": {
-    "id": 2,
-    "profile": "poses/forward/academy",
-    "base": "Girl",
-    "pose": "Forward",
-    "scene": "Academy",
-    "visible": "LR",
-    "points": {
-      "Pupil L": [
-        445,
-        360
-      ],
-      "Outer L": [
-        387,
-        363
-      ],
-      "Inner L": [
-        483,
-        360
-      ],
-      "Pupil R": [
-        619,
-        349
-      ],
-      "Outer R": [
-        675,
-        341
-      ],
-      "Inner R": [
-        581,
-        355
-      ],
-      "Brow L": [
-        440,
-        299
-      ],
-      "Brow R": [
-        616,
-        285
-      ],
-      "Bridge": [
-        531,
-        347
-      ],
-      "Nose tip": [
-        536,
-        448
-      ],
-      "Lip L": [
-        491,
-        493
-      ],
-      "Lip R": [
-        600,
-        485
-      ],
-      "Mouth": [
-        547,
-        491
-      ],
-      "Crown": [
-        539,
-        83
-      ],
-      "Hairline": [
-        560,
-        176
-      ],
-      "Temple L": [
-        376,
-        339
-      ],
-      "Temple R": [
-        693,
-        325
-      ],
-      "Lobe L": [
-        387,
-        507
-      ],
-      "Lobe R": [
-        701,
-        483
-      ],
-      "Jaw L": [
-        424,
-        541
-      ],
-      "Jaw R": [
-        656,
-        539
-      ],
-      "Chin": [
-        547,
+        636,
         613
       ],
-      "Neck L": [
-        456,
-        637
+      "Lobe L": [
+        367,
+        452
       ],
-      "Neck R": [
-        640,
-        629
-      ],
-      "Clavicle": [
-        557,
-        800
-      ],
-      "Shoulder L": [
-        125,
-        803
-      ],
-      "Shoulder R": [
-        901,
-        813
+      "Lobe R": [
+        721,
+        428
       ],
       "Ear top L": [
-        333,
-        413
+        336,
+        325
       ],
       "Ear top R": [
-        723,
-        387
+        730,
+        334
+      ],
+      "Pupil L": [
+        573,
+        340
+      ],
+      "Pupil R": [
+        691,
+        352
+      ],
+      "Brow L": [
+        551,
+        280
+      ],
+      "Brow R": [
+        697,
+        307
+      ],
+      "Bridge": [
+        657,
+        355
+      ],
+      "Nose tip": [
+        703,
+        419
+      ],
+      "Mouth": [
+        606,
+        477
+      ],
+      "Neck L": [
+        342,
+        643
+      ],
+      "Neck R": [
+        612,
+        643
+      ],
+      "Temple L": [
+        400,
+        337
+      ],
+      "Temple R": [
+        727,
+        310
+      ],
+      "Hairline": [
+        579,
+        219
+      ],
+      "Shoulder L": [
+        242,
+        922
+      ],
+      "Shoulder R": [
+        824,
+        877
+      ],
+      "Outer L": [
+        521,
+        334
+      ],
+      "Inner L": [
+        625,
+        343
+      ],
+      "Lid L": [
+        573,
+        324
+      ],
+      "Jaw L": [
+        502,
+        548
+      ],
+      "Lip L": [
+        533,
+        473
+      ],
+      "Outer R": [
+        719,
+        346
+      ],
+      "Inner R": [
+        663,
+        355
+      ],
+      "Lid R": [
+        691,
+        336
+      ],
+      "Jaw R": [
+        679,
+        548
+      ],
+      "Lip R": [
+        679,
+        481
+      ],
+      "Clavicle": [
+        477,
+        768
       ],
       "Bow": [
-        667,
-        165
+        370,
+        149
+      ],
+      "Helix": [
+        315,
+        357
       ]
     },
+    "scale": 3.03,
     "bindings": {
-      "jacket": [
-        "Shoulder L",
-        "Shoulder R",
-        "Clavicle"
-      ],
-      "skin": [
-        "Neck L",
-        "Neck R"
-      ],
-      "hair": [
-        "Temple L",
-        "Temple R",
-        "Hairline"
-      ],
       "eyes": [
         "Pupil L",
         "Pupil R"
@@ -388,1352 +173,34 @@
         "Lobe L",
         "Lobe R"
       ],
-      "headwear": [
-        "Temple L",
-        "Temple R",
-        "Bow"
-      ]
-    },
-    "choices": {
-      "glasses": [
-        "Original",
-        "None"
-      ],
-      "earrings": [
-        "None",
-        "Gold",
-        "Turquoise",
-        "Star",
-        "Hoops"
-      ],
-      "headwear": [
-        "None",
-        "Bow"
-      ],
-      "eyes": [
-        "Original",
-        "Meadow"
-      ],
-      "mouth": [
-        "Original",
-        "Meadow"
-      ]
-    },
-    "colors": {
-      "Skin": "#f6a666",
-      "Hair": "#553633",
-      "Primary": "#f3ae43",
-      "Secondary": "#864d36",
-      "Iris": "#593727",
-      "Frames": "#c58533"
-    },
-    "layers": {
-      "jacket": "poses/forward/academy/jacket.webp",
-      "skin": "poses/forward/academy/skin.webp",
-      "hair": "poses/forward/academy/hair.webp",
-      "eye L": "poses/forward/academy/eye-l.webp",
-      "eye R": "poses/forward/academy/eye-r.webp",
-      "brow L": "poses/forward/academy/brow-l.webp",
-      "brow R": "poses/forward/academy/brow-r.webp",
-      "nose": "poses/forward/academy/nose.webp",
-      "mouth": "poses/forward/academy/mouth.webp",
-      "glasses": "poses/forward/academy/glasses.webp"
-    },
-    "limits": {
-      "scale": [
-        0.83,
-        1.18
-      ],
-      "degrees": 12,
-      "offset": 35
-    }
-  },
-  "Woodland": {
-    "id": 3,
-    "profile": "poses/left/woodland",
-    "base": "Girl",
-    "pose": "Left",
-    "scene": "Woodland",
-    "visible": "R",
-    "points": {
-      "Pupil L": [
-        357,
-        331
-      ],
-      "Outer L": [
-        333,
-        312
-      ],
-      "Inner L": [
-        389,
-        320
-      ],
-      "Pupil R": [
-        485,
-        301
-      ],
-      "Outer R": [
-        560,
-        291
-      ],
-      "Inner R": [
-        461,
-        293
-      ],
-      "Brow L": [
-        352,
-        269
-      ],
-      "Brow R": [
-        480,
-        237
-      ],
-      "Bridge": [
-        403,
-        331
-      ],
-      "Nose tip": [
-        381,
-        371
-      ],
-      "Lip L": [
-        397,
-        432
-      ],
-      "Lip R": [
-        507,
-        421
-      ],
-      "Mouth": [
-        453,
-        421
-      ],
-      "Crown": [
-        483,
-        64
-      ],
-      "Hairline": [
-        392,
-        165
-      ],
-      "Temple L": [
-        325,
-        280
-      ],
-      "Temple R": [
-        613,
-        307
-      ],
-      "Lobe L": [
-        333,
-        392
-      ],
-      "Lobe R": [
-        661,
-        448
-      ],
-      "Jaw L": [
-        371,
-        475
-      ],
-      "Jaw R": [
-        605,
-        493
-      ],
-      "Chin": [
-        445,
-        563
-      ],
-      "Neck L": [
-        456,
-        587
-      ],
-      "Neck R": [
-        629,
-        589
-      ],
-      "Clavicle": [
-        592,
-        755
-      ],
-      "Shoulder L": [
-        165,
-        741
-      ],
-      "Shoulder R": [
-        888,
-        765
-      ],
-      "Ear top R": [
-        675,
-        352
-      ],
-      "Bow": [
-        611,
-        147
-      ]
-    },
-    "bindings": {
-      "jacket": [
-        "Shoulder L",
-        "Shoulder R",
-        "Clavicle"
-      ],
-      "skin": [
-        "Neck L",
-        "Neck R"
+      "piercings": [
+        "Helix",
+        "Lobe L"
       ],
       "hair": [
         "Temple L",
         "Temple R",
         "Hairline"
       ],
-      "eyes": [
-        "Pupil L",
-        "Pupil R"
-      ],
-      "brows": [
-        "Brow L",
-        "Brow R"
-      ],
-      "nose": [
-        "Nose tip",
-        "Bridge"
-      ],
-      "mouth": [
-        "Lip L",
-        "Lip R",
-        "Mouth"
-      ],
-      "earrings": [
-        "Lobe L",
-        "Lobe R"
-      ],
-      "headwear": [
-        "Temple L",
-        "Temple R",
-        "Bow"
-      ]
-    },
-    "choices": {
-      "earrings": [
-        "None",
-        "Gold",
-        "Turquoise",
-        "Star",
-        "Hoops"
-      ],
-      "headwear": [
-        "None",
-        "Bow"
-      ],
-      "mouth": [
-        "Original",
-        "Pass"
-      ]
-    },
-    "colors": {
-      "Skin": "#ffc18b",
-      "Hair": "#9c4425",
-      "Primary": "#786636",
-      "Secondary": "#e5b996",
-      "Iris": "#593727"
-    },
-    "layers": {
-      "jacket": "poses/left/woodland/jacket.webp",
-      "skin": "poses/left/woodland/skin.webp",
-      "hair": "poses/left/woodland/hair.webp",
-      "eye L": "poses/left/woodland/eye-l.webp",
-      "eye R": "poses/left/woodland/eye-r.webp",
-      "brow L": "poses/left/woodland/brow-l.webp",
-      "brow R": "poses/left/woodland/brow-r.webp",
-      "nose": "poses/left/woodland/nose.webp",
-      "mouth": "poses/left/woodland/mouth.webp"
-    },
-    "limits": {
-      "scale": [
-        0.83,
-        1.18
-      ],
-      "degrees": 12,
-      "offset": 35
-    }
-  },
-  "Ridge": {
-    "id": 4,
-    "profile": "poses/left/ridge",
-    "base": "Boy",
-    "pose": "Left",
-    "scene": "Ridge",
-    "visible": "R",
-    "points": {
-      "Pupil L": [
-        376,
-        280
-      ],
-      "Outer L": [
-        355,
-        267
-      ],
-      "Inner L": [
-        419,
-        280
-      ],
-      "Pupil R": [
-        512,
-        259
-      ],
-      "Outer R": [
-        581,
-        251
-      ],
-      "Inner R": [
-        493,
-        269
-      ],
-      "Brow L": [
-        381,
-        245
-      ],
-      "Brow R": [
-        523,
-        216
-      ],
-      "Bridge": [
-        427,
-        269
-      ],
-      "Nose tip": [
-        405,
-        333
-      ],
-      "Lip L": [
-        405,
-        411
-      ],
-      "Lip R": [
-        512,
-        408
-      ],
-      "Mouth": [
-        456,
-        403
-      ],
-      "Crown": [
-        515,
-        59
-      ],
-      "Hairline": [
-        491,
-        123
-      ],
-      "Temple L": [
-        344,
-        253
-      ],
-      "Temple R": [
-        645,
-        288
-      ],
-      "Lobe L": [
-        352,
-        365
-      ],
-      "Lobe R": [
-        667,
-        400
-      ],
-      "Jaw L": [
-        397,
-        477
-      ],
-      "Jaw R": [
-        621,
-        469
-      ],
-      "Chin": [
-        461,
-        531
-      ],
-      "Neck L": [
-        408,
-        536
-      ],
-      "Neck R": [
-        664,
-        579
-      ],
-      "Clavicle": [
-        565,
-        717
-      ],
-      "Shoulder L": [
-        133,
-        683
-      ],
-      "Shoulder R": [
-        885,
-        736
-      ],
-      "Ear top R": [
-        685,
-        288
-      ],
-      "Bow": [
-        643,
-        141
-      ]
-    },
-    "bindings": {
-      "jacket": [
-        "Shoulder L",
-        "Shoulder R",
-        "Clavicle"
-      ],
-      "skin": [
-        "Neck L",
-        "Neck R"
-      ],
-      "hair": [
-        "Temple L",
-        "Temple R",
-        "Hairline"
-      ],
-      "eyes": [
-        "Pupil L",
-        "Pupil R"
-      ],
-      "brows": [
-        "Brow L",
-        "Brow R"
-      ],
-      "nose": [
-        "Nose tip",
-        "Bridge"
-      ],
-      "mouth": [
-        "Lip L",
-        "Lip R",
-        "Mouth"
-      ],
-      "earrings": [
-        "Lobe L",
-        "Lobe R"
-      ],
-      "headwear": [
-        "Temple L",
-        "Temple R",
-        "Bow"
-      ]
-    },
-    "choices": {
-      "earrings": [
-        "None",
-        "Gold",
-        "Turquoise",
-        "Star",
-        "Hoops"
-      ],
-      "headwear": [
-        "None",
-        "Bow"
-      ],
-      "eyes": [
-        "Original",
-        "Pass"
-      ],
-      "brows": [
-        "Original",
-        "Pass"
-      ],
-      "mouth": [
-        "Original",
-        "Pass"
-      ]
-    },
-    "colors": {
-      "Skin": "#a55f3c",
-      "Hair": "#302330",
-      "Primary": "#e7bb8f",
-      "Secondary": "#736341",
-      "Iris": "#593727"
-    },
-    "layers": {
-      "jacket": "poses/left/ridge/jacket.webp",
-      "skin": "poses/left/ridge/skin.webp",
-      "hair": "poses/left/ridge/hair.webp",
-      "eye L": "poses/left/ridge/eye-l.webp",
-      "eye R": "poses/left/ridge/eye-r.webp",
-      "brow L": "poses/left/ridge/brow-l.webp",
-      "brow R": "poses/left/ridge/brow-r.webp",
-      "nose": "poses/left/ridge/nose.webp",
-      "mouth": "poses/left/ridge/mouth.webp"
-    },
-    "limits": {
-      "scale": [
-        0.83,
-        1.18
-      ],
-      "degrees": 12,
-      "offset": 35
-    }
-  },
-  "Harbor": {
-    "id": 5,
-    "profile": "poses/right/harbor",
-    "base": "Girl",
-    "pose": "Right",
-    "scene": "Harbor",
-    "visible": "L",
-    "points": {
-      "Pupil L": [
-        587,
-        315
-      ],
-      "Outer L": [
-        493,
-        304
-      ],
-      "Inner L": [
-        605,
-        323
-      ],
-      "Pupil R": [
-        731,
-        333
-      ],
-      "Outer R": [
-        747,
-        317
-      ],
-      "Inner R": [
-        693,
-        333
-      ],
-      "Brow L": [
-        568,
-        261
-      ],
-      "Brow R": [
-        723,
-        280
-      ],
-      "Bridge": [
-        683,
-        333
-      ],
-      "Nose tip": [
-        707,
-        392
-      ],
-      "Lip L": [
-        616,
-        461
-      ],
-      "Lip R": [
-        701,
-        461
-      ],
-      "Mouth": [
-        659,
-        459
-      ],
-      "Crown": [
-        533,
-        85
-      ],
-      "Hairline": [
-        595,
-        211
-      ],
-      "Temple L": [
-        451,
-        301
-      ],
-      "Temple R": [
-        760,
-        296
-      ],
-      "Lobe L": [
-        427,
-        483
-      ],
-      "Lobe R": [
-        755,
-        387
-      ],
-      "Jaw L": [
-        488,
-        523
-      ],
-      "Jaw R": [
-        717,
-        552
-      ],
-      "Chin": [
-        664,
-        584
-      ],
-      "Neck L": [
-        453,
-        595
-      ],
-      "Neck R": [
-        645,
-        592
-      ],
-      "Clavicle": [
-        552,
-        656
-      ],
-      "Shoulder L": [
-        181,
-        787
-      ],
-      "Shoulder R": [
-        856,
-        800
-      ],
-      "Ear top L": [
-        405,
-        381
-      ],
-      "Bow": [
-        661,
-        168
-      ]
-    },
-    "bindings": {
-      "jacket": [
-        "Shoulder L",
-        "Shoulder R",
-        "Clavicle"
-      ],
-      "skin": [
-        "Neck L",
-        "Neck R"
-      ],
-      "hair": [
-        "Temple L",
-        "Temple R",
-        "Hairline"
-      ],
-      "eyes": [
-        "Pupil L",
-        "Pupil R"
-      ],
-      "brows": [
-        "Brow L",
-        "Brow R"
-      ],
-      "nose": [
-        "Nose tip",
-        "Bridge"
-      ],
-      "mouth": [
-        "Lip L",
-        "Lip R",
-        "Mouth"
-      ],
-      "earrings": [
-        "Lobe L",
-        "Lobe R"
-      ],
-      "headwear": [
-        "Temple L",
-        "Temple R",
-        "Bow"
-      ]
-    },
-    "choices": {
-      "earrings": [
-        "None",
-        "Gold",
-        "Turquoise",
-        "Star",
-        "Hoops"
-      ],
-      "headwear": [
-        "None",
-        "Bow"
-      ],
-      "mouth": [
-        "Original",
-        "Coast"
-      ]
-    },
-    "colors": {
-      "Skin": "#ffb775",
-      "Hair": "#302739",
-      "Primary": "#455065",
-      "Secondary": "#b64e30",
-      "Iris": "#593727"
-    },
-    "layers": {
-      "jacket": "poses/right/harbor/jacket.webp",
-      "skin": "poses/right/harbor/skin.webp",
-      "hair": "poses/right/harbor/hair.webp",
-      "eye L": "poses/right/harbor/eye-l.webp",
-      "eye R": "poses/right/harbor/eye-r.webp",
-      "brow L": "poses/right/harbor/brow-l.webp",
-      "brow R": "poses/right/harbor/brow-r.webp",
-      "nose": "poses/right/harbor/nose.webp",
-      "mouth": "poses/right/harbor/mouth.webp"
-    },
-    "limits": {
-      "scale": [
-        0.83,
-        1.18
-      ],
-      "degrees": 12,
-      "offset": 35
-    }
-  },
-  "Meadow": {
-    "id": 6,
-    "profile": "poses/forward/meadow",
-    "base": "Boy",
-    "pose": "Forward",
-    "scene": "Meadow",
-    "visible": "LR",
-    "points": {
-      "Pupil L": [
-        464,
-        309
-      ],
-      "Outer L": [
-        405,
-        315
-      ],
-      "Inner L": [
-        493,
-        315
-      ],
-      "Pupil R": [
-        624,
-        304
-      ],
-      "Outer R": [
-        675,
-        309
-      ],
-      "Inner R": [
-        584,
-        309
-      ],
-      "Brow L": [
-        456,
-        259
-      ],
-      "Brow R": [
-        613,
-        253
-      ],
-      "Bridge": [
-        528,
-        309
-      ],
-      "Nose tip": [
-        544,
-        384
-      ],
-      "Lip L": [
-        475,
-        427
-      ],
-      "Lip R": [
-        632,
-        421
-      ],
-      "Mouth": [
-        552,
-        421
-      ],
-      "Crown": [
-        539,
-        69
-      ],
-      "Hairline": [
-        544,
-        168
-      ],
-      "Temple L": [
-        395,
-        288
-      ],
-      "Temple R": [
-        699,
-        296
-      ],
-      "Lobe L": [
-        400,
-        461
-      ],
-      "Lobe R": [
-        704,
-        453
-      ],
-      "Jaw L": [
-        443,
-        517
-      ],
-      "Jaw R": [
-        656,
-        515
-      ],
-      "Chin": [
-        557,
-        584
-      ],
-      "Neck L": [
-        421,
-        619
-      ],
-      "Neck R": [
-        659,
-        616
-      ],
-      "Clavicle": [
-        563,
-        744
-      ],
-      "Shoulder L": [
-        144,
-        717
-      ],
-      "Shoulder R": [
-        819,
-        715
-      ],
-      "Ear top L": [
-        357,
-        373
-      ],
-      "Ear top R": [
-        720,
-        355
-      ],
-      "Bow": [
-        667,
-        152
-      ]
-    },
-    "bindings": {
-      "jacket": [
-        "Shoulder L",
-        "Shoulder R",
-        "Clavicle"
-      ],
-      "skin": [
-        "Neck L",
-        "Neck R"
-      ],
-      "hair": [
-        "Temple L",
-        "Temple R",
-        "Hairline"
-      ],
-      "eyes": [
-        "Pupil L",
-        "Pupil R"
-      ],
-      "brows": [
-        "Brow L",
-        "Brow R"
-      ],
-      "nose": [
-        "Nose tip",
-        "Bridge"
-      ],
-      "mouth": [
-        "Lip L",
-        "Lip R",
-        "Mouth"
-      ],
-      "earrings": [
-        "Lobe L",
-        "Lobe R"
-      ],
-      "headwear": [
-        "Temple L",
-        "Temple R",
-        "Bow"
-      ]
-    },
-    "choices": {
-      "earrings": [
-        "None",
-        "Gold",
-        "Turquoise",
-        "Star",
-        "Hoops"
-      ],
-      "headwear": [
-        "None",
-        "Bow"
-      ],
-      "eyes": [
-        "Original",
-        "Academy"
-      ],
-      "mouth": [
-        "Original",
-        "Academy"
-      ]
-    },
-    "colors": {
-      "Skin": "#f59d60",
-      "Hair": "#513439",
-      "Primary": "#b74932",
-      "Secondary": "#e9bf89",
-      "Iris": "#593727"
-    },
-    "layers": {
-      "jacket": "poses/forward/meadow/jacket.webp",
-      "skin": "poses/forward/meadow/skin.webp",
-      "hair": "poses/forward/meadow/hair.webp",
-      "eye L": "poses/forward/meadow/eye-l.webp",
-      "eye R": "poses/forward/meadow/eye-r.webp",
-      "brow L": "poses/forward/meadow/brow-l.webp",
-      "brow R": "poses/forward/meadow/brow-r.webp",
-      "nose": "poses/forward/meadow/nose.webp",
-      "mouth": "poses/forward/meadow/mouth.webp"
-    },
-    "limits": {
-      "scale": [
-        0.83,
-        1.18
-      ],
-      "degrees": 12,
-      "offset": 35
-    }
-  },
-  "Coast": {
-    "id": 8,
-    "profile": "poses/right/coast",
-    "base": "Girl",
-    "pose": "Right",
-    "scene": "Coast",
-    "visible": "L",
-    "points": {
-      "Pupil L": [
-        683,
-        323
-      ],
-      "Outer L": [
-        595,
-        299
-      ],
-      "Inner L": [
-        704,
-        333
-      ],
-      "Pupil R": [
-        800,
-        352
-      ],
-      "Outer R": [
-        813,
-        341
-      ],
-      "Inner R": [
-        765,
-        352
-      ],
-      "Brow L": [
-        653,
-        272
-      ],
-      "Brow R": [
-        792,
-        307
-      ],
-      "Bridge": [
-        763,
-        336
-      ],
-      "Nose tip": [
-        797,
-        413
-      ],
-      "Lip L": [
-        661,
-        443
-      ],
-      "Lip R": [
-        781,
-        461
-      ],
-      "Mouth": [
-        723,
-        453
-      ],
-      "Crown": [
-        589,
-        72
-      ],
-      "Hairline": [
-        656,
-        173
-      ],
-      "Temple L": [
-        536,
-        307
-      ],
-      "Temple R": [
-        813,
-        291
-      ],
-      "Lobe L": [
-        491,
-        456
-      ],
-      "Lobe R": [
-        805,
-        411
-      ],
-      "Jaw L": [
-        571,
-        528
-      ],
-      "Jaw R": [
-        781,
-        528
-      ],
-      "Chin": [
-        731,
-        595
-      ],
-      "Neck L": [
-        464,
-        603
-      ],
-      "Neck R": [
-        672,
-        605
-      ],
-      "Clavicle": [
-        555,
-        755
-      ],
-      "Shoulder L": [
-        112,
-        789
-      ],
-      "Shoulder R": [
-        901,
-        675
-      ],
-      "Ear top L": [
-        432,
-        344
-      ],
-      "Bow": [
-        717,
-        155
-      ]
-    },
-    "bindings": {
-      "jacket": [
-        "Shoulder L",
-        "Shoulder R",
-        "Clavicle"
-      ],
-      "skin": [
-        "Neck L",
-        "Neck R"
-      ],
-      "hair": [
-        "Temple L",
-        "Temple R",
-        "Hairline"
-      ],
-      "eyes": [
-        "Pupil L",
-        "Pupil R"
-      ],
-      "brows": [
-        "Brow L",
-        "Brow R"
-      ],
-      "nose": [
-        "Nose tip",
-        "Bridge"
-      ],
-      "mouth": [
-        "Lip L",
-        "Lip R",
-        "Mouth"
-      ],
-      "earrings": [
-        "Lobe L",
-        "Lobe R"
-      ],
-      "headwear": [
-        "Temple L",
-        "Temple R",
-        "Bow"
-      ]
-    },
-    "choices": {
-      "earrings": [
-        "None",
-        "Gold",
-        "Turquoise",
-        "Star",
-        "Hoops"
-      ],
-      "headwear": [
-        "None",
-        "Bow"
-      ],
-      "eyes": [
-        "Original",
-        "Bluff"
-      ],
-      "brows": [
-        "Original",
-        "Bluff"
-      ],
-      "mouth": [
-        "Original",
-        "Bluff"
-      ]
-    },
-    "colors": {
-      "Skin": "#e99456",
-      "Hair": "#3d2830",
-      "Primary": "#556386",
-      "Secondary": "#deb784",
-      "Iris": "#593727"
-    },
-    "layers": {
-      "jacket": "poses/right/coast/jacket.webp",
-      "skin": "poses/right/coast/skin.webp",
-      "hair": "poses/right/coast/hair.webp",
-      "eye L": "poses/right/coast/eye-l.webp",
-      "eye R": "poses/right/coast/eye-r.webp",
-      "brow L": "poses/right/coast/brow-l.webp",
-      "brow R": "poses/right/coast/brow-r.webp",
-      "nose": "poses/right/coast/nose.webp",
-      "mouth": "poses/right/coast/mouth.webp"
-    },
-    "limits": {
-      "scale": [
-        0.83,
-        1.18
-      ],
-      "degrees": 12,
-      "offset": 35
-    }
-  },
-  "Pass": {
-    "id": 9,
-    "profile": "poses/left/pass",
-    "base": "Boy",
-    "pose": "Left",
-    "scene": "Pass",
-    "visible": "R",
-    "points": {
-      "Pupil L": [
-        403,
-        328
-      ],
-      "Outer L": [
-        376,
-        317
-      ],
-      "Inner L": [
-        443,
-        325
-      ],
-      "Pupil R": [
-        549,
-        312
-      ],
-      "Outer R": [
-        613,
-        304
-      ],
-      "Inner R": [
-        531,
-        317
-      ],
-      "Brow L": [
-        408,
-        293
-      ],
-      "Brow R": [
-        560,
-        277
-      ],
-      "Bridge": [
-        459,
-        331
-      ],
-      "Nose tip": [
-        440,
-        387
-      ],
-      "Lip L": [
-        448,
-        461
-      ],
-      "Lip R": [
-        549,
-        459
-      ],
-      "Mouth": [
-        499,
-        456
-      ],
-      "Crown": [
-        539,
-        69
-      ],
-      "Hairline": [
-        525,
-        184
-      ],
-      "Temple L": [
-        373,
-        296
-      ],
-      "Temple R": [
-        675,
-        323
-      ],
-      "Lobe L": [
-        376,
-        403
-      ],
-      "Lobe R": [
-        696,
-        451
-      ],
-      "Jaw L": [
-        421,
-        525
-      ],
-      "Jaw R": [
-        656,
-        507
-      ],
-      "Chin": [
-        485,
-        573
-      ],
-      "Neck L": [
-        485,
-        576
-      ],
-      "Neck R": [
-        699,
-        595
-      ],
-      "Clavicle": [
-        581,
-        667
-      ],
-      "Shoulder L": [
-        171,
-        677
-      ],
-      "Shoulder R": [
-        875,
-        712
-      ],
-      "Ear top R": [
-        731,
-        352
-      ],
-      "Bow": [
-        667,
-        152
-      ]
-    },
-    "bindings": {
-      "jacket": [
-        "Shoulder L",
-        "Shoulder R",
-        "Clavicle"
-      ],
-      "skin": [
-        "Neck L",
-        "Neck R"
-      ],
-      "hair": [
-        "Temple L",
-        "Temple R",
-        "Hairline"
-      ],
-      "eyes": [
-        "Pupil L",
-        "Pupil R"
-      ],
-      "brows": [
-        "Brow L",
-        "Brow R"
-      ],
-      "nose": [
-        "Nose tip",
-        "Bridge"
-      ],
-      "mouth": [
-        "Lip L",
-        "Lip R",
-        "Mouth"
-      ],
-      "hat": [
+      "length": [
         "Temple L",
         "Temple R",
         "Crown"
       ],
-      "earrings": [
-        "Lobe L",
-        "Lobe R"
+      "headwear": [
+        "Temple L",
+        "Temple R",
+        "Bow"
+      ],
+      "jacket": [
+        "Shoulder L",
+        "Shoulder R",
+        "Clavicle"
+      ],
+      "skin": [
+        "Neck L",
+        "Neck R"
       ]
-    },
-    "choices": {
-      "earrings": [
-        "None",
-        "Gold",
-        "Turquoise",
-        "Star",
-        "Hoops"
-      ],
-      "eyes": [
-        "Original",
-        "Ridge"
-      ],
-      "brows": [
-        "Original",
-        "Ridge"
-      ],
-      "mouth": [
-        "Original",
-        "Ridge"
-      ]
-    },
-    "colors": {
-      "Skin": "#fbb475",
-      "Hair": "#e79944",
-      "Primary": "#706248",
-      "Secondary": "#e4c2a3",
-      "Iris": "#593727",
-      "Hat": "#484454"
-    },
-    "layers": {
-      "jacket": "poses/left/pass/jacket.webp",
-      "skin": "poses/left/pass/skin.webp",
-      "hair": "poses/left/pass/hair.webp",
-      "eye L": "poses/left/pass/eye-l.webp",
-      "eye R": "poses/left/pass/eye-r.webp",
-      "brow L": "poses/left/pass/brow-l.webp",
-      "brow R": "poses/left/pass/brow-r.webp",
-      "nose": "poses/left/pass/nose.webp",
-      "mouth": "poses/left/pass/mouth.webp",
-      "hat": "poses/left/pass/hat.webp"
     },
     "limits": {
       "scale": [
@@ -1742,6 +209,2354 @@
       ],
       "degrees": 12,
       "offset": 35
+    },
+    "choices": {
+      "hair": [
+        "Undercut",
+        "Breeze",
+        "Part",
+        "Curls",
+        "Crop",
+        "Fringe",
+        "Tousled",
+        "Wisp",
+        "Feather",
+        "None"
+      ],
+      "length": [
+        "Short",
+        "None",
+        "Bob",
+        "Waves",
+        "Braid",
+        "Ponytail"
+      ],
+      "eyes": [
+        "Attentive",
+        "Poised",
+        "Focus",
+        "Gentle",
+        "None"
+      ],
+      "brows": [
+        "Lifted",
+        "Soft",
+        "Arched",
+        "Bold",
+        "None"
+      ],
+      "nose": [
+        "Sculpted",
+        "Button",
+        "None"
+      ],
+      "mouth": [
+        "Quiet smile",
+        "Laugh",
+        "Grin",
+        "Calm",
+        "Smirk",
+        "None"
+      ],
+      "glasses": [
+        "Brass",
+        "Wire",
+        "None"
+      ],
+      "earrings": [
+        "Hoops",
+        "Gold",
+        "Turquoise",
+        "Star",
+        "None"
+      ],
+      "piercings": [
+        "Piercings",
+        "None"
+      ],
+      "jacket": [
+        "Plum coat",
+        "Varsity",
+        "Bluff",
+        "Academy",
+        "Woodland",
+        "Ranger",
+        "Harbor",
+        "Meadow",
+        "Coast",
+        "Pass",
+        "None"
+      ],
+      "headwear": [
+        "None",
+        "Bow",
+        "Spruce",
+        "Artist",
+        "Cap"
+      ]
+    },
+    "defaults": {
+      "hair": "Breeze",
+      "length": "Short",
+      "eyes": "Focus",
+      "brows": "Bold",
+      "nose": "Sculpted",
+      "mouth": "Grin",
+      "jacket": "Bluff",
+      "glasses": "None",
+      "headwear": "None",
+      "earrings": "None",
+      "piercings": "None"
+    },
+    "colors": {
+      "Skin": "#ec9857",
+      "Hair": "#332a32",
+      "Iris": "#563222",
+      "Frames": "#c79652",
+      "Primary": "#4d6079",
+      "Secondary": "#e9be89",
+      "Hat": "#39394a",
+      "Tie": "#a34e2e"
+    }
+  },
+  "Academy": {
+    "scene": "Academy",
+    "id": 2,
+    "origin": [
+      295.0504784688994,
+      98.28492822966508
+    ],
+    "factor": 1.313397129186603,
+    "base": "Girl",
+    "pose": "Forward",
+    "profile": "studio15/Academy",
+    "visible": "LR",
+    "points": {
+      "Crown": [
+        517,
+        99
+      ],
+      "Chin": [
+        523,
+        633
+      ],
+      "Lobe L": [
+        361,
+        508
+      ],
+      "Lobe R": [
+        679,
+        496
+      ],
+      "Ear top L": [
+        316,
+        383
+      ],
+      "Ear top R": [
+        709,
+        377
+      ],
+      "Pupil L": [
+        441,
+        380
+      ],
+      "Pupil R": [
+        596,
+        370
+      ],
+      "Brow L": [
+        426,
+        322
+      ],
+      "Brow R": [
+        609,
+        313
+      ],
+      "Bridge": [
+        520,
+        370
+      ],
+      "Nose tip": [
+        520,
+        459
+      ],
+      "Mouth": [
+        520,
+        511
+      ],
+      "Neck L": [
+        419,
+        657
+      ],
+      "Neck R": [
+        621,
+        657
+      ],
+      "Temple L": [
+        331,
+        364
+      ],
+      "Temple R": [
+        703,
+        361
+      ],
+      "Hairline": [
+        514,
+        215
+      ],
+      "Shoulder L": [
+        188,
+        916
+      ],
+      "Shoulder R": [
+        834,
+        929
+      ],
+      "Outer L": [
+        393,
+        374
+      ],
+      "Inner L": [
+        489,
+        383
+      ],
+      "Lid L": [
+        441,
+        364
+      ],
+      "Jaw L": [
+        442,
+        568
+      ],
+      "Lip L": [
+        463,
+        515
+      ],
+      "Outer R": [
+        644,
+        364
+      ],
+      "Inner R": [
+        548,
+        373
+      ],
+      "Lid R": [
+        596,
+        354
+      ],
+      "Jaw R": [
+        601,
+        568
+      ],
+      "Lip R": [
+        577,
+        507
+      ],
+      "Clavicle": [
+        520,
+        768
+      ],
+      "Bow": [
+        662,
+        141
+      ],
+      "Helix": [
+        730,
+        409
+      ]
+    },
+    "scale": 3.05,
+    "bindings": {
+      "eyes": [
+        "Pupil L",
+        "Pupil R"
+      ],
+      "brows": [
+        "Brow L",
+        "Brow R"
+      ],
+      "nose": [
+        "Nose tip",
+        "Bridge"
+      ],
+      "mouth": [
+        "Lip L",
+        "Lip R",
+        "Mouth"
+      ],
+      "glasses": [
+        "Pupil L",
+        "Pupil R",
+        "Bridge"
+      ],
+      "earrings": [
+        "Lobe L",
+        "Lobe R"
+      ],
+      "piercings": [
+        "Helix",
+        "Lobe R"
+      ],
+      "hair": [
+        "Temple L",
+        "Temple R",
+        "Hairline"
+      ],
+      "length": [
+        "Temple L",
+        "Temple R",
+        "Crown"
+      ],
+      "headwear": [
+        "Temple L",
+        "Temple R",
+        "Bow"
+      ],
+      "jacket": [
+        "Shoulder L",
+        "Shoulder R",
+        "Clavicle"
+      ],
+      "skin": [
+        "Neck L",
+        "Neck R"
+      ]
+    },
+    "limits": {
+      "scale": [
+        0.83,
+        1.18
+      ],
+      "degrees": 12,
+      "offset": 35
+    },
+    "choices": {
+      "hair": [
+        "Undercut",
+        "Breeze",
+        "Part",
+        "Curls",
+        "Crop",
+        "Fringe",
+        "Tousled",
+        "Wisp",
+        "Feather",
+        "None"
+      ],
+      "length": [
+        "Short",
+        "None",
+        "Bob",
+        "Waves",
+        "Braid",
+        "Ponytail"
+      ],
+      "eyes": [
+        "Attentive",
+        "Poised",
+        "Focus",
+        "Gentle",
+        "None"
+      ],
+      "brows": [
+        "Lifted",
+        "Soft",
+        "Arched",
+        "Bold",
+        "None"
+      ],
+      "nose": [
+        "Sculpted",
+        "Button",
+        "None"
+      ],
+      "mouth": [
+        "Quiet smile",
+        "Laugh",
+        "Grin",
+        "Calm",
+        "Smirk",
+        "None"
+      ],
+      "glasses": [
+        "Brass",
+        "Wire",
+        "None"
+      ],
+      "earrings": [
+        "Hoops",
+        "Gold",
+        "Turquoise",
+        "Star",
+        "None"
+      ],
+      "piercings": [
+        "Piercings",
+        "None"
+      ],
+      "jacket": [
+        "Plum coat",
+        "Varsity",
+        "Bluff",
+        "Academy",
+        "Woodland",
+        "Ranger",
+        "Harbor",
+        "Meadow",
+        "Coast",
+        "Pass",
+        "None"
+      ],
+      "headwear": [
+        "None",
+        "Bow",
+        "Spruce",
+        "Artist",
+        "Cap"
+      ]
+    },
+    "defaults": {
+      "hair": "Curls",
+      "length": "Bob",
+      "eyes": "Attentive",
+      "brows": "Lifted",
+      "nose": "Button",
+      "mouth": "Quiet smile",
+      "jacket": "Academy",
+      "glasses": "Brass",
+      "headwear": "None",
+      "earrings": "None",
+      "piercings": "None"
+    },
+    "colors": {
+      "Skin": "#e09761",
+      "Hair": "#46302c",
+      "Iris": "#563222",
+      "Frames": "#c79652",
+      "Primary": "#4d6079",
+      "Secondary": "#e9be89",
+      "Hat": "#39394a",
+      "Tie": "#a34e2e"
+    }
+  },
+  "Woodland": {
+    "scene": "Woodland",
+    "id": 3,
+    "origin": [
+      267.766028708134,
+      106.02334928229664
+    ],
+    "factor": 1.3004784688995215,
+    "base": "Girl",
+    "pose": "Left",
+    "profile": "studio15/Woodland",
+    "visible": "R",
+    "points": {
+      "Crown": [
+        496,
+        109
+      ],
+      "Chin": [
+        384,
+        607
+      ],
+      "Lobe L": [
+        291,
+        456
+      ],
+      "Lobe R": [
+        623,
+        502
+      ],
+      "Ear top L": [
+        270,
+        342
+      ],
+      "Ear top R": [
+        662,
+        378
+      ],
+      "Pupil L": [
+        330,
+        366
+      ],
+      "Pupil R": [
+        463,
+        342
+      ],
+      "Brow L": [
+        318,
+        305
+      ],
+      "Brow R": [
+        469,
+        278
+      ],
+      "Bridge": [
+        372,
+        360
+      ],
+      "Nose tip": [
+        336,
+        429
+      ],
+      "Mouth": [
+        393,
+        487
+      ],
+      "Neck L": [
+        402,
+        662
+      ],
+      "Neck R": [
+        602,
+        662
+      ],
+      "Temple L": [
+        279,
+        351
+      ],
+      "Temple R": [
+        617,
+        342
+      ],
+      "Hairline": [
+        430,
+        212
+      ],
+      "Shoulder L": [
+        191,
+        846
+      ],
+      "Shoulder R": [
+        813,
+        909
+      ],
+      "Outer L": [
+        301,
+        360
+      ],
+      "Inner L": [
+        359,
+        369
+      ],
+      "Lid L": [
+        330,
+        350
+      ],
+      "Jaw L": [
+        338,
+        542
+      ],
+      "Lip L": [
+        337,
+        496
+      ],
+      "Outer R": [
+        513,
+        336
+      ],
+      "Inner R": [
+        413,
+        345
+      ],
+      "Lid R": [
+        463,
+        326
+      ],
+      "Jaw R": [
+        504,
+        542
+      ],
+      "Lip R": [
+        449,
+        478
+      ],
+      "Clavicle": [
+        502,
+        768
+      ],
+      "Bow": [
+        641,
+        151
+      ],
+      "Helix": [
+        683,
+        410
+      ]
+    },
+    "scale": 3.02,
+    "bindings": {
+      "eyes": [
+        "Pupil L",
+        "Pupil R"
+      ],
+      "brows": [
+        "Brow L",
+        "Brow R"
+      ],
+      "nose": [
+        "Nose tip",
+        "Bridge"
+      ],
+      "mouth": [
+        "Lip L",
+        "Lip R",
+        "Mouth"
+      ],
+      "glasses": [
+        "Pupil L",
+        "Pupil R",
+        "Bridge"
+      ],
+      "earrings": [
+        "Lobe L",
+        "Lobe R"
+      ],
+      "piercings": [
+        "Helix",
+        "Lobe R"
+      ],
+      "hair": [
+        "Temple L",
+        "Temple R",
+        "Hairline"
+      ],
+      "length": [
+        "Temple L",
+        "Temple R",
+        "Crown"
+      ],
+      "headwear": [
+        "Temple L",
+        "Temple R",
+        "Bow"
+      ],
+      "jacket": [
+        "Shoulder L",
+        "Shoulder R",
+        "Clavicle"
+      ],
+      "skin": [
+        "Neck L",
+        "Neck R"
+      ]
+    },
+    "limits": {
+      "scale": [
+        0.83,
+        1.18
+      ],
+      "degrees": 12,
+      "offset": 35
+    },
+    "choices": {
+      "hair": [
+        "Undercut",
+        "Breeze",
+        "Part",
+        "Curls",
+        "Crop",
+        "Fringe",
+        "Tousled",
+        "Wisp",
+        "Feather",
+        "None"
+      ],
+      "length": [
+        "Short",
+        "None",
+        "Bob",
+        "Waves",
+        "Braid",
+        "Ponytail"
+      ],
+      "eyes": [
+        "Attentive",
+        "Poised",
+        "Focus",
+        "Gentle",
+        "None"
+      ],
+      "brows": [
+        "Lifted",
+        "Soft",
+        "Arched",
+        "Bold",
+        "None"
+      ],
+      "nose": [
+        "Sculpted",
+        "Button",
+        "None"
+      ],
+      "mouth": [
+        "Quiet smile",
+        "Laugh",
+        "Grin",
+        "Calm",
+        "Smirk",
+        "None"
+      ],
+      "glasses": [
+        "Brass",
+        "Wire",
+        "None"
+      ],
+      "earrings": [
+        "Hoops",
+        "Gold",
+        "Turquoise",
+        "Star",
+        "None"
+      ],
+      "piercings": [
+        "Piercings",
+        "None"
+      ],
+      "jacket": [
+        "Plum coat",
+        "Varsity",
+        "Bluff",
+        "Academy",
+        "Woodland",
+        "Ranger",
+        "Harbor",
+        "Meadow",
+        "Coast",
+        "Pass",
+        "None"
+      ],
+      "headwear": [
+        "None",
+        "Bow",
+        "Spruce",
+        "Artist",
+        "Cap"
+      ]
+    },
+    "defaults": {
+      "hair": "Part",
+      "length": "Braid",
+      "eyes": "Gentle",
+      "brows": "Arched",
+      "nose": "Sculpted",
+      "mouth": "Laugh",
+      "jacket": "Woodland",
+      "glasses": "None",
+      "headwear": "None",
+      "earrings": "None",
+      "piercings": "None"
+    },
+    "colors": {
+      "Skin": "#ffc18e",
+      "Hair": "#aa4f28",
+      "Iris": "#563222",
+      "Frames": "#c79652",
+      "Primary": "#4d6079",
+      "Secondary": "#e9be89",
+      "Hat": "#39394a",
+      "Tie": "#a34e2e"
+    }
+  },
+  "Ridge": {
+    "scene": "Ridge",
+    "id": 4,
+    "origin": [
+      256.5810526315788,
+      88.90736842105275
+    ],
+    "factor": 1.395215311004785,
+    "base": "Boy",
+    "pose": "Left",
+    "profile": "studio15/Ridge",
+    "visible": "R",
+    "points": {
+      "Crown": [
+        496,
+        93
+      ],
+      "Chin": [
+        386,
+        634
+      ],
+      "Lobe L": [
+        276,
+        466
+      ],
+      "Lobe R": [
+        648,
+        472
+      ],
+      "Ear top L": [
+        266,
+        359
+      ],
+      "Ear top R": [
+        684,
+        333
+      ],
+      "Pupil L": [
+        318,
+        378
+      ],
+      "Pupil R": [
+        477,
+        352
+      ],
+      "Brow L": [
+        318,
+        317
+      ],
+      "Brow R": [
+        496,
+        284
+      ],
+      "Bridge": [
+        370,
+        375
+      ],
+      "Nose tip": [
+        331,
+        453
+      ],
+      "Mouth": [
+        392,
+        508
+      ],
+      "Neck L": [
+        360,
+        692
+      ],
+      "Neck R": [
+        652,
+        692
+      ],
+      "Temple L": [
+        266,
+        313
+      ],
+      "Temple R": [
+        616,
+        333
+      ],
+      "Hairline": [
+        418,
+        216
+      ],
+      "Shoulder L": [
+        130,
+        939
+      ],
+      "Shoulder R": [
+        856,
+        984
+      ],
+      "Outer L": [
+        285,
+        372
+      ],
+      "Inner L": [
+        351,
+        381
+      ],
+      "Lid L": [
+        318,
+        362
+      ],
+      "Jaw L": [
+        331,
+        569
+      ],
+      "Lip L": [
+        336,
+        518
+      ],
+      "Outer R": [
+        530,
+        346
+      ],
+      "Inner R": [
+        424,
+        355
+      ],
+      "Lid R": [
+        477,
+        336
+      ],
+      "Jaw R": [
+        517,
+        569
+      ],
+      "Lip R": [
+        448,
+        498
+      ],
+      "Clavicle": [
+        506,
+        768
+      ],
+      "Bow": [
+        641,
+        135
+      ],
+      "Helix": [
+        705,
+        365
+      ]
+    },
+    "scale": 3.24,
+    "bindings": {
+      "eyes": [
+        "Pupil L",
+        "Pupil R"
+      ],
+      "brows": [
+        "Brow L",
+        "Brow R"
+      ],
+      "nose": [
+        "Nose tip",
+        "Bridge"
+      ],
+      "mouth": [
+        "Lip L",
+        "Lip R",
+        "Mouth"
+      ],
+      "glasses": [
+        "Pupil L",
+        "Pupil R",
+        "Bridge"
+      ],
+      "earrings": [
+        "Lobe L",
+        "Lobe R"
+      ],
+      "piercings": [
+        "Helix",
+        "Lobe R"
+      ],
+      "hair": [
+        "Temple L",
+        "Temple R",
+        "Hairline"
+      ],
+      "length": [
+        "Temple L",
+        "Temple R",
+        "Crown"
+      ],
+      "headwear": [
+        "Temple L",
+        "Temple R",
+        "Bow"
+      ],
+      "jacket": [
+        "Shoulder L",
+        "Shoulder R",
+        "Clavicle"
+      ],
+      "skin": [
+        "Neck L",
+        "Neck R"
+      ]
+    },
+    "limits": {
+      "scale": [
+        0.83,
+        1.18
+      ],
+      "degrees": 12,
+      "offset": 35
+    },
+    "choices": {
+      "hair": [
+        "Undercut",
+        "Breeze",
+        "Part",
+        "Curls",
+        "Crop",
+        "Fringe",
+        "Tousled",
+        "Wisp",
+        "Feather",
+        "None"
+      ],
+      "length": [
+        "Short",
+        "None",
+        "Bob",
+        "Waves",
+        "Braid",
+        "Ponytail"
+      ],
+      "eyes": [
+        "Attentive",
+        "Poised",
+        "Focus",
+        "Gentle",
+        "None"
+      ],
+      "brows": [
+        "Lifted",
+        "Soft",
+        "Arched",
+        "Bold",
+        "None"
+      ],
+      "nose": [
+        "Sculpted",
+        "Button",
+        "None"
+      ],
+      "mouth": [
+        "Quiet smile",
+        "Laugh",
+        "Grin",
+        "Calm",
+        "Smirk",
+        "None"
+      ],
+      "glasses": [
+        "Brass",
+        "Wire",
+        "None"
+      ],
+      "earrings": [
+        "Hoops",
+        "Gold",
+        "Turquoise",
+        "Star",
+        "None"
+      ],
+      "piercings": [
+        "Piercings",
+        "None"
+      ],
+      "jacket": [
+        "Plum coat",
+        "Varsity",
+        "Bluff",
+        "Academy",
+        "Woodland",
+        "Ranger",
+        "Harbor",
+        "Meadow",
+        "Coast",
+        "Pass",
+        "None"
+      ],
+      "headwear": [
+        "None",
+        "Bow",
+        "Spruce",
+        "Artist",
+        "Cap"
+      ]
+    },
+    "defaults": {
+      "hair": "Crop",
+      "length": "None",
+      "eyes": "Focus",
+      "brows": "Bold",
+      "nose": "Sculpted",
+      "mouth": "Calm",
+      "jacket": "Ranger",
+      "glasses": "None",
+      "headwear": "None",
+      "earrings": "None",
+      "piercings": "None"
+    },
+    "colors": {
+      "Skin": "#975230",
+      "Hair": "#30252b",
+      "Iris": "#563222",
+      "Frames": "#c79652",
+      "Primary": "#4d6079",
+      "Secondary": "#e9be89",
+      "Hat": "#39394a",
+      "Tie": "#a34e2e"
+    }
+  },
+  "Harbor": {
+    "scene": "Harbor",
+    "id": 5,
+    "origin": [
+      297.53277511961727,
+      113.43851674641147
+    ],
+    "factor": 1.313397129186603,
+    "base": "Girl",
+    "pose": "Right",
+    "profile": "studio15/Harbor",
+    "visible": "L",
+    "points": {
+      "Crown": [
+        521,
+        115
+      ],
+      "Chin": [
+        664,
+        615
+      ],
+      "Lobe L": [
+        405,
+        508
+      ],
+      "Lobe R": [
+        738,
+        444
+      ],
+      "Ear top L": [
+        369,
+        390
+      ],
+      "Ear top R": [
+        747,
+        341
+      ],
+      "Pupil L": [
+        564,
+        377
+      ],
+      "Pupil R": [
+        695,
+        396
+      ],
+      "Brow L": [
+        548,
+        322
+      ],
+      "Brow R": [
+        698,
+        341
+      ],
+      "Bridge": [
+        655,
+        390
+      ],
+      "Nose tip": [
+        695,
+        454
+      ],
+      "Mouth": [
+        637,
+        502
+      ],
+      "Neck L": [
+        436,
+        661
+      ],
+      "Neck R": [
+        631,
+        661
+      ],
+      "Temple L": [
+        423,
+        368
+      ],
+      "Temple R": [
+        744,
+        390
+      ],
+      "Hairline": [
+        579,
+        237
+      ],
+      "Shoulder L": [
+        201,
+        957
+      ],
+      "Shoulder R": [
+        841,
+        920
+      ],
+      "Outer L": [
+        514,
+        371
+      ],
+      "Inner L": [
+        614,
+        380
+      ],
+      "Lid L": [
+        564,
+        361
+      ],
+      "Jaw L": [
+        535,
+        550
+      ],
+      "Lip L": [
+        590,
+        495
+      ],
+      "Outer R": [
+        722,
+        390
+      ],
+      "Inner R": [
+        668,
+        399
+      ],
+      "Lid R": [
+        695,
+        380
+      ],
+      "Jaw R": [
+        701,
+        550
+      ],
+      "Lip R": [
+        684,
+        509
+      ],
+      "Clavicle": [
+        534,
+        768
+      ],
+      "Bow": [
+        376,
+        157
+      ],
+      "Helix": [
+        348,
+        422
+      ]
+    },
+    "scale": 3.05,
+    "bindings": {
+      "eyes": [
+        "Pupil L",
+        "Pupil R"
+      ],
+      "brows": [
+        "Brow L",
+        "Brow R"
+      ],
+      "nose": [
+        "Nose tip",
+        "Bridge"
+      ],
+      "mouth": [
+        "Lip L",
+        "Lip R",
+        "Mouth"
+      ],
+      "glasses": [
+        "Pupil L",
+        "Pupil R",
+        "Bridge"
+      ],
+      "earrings": [
+        "Lobe L",
+        "Lobe R"
+      ],
+      "piercings": [
+        "Helix",
+        "Lobe L"
+      ],
+      "hair": [
+        "Temple L",
+        "Temple R",
+        "Hairline"
+      ],
+      "length": [
+        "Temple L",
+        "Temple R",
+        "Crown"
+      ],
+      "headwear": [
+        "Temple L",
+        "Temple R",
+        "Bow"
+      ],
+      "jacket": [
+        "Shoulder L",
+        "Shoulder R",
+        "Clavicle"
+      ],
+      "skin": [
+        "Neck L",
+        "Neck R"
+      ]
+    },
+    "limits": {
+      "scale": [
+        0.83,
+        1.18
+      ],
+      "degrees": 12,
+      "offset": 35
+    },
+    "choices": {
+      "hair": [
+        "Undercut",
+        "Breeze",
+        "Part",
+        "Curls",
+        "Crop",
+        "Fringe",
+        "Tousled",
+        "Wisp",
+        "Feather",
+        "None"
+      ],
+      "length": [
+        "Short",
+        "None",
+        "Bob",
+        "Waves",
+        "Braid",
+        "Ponytail"
+      ],
+      "eyes": [
+        "Attentive",
+        "Poised",
+        "Focus",
+        "Gentle",
+        "None"
+      ],
+      "brows": [
+        "Lifted",
+        "Soft",
+        "Arched",
+        "Bold",
+        "None"
+      ],
+      "nose": [
+        "Sculpted",
+        "Button",
+        "None"
+      ],
+      "mouth": [
+        "Quiet smile",
+        "Laugh",
+        "Grin",
+        "Calm",
+        "Smirk",
+        "None"
+      ],
+      "glasses": [
+        "Brass",
+        "Wire",
+        "None"
+      ],
+      "earrings": [
+        "Hoops",
+        "Gold",
+        "Turquoise",
+        "Star",
+        "None"
+      ],
+      "piercings": [
+        "Piercings",
+        "None"
+      ],
+      "jacket": [
+        "Plum coat",
+        "Varsity",
+        "Bluff",
+        "Academy",
+        "Woodland",
+        "Ranger",
+        "Harbor",
+        "Meadow",
+        "Coast",
+        "Pass",
+        "None"
+      ],
+      "headwear": [
+        "None",
+        "Bow",
+        "Spruce",
+        "Artist",
+        "Cap"
+      ]
+    },
+    "defaults": {
+      "hair": "Fringe",
+      "length": "Bob",
+      "eyes": "Poised",
+      "brows": "Soft",
+      "nose": "Sculpted",
+      "mouth": "Calm",
+      "jacket": "Harbor",
+      "glasses": "None",
+      "headwear": "None",
+      "earrings": "None",
+      "piercings": "None"
+    },
+    "colors": {
+      "Skin": "#ffc28e",
+      "Hair": "#302834",
+      "Iris": "#563222",
+      "Frames": "#c79652",
+      "Primary": "#4d6079",
+      "Secondary": "#e9be89",
+      "Hat": "#39394a",
+      "Tie": "#a34e2e"
+    }
+  },
+  "Meadow": {
+    "scene": "Meadow",
+    "id": 6,
+    "origin": [
+      294.5732057416267,
+      95.43157894736842
+    ],
+    "factor": 1.2832535885167464,
+    "base": "Boy",
+    "pose": "Forward",
+    "profile": "studio15/Meadow",
+    "visible": "LR",
+    "points": {
+      "Crown": [
+        519,
+        97
+      ],
+      "Chin": [
+        525,
+        633
+      ],
+      "Lobe L": [
+        358,
+        499
+      ],
+      "Lobe R": [
+        683,
+        496
+      ],
+      "Ear top L": [
+        325,
+        380
+      ],
+      "Ear top R": [
+        716,
+        377
+      ],
+      "Pupil L": [
+        442,
+        371
+      ],
+      "Pupil R": [
+        599,
+        365
+      ],
+      "Brow L": [
+        430,
+        315
+      ],
+      "Brow R": [
+        611,
+        309
+      ],
+      "Bridge": [
+        519,
+        374
+      ],
+      "Nose tip": [
+        522,
+        449
+      ],
+      "Mouth": [
+        522,
+        496
+      ],
+      "Neck L": [
+        397,
+        648
+      ],
+      "Neck R": [
+        632,
+        648
+      ],
+      "Temple L": [
+        337,
+        377
+      ],
+      "Temple R": [
+        701,
+        371
+      ],
+      "Hairline": [
+        522,
+        204
+      ],
+      "Shoulder L": [
+        185,
+        863
+      ],
+      "Shoulder R": [
+        853,
+        908
+      ],
+      "Outer L": [
+        396,
+        365
+      ],
+      "Inner L": [
+        488,
+        374
+      ],
+      "Lid L": [
+        442,
+        355
+      ],
+      "Jaw L": [
+        442,
+        568
+      ],
+      "Lip L": [
+        444,
+        498
+      ],
+      "Outer R": [
+        645,
+        359
+      ],
+      "Inner R": [
+        553,
+        368
+      ],
+      "Lid R": [
+        599,
+        349
+      ],
+      "Jaw R": [
+        604,
+        568
+      ],
+      "Lip R": [
+        600,
+        494
+      ],
+      "Clavicle": [
+        515,
+        768
+      ],
+      "Bow": [
+        664,
+        139
+      ],
+      "Helix": [
+        737,
+        409
+      ]
+    },
+    "scale": 2.98,
+    "bindings": {
+      "eyes": [
+        "Pupil L",
+        "Pupil R"
+      ],
+      "brows": [
+        "Brow L",
+        "Brow R"
+      ],
+      "nose": [
+        "Nose tip",
+        "Bridge"
+      ],
+      "mouth": [
+        "Lip L",
+        "Lip R",
+        "Mouth"
+      ],
+      "glasses": [
+        "Pupil L",
+        "Pupil R",
+        "Bridge"
+      ],
+      "earrings": [
+        "Lobe L",
+        "Lobe R"
+      ],
+      "piercings": [
+        "Helix",
+        "Lobe R"
+      ],
+      "hair": [
+        "Temple L",
+        "Temple R",
+        "Hairline"
+      ],
+      "length": [
+        "Temple L",
+        "Temple R",
+        "Crown"
+      ],
+      "headwear": [
+        "Temple L",
+        "Temple R",
+        "Bow"
+      ],
+      "jacket": [
+        "Shoulder L",
+        "Shoulder R",
+        "Clavicle"
+      ],
+      "skin": [
+        "Neck L",
+        "Neck R"
+      ]
+    },
+    "limits": {
+      "scale": [
+        0.83,
+        1.18
+      ],
+      "degrees": 12,
+      "offset": 35
+    },
+    "choices": {
+      "hair": [
+        "Undercut",
+        "Breeze",
+        "Part",
+        "Curls",
+        "Crop",
+        "Fringe",
+        "Tousled",
+        "Wisp",
+        "Feather",
+        "None"
+      ],
+      "length": [
+        "Short",
+        "None",
+        "Bob",
+        "Waves",
+        "Braid",
+        "Ponytail"
+      ],
+      "eyes": [
+        "Attentive",
+        "Poised",
+        "Focus",
+        "Gentle",
+        "None"
+      ],
+      "brows": [
+        "Lifted",
+        "Soft",
+        "Arched",
+        "Bold",
+        "None"
+      ],
+      "nose": [
+        "Sculpted",
+        "Button",
+        "None"
+      ],
+      "mouth": [
+        "Quiet smile",
+        "Laugh",
+        "Grin",
+        "Calm",
+        "Smirk",
+        "None"
+      ],
+      "glasses": [
+        "Brass",
+        "Wire",
+        "None"
+      ],
+      "earrings": [
+        "Hoops",
+        "Gold",
+        "Turquoise",
+        "Star",
+        "None"
+      ],
+      "piercings": [
+        "Piercings",
+        "None"
+      ],
+      "jacket": [
+        "Plum coat",
+        "Varsity",
+        "Bluff",
+        "Academy",
+        "Woodland",
+        "Ranger",
+        "Harbor",
+        "Meadow",
+        "Coast",
+        "Pass",
+        "None"
+      ],
+      "headwear": [
+        "None",
+        "Bow",
+        "Spruce",
+        "Artist",
+        "Cap"
+      ]
+    },
+    "defaults": {
+      "hair": "Tousled",
+      "length": "Short",
+      "eyes": "Attentive",
+      "brows": "Bold",
+      "nose": "Button",
+      "mouth": "Laugh",
+      "jacket": "Meadow",
+      "glasses": "None",
+      "headwear": "None",
+      "earrings": "None",
+      "piercings": "None"
+    },
+    "colors": {
+      "Skin": "#eda26d",
+      "Hair": "#51362e",
+      "Iris": "#563222",
+      "Frames": "#c79652",
+      "Primary": "#4d6079",
+      "Secondary": "#e9be89",
+      "Hat": "#39394a",
+      "Tie": "#a34e2e"
+    }
+  },
+  "Coast": {
+    "scene": "Coast",
+    "id": 8,
+    "origin": [
+      280.19253588516756,
+      106.64717703349288
+    ],
+    "factor": 1.3177033492822967,
+    "base": "Girl",
+    "pose": "Right",
+    "profile": "studio15/Coast",
+    "visible": "L",
+    "points": {
+      "Crown": [
+        510,
+        110
+      ],
+      "Chin": [
+        642,
+        618
+      ],
+      "Lobe L": [
+        391,
+        499
+      ],
+      "Lobe R": [
+        724,
+        471
+      ],
+      "Ear top L": [
+        354,
+        376
+      ],
+      "Ear top R": [
+        718,
+        376
+      ],
+      "Pupil L": [
+        550,
+        358
+      ],
+      "Pupil R": [
+        681,
+        379
+      ],
+      "Brow L": [
+        534,
+        300
+      ],
+      "Brow R": [
+        684,
+        330
+      ],
+      "Bridge": [
+        642,
+        370
+      ],
+      "Nose tip": [
+        687,
+        447
+      ],
+      "Mouth": [
+        617,
+        505
+      ],
+      "Neck L": [
+        400,
+        630
+      ],
+      "Neck R": [
+        590,
+        630
+      ],
+      "Temple L": [
+        403,
+        355
+      ],
+      "Temple R": [
+        724,
+        352
+      ],
+      "Hairline": [
+        571,
+        214
+      ],
+      "Shoulder L": [
+        167,
+        878
+      ],
+      "Shoulder R": [
+        810,
+        844
+      ],
+      "Outer L": [
+        500,
+        352
+      ],
+      "Inner L": [
+        600,
+        361
+      ],
+      "Lid L": [
+        550,
+        342
+      ],
+      "Jaw L": [
+        517,
+        553
+      ],
+      "Lip L": [
+        555,
+        497
+      ],
+      "Outer R": [
+        708,
+        373
+      ],
+      "Inner R": [
+        654,
+        382
+      ],
+      "Lid R": [
+        681,
+        363
+      ],
+      "Jaw R": [
+        683,
+        553
+      ],
+      "Lip R": [
+        679,
+        513
+      ],
+      "Clavicle": [
+        495,
+        768
+      ],
+      "Bow": [
+        365,
+        152
+      ],
+      "Helix": [
+        333,
+        408
+      ]
+    },
+    "scale": 3.06,
+    "bindings": {
+      "eyes": [
+        "Pupil L",
+        "Pupil R"
+      ],
+      "brows": [
+        "Brow L",
+        "Brow R"
+      ],
+      "nose": [
+        "Nose tip",
+        "Bridge"
+      ],
+      "mouth": [
+        "Lip L",
+        "Lip R",
+        "Mouth"
+      ],
+      "glasses": [
+        "Pupil L",
+        "Pupil R",
+        "Bridge"
+      ],
+      "earrings": [
+        "Lobe L",
+        "Lobe R"
+      ],
+      "piercings": [
+        "Helix",
+        "Lobe L"
+      ],
+      "hair": [
+        "Temple L",
+        "Temple R",
+        "Hairline"
+      ],
+      "length": [
+        "Temple L",
+        "Temple R",
+        "Crown"
+      ],
+      "headwear": [
+        "Temple L",
+        "Temple R",
+        "Bow"
+      ],
+      "jacket": [
+        "Shoulder L",
+        "Shoulder R",
+        "Clavicle"
+      ],
+      "skin": [
+        "Neck L",
+        "Neck R"
+      ]
+    },
+    "limits": {
+      "scale": [
+        0.83,
+        1.18
+      ],
+      "degrees": 12,
+      "offset": 35
+    },
+    "choices": {
+      "hair": [
+        "Undercut",
+        "Breeze",
+        "Part",
+        "Curls",
+        "Crop",
+        "Fringe",
+        "Tousled",
+        "Wisp",
+        "Feather",
+        "None"
+      ],
+      "length": [
+        "Short",
+        "None",
+        "Bob",
+        "Waves",
+        "Braid",
+        "Ponytail"
+      ],
+      "eyes": [
+        "Attentive",
+        "Poised",
+        "Focus",
+        "Gentle",
+        "None"
+      ],
+      "brows": [
+        "Lifted",
+        "Soft",
+        "Arched",
+        "Bold",
+        "None"
+      ],
+      "nose": [
+        "Sculpted",
+        "Button",
+        "None"
+      ],
+      "mouth": [
+        "Quiet smile",
+        "Laugh",
+        "Grin",
+        "Calm",
+        "Smirk",
+        "None"
+      ],
+      "glasses": [
+        "Brass",
+        "Wire",
+        "None"
+      ],
+      "earrings": [
+        "Hoops",
+        "Gold",
+        "Turquoise",
+        "Star",
+        "None"
+      ],
+      "piercings": [
+        "Piercings",
+        "None"
+      ],
+      "jacket": [
+        "Plum coat",
+        "Varsity",
+        "Bluff",
+        "Academy",
+        "Woodland",
+        "Ranger",
+        "Harbor",
+        "Meadow",
+        "Coast",
+        "Pass",
+        "None"
+      ],
+      "headwear": [
+        "None",
+        "Bow",
+        "Spruce",
+        "Artist",
+        "Cap"
+      ]
+    },
+    "defaults": {
+      "hair": "Wisp",
+      "length": "Ponytail",
+      "eyes": "Focus",
+      "brows": "Bold",
+      "nose": "Sculpted",
+      "mouth": "Grin",
+      "jacket": "Coast",
+      "glasses": "None",
+      "headwear": "None",
+      "earrings": "None",
+      "piercings": "None"
+    },
+    "colors": {
+      "Skin": "#d4824c",
+      "Hair": "#39232b",
+      "Iris": "#563222",
+      "Frames": "#c79652",
+      "Primary": "#4d6079",
+      "Secondary": "#e9be89",
+      "Hat": "#39394a",
+      "Tie": "#a34e2e"
+    }
+  },
+  "Pass": {
+    "scene": "Pass",
+    "id": 9,
+    "origin": [
+      271.1781339712916,
+      93.59239234449751
+    ],
+    "factor": 1.3392344497607653,
+    "base": "Boy",
+    "pose": "Left",
+    "profile": "studio15/Pass",
+    "visible": "R",
+    "points": {
+      "Crown": [
+        493,
+        97
+      ],
+      "Chin": [
+        378,
+        619
+      ],
+      "Lobe L": [
+        300,
+        452
+      ],
+      "Lobe R": [
+        627,
+        483
+      ],
+      "Ear top L": [
+        278,
+        346
+      ],
+      "Ear top R": [
+        667,
+        361
+      ],
+      "Pupil L": [
+        341,
+        371
+      ],
+      "Pupil R": [
+        477,
+        355
+      ],
+      "Brow L": [
+        338,
+        318
+      ],
+      "Brow R": [
+        493,
+        293
+      ],
+      "Bridge": [
+        384,
+        377
+      ],
+      "Nose tip": [
+        344,
+        445
+      ],
+      "Mouth": [
+        403,
+        498
+      ],
+      "Neck L": [
+        384,
+        657
+      ],
+      "Neck R": [
+        630,
+        657
+      ],
+      "Temple L": [
+        285,
+        336
+      ],
+      "Temple R": [
+        602,
+        352
+      ],
+      "Hairline": [
+        421,
+        215
+      ],
+      "Shoulder L": [
+        132,
+        868
+      ],
+      "Shoulder R": [
+        841,
+        902
+      ],
+      "Outer L": [
+        310,
+        365
+      ],
+      "Inner L": [
+        372,
+        374
+      ],
+      "Lid L": [
+        341,
+        355
+      ],
+      "Jaw L": [
+        339,
+        554
+      ],
+      "Lip L": [
+        348,
+        504
+      ],
+      "Outer R": [
+        528,
+        349
+      ],
+      "Inner R": [
+        426,
+        358
+      ],
+      "Lid R": [
+        477,
+        339
+      ],
+      "Jaw R": [
+        503,
+        554
+      ],
+      "Lip R": [
+        458,
+        492
+      ],
+      "Clavicle": [
+        507,
+        768
+      ],
+      "Bow": [
+        638,
+        139
+      ],
+      "Helix": [
+        688,
+        393
+      ]
+    },
+    "scale": 3.11,
+    "bindings": {
+      "eyes": [
+        "Pupil L",
+        "Pupil R"
+      ],
+      "brows": [
+        "Brow L",
+        "Brow R"
+      ],
+      "nose": [
+        "Nose tip",
+        "Bridge"
+      ],
+      "mouth": [
+        "Lip L",
+        "Lip R",
+        "Mouth"
+      ],
+      "glasses": [
+        "Pupil L",
+        "Pupil R",
+        "Bridge"
+      ],
+      "earrings": [
+        "Lobe L",
+        "Lobe R"
+      ],
+      "piercings": [
+        "Helix",
+        "Lobe R"
+      ],
+      "hair": [
+        "Temple L",
+        "Temple R",
+        "Hairline"
+      ],
+      "length": [
+        "Temple L",
+        "Temple R",
+        "Crown"
+      ],
+      "headwear": [
+        "Temple L",
+        "Temple R",
+        "Bow"
+      ],
+      "jacket": [
+        "Shoulder L",
+        "Shoulder R",
+        "Clavicle"
+      ],
+      "skin": [
+        "Neck L",
+        "Neck R"
+      ]
+    },
+    "limits": {
+      "scale": [
+        0.83,
+        1.18
+      ],
+      "degrees": 12,
+      "offset": 35
+    },
+    "choices": {
+      "hair": [
+        "Undercut",
+        "Breeze",
+        "Part",
+        "Curls",
+        "Crop",
+        "Fringe",
+        "Tousled",
+        "Wisp",
+        "Feather",
+        "None"
+      ],
+      "length": [
+        "Short",
+        "None",
+        "Bob",
+        "Waves",
+        "Braid",
+        "Ponytail"
+      ],
+      "eyes": [
+        "Attentive",
+        "Poised",
+        "Focus",
+        "Gentle",
+        "None"
+      ],
+      "brows": [
+        "Lifted",
+        "Soft",
+        "Arched",
+        "Bold",
+        "None"
+      ],
+      "nose": [
+        "Sculpted",
+        "Button",
+        "None"
+      ],
+      "mouth": [
+        "Quiet smile",
+        "Laugh",
+        "Grin",
+        "Calm",
+        "Smirk",
+        "None"
+      ],
+      "glasses": [
+        "Brass",
+        "Wire",
+        "None"
+      ],
+      "earrings": [
+        "Hoops",
+        "Gold",
+        "Turquoise",
+        "Star",
+        "None"
+      ],
+      "piercings": [
+        "Piercings",
+        "None"
+      ],
+      "jacket": [
+        "Plum coat",
+        "Varsity",
+        "Bluff",
+        "Academy",
+        "Woodland",
+        "Ranger",
+        "Harbor",
+        "Meadow",
+        "Coast",
+        "Pass",
+        "None"
+      ],
+      "headwear": [
+        "None",
+        "Bow",
+        "Spruce",
+        "Artist",
+        "Cap"
+      ]
+    },
+    "defaults": {
+      "hair": "Feather",
+      "length": "Short",
+      "eyes": "Poised",
+      "brows": "Bold",
+      "nose": "Sculpted",
+      "mouth": "Calm",
+      "jacket": "Pass",
+      "glasses": "None",
+      "headwear": "Spruce",
+      "earrings": "None",
+      "piercings": "None"
+    },
+    "colors": {
+      "Skin": "#eea164",
+      "Hair": "#eab063",
+      "Iris": "#563222",
+      "Frames": "#c79652",
+      "Primary": "#4d6079",
+      "Secondary": "#e9be89",
+      "Hat": "#39394a",
+      "Tie": "#a34e2e"
     }
   }
 }

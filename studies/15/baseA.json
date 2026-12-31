@@ -1,0 +1,18 @@
+{
+  "attempt": "rev15-baseA",
+  "target": "TRANSPARENT GAME COMPONENT SHEET ONLY. 2 by 2 square grid. FOUR BLANK base heads with necks, no outfits. NO facial features of any kind. Top left #1 boy turns towards viewer RIGHT with scar and strong jaw; top right #2 medium tan girl head straight ahead, small mole; bottom left #3 freckled girl turns towards viewer LEFT chin lifted; bottom right #4 brown-skinned boy strong jaw turns towards viewer LEFT. Each must be completely bald, smooth blank skin where face goes: absolutely no eyes, no sockets, no eyebrows, no nose, no mouth, no hair. Keep ear cartilage, contour line, warm cel shading at jaw and neck. Long straight neck ends in flat cut. Full bald scalp at top. Only one ear visible in turns. No shoulders or clothing. Match viewing angles in image 5.",
+  "change": "Paint only the requested isolated parts with real transparency. Equally spaced cells, no grid lines, lettering, contact or overlap. Maximize each part inside its cell with clear margins.",
+  "observation": "Final attached image is the character registration sheet in exact order, first is design guide, laboratory images are finish guides only.",
+  "references": [
+    "references/nine-portraits.png",
+    "references/approved-11/assembled.png",
+    "references/approved-11/plain.png",
+    "references/approved-11/bare.png",
+    "studies/ensemble/nine.jpg"
+  ],
+  "registration": "Use individual isolated parts as specified, in grid reading order. Match the final sheet. Respect the shoulder angle and head direction specified above.",
+  "overlap": "Preserve finished edges at overlaps. Omit every unrequested feature and scenery.",
+  "palette": "Warm light upper left, dark local contours, matte cloth and painted hair glints, subtle pigment texture.",
+  "reject": "No complete portraits, no unintended parts, no touching or clipped sprites.",
+  "evaluation": "Check clean silhouettes, proportions and perspective at native size and gameplay scale."
+}

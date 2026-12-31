@@ -91,3 +91,7 @@ Inspect solid hair and clothing on bright and dark backgrounds. Near-opaque pixe
 ## Ensemble registration
 
 Run `node ensemble-test.mjs` after building. Toggle each feature over a contrasting scene. Reject transparent holes under a removed smile, residual brass arcs around the Academy eyes, eyebrow fragments in the curls or abrupt changes of color in shaded fabric. Compare the original and mirrored far eye. Check the visible ear independently and keep hidden lobes free of jewelry. Verify all eight layer stacks against the lossless masters. Inspect all suggested swaps at full scale before approving them.
+
+## Full catalog gate
+
+On each face check the empty head first. Cycle the entire catalog and compare its IDs with Laboratory. Inspect all turns with and without mirror, hat with long hair, braid over every garment, nape behind both ears, concealed far ear, both suspenders and both sides of the zipped collar. Stress skin with orange and hair with blue, then reverse. Inspect lip and eye edges, nostrils, ear lobes, hairline, neck and chest at full size. A single mismatched skin island fails the part. Change tie color independently. Keep alternate mouth samples from Revision 14 out of all selectors.

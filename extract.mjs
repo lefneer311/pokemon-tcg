@@ -107,4 +107,4 @@ for(const [id,scene,base,pose,visible,colors,eyes,features,outline,face,line] of
  }
  roster[scene]={id,profile:dir,base,pose,scene,visible,points,bindings,choices,colors:pigments,layers,limits:{scale:[.83,1.18],degrees:12,offset:35}};
 }
-writeFileSync('avatars/ensemble.json',JSON.stringify(roster,null,2)+'\n');
+writeFileSync('studies/ensemble/legacy.json',JSON.stringify(roster,null,2)+'\n');

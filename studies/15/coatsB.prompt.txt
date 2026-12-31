@@ -1,0 +1,31 @@
+Create original artwork for a nostalgic collectible-card adventure set in a warm, believable late-20th-century analog world. Use a hand-drawn 2D animated-film visual language: crisp expressive cel-painted characters with natural human proportions, carefully shaped flat shadows, delicate dark-local-color linework, and richly hand-painted watercolor/gouache-like backgrounds where applicable. Convey warmth, discovery, and understated cinematic storytelling. Use coherent directional lighting, warm sun and cooler shadow, restrained material texture, carefully controlled color, and a clear focal point. Render at the level of a finished animation production illustration, not photorealism or modern glossy game art. Use the supplied style references for rendering, palette, and atmosphere only; invent the scene and design rather than reproducing their composition or existing game assets.
+
+Build one interchangeable part at a time for a complete, featureless painted base. Fit every item to every face and pose, including turned foreshortening, shoulder angle, occlusion, and separately tintable materials. Exclude skin patches around eyes and mouths.
+Give every portrait a relaxed, slightly turned torso even with a forward gaze. Establish unequal shoulder heights and visible widths, then register each garment to those shoulders, neck and clavicle. Keep the fastening aligned with the torso. Mirror the entire pose together. Never restore squared shoulders on a clothing swap.
+Use the approved Revision 11 top row as the benchmark. Inspect the uncovered eyes, brow arcs, nose planes and mouth corners before fitting glasses. Preserve the master’s expression, brushwork, light and anatomy across swaps.
+
+Paint one coherent person in Sunlit Analog Adventure. Keep the approved NPC’s head scale, bust depth, silhouette, gaze, expression, ink pressure, restrained cel shadows, paper texture and warm upper-left light. Study the full square first. Preserve the distance from ear to shoulder and the space between jaw and collar. Inspect at equal pupil spacing separately. A tight face crop can hide a missing neck.
+
+Design Boy and Girl as separately painted anatomical bases. For each record scalp, jaw corners, chin width and curvature, ear roots, nose bridge height and projection, neck length and girth, clavicle plane, shoulder span, slope and torso depth. Follow the individual references. Avoid assuming a single proportion for either group. Keep hair, clothes and accessories freely selectable where compatible. A label, lashes, tint or scale change cannot supply a different skeleton.
+
+For the laboratory portrait use the lower-left original, number 7. Preserve the softly rounded chin base, attentive uneven brow arcs, clear nose plane, quiet short smile with a subtle lifted end, wire frames, swept undercut and delicate hoops. On the exposed ear include the small separate piercings along the rim and above the hoop. Leave clear space below the ear. Rest the rear plum collar at mid-neck and open the shirt and lapels across the clavicles. Reject the pointed chin, uniform brow wedges, generic smile, heavy paired rings and ear-height coat in revision 9. Other characters follow their own approved design.
+
+Paint the requested pose directly. Preserve attachment points and overlapping shadows. For a part, isolate only that component on the registered transparent square. For a master, show the full head, neck, shoulders and upper chest. Judge the result beside the approved NPC with and without styling, at full size and in a small circular crop.
+
+target — TRANSPARENT GAME COMPONENT SHEET ONLY. 2 by 2 landscape grid. FOUR isolated OUTFITS ONLY on invisible mannequins, no skin, no hair or person. Each a broad full width chest up bust, reaching from mid upper arms to collar. Angle torso slightly towards viewer LEFT. Each with dark inside of collar showing, tall enough for a shirt beneath. Use specific designs from sheet 5. Top left #5 rust scarf and blue-grey jacket, top right #6 open brick-red shirt and pack, bottom left #8 sailor blue jacket with gold snaps and backpack, bottom right #9 olive jacket over ivory quarter zip mock neck sweater. CRITICAL both sides of the ivory zip neck collar stand upright at equal height and never fold over. Fit all four inside frame, equal width, no overlap.
+
+observation — Final attached image is the character registration sheet in exact order, first is design guide, laboratory images are finish guides only.
+
+change — Paint only the requested isolated parts with real transparency. Equally spaced cells, no grid lines, lettering, contact or overlap. Maximize each part inside its cell with clear margins.
+
+registration — Use individual isolated parts as specified, in grid reading order. Match the final sheet. Respect the shoulder angle and head direction specified above.
+
+overlap — Preserve finished edges at overlaps. Omit every unrequested feature and scenery.
+
+palette — Warm light upper left, dark local contours, matte cloth and painted hair glints, subtle pigment texture.
+
+reject — No complete portraits, no unintended parts, no touching or clipped sprites.
+
+evaluation — Check clean silhouettes, proportions and perspective at native size and gameplay scale.
+
+No photorealistic or 3D rendering, plastic skin, excessive gradients on figures, chibi proportions, thick uniform comic outlines, generic vector avatar look, pixel art, modern mobile-game gloss, esports graphics, heavy bloom, artificial VHS/sepia filters, excessive noise, watermarks, unintended lettering, protected logos or recognizable existing game-character/package designs. Avoid copied reference composition, duplicated background objects, inconsistent anatomy, broken perspective and abrupt style changes. Preserve any approved character features exactly; do not add unnecessary props, borders or UI.

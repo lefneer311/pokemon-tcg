@@ -11,7 +11,7 @@ try{
  const start=await capture();
  await page.selectOption('#part','eyes');
  await page.selectOption('#point','Pupil L');
- await page.screenshot({path:'studies/lab-13/calibration.png'});
+ await page.screenshot({path:'studies/15/calibration.png'});
  for(const mirrored of [false,true]){
    await page.setChecked('#mirror',mirrored);
    const before=await capture();

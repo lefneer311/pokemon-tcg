@@ -1,54 +1,62 @@
 import {createRequire} from 'node:module';
-import {readFileSync,writeFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium'});
 try{
  const page=await browser.newPage({offline:true});
- page.on('pageerror',e=>console.error(e.message));
+ const errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
  await page.setContent(readFileSync('previews/studio.html','utf8'));
- const originals=Object.fromEntries(Object.values(JSON.parse(readFileSync('avatars/ensemble.json'))).map(({id,scene})=>[scene,'data:image/webp;base64,'+readFileSync('studies/ensemble/'+id+'.webp').toString('base64')]));
- const result=await page.evaluate(async originals=>{
-   const grid=canvas.cloneNode(),paint=grid.getContext("2d");grid.width=grid.height=1536;
-   await preset11();paint.drawImage(canvas,0,1024,512,512);
-   const sheet=canvas.cloneNode(),g=sheet.getContext('2d');
-   sheet.width=1280;sheet.height=2560;
+ const result=await page.evaluate(async()=>{
    const capture=()=>output.getImageData(0,0,1024,1024).data;
-   let y=0;
-   for(const [key,url] of Object.entries(originals)){
-     view.value=key;mirror.checked=false;await switchBase(key);
-     const target=canvas.cloneNode(),t=target.getContext('2d');
-     t.drawImage(await images['backgrounds'+key],0,0);t.drawImage(await load11(url),0,0);
-     const pixels=t.getImageData(0,0,1024,1024).data;
-     const baseline=capture();
-     const errors=baseline.reduce((n,v,i)=>n+(v!==pixels[i]),0);
-     if(errors)throw Error(key+' master mismatch '+errors);
-     g.drawImage(canvas,0,y,320,320);
-     const index=guide.id-1;paint.drawImage(canvas,index%3*512,Math.floor(index/3)*512,512,512);
-     panel.open=true;overlay();
-     g.drawImage(canvas,320,y,320,320);g.drawImage(marks,320,y,320,320);
+   const diff=(a,b)=>a.some((v,i)=>v!==b[i]);
+   let count=0;
+   for(const key of [...Object.keys(roster),'painted']){
+     view.value=key;mirror.checked=false;await switchBase(key,true);
+     const baseline=capture(),fields=guide.scene?variants:picks;
+     const check=(ok,msg)=>{if(!ok)throw Error(key+' '+msg)};
      const fit=JSON.stringify(data);
-     data.points['Pupil L'][0]+=15;
-     await render();
-     if(capture().every((v,i)=>v===baseline[i]))throw Error(key+' unmapped pupil');
+     data.points['Pupil L'][0]+=18;
+     await render();check(diff(capture(),baseline),'unmapped pupil');
      loadFit(fit);await render();
-     mirror.checked=true;await render();g.drawImage(canvas,640,y,320,320);
-     mirror.checked=false;await render();
-     if(capture().some((v,i)=>v!==baseline[i]))throw Error(key+' mirror');
-     for(const el of Object.values(variants))el.selectedIndex=1;
-     controls.Hair.value='#733433';controls.Primary.value='#234348';
-     await render();
-     for(const name of ["Pupil L","Pupil R","Mouth"]){
+     mirror.checked=true;await render();check(diff(capture(),baseline),'mirror did nothing');
+     mirror.checked=false;await render();check(!diff(capture(),baseline),'mirror changed source');
+     blankHead=true;await render();
+     const bare=capture();
+     // Sample the uncomposited head. A background would conceal holes in the skin.
+     for(const name of ['Pupil L','Pupil R','Mouth','Nose tip','Brow L','Brow R']){
        const [x,y]=guide.points[name];
-       if(subject.getContext("2d").getImageData(x,y,1,1).data[3]!==255)throw Error(key+" hole at "+name);
+       const alpha=subject.getContext('2d').getImageData(x-3,y-3,7,7).data;
+       check(alpha.every((v,i)=>i%4!==3||v===255),'missing underpaint at '+name);
      }
-     await render();g.drawImage(canvas,960,y,320,320);
-     await switchBase(key,true);y+=320;
+     check(diff(bare,baseline),'blank head');
+     controls.Hair.value='#00bbff';await render();
+     check(!diff(bare,capture()),'hair pigment leaked into bare skin');
+     blankHead=false;
+     for(const [k,[,...options]] of Object.entries(options11)){
+       const select=fields[k],initial=select.value;
+       check(JSON.stringify([...select.options].map(o=>o.value))===JSON.stringify(options),'options for '+k);
+       for(const value of options){
+         select.value=value;
+         await render();count++;
+         mirror.checked=true;
+         await render();
+         mirror.checked=false;
+         if(k==='length'&&value==='Braid'){
+           await render();const before=capture();
+           controls.Tie.value='#33ff22';await render();
+           check(diff(before,capture()),'tie missing');
+         }
+       }
+       select.value=initial;
+     }
+     await render();
+     const skinBefore=capture();
+     controls.Skin.value='#ff7a00';await render();
+     check(diff(skinBefore,capture()),'skin pigment unchanged');
    }
-   view.value='painted';await switchBase('painted');
-   if(guide!==labGuide)throw Error('lab');
-   return [sheet,grid].map(c=>c.toDataURL('image/jpeg',.94));
- },originals);
- writeFileSync('studies/ensemble/review.jpg',Buffer.from(result[0].split(',')[1],'base64'));
- writeFileSync('studies/ensemble/nine.jpg',Buffer.from(result[1].split(',')[1],'base64'));
- console.log('All eight assemblies matched, calibration and mirror checks passed');
+   return count;
+ });
+ if(errors.length)throw Error(errors.join('\n'));
+ console.log(result+' choices rendered, nine bases verified');
 }finally{await browser.close()}

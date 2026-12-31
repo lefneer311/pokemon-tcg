@@ -1,0 +1,18 @@
+{
+  "attempt": "rev15-hair",
+  "target": "TRANSPARENT GAME COMPONENT SHEET ONLY. 3x3 square grid of NINE separate front hair pieces for the nine portraits. Same exact order and styles as the reference except ALL heads face three-quarter toward viewer's LEFT with visible ear on viewer's right. Front wigs ONLY. Leave transparent cutout for face, no ears, no skin, no eyes, no body, no head, no rear hair in face area. Include bangs, sideburns and complete crown. No braid, hats, bows or ponytail. Use medium brown pigment for all to colorize. #4 short tight curls, #5 blunt bangs, #7 undercut, #8 swept up curls. Leave gaps between all pieces.",
+  "change": "Paint only the requested isolated parts with real transparency. Equally spaced cells, no grid lines, lettering, contact or overlap. Maximize each part inside its cell with clear margins.",
+  "observation": "Final attached image is the character registration sheet in exact order, first is design guide, laboratory images are finish guides only.",
+  "references": [
+    "references/nine-portraits.png",
+    "references/approved-11/assembled.png",
+    "references/approved-11/plain.png",
+    "references/approved-11/bare.png",
+    "studies/ensemble/nine.jpg"
+  ],
+  "registration": "Use individual isolated parts as specified, in grid reading order. Match the final sheet. Respect the shoulder angle and head direction specified above.",
+  "overlap": "Preserve finished edges at overlaps. Omit every unrequested feature and scenery.",
+  "palette": "Warm light upper left, dark local contours, matte cloth and painted hair glints, subtle pigment texture.",
+  "reject": "No complete portraits, no unintended parts, no touching or clipped sprites.",
+  "evaluation": "Check clean silhouettes, proportions and perspective at native size and gameplay scale."
+}

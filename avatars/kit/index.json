@@ -1,0 +1,494 @@
+{
+  "Bluff": {
+    "source": "coatsA",
+    "box": [
+      12,
+      24,
+      748,
+      462
+    ]
+  },
+  "Academy": {
+    "source": "coatsA",
+    "box": [
+      775,
+      53,
+      746,
+      433
+    ]
+  },
+  "Woodland": {
+    "source": "coatsA",
+    "box": [
+      11,
+      539,
+      730,
+      458
+    ]
+  },
+  "Ranger": {
+    "source": "coatsA",
+    "box": [
+      746,
+      532,
+      780,
+      465
+    ]
+  },
+  "Braid": {
+    "source": "braid",
+    "box": [
+      79,
+      6,
+      490,
+      651
+    ]
+  },
+  "Ponytail": {
+    "source": "braid",
+    "box": [
+      638,
+      16,
+      575,
+      468
+    ]
+  },
+  "Short": {
+    "source": "braid",
+    "box": [
+      85,
+      638,
+      468,
+      456
+    ]
+  },
+  "Waves": {
+    "source": "braid",
+    "box": [
+      638,
+      635,
+      579,
+      537
+    ]
+  },
+  "Spruce": {
+    "source": "hats",
+    "box": [
+      81,
+      130,
+      507,
+      418
+    ]
+  },
+  "Artist": {
+    "source": "hats",
+    "box": [
+      655,
+      157,
+      574,
+      388
+    ]
+  },
+  "Cap": {
+    "source": "hats",
+    "box": [
+      38,
+      700,
+      569,
+      359
+    ]
+  },
+  "Brass": {
+    "source": "hats",
+    "box": [
+      644,
+      793,
+      582,
+      194
+    ]
+  },
+  "AttentiveL": {
+    "source": "turns",
+    "box": [
+      68,
+      97,
+      122,
+      87
+    ]
+  },
+  "AttentiveR": {
+    "source": "turns",
+    "box": [
+      264,
+      75,
+      195,
+      101
+    ]
+  },
+  "SoftL": {
+    "source": "turns",
+    "box": [
+      565,
+      107,
+      158,
+      51
+    ]
+  },
+  "SoftR": {
+    "source": "turns",
+    "box": [
+      810,
+      76,
+      224,
+      64
+    ]
+  },
+  "Quiet smile": {
+    "source": "turns",
+    "box": [
+      1205,
+      120,
+      193,
+      37
+    ]
+  },
+  "GentleL": {
+    "source": "turns",
+    "box": [
+      71,
+      274,
+      112,
+      121
+    ]
+  },
+  "GentleR": {
+    "source": "turns",
+    "box": [
+      261,
+      250,
+      191,
+      131
+    ]
+  },
+  "ArchedL": {
+    "source": "turns",
+    "box": [
+      571,
+      270,
+      150,
+      63
+    ]
+  },
+  "ArchedR": {
+    "source": "turns",
+    "box": [
+      823,
+      242,
+      187,
+      53
+    ]
+  },
+  "Laugh": {
+    "source": "turns",
+    "box": [
+      1196,
+      266,
+      224,
+      143
+    ]
+  },
+  "FocusL": {
+    "source": "turns",
+    "box": [
+      68,
+      474,
+      119,
+      108
+    ]
+  },
+  "FocusR": {
+    "source": "turns",
+    "box": [
+      255,
+      460,
+      210,
+      114
+    ]
+  },
+  "LiftedL": {
+    "source": "turns",
+    "box": [
+      562,
+      467,
+      149,
+      71
+    ]
+  },
+  "LiftedR": {
+    "source": "turns",
+    "box": [
+      805,
+      439,
+      219,
+      87
+    ]
+  },
+  "Grin": {
+    "source": "turns",
+    "box": [
+      1195,
+      479,
+      235,
+      103
+    ]
+  },
+  "PoisedL": {
+    "source": "turns",
+    "box": [
+      66,
+      675,
+      122,
+      93
+    ]
+  },
+  "PoisedR": {
+    "source": "turns",
+    "box": [
+      251,
+      659,
+      222,
+      107
+    ]
+  },
+  "BoldL": {
+    "source": "turns",
+    "box": [
+      561,
+      677,
+      168,
+      68
+    ]
+  },
+  "BoldR": {
+    "source": "turns",
+    "box": [
+      786,
+      652,
+      250,
+      89
+    ]
+  },
+  "Calm": {
+    "source": "turns",
+    "box": [
+      1211,
+      710,
+      198,
+      21
+    ]
+  },
+  "Smirk": {
+    "source": "turns",
+    "box": [
+      1214,
+      862,
+      204,
+      58
+    ]
+  },
+  "face1": {
+    "source": "baseA",
+    "box": [
+      170,
+      19,
+      342,
+      565
+    ]
+  },
+  "face2": {
+    "source": "baseA",
+    "box": [
+      739,
+      25,
+      339,
+      564
+    ]
+  },
+  "face3": {
+    "source": "baseA",
+    "box": [
+      138,
+      634,
+      350,
+      593
+    ]
+  },
+  "face4": {
+    "source": "baseA",
+    "box": [
+      748,
+      638,
+      329,
+      584
+    ]
+  },
+  "face5": {
+    "source": "baseB",
+    "box": [
+      148,
+      29,
+      349,
+      566
+    ]
+  },
+  "face6": {
+    "source": "baseB",
+    "box": [
+      754,
+      22,
+      349,
+      575
+    ]
+  },
+  "face8": {
+    "source": "baseB",
+    "box": [
+      160,
+      650,
+      347,
+      579
+    ]
+  },
+  "face9": {
+    "source": "baseB",
+    "box": [
+      747,
+      650,
+      334,
+      578
+    ]
+  },
+  "Harbor": {
+    "source": "coatsB",
+    "box": [
+      32,
+      10,
+      828,
+      425
+    ]
+  },
+  "Meadow": {
+    "source": "coatsB",
+    "box": [
+      909,
+      9,
+      844,
+      426
+    ]
+  },
+  "Coast": {
+    "source": "coatsB",
+    "box": [
+      22,
+      456,
+      836,
+      419
+    ]
+  },
+  "Pass": {
+    "source": "coatsB",
+    "box": [
+      909,
+      452,
+      840,
+      423
+    ]
+  },
+  "Breeze": {
+    "source": "hair",
+    "box": [
+      19,
+      17,
+      399,
+      367
+    ]
+  },
+  "Curls": {
+    "source": "hair",
+    "box": [
+      418,
+      15,
+      416,
+      388
+    ]
+  },
+  "Part": {
+    "source": "hair",
+    "box": [
+      837,
+      20,
+      404,
+      385
+    ]
+  },
+  "Crop": {
+    "source": "hair",
+    "box": [
+      55,
+      432,
+      324,
+      309
+    ]
+  },
+  "Fringe": {
+    "source": "hair",
+    "box": [
+      381,
+      434,
+      450,
+      362
+    ]
+  },
+  "Tousled": {
+    "source": "hair",
+    "box": [
+      842,
+      422,
+      401,
+      369
+    ]
+  },
+  "Undercut": {
+    "source": "hair",
+    "box": [
+      16,
+      821,
+      372,
+      348
+    ]
+  },
+  "Wisp": {
+    "source": "hair",
+    "box": [
+      398,
+      820,
+      449,
+      412
+    ]
+  },
+  "Feather": {
+    "source": "hair",
+    "box": [
+      862,
+      862,
+      372,
+      325
+    ]
+  },
+  "noseSculpted": {
+    "source": "pass"
+  },
+  "noseButton": {
+    "source": "woodland"
+  }
+}

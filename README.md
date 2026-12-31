@@ -1,5 +1,9 @@
 # Painted player avatars
 
+**[Revision 15 · studio review](studies/15/README.md)** · [Download the offline workshop](previews/studio.html) · [Nine portraits](studies/15/portraits.jpg) · [Blank heads](studies/15/bases.jpg) · [Color test](studies/15/pigments.jpg) · [Swaps](studies/15/wardrobe.jpg)
+
+Download the raw HTML and open it locally. Select a trainer under **View**, then open **Artist calibration** to inspect the blank head. Choose **Back hair → Braid** to reveal the **Tie** color. The earlier studies below are retained for comparison.
+
 [Revision 14 · nine trainers](studies/ensemble/README.md) · [Portrait sheet](studies/ensemble/nine.jpg) · [Calibration review](studies/ensemble/review.jpg)
 
 [Revision 13 · relaxed shoulders and expression](studies/lab-13/sheet.png) · [Download studio](previews/studio.html)

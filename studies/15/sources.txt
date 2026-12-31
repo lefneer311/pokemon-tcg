@@ -1,0 +1,8 @@
+coatsA exec-4e1e4d9f-09aa-4c7f-aa99-4c95d768bb80.png
+baseA exec-140cdbb9-70ba-4978-a071-003e1d26040b.png
+hair exec-129a8f17-b3bf-488a-a694-ff6cc4d639bb.png
+baseB exec-3df855a5-91f5-4822-86c0-c6cb99584e4f.png
+coatsB exec-ded7c0cd-c4c2-4f19-9dee-c01a4bd5dfe1.png
+hats exec-28054379-465b-42a4-824c-2ec1e4ee2b66.png
+turns exec-74af5b47-5090-498e-9ec0-119a439b5fe8.png
+braid exec-a4058904-0bb4-488f-ab0e-845d31bd6f1a.png

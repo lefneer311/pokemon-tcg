@@ -1,0 +1,18 @@
+{
+  "attempt": "rev15-turns",
+  "target": "TRANSPARENT GAME COMPONENT SHEET ONLY. One transparent sprite sheet of facial features ONLY for THREE QUARTER faces looking viewer LEFT. NO heads, skin backing, necks, or people. Exactly 3 columns, 5 rows spaced equally. COLUMN ONE five different pairs of expressive anime EYES (near eye on viewer RIGHT wide, far eye on LEFT compressed, both pupils looking to viewer left; preserve sclera, lashes, ink contours). COLUMN TWO five different pairs of tapered EYEBROWS for same angle (relaxed, lifted, arched, bold, serious). COLUMN THREE five single mouths for this same angle: tiny quiet smile, open cheerful laugh with ivory teeth and coral tongue, competitive toothy grin, serious thin lip line, subtle smirk. Clean dark brown ink. No visible skin around any feature. No labels.",
+  "change": "Paint only the requested isolated parts with real transparency. Equally spaced cells, no grid lines, lettering, contact or overlap. Maximize each part inside its cell with clear margins.",
+  "observation": "Final attached image is the character registration sheet in exact order, first is design guide, laboratory images are finish guides only.",
+  "references": [
+    "references/nine-portraits.png",
+    "references/approved-11/assembled.png",
+    "references/approved-11/plain.png",
+    "references/approved-11/bare.png",
+    "studies/ensemble/nine.jpg"
+  ],
+  "registration": "Use individual isolated parts as specified, in grid reading order. Match the final sheet. Respect the shoulder angle and head direction specified above.",
+  "overlap": "Preserve finished edges at overlaps. Omit every unrequested feature and scenery.",
+  "palette": "Warm light upper left, dark local contours, matte cloth and painted hair glints, subtle pigment texture.",
+  "reject": "No complete portraits, no unintended parts, no touching or clipped sprites.",
+  "evaluation": "Check clean silhouettes, proportions and perspective at native size and gameplay scale."
+}

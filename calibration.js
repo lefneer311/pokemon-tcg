@@ -5,11 +5,11 @@ const angle=(p,a,b)=>Math.atan2(p[b][1]-p[a][1],p[b][0]-p[a][0]);
 const fresh=()=>({profile:guide.profile,points:structuredClone(guide.points),adjust:{}});
 let data=fresh();
 const partID=k=>k+' / '+(guide.scene?(variants[k]?.value||'Original'):picks[k]?.value||'Laboratory');
-function position(key,draw){
+function position(key,draw,nativeLab=false){
  const [a,b,c]=guide.bindings[key],p=data.points,o=guide.points;
  const adj=data.adjust[partID(key)]||[100,0,0,0,false];
  if(adj[4])return;
- const separate=key==='eyes'||key==='earrings'||(guide.scene&&key==='brows');
+ const separate=key==='eyes'||key==='earrings'||((guide.scene||useKit())&&key==='brows');
  const ratio=distance(p,a,b)/distance(o,a,b);
  const rotation=angle(p,a,b)-angle(o,a,b);
  const degrees=Math.atan2(Math.sin(rotation),Math.cos(rotation))*180/Math.PI;
@@ -27,8 +27,8 @@ function position(key,draw){
    ctx.save();
    ctx.translate(p[anchor][0]+adj[2],p[anchor][1]+adj[3]);
    ctx.rotate(turn*Math.PI/180);ctx.scale(localScale,localScale);ctx.translate(-x,-y);
-   if(separate&&!guide.scene){
-     const mid=key==='eyes'?543:520;
+   if(separate&&!guide.scene&&(nativeLab||!useKit())){
+     const mid=key==='earrings'?520:543;
      ctx.beginPath();ctx.rect(side?mid:0,0,side?1024-mid:mid,1024);ctx.clip();
    }
    draw(side);

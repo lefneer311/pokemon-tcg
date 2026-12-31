@@ -3,19 +3,7 @@
 const paintedAssets=/*paintedAssets*/;
 const defaults11={Skin:'#f6a56c',Hair:'#413134',Iris:'#584036',Frames:'#b5884d',Primary:'#814557',Secondary:'#e6c69e'};
 const picks={},paper=document.querySelector('#painted');
-const options11={
- hair:['Hair','Undercut','Breeze','Part','Curls','None'],
- length:['Length','Short','Bob','Waves'],
- eyes:['Eyes','Attentive','Poised','Focus','Gentle'],
- brows:['Brows','Lifted','Soft','Arched','Bold'],
- nose:['Nose','Sculpted','Button'],
- mouth:['Expression','Quiet smile','Laugh','Grin','Calm','Smirk'],
- glasses:['Glasses','Brass','Wire','None'],
- earrings:['Earrings','Hoops','Gold','Turquoise','Star','None'],
- piercings:['Ear accents','Piercings','None'],
- jacket:['Jacket','Plum coat','Varsity'],
- headwear:['Hair accessory','None','Bow']
-};
+const options11=/*catalog*/;
 for(const [key,[title,...values]] of Object.entries(options11)){
  const label=document.createElement('label'),el=document.createElement('select');
  label.textContent=title;
