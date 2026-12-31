@@ -897,13 +897,13 @@ export function openStory(explainCard, start, online) {
     render();
     el('#kt-name').focus();
   }
-  function personalBox(d, shortName) {
-    return equipment({key:d.id,cover:d.cover,title:d.name,box:p.styles.box,shortName}).box;
+  function personalBox(d, shortName, box=p.deckStyles?.[d.id]?.box ?? p.styles.box) {
+    return equipment({key:d.id,cover:d.cover,title:d.name,box,shortName}).box;
   }
   function deckPicker() {
     const decks = choices();
     el('section').innerHTML = `<div class="kt-controls"><h2>Choose a deck</h2>${createButton()}</div>
-      <p>Customize the box label, coin and card back, view the card list or edit a copy. Your original decks stay intact.</p>
+      <p>Customize the deck box, label, coin and card back, view the card list or edit a copy. Your original decks stay intact.</p>
       <div class="kt-decks">${decks.map(d => `<button>
         ${personalBox(d,p.deckStyles?.[d.id]?.shortName)}<b>${esc(d.name)}</b>
         <small>${d.format ? 'Preconstructed' : 'Custom'} · ${sum(d.list)} cards</small>
@@ -918,11 +918,13 @@ export function openStory(explainCard, start, online) {
   function deckSettings(deck) {
     const id=deck.id;
     const panel=el('#kt-deck-style');
-    const kinds=['back','coin'];
+    const kinds=['back','coin','box'];
     const value=kind=>panel.elements[kind].value;
     function update() {
-      panel.querySelector('[data-preview="box"]').innerHTML=personalBox(deck,value('shortName').trim());
-      for (const kind of kinds) {
+      const cover=deck.format ? undefined : el('.kt-design input:checked').value;
+      const box=value('box')==='inherit'?p.styles.box:value('box');
+      panel.querySelector('[data-preview="box"]').innerHTML=personalBox({...deck,cover},value('shortName').trim(),box);
+      for (const kind of ['back','coin']) {
         const style=value(kind)==='inherit'?p.styles[kind]:value(kind);
         panel.querySelector('[data-preview="'+kind+'"]').innerHTML=preview(style);
       }
@@ -935,26 +937,35 @@ export function openStory(explainCard, start, online) {
         <small>Box only · Up to ${boxNameLimit} characters · Visible in battle</small>
       </label>${kinds.map(kind=>{
       const options=p.styles.unlocked.filter(key=>skins[key]?.kind===kind);
-      return `<label>${kind==='back'?'Card back':'Coin'} <select name="${kind}">
+      return `<label>${kind==='back'?'Card back':kind==='box'?'Deck box':'Coin'} <select name="${kind}">
         <option value="inherit">Account · ${skins[p.styles[kind]]?.name || 'Standard'}</option>
-        <option value="">Standard</option>
+        <option value="">${kind==='box'?'Deck cover':'Standard'}</option>
         ${options.map(key=>`<option value="${key}">${esc(skins[key].name)}</option>`).join('')}
-        </select></label><span data-preview="${kind}"></span>`;
+        </select></label>${kind==='box'?'':`<span data-preview="${kind}"></span>`}`;
     }).join('')}<button>Save designs</button><small role="status" id="kt-style-status"></small>`;
     panel.elements.shortName.value=p.deckStyles?.[id]?.shortName || '';
     panel.elements.shortName.oninput=update;
     for (const kind of kinds) panel.elements[kind].value=p.deckStyles?.[id]?.[kind] ?? 'inherit';
     update();
     panel.onchange=update;
+    function designs() {
+      const fields={shortName:value('shortName').trim()};
+      for (const kind of kinds) fields[kind]=value(kind)==='inherit'?null:value(kind);
+      return fields;
+    }
     panel.onsubmit=async e=>{
       e.preventDefault();
-      const fields={id,shortName:value('shortName').trim()};
-      for (const kind of kinds) fields[kind]=value(kind)==='inherit'?null:value(kind);
-      const controls=panel.querySelectorAll('button,select,input');
+      const fields={id,...designs()};
+      if (!deck.format) fields.cover=el('.kt-design input:checked').value;
+      const controls=all('#kt-deck-style button,#kt-deck-style select,#kt-deck-style input,.kt-design input');
       controls.forEach(c=>c.disabled=true);
       try { await refresh('deckStyle',fields); }
       finally { controls.forEach(c=>c.disabled=false); }
     };
+    return {designs, useCover() {
+      panel.elements.box.value='';
+      update();
+    }};
   }
 
   function library(editing) {
@@ -969,7 +980,7 @@ export function openStory(explainCard, start, online) {
       ${creating || base.format ? '' : '<button id="kt-copy">Save copy</button><button id="kt-delete">Delete</button>'}
       <button id="kt-clear">Clear list</button></div>
       ${creating ? '<p>Use + and − to choose 60 cards from your collection. Include a Basic Pokémon. You can use up to four cards with the same name, except basic Energy. Select “In deck” to review your list.</p>' : '<form id="kt-deck-style" class="kt-controls"></form>'}
-      <details class="kt-design"><summary>Deck cover · <span>${covers[chosen][0]}</span></summary>
+      <details class="kt-design"><summary>${base.format?'Cover for custom copy':'Deck cover'} · <span>${covers[chosen][0]}</span></summary>
         <div>${Object.entries(covers).map(([key,[label]])=>`<label>
           <input type="radio" name="design" value="${key}" ${key===chosen?'checked':''}>
           <img src="${coverImage(key)}" alt="" loading="lazy">${label}</label>`).join('')}</div>
@@ -1010,12 +1021,16 @@ export function openStory(explainCard, start, online) {
     if (editing) {
       if (creating) {
         el('#kt-kind').value='';
-      } else deckSettings(base);
+      }
+      const settings=creating ? null : deckSettings(base);
       el('#kt-name').oninput=validate;
       el('#kt-load').onclick = () => { editingDeck = false; render(); };
       const design = () => el('.kt-design input:checked').value;
-      el('.kt-design').onchange = () => el('.kt-design span').textContent = covers[design()][0];
-      const save = id => refresh('save', { id, name: el('#kt-name').value, list, cover: design() });
+      el('.kt-design').onchange = () => {
+        el('.kt-design span').textContent = covers[design()][0];
+        if (!base.format) settings?.useCover();
+      };
+      const save = id => refresh('save', { id, name: el('#kt-name').value, list, cover: design(), designs: base.format || creating ? {box:''} : settings.designs() });
       el('#kt-save').onclick = () => save(creating || base.format ? null : selected);
       if (!creating && !base.format) {
         el('#kt-copy').onclick = () => save(null);

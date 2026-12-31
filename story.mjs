@@ -488,6 +488,23 @@ function payAccessory(p, ticket, cost, name) {
   p.coins-=cost;
   return name;
 }
+function saveDesigns(p,id,data) {
+  const overrides={};
+  const label = data.shortName === undefined ? p.deckStyles?.[id]?.shortName ?? '' : data.shortName;
+  check(typeof label === 'string' && label.length <= boxNameLimit && !/[\p{Cc}\p{Cs}]/u.test(label),
+    `Use up to ${boxNameLimit} characters for the deck box.`);
+  if (label.trim()) overrides.shortName = label.trim();
+  for (const kind of ['coin','back','box']) {
+    const value=data[kind] === undefined ? p.deckStyles?.[id]?.[kind] ?? null : data[kind];
+    if (value===null) continue; // Follow the account setting, including future changes.
+    check(value==='' || (p.styles.unlocked.includes(value) && skins[value]?.kind===kind), 'Select an unlocked design.');
+    overrides[kind]=value;
+  }
+  p.deckStyles ??= {};
+  if (Object.keys(overrides).length) p.deckStyles[id]=overrides;
+  else delete p.deckStyles[id];
+}
+
 function edit(p, data, account) {
   const { op, id, list, name } = data;
   if (op==='avatar') {
@@ -534,20 +551,13 @@ function edit(p, data, account) {
   }
   if (op==='deckStyle') {
     check(p.decks.includes(id) || p.custom.some(d=>d.id===id), 'Select an owned deck.');
-    const overrides={};
-    const label = data.shortName === undefined ? p.deckStyles?.[id]?.shortName ?? '' : data.shortName;
-    check(typeof label === 'string' && label.length <= boxNameLimit && !/[\p{Cc}\p{Cs}]/u.test(label),
-      `Use up to ${boxNameLimit} characters for the deck box.`);
-    if (label.trim()) overrides.shortName = label.trim();
-    for (const kind of ['coin','back']) {
-      const value=data[kind];
-      if (value===null) continue; // Follow the account setting, including future changes.
-      check(value==='' || (p.styles.unlocked.includes(value) && skins[value]?.kind===kind), 'Select an unlocked design.');
-      overrides[kind]=value;
+    const custom=p.custom.find(d=>d.id===id);
+    if (data.cover!==undefined && data.cover!==custom?.cover) {
+      check(custom && typeof data.cover==='string' && Object.hasOwn(covers,data.cover),'Unknown deck cover.');
+      check(!locked(account,id),'Deck locked for tournament.');
+      custom.cover=data.cover;
     }
-    p.deckStyles ??= {};
-    if (Object.keys(overrides).length) p.deckStyles[id]=overrides;
-    else delete p.deckStyles[id];
+    saveDesigns(p,id,data);
     return;
   }
   if (op==='style') {
@@ -602,7 +612,9 @@ function edit(p, data, account) {
   check(i >= 0 || p.custom.length < 20, 'Limit of 20 custom decks.');
   const cover = data.cover ?? p.custom[i]?.cover ?? 'halo';
   check(typeof cover === 'string' && Object.hasOwn(covers,cover), 'Unknown deck cover.');
-  p.custom[i < 0 ? p.custom.length : i] = { id: id || randomUUID(), name: name.trim(), list, cover };
+  const deckId=id || randomUUID();
+  if (data.designs) saveDesigns(p,deckId,data.designs);
+  p.custom[i < 0 ? p.custom.length : i] = { id: deckId, name: name.trim(), list, cover };
 }
 
 let hashing = 0;

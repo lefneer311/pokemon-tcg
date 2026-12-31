@@ -52,6 +52,7 @@ for (const cover of Object.keys(covers)) {
   const src = coverImage(cover);
   await access('public/'+src);
   assert.ok(equipment({cover,title:'Personal'}).box.includes(src),cover);
+  assert.ok(equipment({key:"custom-uuid",cover,title:"Personal"}).box.includes(src),cover);
 }
 for (const kit of [{key:'gym-misty'}, {key:'ash'}, {cover:'halo',title:'Long custom deck name'}, {box:'bug-catcher-sam-box'}]) {
   const html=decodeURIComponent(equipment({...kit,shortName:'A & <B>'}).box);

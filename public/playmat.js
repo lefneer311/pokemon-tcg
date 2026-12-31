@@ -8,7 +8,7 @@ export { trainerKit } from './league.js';
 export function equipment({key,cover,title,shortName,coin,box:boxId,trainer,badge,mark}) {
   const design=skins[boxId];
   const name=design?.name || DECKS[key]?.name || title || covers[cover]?.[0] || 'League';
-  const box=trainer || design ? deckBox(undefined,design?.cover || cover,design?.title || title,boxId,shortName) : deckBox(key,key ? undefined : cover || 'halo',name,undefined,shortName);
+  const box=trainer || design ? deckBox(undefined,design?.cover || cover,design?.title || title,boxId,shortName) : deckBox(key,cover ?? (key ? undefined : 'halo'),name,undefined,shortName);
   const skin=skins[coin];
   badge ??= skin?.badge;
   mark ??= skin?.mark;

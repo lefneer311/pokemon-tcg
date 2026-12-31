@@ -196,6 +196,14 @@ try {
   await account('login', { ...login, password: 'bad password' }, 400);
   assert.deepEqual((await account('login', login)).custom, saved.custom);
   assert.notEqual(cookie, firstCookie);
+  await account('deckStyle',{id:deck,cover:'__proto__'},400);
+  await account('deckStyle',{id:deck,box:'bug-catcher-sam-box'},400);
+  const redesigned=await account('deckStyle',{id:deck,cover:'rose',box:''});
+  assert.equal(redesigned.custom[0].cover,'rose');
+  assert.equal(redesigned.deckStyles[deck].box,'');
+  const restored=await account('save',{id:deck,name:'My deck',list,cover:'jade',designs:{box:null}});
+  assert.equal(restored.custom[0].cover,'jade');
+  assert.equal(restored.deckStyles[deck],undefined);
   await match('story', { deck, index: 1 }, 400);
   await match('story', { deck: 'misty', index: 0 }, 400);
   await account('accessory',{id:'bug-catcher-sam-box'},400);
