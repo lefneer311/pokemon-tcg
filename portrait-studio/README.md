@@ -4,7 +4,7 @@ This is a new production line for original player artwork. The working Story Mod
 
 ## Start here
 
-**01B · [Fit review pending](reviews/fit.md).** Mira’s [relaxed forward portrait](reviews/forward.md) passed artistic and anatomy review. Use only `mira-forward-01` for this pose. Sol and Tavi remain rejected.
+**01B · Raster fit trials.** Only mira-forward-01 is approved. The vector assemblies are rejected. [Coat study](reviews/raster.md) awaits review.
 
 From the repository root with the project's Node version, run
 
@@ -17,7 +17,7 @@ The first checks catalog structure, registered file integrity and declared linea
 
 ### Current work order
 
-Review nine rough assemblies against the unchanged portrait. Wait for explicit fit approval before painting.
+Compare individual raster paintings to the approved image at native scale. Check drape, shoulder slope and chest opening before expanding. Require assembled fit approval before 02. Historical proof.mjs and paint.mjs reference rejected studies. Run node portrait-studio/wash.mjs for the current shoulder measurements.
 
 ## What lives here
 

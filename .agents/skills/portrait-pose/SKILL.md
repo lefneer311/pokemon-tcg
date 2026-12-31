@@ -12,6 +12,6 @@ Read AGENTS.md and portrait-studio/README.md, then PLAN.md. Start with an empty 
 
 1. Name the view, anatomy, gaze, light and camera direction. Choose a practical outfit and original silhouette. Set a fixed square and save source coordinates.
 2. Draw the underlying clothed bust and guide curves specified in PLAN.md. Identify near and far sides. Check foreshortening of the eye line, bridge, ear heights and shoulder rotation. Establish a shared hair join band and collar opening.
-3. Draw rough parts in separate editable groups. Test both fringe extremes, bald head, over-shoulder hair and uncovered shoulder. Complete hidden shapes before detailing. Check circle and square crops.
+3. Draw watercolor raster parts in separate editable groups. Test both fringe extremes, bald head, over-shoulder hair and uncovered shoulder. Complete hidden shapes before detailing. Check circle and square crops.
 4. Independently mark expected change areas and protected regions for the pilot. Base permissions on reviewed anatomy before testing candidate layers.
-5. Submit the editable source, clean rough, overlay, palette and swap views with input IDs. Follow portrait-review. If perspective fails, correct construction and rerun swaps before requesting paint.
+5. Submit the editable source, painted fit study, overlay, palette and swap views with input IDs. Follow portrait-review. If perspective fails, correct construction and rerun swaps before requesting paint.

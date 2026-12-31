@@ -1,3 +1,5 @@
+**Rejected for silhouette and finish. Archive only. See [raster study](raster.md).**
+
 # Mira • relaxed forward • 01B fit 01
 
 2026-12-31 (workspace clock). User approved art and anatomy of mira-forward-01 at 9139e28, recorded in 90b42c7. Sole visual input is that registered PNG. Original studio drawings made manually with SVG paths. No extraction, model, seed, external imagery or generation prompt. Brief from the user and PLAN 01B — match the approved image at equal scale, construct hidden anatomy and compare rough swaps before painting.
