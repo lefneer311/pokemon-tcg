@@ -25,12 +25,12 @@ if(mode){
   for(const [i,name] of names.entries()){
     assert(readFileSync(join(dir,name+'.check')).equals(readFileSync(files[i])),name+' pixel drift');
   }
-  console.log('Krita verified all ten native layers.');
+  console.log('Krita verified all eleven native layers.');
 }
 for(const [outfit,knit,outer,base] of outfits){
  for(const enabled of [false,true]){
   const name=enabled?'head-'+outfit:outfit;
-  const id=enabled?name:base;
+  const id=enabled?'head02-'+outfit:base;
   const expected=rgba(path('mira-fixed-'+id));
   const active=Object.keys(enabled?portrait(knit,outer):planes(knit,outer)).map(key=>names[Object.keys(layers).indexOf(key)]);
   const raw=Buffer.concat(active.map(n=>readFileSync(join(dir,n+(mode?'.check':'.bgra')))));

@@ -4,7 +4,7 @@ This is a new production line for original player artwork. The working Story Mod
 
 ## Start here
 
-**01B · Coat fit approved.** Preserve the shirt at 31e5e14, vest at 51b78e4 and [both revised coat fits](reviews/coat.md#far-collar-correction) at e828804 for layering and masking only. Use the [batch workflow](FIT.md#native-batch) to verify all four outfits. [Head and neck fit](reviews/head.md) awaits approval in all four outfits. Stop before adding features or hair. Full portrait fit remains pending before 02.
+**01B · Coat fit approved.** Preserve the shirt at 31e5e14, vest at 51b78e4 and [both revised coat fits](reviews/coat.md#far-collar-correction) at e828804 for layering and masking only. Use the [batch workflow](FIT.md#native-batch) to verify all four outfits. [Second head and neck fit](reviews/head.md#second-fit) awaits approval in all four outfits. Stop before adding features or hair. Full portrait fit remains pending before 02.
 
 From the repository root with the project's Node version, run
 
