@@ -4,7 +4,7 @@ This is a new production line for original player artwork. The working Story Mod
 
 ## Start here
 
-**01A · Illustration review.** [Relaxed forward portrait](reviews/forward.md) pending. Sol and Tavi are rejected. No geometry or components until explicit approval.
+**01B · Registration.** Mira’s [relaxed forward portrait](reviews/forward.md) passed artistic and anatomy review. Use only `mira-forward-01` for this pose. Sol and Tavi remain rejected.
 
 From the repository root with the project's Node version, run
 
@@ -17,7 +17,7 @@ The first checks catalog structure, registered file integrity and declared linea
 
 ### Current work order
 
-Create one original eye-level portrait, relaxed and facing the viewer, on transparent ground. Use the supplied plum-coat portrait as inspiration for posture and finish. Show the full illustration and wait. Revisions stay at 01A until the user accepts the specific image. Follow PLAN for later work.
+Preserve the approved illustration unchanged. Derive landmarks and depth relationships from it, then draw independent complete surfaces and test rough swaps. Compare at matched head scale and obtain fit approval before production painting.
 
 ## What lives here
 

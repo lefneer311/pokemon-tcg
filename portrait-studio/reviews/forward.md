@@ -1,10 +1,14 @@
 # 01A • Mira • relaxed forward • revision 01
 
-[Original transparent PNG](../assets/front/mira/illustration/forward-01.png) • mira-forward-01 • 1254 × 1254 • pending user approval.
+[Original transparent PNG](../assets/front/mira/illustration/forward-01.png) • mira-forward-01 • 1254 × 1254 • approved for art and anatomy.
 
 2026-12-31 (workspace clock). Original project illustration via ImageGen, transparent_background true. Model version and seed unknown. Text-only request informed by the user's plum-coat example and Academy guide. No prior studio images or reference pixels supplied to the generator.
 
-Mira, 23, coastal cartographer. Direct gaze and a small smile, asymmetrical dark waves, plum canvas, ivory cotton and spruce knit. Inspect the near shoulder rising toward the collar, the receding lapel and the neck carrying the tilted head. The nearer shoulder sits higher than the prompt proposed. A few wisps reach the top edge. Assess that framing at full size. No approval, registration, component work or game evidence. Wait for a decision on this exact portrait.
+Mira, 23, coastal cartographer. Direct gaze and a small smile, asymmetrical dark waves, plum canvas, ivory cotton and spruce knit. Inspect the near shoulder rising toward the collar, the receding lapel and the neck carrying the tilted head. The nearer shoulder sits higher than the prompt proposed. A few wisps reach the top edge. Assess that framing at full size. Registration and component fit remain unreviewed.
+
+2026-12-31 (workspace clock) • User review of 9139e28 • “Mira passes the artistic and anatomy reviews.”
+
+Approved PNG SHA-256 `e36a8e1000de92295f4f3a76a5e57e5e3d35fa887c5b43a9d9e64e4df2319f3b`.
 
 ## Literal prompt
 

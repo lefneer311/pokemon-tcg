@@ -3204,8 +3204,9 @@
     "path": "assets/front/mira/illustration/forward-01.png",
     "origin": "new",
     "inputs": [],
-    "status": "draft",
+    "status": "approved",
     "sha256": "e36a8e1000de92295f4f3a76a5e57e5e3d35fa887c5b43a9d9e64e4df2319f3b",
-    "notes": "Text-only generation. Plum-coat inspiration described in words. See reviews/forward.md."
+    "notes": "Text-only generation. Plum-coat inspiration described in words. See reviews/forward.md.",
+    "approval": "2026-12-31 (workspace clock) \u2022 User review of 9139e28 \u2022 \u201cMira passes the artistic and anatomy reviews.\u201d"
   }
 ]
