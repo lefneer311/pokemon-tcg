@@ -12,7 +12,18 @@ function loadList(key) {
   catch { return playlist(); }
 }
 const lists = { match: loadList('match-playlist'), menu: loadList('menu-playlist') };
-let current;
+let current, opening;
+export const splashMs = 4200;
+
+export function endSplash() {
+  if (!opening) return;
+  const early = performance.now() < opening.until;
+  opening = null;
+  if (early) {
+    current?.pause();
+    syncMusic();
+  }
+}
 
 function choose(list, fallback) {
   const id = list.mode === 'default' ? fallback :
@@ -49,15 +60,23 @@ function syncMusic() {
   }
   if (track && !track.paused) track.resume();
   if (track?.paused) {
-    track.play().catch(error => {
+    const seconds=opening ? (opening.until-performance.now())/1000 : 0;
+    track.play(seconds>0 ? {theme:opening.theme,seconds} : undefined).catch(error => {
       // A restored match may need the next user gesture. Pausing cancels pending play.
       if (!['NotAllowedError', 'AbortError'].includes(error.name)) console.warn('Match music unavailable', error);
     });
   }
 }
 
-export function matchAudio(active, scene) {
+export function matchAudio(active, scene, splash=false) {
   matchTheme = battleTheme(scene);
+  if (opening || (splash && scene?.badge)) {
+    current?.pause();
+    current=null;
+    tracks.delete(lists.match);
+  }
+  opening=active && splash && scene?.badge && matchTheme!=='table'
+    ? {theme:matchTheme,until:performance.now()+splashMs} : null;
   playing = active;
   syncMusic();
 }

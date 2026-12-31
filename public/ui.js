@@ -1,3 +1,4 @@
+import { hitSound } from './attack-sounds.js';
 import { entrance, showEntrance } from './entrance.js';
 import { watchNotices } from './notices.js';
 import { equipment, trainerKit } from './playmat.js';
@@ -7,7 +8,7 @@ import { route } from './kanto.js';
 import { expeditions } from './exchanges.js';
 import { deckBox, portrait, environment, matchupArt } from './story-art.js';
 import { findMatch } from './multiplayer.js';
-import { matchAudio, cue, openAudio, refreshMusicSettings } from './audio.js';
+import { matchAudio, endSplash, splashMs, cue, openAudio, refreshMusicSettings } from './audio.js';
 import { DECKS, CARDS, CARD_BACK, PRIZES, DECK_GROUPS, MODERN_GROUPS, loadDeck } from './cards.js';
 import { Game, isType } from './engine.js';
 import { AIController, rankActions, aiConfig } from './ai.js';
@@ -445,12 +446,13 @@ function stamp(rect, html, cls, { dy = 0, dur = 1300 } = {}) {
   gone(s, dur + 20);
 }
 
-async function onHit({ from, to, n, notes }) {
-  if (!animOn()) return;
+async function onHit(info, sound, matchId) {
+  const { from, to, n, notes } = info;
+  if (!animOn()) return cue(sound);
   const target = monById(to), source = from != null ? monById(from) : null;
   const inArena = arena?.cards.get(to);
   const targetEl = inArena || document.querySelector(`[data-mon="${to}"] .top-card`);
-  if (!target || !targetEl) return;
+  if (!target || !targetEl) return cue(sound);
   const attEl = source && (arena?.cards.get(from) || document.querySelector(`[data-mon="${from}"] .top-card`));
   const type = source?.card.type || 'Colorless';
   const clash = inArena && arena.cards.has(from);
@@ -471,6 +473,8 @@ async function onHit({ from, to, n, notes }) {
     await sleep(melee ? 300 : 160);
     if (!notes.includes('miss')) await projectile(type, attEl.getBoundingClientRect(), targetEl.getBoundingClientRect(), dir);
   }
+  if (matchId !== gameId) return stale();
+  cue(sound);
   const rect = targetEl.getBoundingClientRect();
   if (notes.includes('miss')) {
     targetEl.animate([{ transform: 'none' }, { transform: `translateX(${dir * 26}px) rotate(${dir * 4}deg)`, offset: 0.4 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
@@ -2457,12 +2461,12 @@ function loadSave() {
   try { return JSON.parse(localStorage.getItem(SAVE_KEY)); } catch { return null; }
 }
 
-function resetTable(scene) {
+function resetTable(scene, splash=false) {
   const bg=scene && environment(scene);
   $('#board').classList.toggle('with-art',!!bg);
   $('#board').style.setProperty('--scene',bg?`url("${bg}")`:'none');
   $('#battle-avatar').hidden=true;
-  matchAudio(true, scene);
+  matchAudio(true, scene, splash);
   lastDamage.clear();
   arrivingCards.clear();
   seenHand = new Set();
@@ -2479,6 +2483,7 @@ function resetTable(scene) {
 }
 
 function gameHooks(myGame) {
+  let attack;
   const withCue = (name, handler) => (...args) => {
     if (myGame !== gameId) return stale();
     cue(name);
@@ -2490,7 +2495,11 @@ function gameHooks(myGame) {
     pause: (ms) => sleep(ms),
     onCoin: withCue('coin', showCoin),
     onRps: (ctx) => (myGame === gameId ? showRps(ctx) : stale()),
-    onAttack: (info) => (myGame === gameId ? arenaOpen(info) : stale()),
+    onAttack: (info) => {
+      if (myGame !== gameId) return stale();
+      attack = info;
+      return arenaOpen(info);
+    },
     onAttach: withCue('card', onAttach),
     onEvolve: withCue('evolve', onEvolve),
     onBench: (info) => {
@@ -2499,8 +2508,17 @@ function gameHooks(myGame) {
       return onBench(info);
     },
     onTrainer: withCue('card', onTrainer),
-    onHit: withCue('hit', onHit),
-    onAttackEnd: () => (myGame === gameId ? arenaClose() : stale()),
+    onHit: (info) => {
+      if (myGame !== gameId) return stale();
+      const attacker = attack && attack.from === info.from ? attack : null;
+      const source = attacker && monById(info.from);
+      const sound = hitSound(info, attacker?.type, source?.card?.name, attacker?.atk);
+      return onHit(info, sound, myGame);
+    },
+    onAttackEnd: () => {
+      attack = null;
+      return myGame === gameId ? arenaClose() : stale();
+    },
     onPrize: withCue('prize', onPrize),
     onCheckpoint: (g) => myGame === gameId && saveGame(g),
     onGameOver: (g) => {
@@ -2543,12 +2561,14 @@ function versus(names, intro, encounter) {
       const panel = showEntrance(scene, encounter, art);
       timer = setTimeout(()=>{
         if (!scene.open) return;
+        endSplash();
         panel.remove();
         scene.classList.remove('introducing');
         matchup();
-      }, 4200);
+      }, splashMs);
     } else matchup();
     scene.onclose=()=>{
+      if (art) endSplash();
       clearTimeout(timer);
       scene.remove();
       resolve();
@@ -2812,7 +2832,7 @@ const networkTable = {
     renderLog();
     clearActions();
     $('#tips').innerHTML = '';
-    resetTable(scene);
+    resetTable(scene, Boolean(intro && entrance(scene)));
     animateDraws = true;
     const ready=intro && versus([myId,opponent],intro,scene);
     return { ready, human: new HumanController(id), hooks: gameHooks(id) };

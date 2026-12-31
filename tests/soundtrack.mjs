@@ -105,3 +105,31 @@ await run.play();
 assert.equal(source.offset,3);
 assert.equal(source.until,63);
 console.log('Shuffle plays three times across pauses');
+
+const {access} = await import('node:fs/promises');
+const {hitSound} = await import('../public/attack-sounds.js');
+for (const [type,name,move,n,sound] of [
+  ['Fighting',"Brock's Onix",'Bind',20,'rock'], ['Fighting','Machop','Punch',20,'whap'],
+  ['Fighting','Machamp','Punch',80,'thud'], ['Lightning','Pikachu','Spark',10,'sizzle'],
+  ['Lightning','Pikachu','Thunderbolt',60,'jolt'], ['Grass','','',20,'leaves'],
+  ['Water','','Surf',30,'splash'], ['Water','','Bubble',10,'bubbles'],
+  ['Psychic','','',10,'psyche'], ['Darkness','','',30,'shadow'], ['Fire','','',30,'blaze'],
+  ['Dragon','','',40,'roar'], ['Metal','','',20,'metal'], ['Colorless','','Gust',20,'gust'],
+  ['Colorless','','',10,'hit'], ['Water','','',0,'guard'],
+]) {
+  assert.equal(hitSound({n,notes:[]}, type,name,move),sound);
+  await access('public/audio/'+sound+'.mp3');
+}
+assert.equal(hitSound({n:0,notes:['miss']},'Fire'),'miss');
+await access('public/audio/miss.mp3');
+for (const scene of route.filter(s=>s.badge)) {
+  await access('public/audio/'+battleTheme(scene)+'-intro.mp3');
+}
+const introTrack=musicTrack('petals',()=>{});
+await introTrack.play({theme:'petals',seconds:4.2});
+const openingSource=source;
+introTrack.pause();
+await introTrack.play();
+assert.equal(source.offset,0);
+assert.notEqual(openingSource,source);
+console.log('Gym cues and type-specific combat sounds passed');

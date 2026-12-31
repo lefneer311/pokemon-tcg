@@ -33,7 +33,7 @@ async function decode(ctx, id) {
 
 let context;
 export function musicTrack(id, ended, plays=Infinity) {
-  let source, fallback, start, offset=0, generation=0, completed=0, paused=true;
+  let cueSource, source, fallback, start, offset=0, generation=0, completed=0, paused=true;
   const volume = id==='table' ? .28 : .22;
   function finish() {
     paused=true;
@@ -46,7 +46,7 @@ export function musicTrack(id, ended, plays=Infinity) {
     resume() {
       if (!fallback && context && context.state!=='running') context.resume().catch(()=>{});
     },
-    async play() {
+    async play(intro) {
       if (fallback) {
         if (fallback.error) fallback.load();
         return fallback.play();
@@ -56,6 +56,22 @@ export function musicTrack(id, ended, plays=Infinity) {
       try {
         context ??= new AudioContext();
         this.resume();
+        // Decode in parallel. The splash clock keeps running during network loads.
+        const deadline=context.currentTime+(intro?.seconds || 0);
+        if (intro) {
+          const cue=context.createBufferSource();
+          cueSource=cue;
+          fetch('audio/'+intro.theme+'-intro.mp3').then(r=>r.arrayBuffer())
+            .then(bytes=>context.decodeAudioData(bytes)).then(buffer=>{
+              if (version!==generation || context.currentTime>=deadline) return;
+              cue.buffer=buffer;
+              const gain=context.createGain();
+              gain.gain.value=.22;
+              cue.connect(gain).connect(context.destination);
+              cue.start(0,Math.max(0,buffer.duration-(deadline-context.currentTime)));
+              cue.stop(deadline);
+            }).catch(()=>{}); // Missing cues must never prevent battle playback.
+        }
         const buffer=await decode(context,id);
         if (version!==generation) return;
         source=context.createBufferSource();
@@ -65,12 +81,15 @@ export function musicTrack(id, ended, plays=Infinity) {
         level.gain.value=volume;
         source.connect(level).connect(context.destination);
         source.onended=finish;
-        start=context.currentTime-offset;
+        const when=Math.max(deadline,context.currentTime);
+        start=when-offset;
         // Schedule the whole run on the audio clock so intermediate joins are gapless.
-        source.start(0,offset % buffer.duration);
+        source.start(when,offset % buffer.duration);
         if (Number.isFinite(plays)) source.stop(start + buffer.duration * plays);
       } catch {
         if (version!==generation) return;
+        cueSource?.disconnect();
+        cueSource=null;
         // Local app schemes and older browsers may only support media elements.
         fallback=new Audio('audio/'+id+'.mp3');
         fallback.volume=volume;
@@ -89,10 +108,12 @@ export function musicTrack(id, ended, plays=Infinity) {
     },
     pause() {
       generation++;
+      cueSource?.disconnect();
+      cueSource=null;
       if (fallback) return fallback.pause();
       paused=true;
       if (source) {
-        offset=context.currentTime-start;
+        offset=Math.max(0,context.currentTime-start);
         source.onended=null;
         source.stop();
         source.disconnect();

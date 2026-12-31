@@ -50,13 +50,26 @@ roots = dict(C=36,D=38,E=40,F=41,G=31,A=33,B=35,Bb=34,Eb=39,Fs=30)
 roots['C#']=37
 voicings = {'':[4,7,12], 'm':[3,7,12], 'maj':[4,7,11,14], 'm7':[3,7,10,14],
             'm9':[3,7,10,14], '7':[4,7,10]}
-def render(name, score):
+# Tonic, number of beats, and a two-beat call answered by a rising cadence.
+calls = {
+    'faultline': (38,7,[0,0,7,3, 7,10,12,15]),
+    'ripples': (43,9,[4,7,14,12, 7,9,14,16]),
+    'breaker': (40,10,[0,12,3,7, 0,7,15,19]),
+    'petals': (41,8,[7,9,4,7, 12,16,14,19]),
+    'smoke': (45,10,[12,3,7,0, 10,7,12,15]),
+    'parallax': (37,8,[7,15,14,3, 7,12,19,15]),
+    'caldera': (43,11,[0,3,7,12, 10,7,15,19]),
+    'bedrock': (36,7,[0,7,3,0, 7,12,10,15]),
+}
+
+def render(name, score, intro=False):
     bpm, voice, sequence, rhythm, phrases = score
     beats=sum(rhythm)//8
     chords=sequence.split()
     assert len(chords)==2*len(phrases) and sum(rhythm)==beats*8
     tick=15/bpm
     length=round(rate*len(chords)*beats*4*tick)
+    if intro: length=round(rate*4.2)
     bus=np.zeros((2,length))
     rng=np.random.default_rng(sum(map(ord,name)))
     fight=name in charts or voice in ('brass','pulse','glass')
@@ -101,8 +114,32 @@ def render(name, score):
             if kind=='hat': y=np.diff(noise,prepend=0)*np.exp(-65*t)
             if kind=='snare': y=(.48*noise+np.sin(185*tau*t))*np.exp(-22*t)
         idx=(round(step*tick*rate)+np.arange(len(t)))%length
+        if intro:
+            count=min(len(t), length-round(step*tick*rate))
+            idx,y,env=idx[:count],y[:count],env[:count]
         bus[:,idx]+=np.array([[1-pan],[1+pan]])*y*env*vol
-    for bar,ch in enumerate(chords):
+    if intro:
+        root, count, call = calls[name]
+        start=4.2/tick-count*4
+        play(0,0,2,'kick',.7)
+        play(0,root,4,'bass',.38)
+        play(0,root+19,3,'bell',.21)
+        for i in range(count):
+            at=start+4*i
+            last=count-i
+            play(at,root if last>2 else root-5,3,'bass',.34)
+            play(at,0,2,'kick',.49)
+            play(at+2,0,1,'hat',.09,.25)
+            if last>2:
+                for j in range(2):
+                    n=call[(2*i+j)%8]
+                    play(at+2*j,root+24+n,1.7,voice,.34,(-1)**j*.15)
+                    play(at+2*j,root+12+n,1.4,'strings',.13)
+        for i,n in enumerate([7,11,14,17,19,23,26,23]):
+            play(start+count*4-8+i,root+24+n,.93,voice,.31)
+            play(start+count*4-8+i,0,.8,'snare',.09+i*.032)
+        name+='-intro'
+    for bar,ch in enumerate([] if intro else chords):
         root=next(k for k in sorted(roots,key=len,reverse=True) if ch.startswith(k))
         bass=roots[root]
         notes=[bass+12+n for n in voicings[ch[len(root):]]]
@@ -146,7 +183,11 @@ def render(name, score):
     # Circular stereo reflections carry note releases across bar one.
     mix=bus.copy()
     for delay,weight in [(.27,.09),(.53,.06),(3,.15),(6,.06)]:
-        mix+=weight*np.roll(bus[::-1],round(rate*tick*delay),axis=1)
+        shift=round(rate*tick*delay)
+        echo=np.roll(bus[::-1],shift,axis=1)
+        if intro: echo[:,:shift]=0
+        mix+=weight*echo
+    if intro: mix[:,-882:]*=np.linspace(1,0,882)
     mix=np.tanh(mix*.95)
     mix*=min(.88/np.max(abs(mix)),.070/np.sqrt(np.mean(mix**2)))
     subprocess.run(['ffmpeg','-loglevel','error','-y','-f','f32le','-ar',str(rate),'-ac','2','-i','-',
@@ -155,3 +196,4 @@ def render(name, score):
 if __name__=='__main__':
     for track,score in scores.items(): render(track,score)
     for track in charts: render(track,encounter_score(track, roots))
+    for track in calls: render(track,encounter_score(track, roots),intro=True)
