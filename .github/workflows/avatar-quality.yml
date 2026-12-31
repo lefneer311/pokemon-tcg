@@ -1,0 +1,54 @@
+name: Avatar quality
+on:
+  push:
+    branches: [artwork/avatars]
+  pull_request:
+    branches: [artwork/avatars, feature/story-mode]
+  workflow_dispatch:
+    inputs:
+      trainer:
+        description: Promoted trainer ID to verify and package
+        required: true
+permissions:
+  contents: read
+jobs:
+  artwork:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      MAGICK_THREAD_LIMIT: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install rendering tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node -p "'CHROMIUM=' + require('playwright').chromium.executablePath()" >> "$GITHUB_ENV"
+      - name: Validate, test and render
+        run: |
+          node quality/package-test.mjs
+          node quality/regression.mjs
+          node quality/report.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: inspection
+          path: reports/
+      - name: Verify release eligibility and build approved bundle
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          TRAINER: ${{ inputs.trainer }}
+        run: node production/validate.mjs "$TRAINER" --package
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: approved-package
+          if-no-files-found: error
+          path: |
+            reports/packages/*.tgz
+            reports/packages/*.sha256
