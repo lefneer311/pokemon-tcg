@@ -37,6 +37,84 @@ def encode(layer, w, h):
     return cv2.imencode(".png", data)[1].tobytes()
 
 
+def rehearse(root, project, source_dir, profile, doc):
+    """Use only temporary buffers. Decisions are simulated in a disposable library."""
+    import subprocess
+
+    def command(*args, fail=False):
+        result = subprocess.run(["node", Path(__file__).resolve().parents[1]/"library.mjs",
+                                 root/"library", *args], capture_output=True, text=True)
+        if bool(result.returncode) != fail:
+            raise AssertionError((args, result.stderr))
+        return json.loads(result.stdout) if result.stdout else None
+
+    mapped = json.loads(json.dumps(project))
+    mapped["paths"] = [dict(kind="polygon", name="zone", vertices=[
+        dict(x=x, y=y) for x, y in [(0,0), (4,0), (4,6), (0,6)]])]
+    for layer in mapped["layers"]:
+        layer["rules"] = [dict(name="zone", lo=255, hi=255)]
+    name = mapped["layers"][1]["name"]
+    raw = root/"map.json"
+    raw.write_text(json.dumps(mapped))
+    command("template", "pose1", raw)
+    command("template", "pose1", raw, fail=True)
+    command("template", "pose2", raw)
+    bound = root/"bound.json"
+    command("bind", "pose1", raw, bound)
+    command("preset", "fit1", bound, name)
+    plain = root/"blank.json"
+    command("bind", "pose1", source_dir/"project.json", plain)
+    applied = root/"applied.json"
+    command("apply", "fit1", plain, name, applied)
+    assert json.loads(applied.read_text())["layers"][1]["contacts"] == mapped["points"]
+    command("bind", "pose2", bound, root/"wrong", fail=True)
+    command("store", "v1", bound, name, "top", "body")
+    command("compose", "pose1", root/"early", "v1", fail=True)
+    evidence = root/"trial"
+    report = batch(bound.read_bytes(), profile, root/"trial-fit", evidence)
+    assert not report["failures"], report
+    decision = ["approved", "test-only", "synthetic-rehearsal"]
+    command("decide", "v1", *decision, root/"evidence/review.json", fail=True)
+    command("decide", "v1", *decision, evidence/"review.json")
+    command("decide", "v1", "rejected", "test", "overwrite", fail=True)
+    command("store", "other", bound, mapped["layers"][0]["name"], "back", "body")
+    command("decide", "other", *decision, evidence/"review.json")
+    command("compose", "pose1", root/"conflict", "v1", "other", fail=True)
+    command("compose", "pose2", root/"mismatch", "v1", fail=True)
+    archive = root/"approved.json"
+    command("compose", "pose1", archive, "v1")
+    item = json.loads(archive.read_text())["layers"][0]
+    assert item["locked"] and item["approval"]["revision"] == "v1"
+    fork = root/"fork.json"
+    command("fork", "pose1", fork, "v1")
+
+    def changed(node, w, h):
+        if node.name() in ("studio.front.f", "studio.a.f"):
+            return cv2.imencode(".png", np.full((h,w,4), 123, dtype=np.uint8))[1].tobytes()
+        return encode(node, w, h)
+
+    revised = root/"revised"
+    export_document(doc, revised, changed)
+    command("sync", archive, revised, root/"forbidden", fail=True)
+    updated = root/"updated.json"
+    command("sync", fork, revised, updated)
+    layer = json.loads(updated.read_text())["layers"][0]
+    assert layer["src"] != item["src"] and layer["parent"] == "v1"
+    for field in ("masks", "contacts", "angle", "px", "rules"):
+        assert layer[field] == item[field]
+    command("sync", fork, revised, root/"mask-update", "--masks")
+    dye = json.loads((root/"mask-update").read_text())["layers"][0]["masks"][1]
+    assert dye["src"] != item["masks"][1]["src"] and not dye["enabled"]
+    command("store", "v2", updated, name, "top", "body", "v1")
+    command("decide", "v2", "rejected", "test-only", "defective-buffer")
+    assert [r["id"] for r in command("list", "pose1", "top", "body", "approved")] == ["v1"]
+    command("compose", "pose1", root/"reject", "v2", fail=True)
+    command("compose", "pose1", root/"again", "v1")
+    assert archive.read_bytes() == (root/"again").read_bytes()
+    (revised/name).write_bytes(b"damaged")
+    command("sync", fork, revised, root/"stale", fail=True)
+
+
 def run(root):
     doc = Mock()
     master = root / "buffer.kra"
@@ -97,6 +175,7 @@ def run(root):
     assert cv2.imread(str(fitted / "layer-001.png"), -1)[0, 0].tolist() == [7, 41, 103, 255]
     with np.testing.assert_raises(FileExistsError):
         batch(source, profile, fitted)
+    rehearse(root, project, out, profile, doc)
     rear["contacts"] = []
     assert "contacts" in check(project, profile, fitted)["failures"][0]
     rear["contacts"] = project["points"]

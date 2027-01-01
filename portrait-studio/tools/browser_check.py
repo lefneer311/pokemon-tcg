@@ -153,8 +153,26 @@ def run(p, url):
             path = Path(directory)
             (path/"project.json").write_bytes(mapped)
             (path/"profile.json").write_bytes(config)
-            subprocess.check_output([python, ROOT/"tools/fit_batch.py", path/"project.json",
-                                     path/"profile.json", path/"out"])
+            def library(*args):
+                subprocess.check_output(["node", ROOT/"library.mjs", path/"lib", *args])
+            library("template", "fixture", path/"project.json")
+            library("bind", "fixture", path/"project.json", path/"bound.json")
+            subprocess.check_output([python, ROOT/"tools/fit_batch.py", path/"bound.json",
+                                     path/"profile.json", path/"out", "--review", path/"review"])
+            library("store", "one", path/"bound.json", "reload.png", "test", "slot")
+            library("decide", "one", "approved", "simulation", "in-memory", path/"review/review.json")
+            library("compose", "fixture", path/"stack.json", "one")
+            stack = (path/"stack.json").read_bytes()
+            upload("open", "stack.json", stack, "application/json")
+            for control in ("lock", "angle", "pointName", "editPath", "deletePath", "curve"):
+                assert page.is_disabled("#"+control), control
+            assert download("export") == image
+            for field in ("points", "layers"):
+                bad = json.loads(stack)
+                bad[field][0]["x"] += 1
+                upload("open", "changed.json", json.dumps(bad).encode(), "application/json")
+                assert "Could not load" in page.inner_text("#status")
+                assert download("export") == image
             assert (path/"out/assembly.png").read_bytes() == image
     legacy = json.loads(saved)
     legacy["version"] = 1

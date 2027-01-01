@@ -1,3 +1,4 @@
+import { verify } from "./production.mjs";
 import { runs, regions, profile } from "./profile.mjs";
 import {
   grid,
@@ -65,6 +66,7 @@ el("undo").onclick = () => step(history, future);
 el("redo").onclick = () => step(future, history);
 function change(update, record = true) {
   const l = current();
+  if (l?.approval && !("visible" in update)) return;
   if (!l || (l.locked && !("locked" in update || "visible" in update))) return;
   const next = { ...l, ...update };
   const layers = project.layers.with(selected, next);
@@ -81,7 +83,7 @@ function change(update, record = true) {
   if (record) {
     cancel();
     refresh();
-  } else draw();
+  } else scheduleDraw();
 }
 for (const [key, title] of Object.entries(fields)) {
   const label = document.createElement("label");
@@ -216,7 +218,8 @@ function ruleControls() {
     project.layers.some(
       (l) => l.locked && l.rules?.some((r) => r.name === s.name),
     );
-  el("deletePath").disabled = !s;
+  el("deletePath").disabled = !s || !!project.template;
+  if (project.template) el("editPath").disabled = true;
   for (const id of ["assign", "protect", "cover"]) el(id).disabled = !s;
   el("unassign").disabled = !rule;
 }
@@ -446,7 +449,7 @@ function render(target, mode, guide, stack) {
   const { doll, layers, points } = project;
   const ctx = target.getContext("2d");
   ctx.clearRect(0, 0, target.width, target.height);
-  function paint(layer) {
+  function paint(layer, ctx = target.getContext("2d")) {
     ctx.save();
     if (layer !== doll) {
       ctx.setTransform(...matrix(layer));
@@ -461,9 +464,26 @@ function render(target, mode, guide, stack) {
     const visible = layers.filter(
       (l, i) => mode === "Assembly" && (stack ? stack.has(i) : l.visible),
     );
-    visible.filter((l) => l.behind).forEach(paint);
-    paint(doll);
-    visible.filter((l) => !l.behind).forEach(paint);
+    const ordered = [
+      ...visible.filter((l) => l.behind),
+      doll,
+      ...visible.filter((l) => !l.behind),
+    ];
+    // Only the stationary prefix can be flattened without changing blend order.
+    // The cached canvas belongs to this pointer gesture, never an export.
+    const split = drag && target === canvas ? ordered.indexOf(current()) : -1;
+    if (split > 0) {
+      if (!drag.backdrop) {
+        const base = document.createElement("canvas");
+        base.width = target.width;
+        base.height = target.height;
+        const below = base.getContext("2d");
+        for (const layer of ordered.slice(0, split)) paint(layer, below);
+        drag.backdrop = base;
+      }
+      ctx.drawImage(drag.backdrop, 0, 0);
+    }
+    for (const layer of ordered.slice(Math.max(0, split))) paint(layer);
   }
   if (!guide) return;
   const unit = target.width / target.getBoundingClientRect().width;
@@ -509,7 +529,14 @@ function render(target, mode, guide, stack) {
     } else marker(l, "Pivot", "#ffc479");
   }
 }
+// Coalesce input events while keeping the final redraw and PNG export synchronous.
+let scheduled;
+function scheduleDraw() {
+  if (!scheduled) scheduled = requestAnimationFrame(draw);
+}
 function draw() {
+  if (scheduled) cancelAnimationFrame(scheduled);
+  scheduled = 0;
   el("report").textContent = "";
   pathHint();
   if (!project) return;
@@ -573,13 +600,34 @@ function refresh() {
   el("visibility").disabled = el("lock").disabled = !l;
   if (!project) return;
   const { doll, points, layers } = project;
+  if (project.template) {
+    for (const id of [
+      "pointName",
+      "curve",
+      "polygon",
+      "editPath",
+      "deletePath",
+      "finish",
+      "pathName",
+    ])
+      el(id).disabled = true;
+    el("mark").querySelector("button").disabled = true;
+  } else {
+    for (const id of ["curve", "polygon", "finish", "pathName"])
+      el(id).disabled = false;
+  }
+  el("lock").disabled = !l || !!l.approval;
   canvas.hidden = false;
   el("empty").hidden = true;
   if (canvas.width !== doll.width) canvas.width = doll.width;
   if (canvas.height !== doll.height) canvas.height = doll.height;
   el("identity").textContent =
     doll.name + " · " + doll.width + " × " + doll.height + " · Locked";
-  el("selection").textContent = l?.name || "Select a draft to fit it.";
+  if (project.template)
+    el("identity").textContent += " · " + project.template.id + " · Map frozen";
+  el("selection").textContent = l
+    ? l.name + (l.approval ? " · Approved " + l.approval.revision : "")
+    : "Select a draft to fit it.";
   el("lock").textContent = l?.locked ? "Unlock" : "Lock";
   el("visibility").textContent = l?.visible ? "Hide" : "Show";
   el("behind").checked = !!l?.behind;
@@ -599,6 +647,7 @@ function refresh() {
       del = document.createElement("button");
     row.className = "row";
     text.textContent = p.name + " · " + round(p.x) + ", " + round(p.y);
+    del.disabled = !!project.template;
     del.textContent = "×";
     del.setAttribute("aria-label", "Delete " + p.name);
     del.onclick = () => {
@@ -645,7 +694,13 @@ function rearrange(direction) {
   if (direction) {
     while (layers[dest] && layers[dest].behind !== item.behind)
       dest += direction;
-    if (!layers[dest]) return;
+    if (
+      !layers[dest] ||
+      layers
+        .slice(Math.min(dest, selected), Math.max(dest, selected) + 1)
+        .some((l) => l.approval)
+    )
+      return message("Cannot move past an approved revision.");
   }
   checkpoint();
   layers.splice(selected, 1);
@@ -666,6 +721,7 @@ el("reset").onclick = () =>
   change(placement(current().width, current().height));
 el("mark").onsubmit = (e) => {
   e.preventDefault();
+  if (project.template) return;
   const name = el("pointName").value.trim();
   if (!name || project.points.some((p) => p.name === name))
     return message("Choose a unique landmark name.");
@@ -902,7 +958,7 @@ async function load(file, task) {
     if (dirty && !confirm("Discard unsaved changes?")) return;
   }
   if (task === "open") {
-    const next = validate(JSON.parse(await file.text()));
+    const next = await verify(validate(JSON.parse(await file.text())));
     await decode(next.doll);
     for (const layer of next.layers) {
       await decode(layer);

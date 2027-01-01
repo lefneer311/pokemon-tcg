@@ -6,7 +6,7 @@ Build and test software independently of art gates. Current authorization covers
 |---|---|---|
 | 01 | One unadorned continuous original doll, including face planes and ears | Bare full-size anatomy, lighting and silhouette |
 | 02 | Named landmarks, attachment curves and protected regions | Overlay and clean view with identical native bounds |
-| 03 | Local authoring bench | Import, fit, inspect, save, reload and transparent export. Test mesh and mask workflows before production use |
+| 03 | Local authoring bench | Run the synthetic production rehearsal. Verify template, preset, mesh, mask, sync, revision and combination workflows on the reviewed doll before production use |
 | 04 | Shirt drawn over the locked doll | Neckline, armholes and hidden surfaces |
 | 05 | Vest | Shirt alone and layered, verify placket and sleeve clearance |
 | 06 | Coat with separate depth pieces | All supported outfit stacks, collar and lapel contacts |

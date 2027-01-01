@@ -68,9 +68,15 @@ export function warp(l, p, inverse = false) {
 }
 export function deform(l, data) {
   const { width, height, mesh } = l;
-  const out = new Uint8ClampedArray(data.length),
+  const out = new Uint8ClampedArray(data),
     base = grid(l);
+  // Keep transparent RGB canonical even for untouched cells.
+  for (let i = 3; i < out.length; i += 4)
+    if (!out[i]) out[i - 3] = out[i - 2] = out[i - 1] = 0;
   for (const f of faces) {
+    // Unmoved triangles already contain the exact unresampled source.
+    if (f.every((i) => mesh[i].x === base[i].x && mesh[i].y === base[i].y))
+      continue;
     const map = triangle(mesh, base, f);
     const xs = f.map((i) => mesh[i].x),
       ys = f.map((i) => mesh[i].y);
@@ -105,6 +111,7 @@ export function deform(l, data) {
           blue += weight * data[idx + 2];
         }
         const i = 4 * (y * width + x);
+        if (!alpha) out.fill(0, i, i + 4);
         if (alpha) {
           out[i] = r / alpha;
           out[i + 1] = g / alpha;
