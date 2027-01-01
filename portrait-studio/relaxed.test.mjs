@@ -102,3 +102,31 @@ test("pine rear armhole bands stay behind both ivory sleeves", async () => {
     assert.ok(Math.abs(plain[i] - old[i]) > 50);
   }
 });
+
+test("plum coat preserves sealed garments and fills the far collar return", async () => {
+  const root = new URL("./assets/front/relaxed/", import.meta.url);
+  const read = path => readFileSync(new URL(path, root));
+  const p = JSON.parse(read("coat-r1/project.json"));
+  await verify(validate(p));
+  assert.deepEqual(p.layers.slice(0, 3).map(l => l.approval.revision),
+    ["ivory-r1", "pine-r4", "pine-back-r4"]);
+  const [lining, front] = p.layers.slice(3);
+  assert.equal(lining.behind, true);
+  assert.equal(front.behind, false);
+  const alpha = path => execFileSync("convert", [
+    new URL(path, root).pathname, "-alpha", "extract", "-depth", "8", "gray:-",
+  ], { maxBuffer: 1254 ** 2 });
+  const outer = alpha("coat-r1/front.png");
+  const sleeves = alpha("shirt-r1/layer-000.png");
+  for (let i = 0; i < sleeves.length; i++) {
+    const x = i % 1254;
+    if ((x < 440 || x > 900) && sleeves[i] > 30 && outer[i] < 245)
+      assert.fail("Exposed sleeve at " + i);
+  }
+  for (const file of ["assembly.png", "without-vest.png"]) {
+    const stack = alpha("coat-r1/" + file);
+    for (let y = 905; y < 1000; y++)
+      for (let x = 750; x < 850; x++)
+        assert.ok(stack[y * 1254 + x] >= 245);
+  }
+});

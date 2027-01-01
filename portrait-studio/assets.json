@@ -5385,9 +5385,10 @@
       "shirt-assembly"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "061881491e49d638319b47997894a6f44432cccab5490fcda2d5d4ab3acee0dc",
-    "notes": "Relaxed R1 pine vest. See reviews/relaxed-05.md."
+    "notes": "Relaxed R1 pine vest. See reviews/relaxed-05.md.",
+    "approval": "User approved Gate 05 at ceb0407. Inherited source only as embedded in R4. Earlier fits remain unapproved."
   },
   {
     "id": "vest-master",
@@ -5592,9 +5593,10 @@
       "relaxed-template-r1"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "aacc1d72792cbf0d4f3b52439e9ee9d450520d26d6d3f47e46865603429f7112",
-    "notes": "Relaxed R1 pine vest revision 3. See reviews/relaxed-05-r3.md."
+    "notes": "Relaxed R1 pine vest revision 3. See reviews/relaxed-05-r3.md.",
+    "approval": "User approved Gate 05 at ceb0407. Inherited source only as embedded in R4. Earlier fits remain unapproved."
   },
   {
     "id": "pine3-project",
@@ -5676,9 +5678,10 @@
       "relaxed-template-r1"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "718d5988f6c6792dbf80aa2efd6547a3f191f50afa19e11dcfac0196cd1c1e9b",
-    "notes": "Relaxed R1 pine vest revision 4. See reviews/relaxed-05-r4.md."
+    "notes": "Relaxed R1 pine vest revision 4. See reviews/relaxed-05-r4.md.",
+    "approval": "User approved Gate 05 at ceb0407."
   },
   {
     "id": "pine4-project",
@@ -5689,9 +5692,10 @@
       "relaxed-template-r1"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "52c1e333349fa78f849aec5f9b5067edb269f7c759ce17362dd59a855b1c4e14",
-    "notes": "Relaxed R1 pine vest revision 4. See reviews/relaxed-05-r4.md."
+    "notes": "Relaxed R1 pine vest revision 4. See reviews/relaxed-05-r4.md.",
+    "approval": "User approved Gate 05 at ceb0407."
   },
   {
     "id": "pine4-profile",
@@ -5700,9 +5704,10 @@
       "pine4-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "a91d02b0585f3c05c5f72ddd00d0a02af220168ac1560b6a498261426bb25f21",
-    "notes": "Relaxed R1 pine vest revision 4. See reviews/relaxed-05-r4.md."
+    "notes": "Relaxed R1 pine vest revision 4. See reviews/relaxed-05-r4.md.",
+    "approval": "User approved Gate 05 at ceb0407."
   },
   {
     "id": "pine4-layer-001",
@@ -5711,9 +5716,10 @@
       "pine4-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "5aa56ba0061b8ae9c470186aa1ad2c57edce513299dfa0641fddd88c8ea46119",
-    "notes": "Relaxed R1 pine vest revision 4. See reviews/relaxed-05-r4.md."
+    "notes": "Relaxed R1 pine vest revision 4. See reviews/relaxed-05-r4.md.",
+    "approval": "User approved Gate 05 at ceb0407."
   },
   {
     "id": "pine4-vest-only",
@@ -5722,9 +5728,10 @@
       "pine4-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "5f549d0f8014169b442e9e5ed668813f22f20f905c4ef886ae85b0276cc1a96b",
-    "notes": "Relaxed R1 pine vest revision 4. See reviews/relaxed-05-r4.md."
+    "notes": "Relaxed R1 pine vest revision 4. See reviews/relaxed-05-r4.md.",
+    "approval": "User approved Gate 05 at ceb0407."
   },
   {
     "id": "pine4-layer-002",
@@ -5733,9 +5740,10 @@
       "pine4-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "3fa41bc167bc84c2046027cdad3120a0054e8276302ad1d7a642a7b2d922ea66",
-    "notes": "Relaxed R1 pine vest revision 4. See reviews/relaxed-05-r4.md."
+    "notes": "Relaxed R1 pine vest revision 4. See reviews/relaxed-05-r4.md.",
+    "approval": "User approved Gate 05 at ceb0407."
   },
   {
     "id": "pine4-assembly",
@@ -5744,9 +5752,10 @@
       "pine4-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "146ac7bf68215c68967e691bc615420fa782408d9a35d5d5f12a61b8f718313a",
-    "notes": "Relaxed R1 pine vest revision 4. See reviews/relaxed-05-r4.md."
+    "notes": "Relaxed R1 pine vest revision 4. See reviews/relaxed-05-r4.md.",
+    "approval": "User approved Gate 05 at ceb0407."
   },
   {
     "id": "pine4-review",
@@ -5756,8 +5765,192 @@
       "pine4-profile"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "a3c3b0dfe9bb978e3e193cc2f392ed21470f4759fc855043f6ceae2a08cf9dd4",
-    "notes": "Relaxed R1 pine vest revision 4. See reviews/relaxed-05-r4.md."
+    "notes": "Relaxed R1 pine vest revision 4. See reviews/relaxed-05-r4.md.",
+    "approval": "User approved Gate 05 at ceb0407."
+  },
+  {
+    "id": "pine-r4-pixels",
+    "path": "assets/front/relaxed/library/pixels/pine-r4.json",
+    "origin": "derived",
+    "inputs": [
+      "pine4-project"
+    ],
+    "status": "approved",
+    "approval": "User approved Gate 05 at ceb0407.",
+    "sha256": "d194164e2b9a661cbc6b8135a9dd37dd7c1d70d2140cb575d5686d04e6f761f2",
+    "notes": "Frozen vest R4. Use both depth pieces together."
+  },
+  {
+    "id": "pine-r4-parts",
+    "path": "assets/front/relaxed/library/parts/pine-r4.json",
+    "origin": "derived",
+    "inputs": [
+      "pine-r4-pixels",
+      "relaxed-template-r1"
+    ],
+    "status": "approved",
+    "approval": "User approved Gate 05 at ceb0407.",
+    "sha256": "aea6dfa02b9bf108a45d15ccfb4da58144fa6b6c8170567d482b65f3fee964db",
+    "notes": "Frozen vest R4. Use both depth pieces together."
+  },
+  {
+    "id": "pine-r4-decisions",
+    "path": "assets/front/relaxed/library/decisions/pine-r4.json",
+    "origin": "derived",
+    "inputs": [
+      "pine-r4-parts",
+      "pine4-review"
+    ],
+    "status": "approved",
+    "approval": "User approved Gate 05 at ceb0407.",
+    "sha256": "2b52dab11a2fa7568f02021b6603589f289adea23204c5abc8aacb76cdf60561",
+    "notes": "Frozen vest R4. Use both depth pieces together."
+  },
+  {
+    "id": "pine-back-r4-pixels",
+    "path": "assets/front/relaxed/library/pixels/pine-back-r4.json",
+    "origin": "derived",
+    "inputs": [
+      "pine4-project"
+    ],
+    "status": "approved",
+    "approval": "User approved Gate 05 at ceb0407.",
+    "sha256": "20a50130e011b8e1aaba8389535a58b8ae9bb9d91bd41cc18013bf6fc3a79bde",
+    "notes": "Frozen vest R4. Use both depth pieces together."
+  },
+  {
+    "id": "pine-back-r4-parts",
+    "path": "assets/front/relaxed/library/parts/pine-back-r4.json",
+    "origin": "derived",
+    "inputs": [
+      "pine-back-r4-pixels",
+      "relaxed-template-r1"
+    ],
+    "status": "approved",
+    "approval": "User approved Gate 05 at ceb0407.",
+    "sha256": "9f01a0ac01a0698142220f57f924191bbfc4d2e82d361277fab115c8978ba0db",
+    "notes": "Frozen vest R4. Use both depth pieces together."
+  },
+  {
+    "id": "pine-back-r4-decisions",
+    "path": "assets/front/relaxed/library/decisions/pine-back-r4.json",
+    "origin": "derived",
+    "inputs": [
+      "pine-back-r4-parts",
+      "pine4-review"
+    ],
+    "status": "approved",
+    "approval": "User approved Gate 05 at ceb0407.",
+    "sha256": "7e72addeb9ba8b53906539215dcdbe636039f22ff567a25f2f0daa596fe557ef",
+    "notes": "Frozen vest R4. Use both depth pieces together."
+  },
+  {
+    "id": "plum-source",
+    "path": "assets/front/relaxed/coat-r1/source.png",
+    "inputs": [
+      "pine4-assembly"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "253a3a5abec1654ccc74634861495c9e348131e747c3be5a1778973d1cb49a8e",
+    "notes": "Gate 06 plum coat. See reviews/relaxed-06.md."
+  },
+  {
+    "id": "plum-master",
+    "path": "assets/front/relaxed/coat-r1/coat.kra",
+    "inputs": [
+      "plum-source",
+      "pine4-assembly",
+      "relaxed-doll-r1",
+      "shirt-layer-000"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "cce11af04e2d735a518f598470d676f5b66348d8235e01c669f5495e7945424d",
+    "notes": "Gate 06 plum coat. See reviews/relaxed-06.md."
+  },
+  {
+    "id": "plum-project",
+    "path": "assets/front/relaxed/coat-r1/project.json",
+    "inputs": [
+      "ivory-r1-decisions",
+      "pine-r4-decisions",
+      "pine-back-r4-decisions",
+      "plum-master",
+      "relaxed-template-r1"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "67892fd5161ffc941785259d9e67b4e3d9958cb0a0871a8d5d60008a2f6376d1",
+    "notes": "Gate 06 plum coat. See reviews/relaxed-06.md."
+  },
+  {
+    "id": "plum-profile",
+    "path": "assets/front/relaxed/coat-r1/profile.json",
+    "inputs": [
+      "plum-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "c6de0052ecfdb9a6099a965abbb40ac8bb5e7011ce78849140758be2e3ed0d90",
+    "notes": "Gate 06 plum coat. See reviews/relaxed-06.md."
+  },
+  {
+    "id": "plum-front",
+    "path": "assets/front/relaxed/coat-r1/front.png",
+    "inputs": [
+      "plum-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "ec10e36defbf3fcbd336611cf97f0d60977b36b36f475249121b51cc095504ea",
+    "notes": "Gate 06 plum coat. See reviews/relaxed-06.md."
+  },
+  {
+    "id": "plum-rear",
+    "path": "assets/front/relaxed/coat-r1/rear.png",
+    "inputs": [
+      "plum-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "5dcd9305ba364df9df9bbece801e447d97965ffcea6b9e791c53eacc501064a3",
+    "notes": "Gate 06 plum coat. See reviews/relaxed-06.md."
+  },
+  {
+    "id": "plum-assembly",
+    "path": "assets/front/relaxed/coat-r1/assembly.png",
+    "inputs": [
+      "plum-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "5eecbf8c6a35886f2ecbe66b1214495ac5db1fb9ca16981abfd3cea42843ad94",
+    "notes": "Gate 06 plum coat. See reviews/relaxed-06.md."
+  },
+  {
+    "id": "plum-without-vest",
+    "path": "assets/front/relaxed/coat-r1/without-vest.png",
+    "inputs": [
+      "plum-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "cb6930ad66f829b207bfc530cda8be92b04e5283ad8d741acf1cc7186089f3a9",
+    "notes": "Gate 06 plum coat. See reviews/relaxed-06.md."
+  },
+  {
+    "id": "plum-review",
+    "path": "assets/front/relaxed/coat-r1/review.json",
+    "inputs": [
+      "plum-project",
+      "plum-profile"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "55af03ff8d8f8ef6b85941cab5179f2095be0bdddbae7d901ac3fbe6daee16bd",
+    "notes": "Gate 06 plum coat. See reviews/relaxed-06.md."
   }
 ]

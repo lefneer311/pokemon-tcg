@@ -7,3 +7,5 @@
 Use studio.rear.returns behind the doll, approved ivory-r1 above the doll, then studio.front.pine with its conditional ivory collar stencil. Select both knit pieces together. The fitting desk still exposes independent switches for diagnostics. The current review uses the original colors. Separate dye variants and other shirts remain untested.
 
 Run tools/fit_batch.py with the R4 project and profile, fresh export directory and --review directory. Compare sleeve visibility at six new locations against shirt alone. The Node regression also checks that rear paint exists beneath those pixels and that R3 visibly differs. Inspect both armholes and shoulder turns at full size. Artistic review pending. Hold Gate 06.
+
+User approved this exact fit at ceb0407. Frozen together as pine-r4 and pine-back-r4.
