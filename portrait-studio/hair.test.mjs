@@ -54,3 +54,29 @@ test("R2 fills both temples, lowers the open hairline and broadens the braid", (
   assert.ok(braid(700,800,400,200)>1.35*coverage(parts[3])(700,800,400,200));
   assert.ok(braid(931,1043) && coverage(layers[4])(931,1043));
 });
+
+test("R3 turns from the nape and hangs vertically below the shoulder", () => {
+  const next = load("chestnut-r3");
+  const previous = load("chestnut-r2");
+  const withoutPlait = project => ({...project, layers:project.layers.filter(
+    l => !/\.(braid|bow)\.png$/.test(l.name))});
+  assert.ok(JSON.stringify(withoutPlait(next)) === JSON.stringify(withoutPlait(previous)));
+  function mask(key) {
+    const part = next.layers.find(l => l.name.endsWith("." + key + ".png"));
+    return execFileSync("convert", ["png:-","-alpha","extract","-depth","8","gray:-"], {
+      input: Buffer.from(part.src.split(",")[1],"base64"), maxBuffer: 2e6
+    });
+  }
+  const braid = mask("braid"), bow = mask("bow");
+  const w = next.doll.width;
+  function center(y) {
+    const row = braid.subarray(y*w,(y+1)*w);
+    return row.reduce((sum,a,x) => sum+a*x,0) / row.reduce((sum,a) => sum+a,0);
+  }
+  assert.ok(center(870)-center(690)>15);
+  for (const y of [910,950,1000,1050,1100,1130]) assert.ok(Math.abs(center(y)-825)<18);
+  assert.ok(braid.subarray(800*w,1000*w).filter(a=>a>128).length>30000);
+  assert.ok(braid[1130*w+825]>220 && bow[1130*w+825]>220);
+  assert.ok(braid.subarray(-w).some(a=>a>128));
+  assert.ok(!bow.subarray(-w).some(Boolean));
+});
