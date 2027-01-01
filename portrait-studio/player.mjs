@@ -1,4 +1,4 @@
-import {storageKey, scenes, outfits, styles, toggles, initial, choices, equipped} from "./choices.mjs";
+import {storageKey as relaxedKey, scenes, outfits, styles, toggles, initial, choices, equipped} from "./choices.mjs";
 import {validate} from "./geometry.mjs";
 import {verify} from "./production.mjs";
 import {decode, images, paintLayer} from "./layer-paint.mjs";
@@ -24,7 +24,12 @@ function download(blob,name) {
 }
 
 async function start() {
-  const response = await fetch("/pilot.json");
+  const lark = location.hash==="#lark";
+  const storageKey = lark ? "portrait-studio/player/lark-r1" : relaxedKey;
+  el("pose").value = lark ? "lark" : "relaxed";
+  el("pose").onchange = () => { location.hash = el("pose").value; };
+  window.onhashchange = () => location.reload();
+  const response = await fetch(lark ? "/lark.json" : "/pilot.json");
   if (!response.ok) throw Error("Missing approved project");
   const base = await verify(validate(await response.json()));
   await Promise.all(scenes.slice(1).map(async id => {
@@ -142,7 +147,7 @@ async function start() {
   el("png").onclick = ()=>full.toBlob(b=>download(b,"portrait.png"));
   el("clear").onclick = ()=>subject.toBlob(b=>download(b,"subject.png"));
   refresh();
-  notify("Relaxed portrait · Original fit");
+  notify(lark ? "Lark · Three-quarter draft" : "Relaxed portrait · Original fit");
   try {
     const saved = localStorage.getItem(storageKey);
     if (saved) restore(saved);

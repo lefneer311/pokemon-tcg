@@ -16,5 +16,37 @@
       ["braid","resolved","relaxed-09f","Lower braid missed chest support"],
       ["eye-l","resolved","relaxed-10c","Iris dye crossed both lash lines"]
     ]
+  },
+  {
+    "doll": "lark-r1",
+    "registration": "36e054de8af912cb3c2718a0875321066336e2ebdf981afeefdc835d6edbb30d",
+    "project": "lark-project",
+    "sha256": "2ea06290f228d96551f5507dde748ce1d8f4bfc04f9c078bd001d3f22ae27495",
+    "sessions": [
+      ["eye-r",0.45],
+      ["ivory",0.35],
+      ["crown",0.25],
+      ["glasses",0.35],
+      ["pine",0.45],
+      ["braid",0.45],
+      ["plum",0.7],
+      ["ivory",0.2],
+      ["plum",0.25]
+    ],
+    "defects": [
+      ["ivory","resolved","lark","Far shoulder exposed by symmetric shirt"],
+      ["crown","resolved","lark","Far curl crossed eye"],
+      ["glasses","resolved","lark","Hazy accessory matte and far temple inside lenses"],
+      ["glasses","resolved","lark","Lens centers drifted toward far side"],
+      ["plum","resolved","lark","Collar crossed jaw and neck"],
+      ["returns","resolved","lark","Rear knit band visible over sleeve"],
+      ["chain","resolved","lark","Chain end outside neck"],
+      ["braid","resolved","lark","Tie pulled sideways and lower weave kinked"],
+      ["ivory","resolved","lark","Bottom four rows exposed base"],
+      ["plum","resolved","lark","Gold mask misplaced on fitted coat"],
+      ["braid","open","lark","Free tassel sweeps outward more strongly than gravity suggests"],
+      ["glasses","open","lark","Check large high far lash clearance"],
+      ["left","open","lark","Far earring attachment inferred behind cheek"]
+    ]
   }
 ]

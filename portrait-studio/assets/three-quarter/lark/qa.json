@@ -1,0 +1,55 @@
+{
+  "regions": {
+    "left": [
+      320,
+      497,
+      380,
+      625
+    ],
+    "right": [
+      720,
+      454,
+      790,
+      606
+    ],
+    "fringe": [
+      510,
+      37,
+      650,
+      343
+    ],
+    "chain": [
+      455,
+      738,
+      824,
+      1040
+    ],
+    "glasses": [
+      275,
+      264,
+      785,
+      528
+    ],
+    "iris": [
+      318,
+      340,
+      631,
+      469
+    ]
+  },
+  "counts": {
+    "0": 2374,
+    "1": 2374,
+    "left": 685,
+    "right": 1861,
+    "fringe": 3462,
+    "chain": 3223,
+    "glasses": 8411
+  },
+  "leaks": 0,
+  "negativeFixtures": [
+    "neck mark",
+    "doll substitution",
+    "invisible toggle"
+  ]
+}

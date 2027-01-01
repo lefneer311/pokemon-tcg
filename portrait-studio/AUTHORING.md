@@ -101,3 +101,7 @@ The desk corrects the two original relaxed-r1 iris masks when opening older pale
 Open http://127.0.0.1:4173/player.html on the same server. Allow time for the full resolution project to decode. This studio mockup starts with the approved relaxed doll and Gate 10 colors. Select a wardrobe, hairstyle, accessories, eye fit and pigments. The braid and bow follow the outer garment. Switch scenery below the portrait. Transparent PNG always excludes the background.
 
 Save choices writes one slot on this browser origin (including port). Reload or use Restore saved to discard unsaved changes. Export JSON for a portable copy, then Import JSON on another device running the same catalog. Import only previews the choices until you save. Version 1 contains selections and color overrides, with no paint, file paths or transforms. It cannot open fitting projects or game saves. Clearing site data removes the local slot.
+
+### Lark three-quarter candidate
+
+Select Lark in the player or open http://127.0.0.1:4173/player.html#lark. Save before changing portraits. Switching reloads the project and discards unsaved changes. Each doll has an independent browser slot and catalog ID. Importing the other doll’s JSON is rejected. Blue hour exercises linked pigments and the separate metal and fabric controls. See [the review](reviews/lark.md) for the downloadable project, layered master and quality notes.

@@ -1,0 +1,531 @@
+{
+  "points": [
+    {
+      "name": "Neck turn L",
+      "x": 483,
+      "y": 797
+    },
+    {
+      "name": "Trapezius L",
+      "x": 424,
+      "y": 843
+    },
+    {
+      "name": "Shoulder slope L",
+      "x": 292,
+      "y": 868
+    },
+    {
+      "name": "Clavicle hollow L",
+      "x": 659,
+      "y": 985
+    },
+    {
+      "name": "Clavicle crossing L",
+      "x": 517,
+      "y": 938
+    },
+    {
+      "name": "Clavicle L",
+      "x": 345,
+      "y": 882
+    },
+    {
+      "name": "Chest plane L",
+      "x": 496,
+      "y": 1013
+    },
+    {
+      "name": "Lower chest L",
+      "x": 461,
+      "y": 1166
+    },
+    {
+      "name": "Neck turn R",
+      "x": 765,
+      "y": 793
+    },
+    {
+      "name": "Trapezius R",
+      "x": 829,
+      "y": 883
+    },
+    {
+      "name": "Shoulder slope R",
+      "x": 986,
+      "y": 963
+    },
+    {
+      "name": "Clavicle hollow R",
+      "x": 717,
+      "y": 995
+    },
+    {
+      "name": "Clavicle crossing R",
+      "x": 842,
+      "y": 974
+    },
+    {
+      "name": "Clavicle R",
+      "x": 965,
+      "y": 965
+    },
+    {
+      "name": "Chest plane R",
+      "x": 851,
+      "y": 1051
+    },
+    {
+      "name": "Lower chest R",
+      "x": 900,
+      "y": 1192
+    },
+    {
+      "name": "Crown",
+      "x": 594,
+      "y": 42
+    },
+    {
+      "name": "Temple L",
+      "x": 319,
+      "y": 357
+    },
+    {
+      "name": "Temple R",
+      "x": 727,
+      "y": 371
+    },
+    {
+      "name": "Pupil L",
+      "x": 361,
+      "y": 419
+    },
+    {
+      "name": "Pupil R",
+      "x": 519,
+      "y": 397
+    },
+    {
+      "name": "Outer L",
+      "x": 330,
+      "y": 414
+    },
+    {
+      "name": "Inner L",
+      "x": 403,
+      "y": 429
+    },
+    {
+      "name": "Inner R",
+      "x": 462,
+      "y": 412
+    },
+    {
+      "name": "Outer R",
+      "x": 598,
+      "y": 384
+    },
+    {
+      "name": "Bridge",
+      "x": 428,
+      "y": 414
+    },
+    {
+      "name": "Tip",
+      "x": 395,
+      "y": 506
+    },
+    {
+      "name": "Mouth L",
+      "x": 396,
+      "y": 570
+    },
+    {
+      "name": "Mouth R",
+      "x": 526,
+      "y": 553
+    },
+    {
+      "name": "Piercing L",
+      "x": 354,
+      "y": 527
+    },
+    {
+      "name": "Piercing R",
+      "x": 755,
+      "y": 490
+    },
+    {
+      "name": "Chin",
+      "x": 419,
+      "y": 684
+    },
+    {
+      "name": "Sternum",
+      "x": 685,
+      "y": 999
+    },
+    {
+      "name": "Nape",
+      "x": 772,
+      "y": 539
+    },
+    {
+      "name": "Root",
+      "x": 543,
+      "y": 171
+    },
+    {
+      "name": "Gravity",
+      "x": 912,
+      "y": 1250
+    },
+    {
+      "name": "Neck base",
+      "x": 688,
+      "y": 969
+    },
+    {
+      "name": "Sleeve L",
+      "x": 195,
+      "y": 892
+    },
+    {
+      "name": "Sleeve R",
+      "x": 1092,
+      "y": 993
+    }
+  ],
+  "paths": [
+    {
+      "name": "Clavicle inner L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 659,
+          "y": 985
+        },
+        {
+          "x": 628,
+          "y": 949
+        },
+        {
+          "x": 517,
+          "y": 938
+        }
+      ]
+    },
+    {
+      "name": "Clavicle outer L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 517,
+          "y": 938
+        },
+        {
+          "x": 435,
+          "y": 921
+        },
+        {
+          "x": 345,
+          "y": 882
+        }
+      ]
+    },
+    {
+      "name": "Clavicle inner R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 717,
+          "y": 995
+        },
+        {
+          "x": 747,
+          "y": 968
+        },
+        {
+          "x": 842,
+          "y": 974
+        }
+      ]
+    },
+    {
+      "name": "Clavicle outer R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 842,
+          "y": 974
+        },
+        {
+          "x": 929,
+          "y": 977
+        },
+        {
+          "x": 965,
+          "y": 965
+        }
+      ]
+    },
+    {
+      "name": "Axis",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 422,
+          "y": 218
+        },
+        {
+          "x": 380,
+          "y": 406
+        },
+        {
+          "x": 422,
+          "y": 675
+        }
+      ]
+    },
+    {
+      "name": "Hairline",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 321,
+          "y": 328
+        },
+        {
+          "x": 436,
+          "y": 78
+        },
+        {
+          "x": 729,
+          "y": 363
+        }
+      ]
+    },
+    {
+      "name": "Jaw",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 419,
+          "y": 684
+        },
+        {
+          "x": 669,
+          "y": 630
+        },
+        {
+          "x": 725,
+          "y": 505
+        }
+      ]
+    },
+    {
+      "name": "Brow L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 330,
+          "y": 373
+        },
+        {
+          "x": 358,
+          "y": 341
+        },
+        {
+          "x": 397,
+          "y": 372
+        }
+      ]
+    },
+    {
+      "name": "Brow R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 465,
+          "y": 356
+        },
+        {
+          "x": 529,
+          "y": 304
+        },
+        {
+          "x": 607,
+          "y": 331
+        }
+      ]
+    },
+    {
+      "name": "Temple arm",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 637,
+          "y": 375
+        },
+        {
+          "x": 695,
+          "y": 357
+        },
+        {
+          "x": 754,
+          "y": 365
+        }
+      ]
+    },
+    {
+      "name": "Neck L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 484,
+          "y": 679
+        },
+        {
+          "x": 497,
+          "y": 759
+        },
+        {
+          "x": 483,
+          "y": 797
+        }
+      ]
+    },
+    {
+      "name": "Neck R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 772,
+          "y": 519
+        },
+        {
+          "x": 737,
+          "y": 670
+        },
+        {
+          "x": 765,
+          "y": 793
+        }
+      ]
+    },
+    {
+      "name": "Center",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 685,
+          "y": 999
+        },
+        {
+          "x": 684,
+          "y": 1125
+        },
+        {
+          "x": 695,
+          "y": 1253
+        }
+      ]
+    },
+    {
+      "name": "Collar",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 474,
+          "y": 812
+        },
+        {
+          "x": 546,
+          "y": 970
+        },
+        {
+          "x": 790,
+          "y": 842
+        }
+      ]
+    },
+    {
+      "name": "Face protected",
+      "kind": "polygon",
+      "vertices": [
+        {
+          "x": 341,
+          "y": 371
+        },
+        {
+          "x": 625,
+          "y": 315
+        },
+        {
+          "x": 628,
+          "y": 525
+        },
+        {
+          "x": 408,
+          "y": 610
+        },
+        {
+          "x": 354,
+          "y": 501
+        }
+      ]
+    },
+    {
+      "name": "Throat protected",
+      "kind": "polygon",
+      "vertices": [
+        {
+          "x": 510,
+          "y": 688
+        },
+        {
+          "x": 720,
+          "y": 584
+        },
+        {
+          "x": 705,
+          "y": 839
+        },
+        {
+          "x": 521,
+          "y": 806
+        }
+      ]
+    },
+    {
+      "name": "Scalp band",
+      "kind": "polygon",
+      "vertices": [
+        {
+          "x": 334,
+          "y": 246
+        },
+        {
+          "x": 474,
+          "y": 109
+        },
+        {
+          "x": 731,
+          "y": 139
+        },
+        {
+          "x": 831,
+          "y": 288
+        },
+        {
+          "x": 778,
+          "y": 303
+        },
+        {
+          "x": 487,
+          "y": 158
+        }
+      ]
+    }
+  ]
+}

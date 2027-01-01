@@ -8593,5 +8593,728 @@
     "sha256": "9af650c48aa6870b7cbcfab7e3c6e3123f947543f1f6936c4bdbe77221289c0e",
     "status": "draft",
     "notes": "Gate 11. See reviews/relaxed-11.md."
+  },
+  {
+    "id": "lark-doll",
+    "path": "assets/three-quarter/lark/doll.png",
+    "origin": "new",
+    "inputs": [],
+    "sha256": "9683c6b771392c846088ad07dc63f24864dec22870e6572db890587a6308ae32",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-map",
+    "path": "assets/three-quarter/lark/map.json",
+    "origin": "derived",
+    "inputs": [
+      "lark-doll"
+    ],
+    "sha256": "6c24c013cd58b51f27ee045f1e1f980d38ede6e0326f393407a3279108cb615b",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-overlay",
+    "path": "assets/three-quarter/lark/overlay.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll"
+    ],
+    "sha256": "afc760e35bfddf190bc6329d34c548af59b5b69cb454a932f2ab7fe4f384ff7b",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-face-source",
+    "path": "assets/three-quarter/lark/face-source.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-doll"
+    ],
+    "sha256": "ca0c463bfdf76c701987d590aa5050b9fe8b30341d7487f44935a40e35e78292",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-hair-source",
+    "path": "assets/three-quarter/lark/hair-source.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-doll"
+    ],
+    "sha256": "dd95309f01848d31279301847df865211d527522bdecaa8e0ddb589a3002e861",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-shirt-source",
+    "path": "assets/three-quarter/lark/shirt-source.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-doll"
+    ],
+    "sha256": "b0e50f285855b24c2e1c170d56e9d7f069d72afc3990f0810a43ca6906c5ca23",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-coat-source",
+    "path": "assets/three-quarter/lark/coat-source.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-doll",
+      "lark-shirt-source"
+    ],
+    "sha256": "c3c2af07741b00190712198881460441f6c218c5c4d39319e73eb422ae320a0d",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-vest-source",
+    "path": "assets/three-quarter/lark/vest-source.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-doll",
+      "lark-shirt-source"
+    ],
+    "sha256": "f51c64152eda85a68f3f9e899d26df5b8c8b1e23a384eed0e92e7c375ec232c2",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-kit-source",
+    "path": "assets/three-quarter/lark/kit-source.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-doll",
+      "lark-shirt-source"
+    ],
+    "sha256": "7b6fb78a9f8fe2dca4026dd6909764beda4c24080a639393d77e6fb1074cb8ba",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-plait-source",
+    "path": "assets/three-quarter/lark/plait-source.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-hair-source"
+    ],
+    "sha256": "b87c573df3b4c21e964bf629b4b0205821c694aa97bacd4544953617f3743b52",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-returns",
+    "path": "assets/three-quarter/lark/returns.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-vest-source"
+    ],
+    "sha256": "7002ba4254b326c3d55329049a6b22b016f31ac0a56bc47b3832be96955eda4e",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-lining",
+    "path": "assets/three-quarter/lark/lining.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-coat-source"
+    ],
+    "sha256": "544dd337714920d38280b6455dd12bf47ccb195f033f9ac57de86f52d1948a11",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-back",
+    "path": "assets/three-quarter/lark/back.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-plait-source"
+    ],
+    "sha256": "5c762fe7f1b532510eea02cfd03a52a75d3491c3134224afa5b48a36ef80df5e",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-chain",
+    "path": "assets/three-quarter/lark/chain.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-kit-source"
+    ],
+    "sha256": "16d5bcfc61e4e68d9d5053412aaf0b6028e82a50620186a244bd17650644d05e",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-ivory",
+    "path": "assets/three-quarter/lark/ivory.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-shirt-source"
+    ],
+    "sha256": "a7ccef5a53cad60584702a928a02f25e05d000dd676b15092a48a13f2856daf1",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-pine",
+    "path": "assets/three-quarter/lark/pine.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-vest-source"
+    ],
+    "sha256": "1f8ff19f79556e84e8611c464c08739a96583e5d4432b2d3bf283b092e404d0a",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-plum",
+    "path": "assets/three-quarter/lark/plum.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-coat-source"
+    ],
+    "sha256": "15fbf3d02be1c63dbfaa5d98fb770091cdf4e18b9c1a971067c10f6fc1d1ef33",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-eye-l",
+    "path": "assets/three-quarter/lark/eye-l.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-face-source"
+    ],
+    "sha256": "6f85bff5253dae3e4d9f4780f7a3cd78dc5af7dfefe659ea00603c4317090ac5",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-eye-r",
+    "path": "assets/three-quarter/lark/eye-r.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-face-source"
+    ],
+    "sha256": "c6fd30ea6db3d4264007c31ac5cd37031d2885a32bf3e7ed9261b195645ab266",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-brow-l",
+    "path": "assets/three-quarter/lark/brow-l.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-face-source"
+    ],
+    "sha256": "92f6f7daa5321a470a8c0a4a59fe96c05d3acd729b49123451979961c21222a5",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-brow-r",
+    "path": "assets/three-quarter/lark/brow-r.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-face-source"
+    ],
+    "sha256": "5b1691ec91d61efb0f2cc3c4a1b7002ae2be966d94d7b8894acb425da3da6a9a",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-nose",
+    "path": "assets/three-quarter/lark/nose.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-face-source"
+    ],
+    "sha256": "bb95e3a0b8b575195a1185bfe789e7be3c85c86afd7b9b6f79862d7262ab3be2",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-mouth",
+    "path": "assets/three-quarter/lark/mouth.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-face-source"
+    ],
+    "sha256": "2598a12bc300f6f7fb629f78f2016ab6efb088a2c4f98d5b4da7148d9200c683",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-braid",
+    "path": "assets/three-quarter/lark/braid.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-plait-source"
+    ],
+    "sha256": "4e879bf6f920e5f67cdbc884f2c1f8abea582ede1588fc1d4897c3022c92bccd",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-braid-light",
+    "path": "assets/three-quarter/lark/braid-light.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-plait-source"
+    ],
+    "sha256": "937ef910a0a9634c3026f5db6ff0992fa4b275812318ea52ec49a6adaa3a7dac",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-crown",
+    "path": "assets/three-quarter/lark/crown.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-hair-source"
+    ],
+    "sha256": "476d63f7635749d79dba83d8629c4333ff486eb6a1c4d71f979a2355de0e81c8",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-fringe",
+    "path": "assets/three-quarter/lark/fringe.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-plait-source"
+    ],
+    "sha256": "1b02ad54653c499d3dbba6542a8643eb070a120ee3aae9e1bfc4a7bc6ba08f4e",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-left",
+    "path": "assets/three-quarter/lark/left.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-kit-source"
+    ],
+    "sha256": "6e07ac59d94590c641979e7ccbb78ac443dcea93f60705dc66406569f6279611",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-right",
+    "path": "assets/three-quarter/lark/right.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-kit-source"
+    ],
+    "sha256": "96bd976a07e5735c183d56d09980902a5f40d50b4ce86fec58c1e624bb792275",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-glasses",
+    "path": "assets/three-quarter/lark/glasses.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-kit-source"
+    ],
+    "sha256": "710778266fe7773063d863c3b3b7b4cede3540bbc840309ebb1071be588492f4",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-bow",
+    "path": "assets/three-quarter/lark/bow.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-kit-source"
+    ],
+    "sha256": "71779b1cadc0347f40620619ebd2d3411e347ba2c166ccf155dc4b980eba05d1",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-bow-light",
+    "path": "assets/three-quarter/lark/bow-light.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-kit-source"
+    ],
+    "sha256": "254a6c5564a6c1455c56f61fb90b83b5b8362d8cbf6d2b7e2c1cc9f449cbe3f4",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-project",
+    "path": "assets/three-quarter/lark/project.json",
+    "origin": "derived",
+    "inputs": [
+      "lark-map",
+      "lark-doll",
+      "lark-returns",
+      "lark-lining",
+      "lark-back",
+      "lark-chain",
+      "lark-ivory",
+      "lark-pine",
+      "lark-plum",
+      "lark-eye-l",
+      "lark-eye-r",
+      "lark-brow-l",
+      "lark-brow-r",
+      "lark-nose",
+      "lark-mouth",
+      "lark-braid",
+      "lark-braid-light",
+      "lark-crown",
+      "lark-fringe",
+      "lark-left",
+      "lark-right",
+      "lark-glasses",
+      "lark-bow",
+      "lark-bow-light"
+    ],
+    "sha256": "2ea06290f228d96551f5507dde748ce1d8f4bfc04f9c078bd001d3f22ae27495",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-profile",
+    "path": "assets/three-quarter/lark/profile.json",
+    "origin": "derived",
+    "inputs": [
+      "lark-project"
+    ],
+    "sha256": "538ca5f6e4949baf0143d0270c539b8ac4e76c572fe6aa8ab21f0b4fdaff9a1d",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-choices",
+    "path": "assets/three-quarter/lark/choices.json",
+    "origin": "derived",
+    "inputs": [
+      "lark-project"
+    ],
+    "sha256": "c21f1acabd964da8025d58070443015472bee814692d6886d5d61124e1b353a0",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-full",
+    "path": "assets/three-quarter/lark/full.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project"
+    ],
+    "sha256": "807c19b41697e898f98f82fe77e2ad5a3d32dc072f564ddc1e8e5af0a6b17b3b",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-jacket",
+    "path": "assets/three-quarter/lark/jacket.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project"
+    ],
+    "sha256": "2e0b350d87d341f8665d74ebe8b8136dd057e3fcf82287e825545078dd3fabd6",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-light",
+    "path": "assets/three-quarter/lark/light.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project"
+    ],
+    "sha256": "594ce3ef7579bc6f6e8223cf5e1a511ce92642d16541a4e47efb7f2ec63a4582",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-knit",
+    "path": "assets/three-quarter/lark/knit.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project"
+    ],
+    "sha256": "d24c68434d922aa2781bbb44057ae9ee1e06933e8e33469e2296f908fa55f146",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-shirt",
+    "path": "assets/three-quarter/lark/shirt.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project"
+    ],
+    "sha256": "1c1d57015ddf7fd032ef35bc1a2e1d0a384dda0e3a4982dc921cf3c7df5f2bbd",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-eye-grid",
+    "path": "assets/three-quarter/lark/eye-grid.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project"
+    ],
+    "sha256": "111d5dd973afcd02f2cab8fd37e36194a18480b1f4999447405c3f1264155200",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-harbour",
+    "path": "assets/three-quarter/lark/harbour.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "preview11-harbour-art"
+    ],
+    "sha256": "841f3b981494125e420e2bd5812b61c67cdeb9f64f3d1854c8ed502ff6e748b6",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-forest",
+    "path": "assets/three-quarter/lark/forest.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "preview11-woodland-art"
+    ],
+    "sha256": "866c24c695a17a7d02ed40804c8e3011b2e5d9ddb34115f6afcf68f8eb6aee97",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-evening",
+    "path": "assets/three-quarter/lark/evening.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark-choices",
+      "preview11-woodland-art"
+    ],
+    "sha256": "4c25c54d1c2bed934cadc56b5b782119ad1198e0b9608a0f9baca4af47cd6e49",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-player",
+    "path": "assets/three-quarter/lark/player.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "preview11-woodland-art",
+      "preview11-harbour-art"
+    ],
+    "sha256": "441e9d4ed8693d55ca6c2aa0e73256c3548712e99b01a4d44dbacd57587a6f19",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-sizes",
+    "path": "assets/three-quarter/lark/sizes.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "preview11-harbour-art"
+    ],
+    "sha256": "3f9a54da816343ac5758bce08e8f4199eadde69679a829ed26e35210c2cfcc4d",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-master",
+    "path": "assets/three-quarter/lark/lark.ora",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark-full"
+    ],
+    "sha256": "f5588cd58fd6da6ca3247baa0c3c88d11043843f168befc7dca608b50785edf0",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-review",
+    "path": "assets/three-quarter/lark/review.json",
+    "origin": "derived",
+    "inputs": [
+      "lark-profile",
+      "lark-project"
+    ],
+    "sha256": "dc52cd1df9581a1de54cc97fa71d3a63e86d68b261bd629ce3dcec222f92b11c",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-parts-01",
+    "path": "assets/three-quarter/lark/parts-01.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-profile",
+      "lark-project"
+    ],
+    "sha256": "f43c3d9972e118fe35a4586e785f643937076385f0d35d7f62c71c92a83b498c",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-parts-02",
+    "path": "assets/three-quarter/lark/parts-02.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-profile",
+      "lark-project"
+    ],
+    "sha256": "44e374b970890c926b4eef089f74cb166a3f246101585fcca682b82722f0dc03",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-stacks-01",
+    "path": "assets/three-quarter/lark/stacks-01.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-profile",
+      "lark-project"
+    ],
+    "sha256": "fafc86f53d190affdcef545997da8c1ed0c8ac600e015250f0702b0eb0ad7cd6",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-stacks-02",
+    "path": "assets/three-quarter/lark/stacks-02.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-profile",
+      "lark-project"
+    ],
+    "sha256": "076cc935dded12ad49749d2047a877525250d632a6186448a7a227727f975567",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-extremes",
+    "path": "assets/three-quarter/lark/extremes.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-profile",
+      "lark-project"
+    ],
+    "sha256": "eeccdc0c3e6cdf06c78be1102bcd296d852771234173b2c5e913b57472dcc190",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-qa",
+    "path": "assets/three-quarter/lark/qa.json",
+    "origin": "derived",
+    "inputs": [
+      "lark-profile",
+      "lark-project"
+    ],
+    "sha256": "2ecd6bf2f94c9bf22262a645ea8c1ae3553a6be38dcc90b901fab809050ab2f9",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-bare-route",
+    "path": "assets/three-quarter/lark/bare-route.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-doll",
+      "lark-crown",
+      "lark-back",
+      "lark-braid-light"
+    ],
+    "sha256": "6063cf208e27c0425a38dca4c225db3880ee95e3360b968a709b1b774bc8e27b",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-corrections",
+    "path": "assets/three-quarter/lark/corrections.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-full",
+      "lark-doll",
+      "lark-map",
+      "lark-hair-source",
+      "lark-shirt-source",
+      "lark-vest-source",
+      "lark-coat-source",
+      "lark-face-source",
+      "lark-kit-source",
+      "lark-plait-source"
+    ],
+    "sha256": "0b8cfa4e3d49fc864c63489e9dd50c48d9c17ae0ab91e7d75ca3e41d2192ef5c",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark-blue-coat",
+    "path": "assets/three-quarter/lark/blue-coat.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project"
+    ],
+    "sha256": "c36b6cfb26e6fe6ee212fe8d2d2a758987de467679dc6eb7bd05746a8284454a",
+    "status": "draft",
+    "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
   }
 ]

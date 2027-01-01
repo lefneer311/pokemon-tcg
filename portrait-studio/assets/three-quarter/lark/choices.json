@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "catalog": "lark-r1/paint-r1",
+  "scene": "woodland",
+  "outfit": "vest",
+  "hair": "bow",
+  "size": 110,
+  "tilt": 10,
+  "fringe": false,
+  "glasses": true,
+  "chain": true,
+  "left": true,
+  "right": true,
+  "colors": [
+    "#442d41",
+    "#3a2436",
+    "#3a90cb",
+    "#92323e",
+    null,
+    "#efcfac",
+    "#842c3a",
+    "#375f99",
+    "#f8c34d",
+    "#f4963c",
+    "#298585",
+    "#644126"
+  ],
+  "detached": {}
+}

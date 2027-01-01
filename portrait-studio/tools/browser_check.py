@@ -308,7 +308,7 @@ def player_check(p, url):
     page.click("[data-scene=transparent]")
     assert pixels() == (root / "dye-r3/custom.png").read_bytes()
     page.set_input_files("#file", evidence / "choices.json")
-    page.wait_for_function("document.querySelector('#notice').textContent.includes('restored')")
+    page.locator("#notice").filter(has_text="restored").wait_for()
     expected = pixels()
     assert expected == (evidence / "trail.png").read_bytes()
     page.click("#savePlayer")
@@ -317,7 +317,23 @@ def player_check(p, url):
     page.wait_for_selector("main:not([hidden])")
     assert pixels() == expected
     page.set_input_files("#file", {"name":"bad.json", "mimeType":"application/json", "buffer":b"{}"})
-    page.wait_for_function("document.querySelector('#notice').textContent.includes('Incompatible')")
+    page.locator("#notice").filter(has_text="Incompatible").wait_for()
+    assert pixels() == expected
+    lark = ROOT / "assets/three-quarter/lark"
+    page.select_option("#pose", "lark")
+    page.locator("#notice").filter(has_text="Lark ·").wait_for()
+    page.click("[data-scene=transparent]")
+    assert pixels() == (lark / "full.png").read_bytes()
+    page.set_input_files("#file", evidence / "choices.json")
+    page.locator("#notice").filter(has_text="Incompatible").wait_for()
+    assert pixels() == (lark / "full.png").read_bytes()
+    page.set_input_files("#file", lark / "choices.json")
+    page.locator("#notice").filter(has_text="restored").wait_for()
+    assert pixels() == (lark / "evening.png").read_bytes()
+    page.click("#savePlayer")
+    with page.expect_event("load"):
+        page.select_option("#pose", "relaxed")
+    page.wait_for_selector("main:not([hidden])")
     assert pixels() == expected
     browser.close()
 

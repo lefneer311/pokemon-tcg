@@ -1,0 +1,1076 @@
+{
+  "points": [
+    {
+      "name": "Neck turn L",
+      "x": 483,
+      "y": 797
+    },
+    {
+      "name": "Trapezius L",
+      "x": 424,
+      "y": 843
+    },
+    {
+      "name": "Shoulder slope L",
+      "x": 292,
+      "y": 868
+    },
+    {
+      "name": "Clavicle hollow L",
+      "x": 659,
+      "y": 985
+    },
+    {
+      "name": "Clavicle crossing L",
+      "x": 517,
+      "y": 938
+    },
+    {
+      "name": "Clavicle L",
+      "x": 345,
+      "y": 882
+    },
+    {
+      "name": "Chest plane L",
+      "x": 496,
+      "y": 1013
+    },
+    {
+      "name": "Lower chest L",
+      "x": 461,
+      "y": 1166
+    },
+    {
+      "name": "Neck turn R",
+      "x": 765,
+      "y": 793
+    },
+    {
+      "name": "Trapezius R",
+      "x": 829,
+      "y": 883
+    },
+    {
+      "name": "Shoulder slope R",
+      "x": 986,
+      "y": 963
+    },
+    {
+      "name": "Clavicle hollow R",
+      "x": 717,
+      "y": 995
+    },
+    {
+      "name": "Clavicle crossing R",
+      "x": 842,
+      "y": 974
+    },
+    {
+      "name": "Clavicle R",
+      "x": 965,
+      "y": 965
+    },
+    {
+      "name": "Chest plane R",
+      "x": 851,
+      "y": 1051
+    },
+    {
+      "name": "Lower chest R",
+      "x": 900,
+      "y": 1192
+    },
+    {
+      "name": "Crown",
+      "x": 594,
+      "y": 42
+    },
+    {
+      "name": "Temple L",
+      "x": 319,
+      "y": 357
+    },
+    {
+      "name": "Temple R",
+      "x": 727,
+      "y": 371
+    },
+    {
+      "name": "Pupil L",
+      "x": 361,
+      "y": 419
+    },
+    {
+      "name": "Pupil R",
+      "x": 519,
+      "y": 397
+    },
+    {
+      "name": "Outer L",
+      "x": 330,
+      "y": 414
+    },
+    {
+      "name": "Inner L",
+      "x": 403,
+      "y": 429
+    },
+    {
+      "name": "Inner R",
+      "x": 462,
+      "y": 412
+    },
+    {
+      "name": "Outer R",
+      "x": 598,
+      "y": 384
+    },
+    {
+      "name": "Bridge",
+      "x": 428,
+      "y": 414
+    },
+    {
+      "name": "Tip",
+      "x": 395,
+      "y": 506
+    },
+    {
+      "name": "Mouth L",
+      "x": 396,
+      "y": 570
+    },
+    {
+      "name": "Mouth R",
+      "x": 526,
+      "y": 553
+    },
+    {
+      "name": "Piercing L",
+      "x": 354,
+      "y": 527
+    },
+    {
+      "name": "Piercing R",
+      "x": 755,
+      "y": 490
+    },
+    {
+      "name": "Chin",
+      "x": 419,
+      "y": 684
+    },
+    {
+      "name": "Sternum",
+      "x": 685,
+      "y": 999
+    },
+    {
+      "name": "Nape",
+      "x": 772,
+      "y": 539
+    },
+    {
+      "name": "Root",
+      "x": 543,
+      "y": 171
+    },
+    {
+      "name": "Gravity",
+      "x": 912,
+      "y": 1250
+    },
+    {
+      "name": "Neck base",
+      "x": 688,
+      "y": 969
+    },
+    {
+      "name": "Sleeve L",
+      "x": 195,
+      "y": 892
+    },
+    {
+      "name": "Sleeve R",
+      "x": 1092,
+      "y": 993
+    }
+  ],
+  "doll_sha256": "9683c6b771392c846088ad07dc63f24864dec22870e6572db890587a6308ae32",
+  "layers": [
+    {
+      "name": "studio.rear.returns.png",
+      "behind": true,
+      "visible": true,
+      "limits_px": {
+        "Sleeve L": 0.5
+      },
+      "regions": [
+        [
+          175,
+          997,
+          2,
+          2,
+          170,
+          255
+        ],
+        [
+          553,
+          699,
+          97,
+          83,
+          0,
+          0
+        ],
+        [
+          340,
+          350,
+          290,
+          217,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "studio.rear.lining.png",
+      "behind": true,
+      "visible": true,
+      "limits_px": {
+        "Neck turn R": 0.5
+      },
+      "regions": [
+        [
+          460,
+          688,
+          2,
+          2,
+          170,
+          255
+        ],
+        [
+          553,
+          699,
+          97,
+          83,
+          0,
+          0
+        ],
+        [
+          340,
+          350,
+          290,
+          217,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "studio.rear.back.png",
+      "behind": true,
+      "visible": true,
+      "limits_px": {
+        "Nape": 0.5
+      },
+      "regions": [
+        [
+          849,
+          380,
+          2,
+          2,
+          170,
+          255
+        ],
+        [
+          553,
+          699,
+          97,
+          83,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "studio.front.chain.png",
+      "behind": false,
+      "visible": true,
+      "limits_px": {
+        "Neck base": 0.5
+      },
+      "regions": [
+        [
+          638,
+          1006,
+          2,
+          2,
+          170,
+          255
+        ],
+        [
+          553,
+          699,
+          97,
+          83,
+          0,
+          0
+        ],
+        [
+          340,
+          350,
+          290,
+          217,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "studio.front.ivory.png",
+      "behind": false,
+      "visible": true,
+      "limits_px": {
+        "Sternum": 0.5
+      },
+      "regions": [
+        [
+          310,
+          1100,
+          2,
+          2,
+          170,
+          255
+        ],
+        [
+          553,
+          699,
+          97,
+          83,
+          0,
+          0
+        ],
+        [
+          340,
+          350,
+          290,
+          217,
+          0,
+          0
+        ],
+        [
+          66,
+          1253,
+          1112,
+          1,
+          240,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "studio.front.pine.png",
+      "behind": false,
+      "visible": true,
+      "limits_px": {
+        "Clavicle crossing L": 0.5
+      },
+      "regions": [
+        [
+          380,
+          1100,
+          2,
+          2,
+          170,
+          255
+        ],
+        [
+          553,
+          699,
+          97,
+          83,
+          0,
+          0
+        ],
+        [
+          340,
+          350,
+          290,
+          217,
+          0,
+          0
+        ],
+        [
+          395,
+          1253,
+          440,
+          1,
+          240,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "studio.front.plum.png",
+      "behind": false,
+      "visible": true,
+      "limits_px": {
+        "Shoulder slope L": 0.5
+      },
+      "regions": [
+        [
+          295,
+          1050,
+          2,
+          2,
+          170,
+          255
+        ],
+        [
+          553,
+          699,
+          97,
+          83,
+          0,
+          0
+        ],
+        [
+          340,
+          350,
+          290,
+          217,
+          0,
+          0
+        ],
+        [
+          97,
+          1253,
+          217,
+          1,
+          240,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "studio.front.eye-l.png",
+      "behind": false,
+      "visible": true,
+      "limits_px": {
+        "Pupil L": 0.5
+      },
+      "regions": [
+        [
+          361,
+          419,
+          2,
+          2,
+          170,
+          255
+        ],
+        [
+          553,
+          699,
+          97,
+          83,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "studio.front.eye-r.png",
+      "behind": false,
+      "visible": true,
+      "limits_px": {
+        "Pupil R": 0.5
+      },
+      "regions": [
+        [
+          519,
+          397,
+          2,
+          2,
+          170,
+          255
+        ],
+        [
+          553,
+          699,
+          97,
+          83,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "studio.front.brow-l.png",
+      "behind": false,
+      "visible": true,
+      "limits_px": {
+        "Temple L": 0.5
+      },
+      "regions": [
+        [
+          362,
+          350,
+          2,
+          2,
+          170,
+          255
+        ],
+        [
+          553,
+          699,
+          97,
+          83,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "studio.front.brow-r.png",
+      "behind": false,
+      "visible": true,
+      "limits_px": {
+        "Temple R": 0.5
+      },
+      "regions": [
+        [
+          539,
+          311,
+          2,
+          2,
+          170,
+          255
+        ],
+        [
+          553,
+          699,
+          97,
+          83,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "studio.front.nose.png",
+      "behind": false,
+      "visible": true,
+      "limits_px": {
+        "Tip": 0.5
+      },
+      "regions": [
+        [
+          404,
+          488,
+          2,
+          2,
+          170,
+          255
+        ],
+        [
+          553,
+          699,
+          97,
+          83,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "studio.front.mouth.png",
+      "behind": false,
+      "visible": true,
+      "limits_px": {
+        "Mouth L": 0.5
+      },
+      "regions": [
+        [
+          454,
+          587,
+          2,
+          2,
+          170,
+          255
+        ],
+        [
+          553,
+          699,
+          97,
+          83,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "studio.front.braid.png",
+      "behind": false,
+      "visible": true,
+      "limits_px": {
+        "Nape": 0.5
+      },
+      "regions": [
+        [
+          861,
+          720,
+          2,
+          2,
+          170,
+          255
+        ],
+        [
+          553,
+          699,
+          97,
+          83,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "studio.front.braid-light.png",
+      "behind": false,
+      "visible": false,
+      "limits_px": {
+        "Nape": 0.5
+      },
+      "regions": [
+        [
+          819,
+          828,
+          2,
+          2,
+          170,
+          255
+        ],
+        [
+          553,
+          699,
+          97,
+          83,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "studio.front.crown.png",
+      "behind": false,
+      "visible": true,
+      "limits_px": {
+        "Crown": 0.5
+      },
+      "regions": [
+        [
+          620,
+          119,
+          2,
+          2,
+          170,
+          255
+        ],
+        [
+          553,
+          699,
+          97,
+          83,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "studio.front.fringe.png",
+      "behind": false,
+      "visible": true,
+      "limits_px": {
+        "Root": 0.5
+      },
+      "regions": [
+        [
+          584,
+          191,
+          2,
+          2,
+          170,
+          255
+        ],
+        [
+          553,
+          699,
+          97,
+          83,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "studio.front.left.png",
+      "behind": false,
+      "visible": true,
+      "limits_px": {
+        "Piercing L": 0.5
+      },
+      "regions": [
+        [
+          343,
+          585,
+          2,
+          2,
+          170,
+          255
+        ],
+        [
+          553,
+          699,
+          97,
+          83,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "studio.front.right.png",
+      "behind": false,
+      "visible": true,
+      "limits_px": {
+        "Piercing R": 0.5
+      },
+      "regions": [
+        [
+          751,
+          568,
+          2,
+          2,
+          170,
+          255
+        ],
+        [
+          553,
+          699,
+          97,
+          83,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "studio.front.glasses.png",
+      "behind": false,
+      "visible": true,
+      "limits_px": {
+        "Bridge": 0.5
+      },
+      "regions": [
+        [
+          444,
+          393,
+          2,
+          2,
+          170,
+          255
+        ],
+        [
+          553,
+          699,
+          97,
+          83,
+          0,
+          0
+        ],
+        [
+          356,
+          412,
+          8,
+          10,
+          0,
+          0
+        ],
+        [
+          514,
+          392,
+          9,
+          10,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "studio.front.bow.png",
+      "behind": false,
+      "visible": true,
+      "limits_px": {
+        "Lower chest R": 0.5
+      },
+      "regions": [
+        [
+          815,
+          987,
+          2,
+          2,
+          170,
+          255
+        ],
+        [
+          553,
+          699,
+          97,
+          83,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "studio.front.bow-light.png",
+      "behind": false,
+      "visible": false,
+      "limits_px": {
+        "Lower chest R": 0.5
+      },
+      "regions": [
+        [
+          780,
+          1037,
+          2,
+          2,
+          170,
+          255
+        ],
+        [
+          553,
+          699,
+          97,
+          83,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "combinations": [
+    {
+      "layers": [
+        "studio.rear.back.png",
+        "studio.front.ivory.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.crown.png"
+      ]
+    },
+    {
+      "layers": [
+        "studio.rear.back.png",
+        "studio.front.ivory.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.braid-light.png",
+        "studio.front.crown.png"
+      ]
+    },
+    {
+      "layers": [
+        "studio.rear.back.png",
+        "studio.front.chain.png",
+        "studio.front.ivory.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.braid-light.png",
+        "studio.front.crown.png",
+        "studio.front.fringe.png",
+        "studio.front.left.png",
+        "studio.front.right.png",
+        "studio.front.glasses.png",
+        "studio.front.bow-light.png"
+      ]
+    },
+    {
+      "layers": [
+        "studio.rear.returns.png",
+        "studio.rear.back.png",
+        "studio.front.ivory.png",
+        "studio.front.pine.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.crown.png"
+      ]
+    },
+    {
+      "layers": [
+        "studio.rear.returns.png",
+        "studio.rear.back.png",
+        "studio.front.ivory.png",
+        "studio.front.pine.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.braid-light.png",
+        "studio.front.crown.png"
+      ]
+    },
+    {
+      "layers": [
+        "studio.rear.returns.png",
+        "studio.rear.back.png",
+        "studio.front.chain.png",
+        "studio.front.ivory.png",
+        "studio.front.pine.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.braid-light.png",
+        "studio.front.crown.png",
+        "studio.front.fringe.png",
+        "studio.front.left.png",
+        "studio.front.right.png",
+        "studio.front.glasses.png",
+        "studio.front.bow-light.png"
+      ]
+    },
+    {
+      "layers": [
+        "studio.rear.lining.png",
+        "studio.rear.back.png",
+        "studio.front.ivory.png",
+        "studio.front.plum.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.crown.png"
+      ]
+    },
+    {
+      "layers": [
+        "studio.rear.lining.png",
+        "studio.rear.back.png",
+        "studio.front.ivory.png",
+        "studio.front.plum.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.braid.png",
+        "studio.front.crown.png"
+      ]
+    },
+    {
+      "layers": [
+        "studio.rear.lining.png",
+        "studio.rear.back.png",
+        "studio.front.chain.png",
+        "studio.front.ivory.png",
+        "studio.front.plum.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.braid.png",
+        "studio.front.crown.png",
+        "studio.front.fringe.png",
+        "studio.front.left.png",
+        "studio.front.right.png",
+        "studio.front.glasses.png",
+        "studio.front.bow.png"
+      ]
+    },
+    {
+      "layers": [
+        "studio.rear.returns.png",
+        "studio.rear.lining.png",
+        "studio.rear.back.png",
+        "studio.front.ivory.png",
+        "studio.front.pine.png",
+        "studio.front.plum.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.crown.png"
+      ]
+    },
+    {
+      "layers": [
+        "studio.rear.returns.png",
+        "studio.rear.lining.png",
+        "studio.rear.back.png",
+        "studio.front.ivory.png",
+        "studio.front.pine.png",
+        "studio.front.plum.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.braid.png",
+        "studio.front.crown.png"
+      ]
+    },
+    {
+      "layers": [
+        "studio.rear.returns.png",
+        "studio.rear.lining.png",
+        "studio.rear.back.png",
+        "studio.front.chain.png",
+        "studio.front.ivory.png",
+        "studio.front.pine.png",
+        "studio.front.plum.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.braid.png",
+        "studio.front.crown.png",
+        "studio.front.fringe.png",
+        "studio.front.left.png",
+        "studio.front.right.png",
+        "studio.front.glasses.png",
+        "studio.front.bow.png"
+      ]
+    }
+  ]
+}

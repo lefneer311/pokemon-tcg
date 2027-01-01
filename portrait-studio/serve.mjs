@@ -3,11 +3,13 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 
 const art = new Map([
+  ["/lark.json","assets/three-quarter/lark/project.json"],
   ["/pilot.json","assets/front/relaxed/dye-r3/custom.json"],
   ["/harbour.png","assets/shared/scenes-r1/harbour.png"],
   ["/woodland.png","assets/shared/scenes-r1/woodland.png"],
 ]);
 const files = new Map([
+  ["/lark.json","application/json"],
   ["/player.html","text/html"],
   ["/player.css","text/css"],
   ["/player.mjs","text/javascript"],

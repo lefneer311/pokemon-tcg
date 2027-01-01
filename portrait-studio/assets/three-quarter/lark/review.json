@@ -1,0 +1,695 @@
+{
+  "doll_sha256": "9683c6b771392c846088ad07dc63f24864dec22870e6572db890587a6308ae32",
+  "layers": [
+    {
+      "name": "studio.rear.returns.png",
+      "sha256": "7002ba4254b326c3d55329049a6b22b016f31ac0a56bc47b3832be96955eda4e",
+      "errors_px": {
+        "Sleeve L": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-000.png",
+      "failures": [],
+      "export_sha256": "2f4c8e6169e06d966e524c52b6f07a6c185e9bc9747d28726ab9000fcd1bcae9"
+    },
+    {
+      "name": "studio.rear.lining.png",
+      "sha256": "544dd337714920d38280b6455dd12bf47ccb195f033f9ac57de86f52d1948a11",
+      "errors_px": {
+        "Neck turn R": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-001.png",
+      "failures": [],
+      "export_sha256": "8f3e11802f1cc63ecf8f4dbb9ded09e898cb41882f74b3b1130723d3788740e1"
+    },
+    {
+      "name": "studio.rear.back.png",
+      "sha256": "5c762fe7f1b532510eea02cfd03a52a75d3491c3134224afa5b48a36ef80df5e",
+      "errors_px": {
+        "Nape": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-002.png",
+      "failures": [],
+      "export_sha256": "7660578bb12c5a5fe5a1a7190de55ac9c7e6abfc10bb1792afa21288716f893b"
+    },
+    {
+      "name": "studio.front.chain.png",
+      "sha256": "16d5bcfc61e4e68d9d5053412aaf0b6028e82a50620186a244bd17650644d05e",
+      "errors_px": {
+        "Neck base": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-003.png",
+      "failures": [],
+      "export_sha256": "ef3cb25538680d5e2143c22b6a9f033e0acdd013d50fb66d504979c278ba75d9"
+    },
+    {
+      "name": "studio.front.ivory.png",
+      "sha256": "a7ccef5a53cad60584702a928a02f25e05d000dd676b15092a48a13f2856daf1",
+      "errors_px": {
+        "Sternum": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-004.png",
+      "failures": [],
+      "export_sha256": "55a035b01e7487ec4101ac573e58caacb509d0fea41bc624e3721a4a6c28b42d"
+    },
+    {
+      "name": "studio.front.pine.png",
+      "sha256": "1f8ff19f79556e84e8611c464c08739a96583e5d4432b2d3bf283b092e404d0a",
+      "errors_px": {
+        "Clavicle crossing L": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-005.png",
+      "failures": [],
+      "export_sha256": "d15ae92c05b357fd38b31293f57d97bea15783f5c4b2aec62cc4c4821baf030e"
+    },
+    {
+      "name": "studio.front.plum.png",
+      "sha256": "15fbf3d02be1c63dbfaa5d98fb770091cdf4e18b9c1a971067c10f6fc1d1ef33",
+      "errors_px": {
+        "Shoulder slope L": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-006.png",
+      "failures": [],
+      "export_sha256": "c16f5687e31eb091b537ddaeba849b88af04ef63855255b33794925b62613e82"
+    },
+    {
+      "name": "studio.front.eye-l.png",
+      "sha256": "6f85bff5253dae3e4d9f4780f7a3cd78dc5af7dfefe659ea00603c4317090ac5",
+      "errors_px": {
+        "Pupil L": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-007.png",
+      "failures": [],
+      "export_sha256": "c96ba2a3eca992327616805fe6181951a522aa2753ae8d442603605b0a3dc73b"
+    },
+    {
+      "name": "studio.front.eye-r.png",
+      "sha256": "c6fd30ea6db3d4264007c31ac5cd37031d2885a32bf3e7ed9261b195645ab266",
+      "errors_px": {
+        "Pupil R": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-008.png",
+      "failures": [],
+      "export_sha256": "d5489bfb9f4033795375362f4479aa59e2b84ad6b3761205aa233d29769c4e9d"
+    },
+    {
+      "name": "studio.front.brow-l.png",
+      "sha256": "92f6f7daa5321a470a8c0a4a59fe96c05d3acd729b49123451979961c21222a5",
+      "errors_px": {
+        "Temple L": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-009.png",
+      "failures": [],
+      "export_sha256": "1824378c18b12cc12ee00c38792c1ab07c9915bcdc09b02f65c9cc660e31da6b"
+    },
+    {
+      "name": "studio.front.brow-r.png",
+      "sha256": "5b1691ec91d61efb0f2cc3c4a1b7002ae2be966d94d7b8894acb425da3da6a9a",
+      "errors_px": {
+        "Temple R": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-010.png",
+      "failures": [],
+      "export_sha256": "9bbcae550a23aeef81584e931fa814ab3fadafdcb68e9340218051415b521eb1"
+    },
+    {
+      "name": "studio.front.nose.png",
+      "sha256": "bb95e3a0b8b575195a1185bfe789e7be3c85c86afd7b9b6f79862d7262ab3be2",
+      "errors_px": {
+        "Tip": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-011.png",
+      "failures": [],
+      "export_sha256": "a93268e6a4a1be5de24c845145302d587b6ce6a755096169574d60f9f4b53439"
+    },
+    {
+      "name": "studio.front.mouth.png",
+      "sha256": "2598a12bc300f6f7fb629f78f2016ab6efb088a2c4f98d5b4da7148d9200c683",
+      "errors_px": {
+        "Mouth L": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-012.png",
+      "failures": [],
+      "export_sha256": "7acbdb56f2aa50fb16320e07a5bee00ec180c0b72fbf49fd7b581acfee23d27f"
+    },
+    {
+      "name": "studio.front.braid.png",
+      "sha256": "4e879bf6f920e5f67cdbc884f2c1f8abea582ede1588fc1d4897c3022c92bccd",
+      "errors_px": {
+        "Nape": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-013.png",
+      "failures": [],
+      "export_sha256": "754f5004f9d039cb3cbca4516a041262961386d9910e3970d1a0cb539c6e85a6"
+    },
+    {
+      "name": "studio.front.braid-light.png",
+      "sha256": "937ef910a0a9634c3026f5db6ff0992fa4b275812318ea52ec49a6adaa3a7dac",
+      "errors_px": {
+        "Nape": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-014.png",
+      "failures": [],
+      "export_sha256": "a8c2ce6917f78e1e674e3a90405bec8f4a23bb91e199703e0370b9ff7392d774"
+    },
+    {
+      "name": "studio.front.crown.png",
+      "sha256": "476d63f7635749d79dba83d8629c4333ff486eb6a1c4d71f979a2355de0e81c8",
+      "errors_px": {
+        "Crown": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-015.png",
+      "failures": [],
+      "export_sha256": "9f85df46f7a64c6b0ae831adab921be75cb762b43b815cbe64eb6a614266e4ea"
+    },
+    {
+      "name": "studio.front.fringe.png",
+      "sha256": "1b02ad54653c499d3dbba6542a8643eb070a120ee3aae9e1bfc4a7bc6ba08f4e",
+      "errors_px": {
+        "Root": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-016.png",
+      "failures": [],
+      "export_sha256": "d22820699fc0560b4f22e9ea1bbef59f3586d52f8e2cbb1d51476e35ff8793c2"
+    },
+    {
+      "name": "studio.front.left.png",
+      "sha256": "6e07ac59d94590c641979e7ccbb78ac443dcea93f60705dc66406569f6279611",
+      "errors_px": {
+        "Piercing L": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-017.png",
+      "failures": [],
+      "export_sha256": "377b32d22da23b4a9b5a880e94800cf48f842563977fa298b2104aed718ca98a"
+    },
+    {
+      "name": "studio.front.right.png",
+      "sha256": "96bd976a07e5735c183d56d09980902a5f40d50b4ce86fec58c1e624bb792275",
+      "errors_px": {
+        "Piercing R": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-018.png",
+      "failures": [],
+      "export_sha256": "03893375a664631e403946abc1306e268391de25f16863d3f8632be1d89c65d6"
+    },
+    {
+      "name": "studio.front.glasses.png",
+      "sha256": "710778266fe7773063d863c3b3b7b4cede3540bbc840309ebb1071be588492f4",
+      "errors_px": {
+        "Bridge": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-019.png",
+      "failures": [],
+      "export_sha256": "aaeb22d972b594662defb795d81c15cdf01b8bc187525c023350ef1a970e1089"
+    },
+    {
+      "name": "studio.front.bow.png",
+      "sha256": "71779b1cadc0347f40620619ebd2d3411e347ba2c166ccf155dc4b980eba05d1",
+      "errors_px": {
+        "Lower chest R": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-020.png",
+      "failures": [],
+      "export_sha256": "5fe6f7cda5ee9b32e3a0f5754eb3dd40daf81b6637c454588daf4368299323f8"
+    },
+    {
+      "name": "studio.front.bow-light.png",
+      "sha256": "254a6c5564a6c1455c56f61fb90b83b5b8362d8cbf6d2b7e2c1cc9f449cbe3f4",
+      "errors_px": {
+        "Lower chest R": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-021.png",
+      "failures": [],
+      "export_sha256": "57e77bc4a0533fcaef85d6f4b53f50b310cf1960113e11797cfaa5c5f783d643"
+    }
+  ],
+  "failures": [],
+  "project_sha256": "2ea06290f228d96551f5507dde748ce1d8f4bfc04f9c078bd001d3f22ae27495",
+  "restored": true,
+  "combinations": [
+    {
+      "file": "case-000.png",
+      "layers": [],
+      "visible_pixels": {},
+      "failures": [],
+      "failed_pixels": 0
+    },
+    {
+      "file": "case-001.png",
+      "layers": [
+        "studio.rear.returns.png",
+        "studio.rear.lining.png",
+        "studio.rear.back.png",
+        "studio.front.chain.png",
+        "studio.front.ivory.png",
+        "studio.front.pine.png",
+        "studio.front.plum.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.braid.png",
+        "studio.front.crown.png",
+        "studio.front.fringe.png",
+        "studio.front.left.png",
+        "studio.front.right.png",
+        "studio.front.glasses.png",
+        "studio.front.bow.png"
+      ],
+      "visible_pixels": {
+        "studio.front.bow.png": 11758,
+        "studio.front.glasses.png": 8412,
+        "studio.front.right.png": 1861,
+        "studio.front.left.png": 690,
+        "studio.front.fringe.png": 3491,
+        "studio.front.crown.png": 182933,
+        "studio.front.braid.png": 148820,
+        "studio.front.mouth.png": 6854,
+        "studio.front.nose.png": 1742,
+        "studio.front.brow-r.png": 2786,
+        "studio.front.brow-l.png": 998,
+        "studio.front.eye-r.png": 7644,
+        "studio.front.eye-l.png": 2960,
+        "studio.front.plum.png": 437265,
+        "studio.front.pine.png": 238570,
+        "studio.front.ivory.png": 142871,
+        "studio.front.chain.png": 3487,
+        "studio.rear.back.png": 16561,
+        "studio.rear.lining.png": 53363,
+        "studio.rear.returns.png": 8
+      },
+      "failures": [],
+      "failed_pixels": 0
+    },
+    {
+      "file": "case-002.png",
+      "layers": [
+        "studio.rear.back.png",
+        "studio.front.ivory.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.crown.png"
+      ],
+      "visible_pixels": {
+        "studio.front.crown.png": 183005,
+        "studio.front.mouth.png": 6854,
+        "studio.front.nose.png": 1750,
+        "studio.front.brow-r.png": 2786,
+        "studio.front.brow-l.png": 1050,
+        "studio.front.eye-r.png": 7663,
+        "studio.front.eye-l.png": 2971,
+        "studio.front.ivory.png": 420114,
+        "studio.rear.back.png": 17878
+      },
+      "failures": [],
+      "failed_pixels": 0
+    },
+    {
+      "file": "case-003.png",
+      "layers": [
+        "studio.rear.back.png",
+        "studio.front.ivory.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.braid-light.png",
+        "studio.front.crown.png"
+      ],
+      "visible_pixels": {
+        "studio.front.crown.png": 183005,
+        "studio.front.braid-light.png": 159198,
+        "studio.front.mouth.png": 6854,
+        "studio.front.nose.png": 1750,
+        "studio.front.brow-r.png": 2786,
+        "studio.front.brow-l.png": 1050,
+        "studio.front.eye-r.png": 7663,
+        "studio.front.eye-l.png": 2971,
+        "studio.front.ivory.png": 419812,
+        "studio.rear.back.png": 16642
+      },
+      "failures": [],
+      "failed_pixels": 0
+    },
+    {
+      "file": "case-004.png",
+      "layers": [
+        "studio.rear.back.png",
+        "studio.front.chain.png",
+        "studio.front.ivory.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.braid-light.png",
+        "studio.front.crown.png",
+        "studio.front.fringe.png",
+        "studio.front.left.png",
+        "studio.front.right.png",
+        "studio.front.glasses.png",
+        "studio.front.bow-light.png"
+      ],
+      "visible_pixels": {
+        "studio.front.bow-light.png": 11758,
+        "studio.front.glasses.png": 8412,
+        "studio.front.right.png": 1861,
+        "studio.front.left.png": 690,
+        "studio.front.fringe.png": 3491,
+        "studio.front.crown.png": 182933,
+        "studio.front.braid-light.png": 158887,
+        "studio.front.mouth.png": 6854,
+        "studio.front.nose.png": 1742,
+        "studio.front.brow-r.png": 2786,
+        "studio.front.brow-l.png": 998,
+        "studio.front.eye-r.png": 7644,
+        "studio.front.eye-l.png": 2960,
+        "studio.front.ivory.png": 414190,
+        "studio.front.chain.png": 3458,
+        "studio.rear.back.png": 16552
+      },
+      "failures": [],
+      "failed_pixels": 0
+    },
+    {
+      "file": "case-005.png",
+      "layers": [
+        "studio.rear.returns.png",
+        "studio.rear.back.png",
+        "studio.front.ivory.png",
+        "studio.front.pine.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.crown.png"
+      ],
+      "visible_pixels": {
+        "studio.front.crown.png": 183005,
+        "studio.front.mouth.png": 6854,
+        "studio.front.nose.png": 1750,
+        "studio.front.brow-r.png": 2786,
+        "studio.front.brow-l.png": 1050,
+        "studio.front.eye-r.png": 7663,
+        "studio.front.eye-l.png": 2971,
+        "studio.front.pine.png": 293759,
+        "studio.front.ivory.png": 419429,
+        "studio.rear.back.png": 17878,
+        "studio.rear.returns.png": 596
+      },
+      "failures": [],
+      "failed_pixels": 0
+    },
+    {
+      "file": "case-006.png",
+      "layers": [
+        "studio.rear.returns.png",
+        "studio.rear.back.png",
+        "studio.front.ivory.png",
+        "studio.front.pine.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.braid-light.png",
+        "studio.front.crown.png"
+      ],
+      "visible_pixels": {
+        "studio.front.crown.png": 183005,
+        "studio.front.braid-light.png": 159198,
+        "studio.front.mouth.png": 6854,
+        "studio.front.nose.png": 1750,
+        "studio.front.brow-r.png": 2786,
+        "studio.front.brow-l.png": 1050,
+        "studio.front.eye-r.png": 7663,
+        "studio.front.eye-l.png": 2971,
+        "studio.front.pine.png": 293493,
+        "studio.front.ivory.png": 370974,
+        "studio.rear.back.png": 16642,
+        "studio.rear.returns.png": 596
+      },
+      "failures": [],
+      "failed_pixels": 0
+    },
+    {
+      "file": "case-007.png",
+      "layers": [
+        "studio.rear.returns.png",
+        "studio.rear.back.png",
+        "studio.front.chain.png",
+        "studio.front.ivory.png",
+        "studio.front.pine.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.braid-light.png",
+        "studio.front.crown.png",
+        "studio.front.fringe.png",
+        "studio.front.left.png",
+        "studio.front.right.png",
+        "studio.front.glasses.png",
+        "studio.front.bow-light.png"
+      ],
+      "visible_pixels": {
+        "studio.front.bow-light.png": 11758,
+        "studio.front.glasses.png": 8412,
+        "studio.front.right.png": 1861,
+        "studio.front.left.png": 690,
+        "studio.front.fringe.png": 3491,
+        "studio.front.crown.png": 182933,
+        "studio.front.braid-light.png": 158887,
+        "studio.front.mouth.png": 6854,
+        "studio.front.nose.png": 1742,
+        "studio.front.brow-r.png": 2786,
+        "studio.front.brow-l.png": 998,
+        "studio.front.eye-r.png": 7644,
+        "studio.front.eye-l.png": 2960,
+        "studio.front.pine.png": 290143,
+        "studio.front.ivory.png": 366590,
+        "studio.front.chain.png": 3458,
+        "studio.rear.back.png": 16552,
+        "studio.rear.returns.png": 596
+      },
+      "failures": [],
+      "failed_pixels": 0
+    },
+    {
+      "file": "case-008.png",
+      "layers": [
+        "studio.rear.lining.png",
+        "studio.rear.back.png",
+        "studio.front.ivory.png",
+        "studio.front.plum.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.crown.png"
+      ],
+      "visible_pixels": {
+        "studio.front.crown.png": 183005,
+        "studio.front.mouth.png": 6854,
+        "studio.front.nose.png": 1750,
+        "studio.front.brow-r.png": 2786,
+        "studio.front.brow-l.png": 1050,
+        "studio.front.eye-r.png": 7663,
+        "studio.front.eye-l.png": 2971,
+        "studio.front.plum.png": 442840,
+        "studio.front.ivory.png": 418386,
+        "studio.rear.back.png": 17878,
+        "studio.rear.lining.png": 53764
+      },
+      "failures": [],
+      "failed_pixels": 0
+    },
+    {
+      "file": "case-009.png",
+      "layers": [
+        "studio.rear.lining.png",
+        "studio.rear.back.png",
+        "studio.front.ivory.png",
+        "studio.front.plum.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.braid.png",
+        "studio.front.crown.png"
+      ],
+      "visible_pixels": {
+        "studio.front.crown.png": 183005,
+        "studio.front.braid.png": 149129,
+        "studio.front.mouth.png": 6854,
+        "studio.front.nose.png": 1750,
+        "studio.front.brow-r.png": 2786,
+        "studio.front.brow-l.png": 1050,
+        "studio.front.eye-r.png": 7663,
+        "studio.front.eye-l.png": 2971,
+        "studio.front.plum.png": 442622,
+        "studio.front.ivory.png": 359638,
+        "studio.rear.back.png": 16651,
+        "studio.rear.lining.png": 53363
+      },
+      "failures": [],
+      "failed_pixels": 0
+    },
+    {
+      "file": "case-010.png",
+      "layers": [
+        "studio.rear.lining.png",
+        "studio.rear.back.png",
+        "studio.front.chain.png",
+        "studio.front.ivory.png",
+        "studio.front.plum.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.braid.png",
+        "studio.front.crown.png",
+        "studio.front.fringe.png",
+        "studio.front.left.png",
+        "studio.front.right.png",
+        "studio.front.glasses.png",
+        "studio.front.bow.png"
+      ],
+      "visible_pixels": {
+        "studio.front.bow.png": 11758,
+        "studio.front.glasses.png": 8412,
+        "studio.front.right.png": 1861,
+        "studio.front.left.png": 690,
+        "studio.front.fringe.png": 3491,
+        "studio.front.crown.png": 182933,
+        "studio.front.braid.png": 148820,
+        "studio.front.mouth.png": 6854,
+        "studio.front.nose.png": 1742,
+        "studio.front.brow-r.png": 2786,
+        "studio.front.brow-l.png": 998,
+        "studio.front.eye-r.png": 7644,
+        "studio.front.eye-l.png": 2960,
+        "studio.front.plum.png": 437265,
+        "studio.front.ivory.png": 356053,
+        "studio.front.chain.png": 3487,
+        "studio.rear.back.png": 16561,
+        "studio.rear.lining.png": 53363
+      },
+      "failures": [],
+      "failed_pixels": 0
+    },
+    {
+      "file": "case-011.png",
+      "layers": [
+        "studio.rear.returns.png",
+        "studio.rear.lining.png",
+        "studio.rear.back.png",
+        "studio.front.ivory.png",
+        "studio.front.pine.png",
+        "studio.front.plum.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.crown.png"
+      ],
+      "visible_pixels": {
+        "studio.front.crown.png": 183005,
+        "studio.front.mouth.png": 6854,
+        "studio.front.nose.png": 1750,
+        "studio.front.brow-r.png": 2786,
+        "studio.front.brow-l.png": 1050,
+        "studio.front.eye-r.png": 7663,
+        "studio.front.eye-l.png": 2971,
+        "studio.front.plum.png": 442840,
+        "studio.front.pine.png": 292120,
+        "studio.front.ivory.png": 152936,
+        "studio.rear.back.png": 17878,
+        "studio.rear.lining.png": 53764,
+        "studio.rear.returns.png": 8
+      },
+      "failures": [],
+      "failed_pixels": 0
+    },
+    {
+      "file": "case-012.png",
+      "layers": [
+        "studio.rear.returns.png",
+        "studio.rear.lining.png",
+        "studio.rear.back.png",
+        "studio.front.ivory.png",
+        "studio.front.pine.png",
+        "studio.front.plum.png",
+        "studio.front.eye-l.png",
+        "studio.front.eye-r.png",
+        "studio.front.brow-l.png",
+        "studio.front.brow-r.png",
+        "studio.front.nose.png",
+        "studio.front.mouth.png",
+        "studio.front.braid.png",
+        "studio.front.crown.png"
+      ],
+      "visible_pixels": {
+        "studio.front.crown.png": 183005,
+        "studio.front.braid.png": 149129,
+        "studio.front.mouth.png": 6854,
+        "studio.front.nose.png": 1750,
+        "studio.front.brow-r.png": 2786,
+        "studio.front.brow-l.png": 1050,
+        "studio.front.eye-r.png": 7663,
+        "studio.front.eye-l.png": 2971,
+        "studio.front.plum.png": 442622,
+        "studio.front.pine.png": 240665,
+        "studio.front.ivory.png": 144361,
+        "studio.rear.back.png": 16651,
+        "studio.rear.lining.png": 53363,
+        "studio.rear.returns.png": 8
+      },
+      "failures": [],
+      "failed_pixels": 0
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Portrait Studio
 
-**Gate 11 approved.** [Gate 12 pilot inventory](reviews/relaxed-12.md) is ready for review. No second doll commissioned.
+**Gate 12 · [Lark three-quarter review](reviews/lark.md)** is pending. [Relaxed pilot](reviews/relaxed-12.md) remains unchanged. Launch the local player and select Lark to inspect the draft.
 
 Read [milestones](PLAN.md), [fitting](FIT.md), [review](REVIEW.md) and the [Academy guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written direction. See [local editor](AUTHORING.md) for launch, controls and limitations. See [Krita and batch validation](KRITA.md) for export conventions, fit profiles and combination review sheets.
 
