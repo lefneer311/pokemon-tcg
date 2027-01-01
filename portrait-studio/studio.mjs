@@ -1,3 +1,4 @@
+import { runs, regions, profile } from "./profile.mjs";
 import {
   grid,
   faces,
@@ -32,6 +33,7 @@ const current = () => project?.layers[selected];
 const message = (s) => (el("status").textContent = s);
 const cancel = () => {
   action = null;
+  pathHint();
   drag = null;
   message("Drag the selected draft to position it.");
 };
@@ -164,6 +166,238 @@ el("meshEdit").onchange = () => {
   draw();
 };
 
+const selectedShape = () => project?.paths?.[el("paths").selectedIndex];
+function overlay(ctx, unit) {
+  for (const shape of [...(project.paths ?? []), action?.shape]) {
+    if (!shape || !shape.vertices.length) continue;
+    const rule = current()?.rules?.find((r) => r.name === shape.name);
+    const editing = shape === action?.shape;
+    const color = editing
+      ? "#fff"
+      : rule?.hi === 0
+        ? "#ff8796"
+        : rule
+          ? "#82efba"
+          : "#a9caff";
+    const v = shape.vertices;
+    ctx.save();
+    ctx.lineWidth = unit * (shape === selectedShape() ? 3 : 1.5);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(v[0].x, v[0].y);
+    if (shape.kind === "curve" && v.length === 3)
+      ctx.quadraticCurveTo(v[1].x, v[1].y, v[2].x, v[2].y);
+    else for (const p of v.slice(1)) ctx.lineTo(p.x, p.y);
+    if (shape.kind === "polygon" && v.length >= 3) {
+      ctx.closePath();
+      ctx.globalAlpha = 0.18;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    ctx.stroke();
+    if (editing || shape === selectedShape()) {
+      for (const p of v)
+        ctx.fillRect(p.x - unit * 3, p.y - unit * 3, 6 * unit, 6 * unit);
+      ctx.fillText(shape.name, v[0].x, v[0].y - 9 * unit);
+    }
+    ctx.restore();
+  }
+}
+function ruleControls() {
+  const s = selectedShape(),
+    l = current(),
+    rule = l?.rules?.find((r) => r.name === s?.name);
+  el("lo").value = rule?.lo ?? 0;
+  el("hi").value = rule?.hi ?? 0;
+  el("editPath").disabled =
+    !s ||
+    project.layers.some(
+      (l) => l.locked && l.rules?.some((r) => r.name === s.name),
+    );
+  el("deletePath").disabled = !s;
+  for (const id of ["assign", "protect", "cover"]) el(id).disabled = !s;
+  el("unassign").disabled = !rule;
+}
+function mapControls() {
+  el("mapping").disabled = !project;
+  if (!project) return;
+  const l = current(),
+    select = el("paths"),
+    prior = select.value;
+  select.replaceChildren(
+    ...(project.paths ?? []).map((s) => new Option(s.name, s.name)),
+  );
+  if (project.paths?.some((s) => s.name === prior)) select.value = prior;
+  el("rules").disabled = !l || l.locked;
+  el("inspect").disabled = !l;
+  el("owner").textContent = l
+    ? l.name + " · " + (l.rules?.length ?? 0) + " rules · contact limits in px"
+    : "Choose a component to assign rules.";
+  el("limits").replaceChildren();
+  for (const c of l?.contacts ?? []) {
+    const label = document.createElement("label"),
+      input = document.createElement("input");
+    input.type = "number";
+    input.min = 0;
+    input.step = "any";
+    input.value = c.limit ?? 1;
+    input.onchange = () => {
+      const limit = input.valueAsNumber;
+      if (!Number.isFinite(limit) || limit < 0) {
+        input.value = c.limit ?? 1;
+        return;
+      }
+      change({
+        contacts: l.contacts.map((q) => (q === c ? { ...q, limit } : q)),
+      });
+    };
+    label.append(c.name, input);
+    el("limits").append(label);
+  }
+  ruleControls();
+}
+el("paths").onchange = () => {
+  cancel();
+  ruleControls();
+  draw();
+};
+el("editPath").onclick = () => {
+  action = { edit: selectedShape() };
+  el("guides").checked = true;
+  draw();
+};
+function pathHint() {
+  if (action?.edit) {
+    el("hint").textContent =
+      action.vertex === undefined
+        ? "Click a vertex to move it. Esc cancels."
+        : "Click the new position. Esc cancels.";
+    return;
+  }
+  const s = action?.shape;
+  el("hint").textContent = !s
+    ? "Click points on the canvas. Nearby landmarks snap."
+    : s.kind === "polygon"
+      ? s.vertices.length + " vertices · Finish to close · Esc cancels"
+      : ["Click start", "Click control point", "Click end", "Press Finish"][
+          s.vertices.length
+        ] + " · Esc cancels";
+}
+for (const kind of ["curve", "polygon"])
+  el(kind).onclick = () => {
+    const name = el("pathName").value.trim();
+    if (!name || project.paths?.some((s) => s.name === name))
+      return message("Enter a unique contour name.");
+    action = { shape: { name, kind, vertices: [] } };
+    el("guides").checked = true;
+    pathHint();
+    draw();
+  };
+el("pop").onclick = () => {
+  action?.shape?.vertices.pop();
+  pathHint();
+  draw();
+};
+el("finish").onclick = () => {
+  const s = action?.shape;
+  if (!s) return message("Start a curve or polygon first.");
+  try {
+    runs(s, project.doll);
+  } catch (e) {
+    return message(e.message);
+  }
+  checkpoint();
+  project = { ...project, paths: [...(project.paths ?? []), s] };
+  el("pathName").value = "";
+  cancel();
+  refresh();
+  el("paths").value = s.name;
+  ruleControls();
+  draw();
+};
+el("deletePath").onclick = () => {
+  const s = selectedShape();
+  if (project.layers.some((l) => l.rules?.some((r) => r.name === s.name)))
+    return message("Remove all component rules for this contour first.");
+  checkpoint();
+  project = { ...project, paths: project.paths.filter((q) => q !== s) };
+  cancel();
+  refresh();
+};
+for (const id of ["protect", "cover", "assign", "unassign"])
+  el(id).onclick = () => {
+    const name = selectedShape().name,
+      rules = (current().rules ?? []).filter((r) => r.name !== name);
+    const lo =
+      id === "cover" ? 255 : id === "protect" ? 0 : el("lo").valueAsNumber;
+    const hi =
+      id === "cover" ? 255 : id === "protect" ? 0 : el("hi").valueAsNumber;
+    if (id !== "unassign") {
+      if (![lo, hi].every(Number.isInteger) || lo < 0 || hi > 255 || lo > hi)
+        return message("Use an ordered integer range from 0 to 255.");
+      rules.push({ name, lo, hi });
+    }
+    change({ rules });
+  };
+el("inspect").onclick = () => {
+  const l = current(),
+    report = el("report");
+  if (!l.rules?.length || !l.contacts.length) {
+    report.textContent = "Add a contact and a contour rule.";
+    return;
+  }
+  const target = document.createElement("canvas");
+  target.width = canvas.width;
+  target.height = canvas.height;
+  render(target, "Isolate", false);
+  const rgba = target
+    .getContext("2d")
+    .getImageData(0, 0, target.width, target.height).data;
+  for (const c of l.contacts) {
+    const q = mapPoint(l, warp(l, c)),
+      p = project.points.find((p) => p.name === c.name);
+    if (Math.hypot(q.x - p.x, q.y - p.y) > (c.limit ?? 1)) {
+      report.textContent = c.name + " exceeds contact tolerance.";
+      return;
+    }
+  }
+  for (const rule of l.rules) {
+    for (const [x, y, w, , lo, hi] of regions(project, { rules: [rule] })) {
+      for (let i = x; i < x + w; i++) {
+        const a = rgba[4 * (y * target.width + i) + 3];
+        if (a < lo || a > hi) {
+          report.textContent =
+            rule.name +
+            " · alpha " +
+            a +
+            " at (" +
+            i +
+            ", " +
+            y +
+            ") outside " +
+            lo +
+            "–" +
+            hi;
+          return;
+        }
+      }
+    }
+  }
+  report.textContent = "Selected contacts and regions passed.";
+};
+el("profile").onclick = async () => {
+  try {
+    const data = await profile(project);
+    download(
+      new Blob([JSON.stringify(data)], { type: "application/json" }),
+      "profile.json",
+    );
+  } catch (e) {
+    message(e.message);
+  }
+};
+
 function render(target, mode, guide) {
   const { doll, layers, points } = project;
   const ctx = target.getContext("2d");
@@ -203,6 +437,7 @@ function render(target, mode, guide) {
     ctx.fillText(text, x + 9 * unit, y + 4 * unit);
     ctx.lineWidth = unit * 1.5;
   }
+  overlay(ctx, unit);
   for (const m of points) marker(m, m.name, "#9de1ca");
   const l = current();
   if (l && mode !== "Doll only" && (l.visible || mode === "Isolate")) {
@@ -229,6 +464,8 @@ function render(target, mode, guide) {
   }
 }
 function draw() {
+  el("report").textContent = "";
+  pathHint();
   if (!project) return;
   const { width, height } = project.doll;
   const view = el("viewport");
@@ -261,6 +498,7 @@ for (const id of ["guides", "zoom", "mode"])
   };
 
 function refresh() {
+  mapControls();
   el("undo").disabled = !history.length;
   el("redo").disabled = !future.length;
   for (const id of [
@@ -427,6 +665,48 @@ canvas.onpointerdown = (e) => {
   if (e.button !== 0) return;
   const p = position(e),
     l = current();
+  if (action?.shape || action?.edit) {
+    const { kind, vertices } = action.shape ?? action.edit;
+    if (!action.edit && vertices.length >= (kind === "curve" ? 3 : 128))
+      return message("Finish the contour or undo a vertex.");
+    const radius = (8 * canvas.width) / canvas.getBoundingClientRect().width;
+    const near = project.points.find(
+      (m) => Math.hypot(m.x - p.x, m.y - p.y) <= radius,
+    );
+    const { x, y } = near ?? p;
+    if (action.edit) {
+      if (action.vertex === undefined) {
+        const index = vertices.findIndex(
+          (q) => Math.hypot(q.x - p.x, q.y - p.y) <= radius,
+        );
+        if (index < 0)
+          return message("Choose a vertex on the selected contour.");
+        action.vertex = index;
+        pathHint();
+        return;
+      }
+      const next = {
+        ...action.edit,
+        vertices: vertices.with(action.vertex, { x, y }),
+      };
+      try {
+        runs(next, project.doll);
+      } catch (err) {
+        return message(err.message);
+      }
+      checkpoint();
+      project = {
+        ...project,
+        paths: project.paths.map((s) => (s === action.edit ? next : s)),
+      };
+      cancel();
+      refresh();
+      return;
+    }
+    vertices.push({ x, y });
+    draw();
+    return;
+  }
   if (action?.name) {
     checkpoint();
     project = {
@@ -466,7 +746,12 @@ canvas.onpointerdown = (e) => {
         (c) => !action.targets.some((m) => m.name === c.name),
       );
       fit.contacts = contacts.concat(
-        action.source.map((p, i) => ({ ...p, name: action.targets[i].name })),
+        action.source.map((p, i) => ({
+          ...p,
+          name: action.targets[i].name,
+          limit: l.contacts.find((c) => c.name === action.targets[i].name)
+            ?.limit,
+        })),
       );
       el("mode").value = "Assembly";
       change(fit);

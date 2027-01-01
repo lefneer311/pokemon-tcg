@@ -115,6 +115,42 @@ def run(p, url):
     upload("open","bad.json",json.dumps(data).encode(),"application/json")
     assert "Could not load" in page.inner_text("#status")
     assert download("export")==image
+    for kind, vertices in [("curve", [(50,30), (75,50), (50,70)]),
+                           ("polygon", [(10,10), (30,10), (30,30), (10,30)])]:
+        page.fill("#pathName", kind)
+        page.click("#" + kind)
+        for vertex in vertices:
+            click(*vertex)
+        page.click("#finish")
+        page.click("#cover")
+    page.click("#editPath")
+    click(10, 10)
+    click(15, 15)
+    assert abs(json.loads(download("save"))["paths"][1]["vertices"][0]["x"]-15)<0.5
+    page.click("#undo")
+    page.click("#protect")
+    page.click("#inspect")
+    assert "alpha 255" in page.inner_text("#report")
+    page.click("#undo")
+    page.locator("#limits input").first.fill("0.5")
+    page.locator("#limits input").first.press("Tab")
+    page.click("#inspect")
+    assert "passed" in page.inner_text("#report")
+    assert download("export") == image
+    mapped = download("save")
+    config = download("profile")
+    assert json.loads(config)["layers"][0]["limits_px"]["A"] == 0.5
+    assert json.loads(mapped)["paths"][0]["vertices"][0]["x"] == 50
+    upload("open", "mapped.json", mapped, "application/json")
+    assert download("profile") == config
+    if python := os.environ.get("STUDIO_PYTHON"):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            (path/"project.json").write_bytes(mapped)
+            (path/"profile.json").write_bytes(config)
+            subprocess.check_output([python, ROOT/"tools/fit_batch.py", path/"project.json",
+                                     path/"profile.json", path/"out"])
+            assert (path/"out/assembly.png").read_bytes() == image
     legacy = json.loads(saved)
     legacy["version"] = 1
     upload("open", "legacy.json", json.dumps(legacy).encode(), "application/json")

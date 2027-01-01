@@ -23,6 +23,7 @@ In Tools → Scripts → Scripter, open and run [krita_bridge.py](tools/krita_br
 Open project.json in the [fitting desk](AUTHORING.md). This initializes a new project with identity placement and no landmarks. For revisions to an existing draft use Reload source PNG and update affected masks in the saved fit. Preserve the approved doll and map. Recheck all changed contacts.
 
 ## Independent profile
+Use [Visual fit profiles](AUTHORING.md#visual-fit-profiles) to author these checks on the canvas. The exported JSON is directly accepted by fit_batch.py. Preserve the editable project separately.
 
 Keep a separate JSON profile per reviewed pose and stack. Pin the actual doll PNG digest from manifest.json and the reviewed points array. List every project layer in saved array order. The example below is illustrative. Replace the digest and measurements before use.
 

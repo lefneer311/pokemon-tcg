@@ -1,3 +1,4 @@
+import { validateMap } from "./profile.mjs";
 import { validMesh } from "./effects.mjs";
 // Component pivot is local. Its destination is in native doll pixels.
 export function placement(width, height) {
@@ -157,5 +158,6 @@ export function validate(p) {
       [l.behind, l.visible, l.locked].every((v) => typeof v === "boolean"),
     );
   }
+  validateMap(p);
   return p;
 }

@@ -42,3 +42,15 @@ Open a version 1 project to upgrade it in memory. Save to a new file. Version 2 
 - Masking and dye happen in source coordinates before deformation, placement and layer opacity. Recheck mask alignment after replacing a source. Contacts stay attached to source coordinates even when hidden. Compare residuals after moving pins. Mesh guides are excluded from exports.
 
 The editor uses CPU rasterization. Large drafts can be slow during pin drags. Mask brushes, catalog publishing and game rendering remain outside this prototype.
+
+## Visual fit profiles
+
+Use **04 · Fit profile** in the left sidebar. Work in native doll coordinates with guides enabled. You can define the map before importing any component.
+
+1. Name a contour. For **Curve**, click the start, a quadratic Bézier control point and the end. For **Polygon**, click at least three vertices around a protected or required area. The last edge closes automatically. Use **Back** to remove the latest point, **Finish** to commit or Escape to cancel. Clicks within eight display pixels of a landmark copy its coordinates. Zoom in to place nearby vertices independently.
+2. Select a contour and use **Move a vertex**. Click the handle and then its new position. A shared edit affects every referencing rule. A locked component protects its assigned shapes. Remove all assignments before deleting a contour. Undo and redo include finished contours, vertex edits and rule changes.
+3. Select a component and contour. **Protect** requires zero alpha throughout the selection. **Cover** requires full opacity. For antialiased areas enter inclusive bounds from 0 to 255 and choose **Set range**. Clear a requirement with **Remove rule**. Pink denotes clearance, green denotes other assigned ranges and blue denotes unassigned guides. Rule checks inspect the isolated component at its fitted position, including opacity and cut masks. The same shape can carry different rules on different layers.
+4. Record independent contacts using Landmark fit. Set each tolerance in native pixels in the left sidebar. The default is one pixel. **Check selected layer** tests the current contacts and assigned areas and reports the first violation. Exported PNGs exclude every guide.
+5. **Save project** preserves editable contours, assignments and tolerances. **Export profile** creates the standalone [batch reference](KRITA.md#independent-profile) with the source doll digest, landmark map, stack, contact limits and compiled alpha checks. Give each component a unique name, at least one contact and at least one assignment. Profile export records expectations even when the current draft fails. Review and freeze the reference separately before testing candidates. Reopen the saved project for edits.
+
+Polygon checks use pixel centers with left-inclusive, right-exclusive scanlines. Curves sample a single pixel track at quarter-pixel intervals along the control polygon length. Use polygons for wider clearance bands. Batch checks use the same compiled native pixel runs. A curve checks alpha along its path. Use adjacent coverage and clearance rules to constrain both sides of a seam.

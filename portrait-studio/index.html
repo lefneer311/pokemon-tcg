@@ -38,6 +38,56 @@
         <h2>03 &nbsp; Components</h2>
         <button id="add">+ Import draft PNG</button>
         <div id="layers"></div>
+        <h2>04 · Fit profile</h2>
+        <fieldset id="mapping" disabled>
+          <input
+            id="pathName"
+            placeholder="Name this contour"
+            aria-label="Contour name"
+            maxlength="64"
+          />
+          <div class="row">
+            <button id="curve">Curve</button
+            ><button id="polygon">Polygon</button>
+          </div>
+          <p id="hint">Click points on the canvas. Nearby landmarks snap.</p>
+          <div class="row">
+            <button id="pop">Back</button><button id="finish">Finish</button>
+          </div>
+          <select id="paths" aria-label="Saved contours"></select>
+          <button id="editPath">Move a vertex</button>
+          <button id="deletePath">Delete contour</button>
+          <fieldset id="rules">
+            <p id="owner"></p>
+            <div id="limits"></div>
+            <div class="row">
+              <button id="protect">Protect</button
+              ><button id="cover">Cover</button>
+            </div>
+            <div class="pair">
+              <label
+                >Min alpha<input
+                  id="lo"
+                  type="number"
+                  value="0"
+                  min="0"
+                  max="255" /></label
+              ><label
+                >Max alpha<input
+                  id="hi"
+                  type="number"
+                  value="0"
+                  min="0"
+                  max="255"
+              /></label>
+            </div>
+            <button id="assign">Set range</button
+            ><button id="unassign">Remove rule</button>
+          </fieldset>
+          <button id="inspect">Check selected layer</button>
+          <p id="report" role="status"></p>
+          <button class="primary" id="profile">Export profile</button>
+        </fieldset>
       </aside>
       <section>
         <nav class="row">

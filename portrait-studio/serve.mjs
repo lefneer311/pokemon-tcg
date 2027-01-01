@@ -8,6 +8,7 @@ const files = new Map([
   ["/studio.mjs", "text/javascript"],
   ["/geometry.mjs", "text/javascript"],
   ["/effects.mjs", "text/javascript"],
+  ["/profile.mjs", "text/javascript"],
 ]);
 const server = createServer(async (req, res) => {
   const type = files.get(req.url);
