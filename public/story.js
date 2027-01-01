@@ -183,7 +183,7 @@ export function openStory(explainCard, start, online) {
         dialog.scrollTop = scroll;
       } else {
         render(reward || p.reward);
-        const message={postOffer:'Listing posted. Your cards are set aside for 14 days.',cancelOffer:'Listing cancelled. Your cards are back in your collection.',acceptOffer:'Trade completed. Your new cards are in Collection → Cards.'}[op];
+        const message={buyChallenger:'Added 1 challenger token to your wallet.',postOffer:'Listing posted. Your cards are set aside for 14 days.',cancelOffer:'Listing cancelled. Your cards are back in your collection.',acceptOffer:'Trade completed. Your new cards are in Collection → Cards.'}[op];
         if (message) el('section').insertAdjacentHTML('afterbegin',`<p role="status" class="kt-goal">${message}</p>`);
         if (op==='register' && dialog.open) introduction();
       }
@@ -719,7 +719,7 @@ export function openStory(explainCard, start, online) {
   }
 
   function wallet() {
-    return `<div class="kt-wallet"><b>Redemption tokens</b>${Object.entries({...tokens,accessory:"Accessory"}).map(([id,name])=>
+    return `<div class="kt-wallet"><b>Redemption tokens</b>${Object.entries({...tokens,accessory:"Accessory",challenger:"Challenger"}).map(([id,name])=>
       `<span>${name} <strong>× ${p.tickets[id]||0}</strong></span>`).join('')}</div>`;
   }
   function preview(id) {
@@ -881,7 +881,12 @@ export function openStory(explainCard, start, online) {
         ${owned?'':`<button data-offer="${id}" data-redeem ${p.tickets.accessory?'':'disabled'}>Redeem · 1 accessory token</button>`}</div>`;
     }
     el('section').innerHTML = `<h2>Poké Mart</h2>${wallet()}
-      <p>Choose a quantity for a coin purchase, or use a token for the exact item shown on its button. Tokens cost no coins.</p><div class="kt-stock" id="kt-buyback"></div>
+      <div class="kt-stock">
+        <h3>Challenger token · ${prices.challenger} coins</h3>
+        <p>Use one token to enter a tournament. Limit one purchase per week. Resets Monday at 00:00 UTC.</p>
+        <button class="primary" id="kt-challenger" disabled>Buy 1 challenger token</button>
+      </div>
+      <p>Choose a quantity for a coin purchase, or redeem a matching token at no extra cost.</p><div class="kt-stock" id="kt-buyback"></div>
       <details class="kt-stock"><summary>Trainer accessories · ${offers.length} sets available</summary>
         <p>Defeat trainers on your Journey to buy their deck box and coin together. Equip each separately under PvP rewards.</p>
         <div class="kt-products">${offers.map(a=>offer(a.box,a.name+' set',preview(a.box)+preview(a.coin),a.cost)).join('')}</div></details>
@@ -897,6 +902,16 @@ export function openStory(explainCard, start, online) {
         <div class="kt-products">${set ? booster(set) : ''}${decks.map(precon).join('')}</div>
       </div>`).join('')}`;
 
+    const challenger=el('#kt-challenger');
+    function updateChallenger() {
+      const sold=p.challengerAvailableAt>serverNow();
+      const short=p.coins<prices.challenger;
+      challenger.disabled=sold || short;
+      challenger.textContent=sold ? 'Purchased this week' : short ? 'Not enough coins' : 'Buy 1 challenger token';
+      if (sold) rewardTimer=setTimeout(updateChallenger,p.challengerAvailableAt-serverNow());
+    }
+    challenger.onclick=()=>confirmPurchase('buyChallenger',{},'1 challenger token · Weekly offer',prices.challenger);
+    updateChallenger();
     buyback();
     all('[data-offer]').forEach(b=>b.onclick=()=>{
       const id=b.dataset.offer, set=offers.find(a=>a.box===id);
@@ -922,7 +937,7 @@ export function openStory(explainCard, start, online) {
       modal.setAttribute('aria-labelledby', 'kt-confirm-title');
       modal.innerHTML = `<h2 id="kt-confirm-title">Confirm coin purchase</h2>
         <p>${esc(item)}</p>
-        <p>Tokens unchanged. Balance after purchase · <b>${(p.coins - cost).toLocaleString('en-US')} coins</b></p>
+        <p>${op==='buyChallenger' ? 'Challenger tokens after purchase · '+((p.tickets.challenger||0)+1)+'.' : 'Tokens unchanged.'} Balance after purchase · <b>${(p.coins - cost).toLocaleString('en-US')} coins</b></p>
         <form method="dialog">
           <button value="cancel" autofocus>Cancel</button>
           <button value="buy" class="primary">Buy for ${cost.toLocaleString('en-US')} coins</button>

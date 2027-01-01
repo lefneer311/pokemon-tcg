@@ -137,6 +137,7 @@ try {
   }
   for (const r of route) assert.ok(map.includes(r.place + ' · ' + r.name));
   const starter = await account('register', login);
+  assert.match((await account('buyChallenger',{},400)).error,/Not enough coins/);
   await match('story',{deck:'ash',index:0,challenges:ids},400);
   await account('difficulty',{hard:true},400);
   await account('title',{id:'kanto'},400);
@@ -543,6 +544,25 @@ try {
   assert.equal(normal.regions.kanto.hardProgress,route.length);
   assert.ok(normal.achievements.includes('master'));
   assert.equal((await challenge(1)).enemy,route[1].deck);
+  // Freeze the server clock on Sunday, then cross the Monday boundary.
+  const monday=new Date(Date.now());
+  monday.setUTCHours(0,0,0,0);
+  monday.setUTCDate(monday.getUTCDate()+8-(monday.getUTCDay() || 7));
+  Date.now=()=>+monday-1;
+  const preToken=await account('profile');
+  await account('buyChallenger',{count:2},400);
+  await account('buyChallenger',{ticket:'single'},400);
+  const tokenPurchase=await account('buyChallenger');
+  assert.equal(tokenPurchase.coins,preToken.coins-500);
+  assert.equal(tokenPurchase.tickets.challenger,(preToken.tickets.challenger||0)+1);
+  assert.equal(tokenPurchase.challengerAvailableAt,+monday);
+  await account('buyChallenger',{},400);
+  Date.now=()=>+monday;
+  const renewed=await account('buyChallenger');
+  assert.equal(renewed.coins,preToken.coins-1000);
+  assert.equal(renewed.tickets.challenger,tokenPurchase.tickets.challenger+1);
+  assert.equal(renewed.challengerAvailableAt,+monday+7*86400000);
+  await account('buyChallenger',{},400);
   await account('logout');
   assert.deepEqual(await account('profile'), {});
   console.log('Story battle, accounts, economy, progression, deck rules and custom matchmaking passed');

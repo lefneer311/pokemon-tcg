@@ -84,7 +84,7 @@ export const catalog = DECK_GROUPS.map(group => ({
 }));
 
 const single = 80;
-export const prices = { pack: single, deck: 5 * single };
+export const prices = { pack: single, deck: 5 * single, challenger: 500 };
 export const bundles = [
   ...[1, 5, 10].map(count => ({ count, cost: count * single })),
   { count: 24, cost: 20 * single },

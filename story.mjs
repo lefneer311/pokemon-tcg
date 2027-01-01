@@ -519,6 +519,21 @@ function saveDesigns(p,id,data) {
   else delete p.deckStyles[id];
 }
 
+function buyChallenger(name, data) {
+  const p=read(name), now=Date.now();
+  check((data.count===undefined || data.count===1) && data.ticket===undefined,'Buy one challenger token with coins.');
+  check(!(p.challengerAvailableAt>now),'Challenger token already purchased this week.');
+  check(p.coins>=prices.challenger,'Not enough coins.');
+  const next=new Date(now);
+  next.setUTCHours(0,0,0,0);
+  next.setUTCDate(next.getUTCDate()+7-(next.getUTCDay()+6)%7);
+  p.challengerAvailableAt=next.getTime();
+  p.coins-=prices.challenger;
+  p.tickets.challenger=(p.tickets.challenger ?? 0)+1;
+  save(name,p);
+  record(name,'Challenger token',-prices.challenger,p.coins,{});
+}
+
 function edit(p, data, account) {
   const { op, id, list, name } = data;
   if (op==='avatar') {
@@ -732,6 +747,9 @@ export async function story(req, res) {
       name = undefined;
     } else if (['register','login'].includes(data.op)) {
       name = await authenticate(req, data, res);
+    } else if (data.op==='buyChallenger') {
+      check(name,'Sign in again.');
+      atomic(()=>buyChallenger(name,data));
     } else if (data.op !== 'profile') {
       check(name, 'Sign in again.');
       const p = read(name);
