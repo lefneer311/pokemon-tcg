@@ -54,7 +54,7 @@ const cinematic = new Map([
 export const leagueLineups = new Map([
   ['Koga', ['Fuchsia City Gym', 'soul', '#cca2ff', [['gym2-9','rear'],['gym2-47','middle'],['gym2-50','front']]]],
   ['Sabrina', ['Saffron City Gym', 'marsh', '#ffa2cb', [['gym2-55','rear'],['gym2-58','middle'],['gym2-16','front']]]],
-  ['Blaine', ['Cinnabar Island Gym', 'volcano', '#ffad68', []]],
+  ['Blaine', ['Cinnabar Island Gym', 'volcano', '#ffad68', [['gym2-32','rear'],['gym2-31','middle'],['gym2-1','front']]]],
   ['Giovanni', ['Viridian City Gym', 'earth', '#ffc073', []]],
   ['Lorelei', ['Elite Four  ·  I', null, '#96efff', []]],
   ['Bruno', ['Elite Four  ·  II', null, '#ffc492', []]],
