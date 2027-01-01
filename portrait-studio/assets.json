@@ -6415,5 +6415,90 @@
     "status": "draft",
     "sha256": "42d1ed66d6692e41d6911383dd2eda201a44731a7373462160cde66955922029",
     "notes": "Amber eye options. See reviews/relaxed-eyes.md."
+  },
+  {
+    "id": "amber-90-raised-10",
+    "path": "assets/front/relaxed/eyes-raised/90_10.png",
+    "inputs": [
+      "face-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "c9910635a642647ae74f30ec8f72a17f38090ac10a1e53071e4dabbd25eef19a",
+    "notes": "Raised angle trial. See reviews/relaxed-eyes.md."
+  },
+  {
+    "id": "amber-90-raised-15",
+    "path": "assets/front/relaxed/eyes-raised/90_15.png",
+    "inputs": [
+      "face-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "2e23f9312b870dd5049046356b9f3da9066f25c50eb947be1faf9667572fa739",
+    "notes": "Raised angle trial. See reviews/relaxed-eyes.md."
+  },
+  {
+    "id": "amber-100-raised-10",
+    "path": "assets/front/relaxed/eyes-raised/100_10.png",
+    "inputs": [
+      "face-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "68fbdc0ecb29f9bf67cbfad9894fa867ebfde28e183ad471f8ff0020ab49718d",
+    "notes": "Raised angle trial. See reviews/relaxed-eyes.md."
+  },
+  {
+    "id": "amber-100-raised-15",
+    "path": "assets/front/relaxed/eyes-raised/100_15.png",
+    "inputs": [
+      "face-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "1cb77c9601ed7c107a7ecd8a5c5a6135d2b59628f7a57cf450f46f8855e8b11b",
+    "notes": "Raised angle trial. See reviews/relaxed-eyes.md."
+  },
+  {
+    "id": "amber-110-raised-10",
+    "path": "assets/front/relaxed/eyes-raised/110_10.png",
+    "inputs": [
+      "face-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "f6107c06c191f546e5e476a7ae82d6d0c9d5c779109d18e708a69f33e3ba0ec6",
+    "notes": "Raised angle trial. See reviews/relaxed-eyes.md."
+  },
+  {
+    "id": "amber-110-raised-15",
+    "path": "assets/front/relaxed/eyes-raised/110_15.png",
+    "inputs": [
+      "face-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "8132b49f85cfa4f4410b686b5367c90c569352902e0a366542b8f4f818370ffb",
+    "notes": "Raised angle trial. See reviews/relaxed-eyes.md."
+  },
+  {
+    "id": "amber-raised-sheet",
+    "path": "assets/front/relaxed/eyes-raised/sheet.png",
+    "inputs": [
+      "amber-90-raised",
+      "amber-90-raised-10",
+      "amber-90-raised-15",
+      "amber-100-raised",
+      "amber-100-raised-10",
+      "amber-100-raised-15",
+      "amber-110-raised",
+      "amber-110-raised-10",
+      "amber-110-raised-15"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "3290fc2ffa4d5418c3f73093ccc5cb8fdce3ed3b195e69cd921ff10b5eeab6da",
+    "notes": "Raised angle trial. See reviews/relaxed-eyes.md."
   }
 ]
