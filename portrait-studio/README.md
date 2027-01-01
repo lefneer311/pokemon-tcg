@@ -1,6 +1,6 @@
 # Portrait Studio
 
-**Gate 07 approved.** [Gold and teal accessories](reviews/relaxed-08.md) await Gate 08 review before hair.
+**Gate 08 approved.** [Chestnut hair and teal bow](reviews/relaxed-09.md) await Gate 09 review.
 
 Read [milestones](PLAN.md), [fitting](FIT.md), [review](REVIEW.md) and the [Academy guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written direction. See [local editor](AUTHORING.md) for launch, controls and limitations. See [Krita and batch validation](KRITA.md) for export conventions, fit profiles and combination review sheets.
 

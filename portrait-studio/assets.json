@@ -6519,9 +6519,10 @@
     "path": "assets/front/relaxed/gold-r1/source.png",
     "inputs": [],
     "origin": "new",
-    "status": "draft",
+    "status": "approved",
     "sha256": "c3864f876d64103b8e181cb0b2fdd701ade1d33d9853fbd15d2658e22e5e9672",
-    "notes": "Gate 08. See reviews/relaxed-08.md."
+    "notes": "Gate 08. See reviews/relaxed-08.md.",
+    "approval": "User approved Milestone 08 at b0b57b2."
   },
   {
     "id": "gold-master",
@@ -6532,9 +6533,10 @@
       "relaxed-doll-r1"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "3c7a39db03d9cd84155278f5a8f29dfdf9fbafa5dfe2f099b1a40ce47f2988c6",
-    "notes": "Gate 08. See reviews/relaxed-08.md."
+    "notes": "Gate 08. See reviews/relaxed-08.md.",
+    "approval": "User approved Milestone 08 at b0b57b2."
   },
   {
     "id": "gold-project",
@@ -6544,9 +6546,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "cd0a962065c0de6ed00b6a70e8758e96263cc8425b00d4742da9a90e466771a2",
-    "notes": "Gate 08. See reviews/relaxed-08.md."
+    "notes": "Gate 08. See reviews/relaxed-08.md.",
+    "approval": "User approved Milestone 08 at b0b57b2."
   },
   {
     "id": "gold-profile",
@@ -6555,9 +6558,10 @@
       "gold-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "f157d62f6b0db0f562b355b28a60706d0e2b328baaa9776f95398f8be8c05152",
-    "notes": "Gate 08. See reviews/relaxed-08.md."
+    "notes": "Gate 08. See reviews/relaxed-08.md.",
+    "approval": "User approved Milestone 08 at b0b57b2."
   },
   {
     "id": "gold-review",
@@ -6567,9 +6571,10 @@
       "gold-profile"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "8d0692923fa35507d53578399f132e5451266f48f5b428539431005c87e082fe",
-    "notes": "Gate 08. See reviews/relaxed-08.md."
+    "notes": "Gate 08. See reviews/relaxed-08.md.",
+    "approval": "User approved Milestone 08 at b0b57b2."
   },
   {
     "id": "gold-assembly",
@@ -6578,9 +6583,10 @@
       "gold-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "45b7f5eb9b83c859d649674cf3052d8645e95cf7f65cabd29352ee0db6ab9361",
-    "notes": "Gate 08. See reviews/relaxed-08.md."
+    "notes": "Gate 08. See reviews/relaxed-08.md.",
+    "approval": "User approved Milestone 08 at b0b57b2."
   },
   {
     "id": "gold-bare",
@@ -6589,9 +6595,10 @@
       "gold-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "f7e434dd3d582ed9244b2926ed3ff818f9ea727c62ca216b49e6f24f3134006b",
-    "notes": "Gate 08. See reviews/relaxed-08.md."
+    "notes": "Gate 08. See reviews/relaxed-08.md.",
+    "approval": "User approved Milestone 08 at b0b57b2."
   },
   {
     "id": "gold-chain",
@@ -6600,9 +6607,10 @@
       "gold-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "31da8fae2ddf5ab06cc34a66dc6afb8c337f22ed8685e2495594f97afb48c6e5",
-    "notes": "Gate 08. See reviews/relaxed-08.md."
+    "notes": "Gate 08. See reviews/relaxed-08.md.",
+    "approval": "User approved Milestone 08 at b0b57b2."
   },
   {
     "id": "gold-coat",
@@ -6611,9 +6619,10 @@
       "gold-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "44e2264b2814ad78a88b9fb665dbebdfe523a04e90b940e49080d33ca0825d6e",
-    "notes": "Gate 08. See reviews/relaxed-08.md."
+    "notes": "Gate 08. See reviews/relaxed-08.md.",
+    "approval": "User approved Milestone 08 at b0b57b2."
   },
   {
     "id": "gold-earrings",
@@ -6622,9 +6631,10 @@
       "gold-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "b42ab61fe2857c40663602f8f0f2f82ff793114b701da41c38342a1176233d53",
-    "notes": "Gate 08. See reviews/relaxed-08.md."
+    "notes": "Gate 08. See reviews/relaxed-08.md.",
+    "approval": "User approved Milestone 08 at b0b57b2."
   },
   {
     "id": "gold-eyes",
@@ -6633,9 +6643,10 @@
       "gold-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "34608f4008ef7c3ed11674a38334272b061a0256701d7bb18dec7afeae1d4709",
-    "notes": "Gate 08. See reviews/relaxed-08.md."
+    "notes": "Gate 08. See reviews/relaxed-08.md.",
+    "approval": "User approved Milestone 08 at b0b57b2."
   },
   {
     "id": "gold-frames",
@@ -6644,9 +6655,10 @@
       "gold-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "f0af72e7cdea08be88f335ba656f007814aa5fb97d81084b94d18435dd94cd89",
-    "notes": "Gate 08. See reviews/relaxed-08.md."
+    "notes": "Gate 08. See reviews/relaxed-08.md.",
+    "approval": "User approved Milestone 08 at b0b57b2."
   },
   {
     "id": "gold-glasses",
@@ -6655,9 +6667,10 @@
       "gold-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "dcaa1c5ae4e9c17f0918dd359487e996c312cf6f447b85c5e86285ecc4dd4436",
-    "notes": "Gate 08. See reviews/relaxed-08.md."
+    "notes": "Gate 08. See reviews/relaxed-08.md.",
+    "approval": "User approved Milestone 08 at b0b57b2."
   },
   {
     "id": "gold-left",
@@ -6666,9 +6679,10 @@
       "gold-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "7c55afa6e317a72b7c00fed11999cf72e39f65a8b74823389cc799b46fd94dfe",
-    "notes": "Gate 08. See reviews/relaxed-08.md."
+    "notes": "Gate 08. See reviews/relaxed-08.md.",
+    "approval": "User approved Milestone 08 at b0b57b2."
   },
   {
     "id": "gold-necklace",
@@ -6677,9 +6691,10 @@
       "gold-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "07ae3ca15af89878b617950defd1542697b74e78160f5495752ddd1ee802894d",
-    "notes": "Gate 08. See reviews/relaxed-08.md."
+    "notes": "Gate 08. See reviews/relaxed-08.md.",
+    "approval": "User approved Milestone 08 at b0b57b2."
   },
   {
     "id": "gold-right",
@@ -6688,9 +6703,10 @@
       "gold-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "d8460ab66097e3fbbb5c6cb26845c80e0ffda0671badb693c457a0db92274c0a",
-    "notes": "Gate 08. See reviews/relaxed-08.md."
+    "notes": "Gate 08. See reviews/relaxed-08.md.",
+    "approval": "User approved Milestone 08 at b0b57b2."
   },
   {
     "id": "gold-shirt",
@@ -6699,9 +6715,10 @@
       "gold-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "fb514b9a11080c9428a1157bddc30939ec6ea2357613b67b441a5a71ea21e82d",
-    "notes": "Gate 08. See reviews/relaxed-08.md."
+    "notes": "Gate 08. See reviews/relaxed-08.md.",
+    "approval": "User approved Milestone 08 at b0b57b2."
   },
   {
     "id": "gold-vest",
@@ -6710,8 +6727,253 @@
       "gold-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "38a189952b0aeec8190dfbb407298dafdf410b4f5c1b6382292a5df784b14118",
-    "notes": "Gate 08. See reviews/relaxed-08.md."
+    "notes": "Gate 08. See reviews/relaxed-08.md.",
+    "approval": "User approved Milestone 08 at b0b57b2."
+  },
+  {
+    "id": "chestnut-source",
+    "path": "assets/front/relaxed/chestnut-r1/source.png",
+    "inputs": [],
+    "origin": "new",
+    "status": "draft",
+    "sha256": "7fdf464234aa9d51f71bfc23c3ee0cb4ad566807f720394f31f6309c5ea257db",
+    "notes": "Gate 09. See reviews/relaxed-09.md."
+  },
+  {
+    "id": "chestnut-master",
+    "path": "assets/front/relaxed/chestnut-r1/hair.kra",
+    "inputs": [
+      "chestnut-source",
+      "gold-assembly",
+      "relaxed-doll-r1"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "c5fecd25b10274054478c5a1dcf625a2851d8300a590091b26244d5a9d329a02",
+    "notes": "Gate 09. See reviews/relaxed-09.md."
+  },
+  {
+    "id": "chestnut-project",
+    "path": "assets/front/relaxed/chestnut-r1/project.json",
+    "inputs": [
+      "chestnut-master",
+      "gold-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "d746fee849d99d8c687692be4789110105ed5e93025c4d221a3e169c08572938",
+    "notes": "Gate 09. See reviews/relaxed-09.md."
+  },
+  {
+    "id": "chestnut-profile",
+    "path": "assets/front/relaxed/chestnut-r1/profile.json",
+    "inputs": [
+      "chestnut-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "e969fdb1b28a9d3a4bd5fa09a2701796df4080e830a224f279974cdff5add9ac",
+    "notes": "Gate 09. See reviews/relaxed-09.md."
+  },
+  {
+    "id": "chestnut-review",
+    "path": "assets/front/relaxed/chestnut-r1/review.json",
+    "inputs": [
+      "chestnut-project",
+      "chestnut-profile"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "07924cde70628e960cad01ada8fed69189eab9dd6a42e8f5e4195a400c2ffe98",
+    "notes": "Gate 09. See reviews/relaxed-09.md."
+  },
+  {
+    "id": "chestnut-assembly",
+    "path": "assets/front/relaxed/chestnut-r1/assembly.png",
+    "inputs": [
+      "chestnut-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "53459d3a4b4f27bca977a7464d53ae5766e342ca6431c7b243d565a0b88cf19b",
+    "notes": "Gate 09. See reviews/relaxed-09.md."
+  },
+  {
+    "id": "chestnut-back",
+    "path": "assets/front/relaxed/chestnut-r1/back.png",
+    "inputs": [
+      "chestnut-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "3cb78ca18593ecb828d244e18c5b57ccae108e884fe0e3f53fe701e1c2cb187d",
+    "notes": "Gate 09. See reviews/relaxed-09.md."
+  },
+  {
+    "id": "chestnut-bare",
+    "path": "assets/front/relaxed/chestnut-r1/bare.png",
+    "inputs": [
+      "chestnut-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "2f426df58acf3335ab937236382cfe507613d0ab46ed13198c5592525f08144a",
+    "notes": "Gate 09. See reviews/relaxed-09.md."
+  },
+  {
+    "id": "chestnut-bow",
+    "path": "assets/front/relaxed/chestnut-r1/bow.png",
+    "inputs": [
+      "chestnut-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "c28a8f0a6633110d33d79b16ba9ce70305983d017d8c660ae986f5b1481f84d8",
+    "notes": "Gate 09. See reviews/relaxed-09.md."
+  },
+  {
+    "id": "chestnut-braid",
+    "path": "assets/front/relaxed/chestnut-r1/braid.png",
+    "inputs": [
+      "chestnut-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "aa4569b9cd9ce0223e68319ba32e1420c746dacbcef8a2d705a7f22fdcc7478f",
+    "notes": "Gate 09. See reviews/relaxed-09.md."
+  },
+  {
+    "id": "chestnut-crop-fringe",
+    "path": "assets/front/relaxed/chestnut-r1/crop-fringe.png",
+    "inputs": [
+      "chestnut-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "10cde6a8adce2ff415cc63bfcb25b9c62cc0bda054976337b87dcc57643b3ac9",
+    "notes": "Gate 09. See reviews/relaxed-09.md."
+  },
+  {
+    "id": "chestnut-crop",
+    "path": "assets/front/relaxed/chestnut-r1/crop.png",
+    "inputs": [
+      "chestnut-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "ea32cac8e0f91abade34798cab74ceab3be64aa657e01732428533b539734b78",
+    "notes": "Gate 09. See reviews/relaxed-09.md."
+  },
+  {
+    "id": "chestnut-crown",
+    "path": "assets/front/relaxed/chestnut-r1/crown.png",
+    "inputs": [
+      "chestnut-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "640b72cf6e8037bffec0e17200a4eccb87519d3ebf0018d6aa11b9f8c85871d7",
+    "notes": "Gate 09. See reviews/relaxed-09.md."
+  },
+  {
+    "id": "chestnut-fringe",
+    "path": "assets/front/relaxed/chestnut-r1/fringe.png",
+    "inputs": [
+      "chestnut-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "d157d1b692c4c6e3d2bbf560f816b037dff2da675a8791f66f6f93bfe17e33f3",
+    "notes": "Gate 09. See reviews/relaxed-09.md."
+  },
+  {
+    "id": "chestnut-no-accessories",
+    "path": "assets/front/relaxed/chestnut-r1/no-accessories.png",
+    "inputs": [
+      "chestnut-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "a6576f6fa8d701e35500dc2eafeba77f735e5dc6effe382fd67b133f4635dbf7",
+    "notes": "Gate 09. See reviews/relaxed-09.md."
+  },
+  {
+    "id": "chestnut-plait",
+    "path": "assets/front/relaxed/chestnut-r1/plait.png",
+    "inputs": [
+      "chestnut-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "75fb2eeac2884a0f7629d287fc24be47406e694f31671d20112f1136053ffa34",
+    "notes": "Gate 09. See reviews/relaxed-09.md."
+  },
+  {
+    "id": "chestnut-raised",
+    "path": "assets/front/relaxed/chestnut-r1/raised.png",
+    "inputs": [
+      "chestnut-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "c7142439011b6ace248d9d63d6f0401d3ba6834f84d511c6da432578efd9aab5",
+    "notes": "Gate 09. See reviews/relaxed-09.md."
+  },
+  {
+    "id": "chestnut-sheet",
+    "path": "assets/front/relaxed/chestnut-r1/sheet.png",
+    "inputs": [
+      "chestnut-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "e5f5c71184c68ad00645f1f16e7f359f4d80d61499fd14e475f9bd0fcb9e561d",
+    "notes": "Gate 09. See reviews/relaxed-09.md."
+  },
+  {
+    "id": "chestnut-short",
+    "path": "assets/front/relaxed/chestnut-r1/short.png",
+    "inputs": [
+      "chestnut-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "5ed5e9172da16efd5c5ed3761e63b1f6d45dd5170507cbfef79fe150e210293e",
+    "notes": "Gate 09. See reviews/relaxed-09.md."
+  },
+  {
+    "id": "chestnut-swept",
+    "path": "assets/front/relaxed/chestnut-r1/swept.png",
+    "inputs": [
+      "chestnut-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "24c00dff94e85e6b791932d79f668302e5009314221a82fbbee97f167fbba6ec",
+    "notes": "Gate 09. See reviews/relaxed-09.md."
+  },
+  {
+    "id": "chestnut-tied",
+    "path": "assets/front/relaxed/chestnut-r1/tied.png",
+    "inputs": [
+      "chestnut-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "68d3f4d8317d607e9e9e1364ae410dd82678121a6b05cbd2d99352dd89cea0aa",
+    "notes": "Gate 09. See reviews/relaxed-09.md."
+  },
+  {
+    "id": "chestnut-unbowed",
+    "path": "assets/front/relaxed/chestnut-r1/unbowed.png",
+    "inputs": [
+      "chestnut-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "b888a709b0529fb1e07ccc9dd4b638e5106773791d7f29e935b1e250cb46b8e5",
+    "notes": "Gate 09. See reviews/relaxed-09.md."
   }
 ]
