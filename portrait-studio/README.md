@@ -1,6 +1,6 @@
 # Portrait Studio
 
-**Current work · Gate 01 awaiting review.** See [the relaxed doll](reviews/relaxed-01.md). Hold landmark mapping until explicit approval. Mira, the earlier illustration-first experiments, registration pins, reviews and batch scripts are historical. No approved doll has been imported or inferred. Do not use old assemblies as new inputs. Keep the shipped game separate.
+**Gate 02 awaiting review.** [Relaxed forward registration](reviews/relaxed-02.md) uses the approved Gate 01 doll. Hold template freezing, production rehearsal with this doll and component work until map approval. Earlier Mira work remains historical.
 
 Read [milestones](PLAN.md), [fitting](FIT.md), [review](REVIEW.md) and the [Academy guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written direction. See [local editor](AUTHORING.md) for launch, controls and limitations. See [Krita and batch validation](KRITA.md) for export conventions, fit profiles and combination review sheets.
 

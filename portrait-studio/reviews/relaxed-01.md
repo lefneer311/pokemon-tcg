@@ -1,14 +1,14 @@
 # Gate 01 · Relaxed forward pose · Revision 1
 
-[Full-size review PNG](../assets/front/relaxed/doll-r1/doll.png) · 1254 × 1254 · RGBA · pending human review
+[Full-size review PNG](../assets/front/relaxed/doll-r1/doll.png) · 1254 × 1254 · RGBA · approved by user at 6f91d5d
 
 Based on feature/painted-avatars at 6405f06. Generated 2027-01-01 UTC with ImageGen, transparent background enabled for both calls. Model version and seed unknown. Original commissioned illustration with no external visual inputs. Separate license terms unknown.
 
-The brief calls for one continuous underpainting in the Academy style, with an unadorned face and a relaxed forward pose. The first pass (relaxed-source-r1) had translucent wash beyond the figure. The second pass (relaxed-doll-r1) used that source alone to clear the surrounding field. The edit also changed pigment grain and small edge details. Review the second pass alone. Both records remain drafts.
+The brief calls for one continuous underpainting in the Academy style, with an unadorned face and a relaxed forward pose. The first pass (relaxed-source-r1) had translucent wash beyond the figure. The second pass (relaxed-doll-r1) used that source alone to clear the surrounding field. The edit also changed pigment grain and small edge details. Review the second pass alone. The user approved Milestone 01. The first pass is retained solely as ancestry of the approved output.
 
 One visible silhouette at alpha ≥128. A trace alpha value of 1/255 occurs above the crown. The scalp starts about 5% down at half alpha. Check headroom for future hair, the tilted ear line, continuous light from jaw to chest, neck length and shoulder counterturn. The crop ends high on the upper torso. No landmarks, separate features, garments or fitting transforms. Production locks, game crops and final art scoring remain pending.
 
-Studio registry, Node tests, browser and synthetic bridge/batch checks run for this submission. Those checks establish tooling behavior only. Await anatomical and artistic review before Gate 02.
+Studio registry, Node tests, browser and synthetic bridge/batch checks run for this submission. Those checks establish tooling behavior only. The user authorized Gate 02 after approving the cleaned underpainting.
 
 ## First prompt
 

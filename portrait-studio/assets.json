@@ -5238,9 +5238,10 @@
     "path": "assets/front/relaxed/doll-r1/source.png",
     "origin": "new",
     "inputs": [],
-    "status": "draft",
+    "status": "approved",
     "sha256": "2dcc2b2e8c77f563090a558f5ec7f480a880c89cf06a2f4b45e55f852be597ec",
-    "notes": "See reviews/relaxed-01.md. First generation, retained only for provenance."
+    "notes": "See reviews/relaxed-01.md. First generation, retained only for provenance.",
+    "approval": "User approved Milestone 01 at 6f91d5d. Provenance only as incorporated into relaxed-doll-r1. Never use this intermediate as the doll."
   },
   {
     "id": "relaxed-doll-r1",
@@ -5249,8 +5250,31 @@
     "inputs": [
       "relaxed-source-r1"
     ],
-    "status": "draft",
+    "status": "approved",
     "sha256": "2b4b1bda1bdefec4a99933f13298340b6298d87d725f04fd43a4f8d18e07b4ba",
-    "notes": "See reviews/relaxed-01.md. Continuous underpainting for anatomical review."
+    "notes": "See reviews/relaxed-01.md. Continuous underpainting for anatomical review.",
+    "approval": "User approved Milestone 01 at 6f91d5d. Exact cleaned underpainting. See reviews/relaxed-01.md."
+  },
+  {
+    "id": "relaxed-map-r1",
+    "path": "assets/front/relaxed/map-r1/project.json",
+    "origin": "derived",
+    "inputs": [
+      "relaxed-doll-r1"
+    ],
+    "status": "draft",
+    "sha256": "41df4338910da4134619af1f9a6c00b27efd216d41b2c72033565815f177164a",
+    "notes": "Gate 02 registration review only. See reviews/relaxed-02.md."
+  },
+  {
+    "id": "relaxed-overlay-r1",
+    "path": "assets/front/relaxed/map-r1/overlay.png",
+    "origin": "derived",
+    "inputs": [
+      "relaxed-map-r1"
+    ],
+    "status": "draft",
+    "sha256": "9bf0019bfaf050a97b94e04a75def147f7b177e79f90a67e6f3b15463c1828b0",
+    "notes": "Gate 02 registration review only. See reviews/relaxed-02.md."
   }
 ]
