@@ -5298,9 +5298,10 @@
       "relaxed-doll-r1"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "8808e4fd5d04a10f75b549c8064fe7bf5dcd536ab7d236f9ae2c010d41e21819",
-    "notes": "Relaxed R1 ivory shirt, Gate 04. See reviews/relaxed-04.md."
+    "notes": "Relaxed R1 ivory shirt, Gate 04. See reviews/relaxed-04.md.",
+    "approval": "User approved Milestone 04 at 29ffb7c. Frozen ivory fit."
   },
   {
     "id": "shirt-master",
@@ -5310,9 +5311,10 @@
       "shirt-source"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "384ed371925bb6b515cadc83b1be39d739ab5c6e910ddaca23c02881f464fb10",
-    "notes": "Relaxed R1 ivory shirt, Gate 04. See reviews/relaxed-04.md."
+    "notes": "Relaxed R1 ivory shirt, Gate 04. See reviews/relaxed-04.md.",
+    "approval": "User approved Milestone 04 at 29ffb7c. Frozen ivory fit."
   },
   {
     "id": "shirt-project",
@@ -5322,9 +5324,10 @@
       "shirt-master"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "640361d3a3aa073f2aa077f507d43cf777ae508e33e043add44153d3d0623ac7",
-    "notes": "Relaxed R1 ivory shirt, Gate 04. See reviews/relaxed-04.md."
+    "notes": "Relaxed R1 ivory shirt, Gate 04. See reviews/relaxed-04.md.",
+    "approval": "User approved Milestone 04 at 29ffb7c. Frozen ivory fit."
   },
   {
     "id": "shirt-profile",
@@ -5333,9 +5336,10 @@
       "shirt-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "3b183ef76f04056bbb1271a760e6e538635a7a3905f065e558a2d8e40d8299ce",
-    "notes": "Relaxed R1 ivory shirt, Gate 04. See reviews/relaxed-04.md."
+    "notes": "Relaxed R1 ivory shirt, Gate 04. See reviews/relaxed-04.md.",
+    "approval": "User approved Milestone 04 at 29ffb7c. Frozen ivory fit."
   },
   {
     "id": "shirt-layer-000",
@@ -5344,9 +5348,10 @@
       "shirt-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "fd0f860706604d73f3aff25c99783482b46b5294987996d0f7cfcaf00d54337e",
-    "notes": "Relaxed R1 ivory shirt, Gate 04. See reviews/relaxed-04.md."
+    "notes": "Relaxed R1 ivory shirt, Gate 04. See reviews/relaxed-04.md.",
+    "approval": "User approved Milestone 04 at 29ffb7c. Frozen ivory fit."
   },
   {
     "id": "shirt-assembly",
@@ -5355,9 +5360,10 @@
       "shirt-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "1b7584ff9f0adf3c31a0ac2450db1432d4341fd643f68df2972788b76d2d470c",
-    "notes": "Relaxed R1 ivory shirt, Gate 04. See reviews/relaxed-04.md."
+    "notes": "Relaxed R1 ivory shirt, Gate 04. See reviews/relaxed-04.md.",
+    "approval": "User approved Milestone 04 at 29ffb7c. Frozen ivory fit."
   },
   {
     "id": "shirt-review",
@@ -5367,8 +5373,130 @@
       "shirt-profile"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "b808d66823e16df1cd70d3b6bd786bf2d32947946aa2c0fde0763ce275942f5c",
-    "notes": "Relaxed R1 ivory shirt, Gate 04. See reviews/relaxed-04.md."
+    "notes": "Relaxed R1 ivory shirt, Gate 04. See reviews/relaxed-04.md.",
+    "approval": "User approved Milestone 04 at 29ffb7c. Frozen ivory fit."
+  },
+  {
+    "id": "vest-source",
+    "path": "assets/front/relaxed/vest-r1/source.png",
+    "inputs": [
+      "shirt-assembly"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "061881491e49d638319b47997894a6f44432cccab5490fcda2d5d4ab3acee0dc",
+    "notes": "Relaxed R1 pine vest. See reviews/relaxed-05.md."
+  },
+  {
+    "id": "vest-master",
+    "path": "assets/front/relaxed/vest-r1/vest.kra",
+    "inputs": [
+      "vest-source",
+      "shirt-layer-000",
+      "relaxed-doll-r1",
+      "relaxed-template-r1"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "9450df0e4006032316ad6d5d3953e51d490e29a9d24badb2aff982a1060d4d7f",
+    "notes": "Relaxed R1 pine vest. See reviews/relaxed-05.md."
+  },
+  {
+    "id": "ivory-r1-pixels",
+    "path": "assets/front/relaxed/library/pixels/ivory-r1.json",
+    "origin": "derived",
+    "inputs": [
+      "shirt-project"
+    ],
+    "status": "approved",
+    "approval": "Explicit Milestone 04 approval at 29ffb7c. Library freeze of the same fit.",
+    "sha256": "90b018d921374993a18397bfba648ff558aacfa881250db272f87be53851e968",
+    "notes": "Frozen studio.front.ivory.png on relaxed-r1."
+  },
+  {
+    "id": "ivory-r1-parts",
+    "path": "assets/front/relaxed/library/parts/ivory-r1.json",
+    "origin": "derived",
+    "inputs": [
+      "ivory-r1-pixels",
+      "relaxed-template-r1"
+    ],
+    "status": "approved",
+    "approval": "Explicit Milestone 04 approval at 29ffb7c. Library freeze of the same fit.",
+    "sha256": "9e1dc5ff1879a49e1ac8020e275e43afeab49f7b5d772d61be243ac86384c90a",
+    "notes": "Frozen studio.front.ivory.png on relaxed-r1."
+  },
+  {
+    "id": "ivory-r1-decisions",
+    "path": "assets/front/relaxed/library/decisions/ivory-r1.json",
+    "origin": "derived",
+    "inputs": [
+      "ivory-r1-parts",
+      "shirt-review"
+    ],
+    "status": "approved",
+    "approval": "Explicit Milestone 04 approval at 29ffb7c. Library freeze of the same fit.",
+    "sha256": "619ae7c6c432691185520f1af8c5f9b54c5d6a409b52e745001a0ca3b2059eeb",
+    "notes": "Frozen studio.front.ivory.png on relaxed-r1."
+  },
+  {
+    "id": "vest-project",
+    "path": "assets/front/relaxed/vest-r1/project.json",
+    "inputs": [
+      "ivory-r1-decisions",
+      "vest-master",
+      "relaxed-template-r1"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "733511dc66aa82084a9d1d2a8a7bc5bba0f575c07fc83b5d2a712894871d9012",
+    "notes": "Relaxed R1 pine vest. See reviews/relaxed-05.md."
+  },
+  {
+    "id": "vest-profile",
+    "path": "assets/front/relaxed/vest-r1/profile.json",
+    "inputs": [
+      "vest-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "48106145f846828d7fdfb93db71bc9bb72b60472e267a65c779554bb3c7286f8",
+    "notes": "Relaxed R1 pine vest. See reviews/relaxed-05.md."
+  },
+  {
+    "id": "vest-layer-001",
+    "path": "assets/front/relaxed/vest-r1/layer-001.png",
+    "inputs": [
+      "vest-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "6a07e49848b6948d740552af4b58527a2e23a013af1096f78501a0c0256152d5",
+    "notes": "Relaxed R1 pine vest. See reviews/relaxed-05.md."
+  },
+  {
+    "id": "vest-assembly",
+    "path": "assets/front/relaxed/vest-r1/assembly.png",
+    "inputs": [
+      "vest-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "548d06fd7c232c99d734a46aad6bd644b292c015479214132effb3ade260a02c",
+    "notes": "Relaxed R1 pine vest. See reviews/relaxed-05.md."
+  },
+  {
+    "id": "vest-review",
+    "path": "assets/front/relaxed/vest-r1/review.json",
+    "inputs": [
+      "vest-project",
+      "vest-profile"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "c1071e0934fa469b24b94bea2016dc9e1f4ed61e869459bebfc45096783df2ee",
+    "notes": "Relaxed R1 pine vest. See reviews/relaxed-05.md."
   }
 ]
