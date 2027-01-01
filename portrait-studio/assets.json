@@ -6045,9 +6045,10 @@
       "plum-assembly"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "a7201e300caaf36e13c40facfff0410e739942edf486bc6abb2df35b7c361a44",
-    "notes": "Gate 07 facial features. See reviews/relaxed-07.md."
+    "notes": "Gate 07 facial features. See reviews/relaxed-07.md.",
+    "approval": "User accepted Gate 07 at 807bb01, original eye size and angle."
   },
   {
     "id": "face-master",
@@ -6059,9 +6060,10 @@
       "relaxed-template-r1"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "a384974023b101e215d33a21e6db81b1b0ab82b97b39e98ba0b24d47b3d1193b",
-    "notes": "Gate 07 facial features. See reviews/relaxed-07.md."
+    "notes": "Gate 07 facial features. See reviews/relaxed-07.md.",
+    "approval": "User accepted Gate 07 at 807bb01, original eye size and angle."
   },
   {
     "id": "face-project",
@@ -6075,9 +6077,10 @@
       "plum-lining-r1-decisions"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "55b131bc12f81ebf505bbdc0cc9921d8ede5ca7dc69a1bd5b4ac517a1304462b",
-    "notes": "Gate 07 facial features. See reviews/relaxed-07.md."
+    "notes": "Gate 07 facial features. See reviews/relaxed-07.md.",
+    "approval": "User accepted Gate 07 at 807bb01, original eye size and angle."
   },
   {
     "id": "face-profile",
@@ -6086,9 +6089,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "fe0117566b428e8e20e0251790c5947a81cedbc210a1d0622b405efb235a30b0",
-    "notes": "Gate 07 facial features. See reviews/relaxed-07.md."
+    "notes": "Gate 07 facial features. See reviews/relaxed-07.md.",
+    "approval": "User accepted Gate 07 at 807bb01, original eye size and angle."
   },
   {
     "id": "face-review",
@@ -6098,9 +6102,10 @@
       "face-profile"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "a20c08303be21df46330f8a4646a594cc3a819e2e263787706fbff11d4839420",
-    "notes": "Gate 07 facial features. See reviews/relaxed-07.md."
+    "notes": "Gate 07 facial features. See reviews/relaxed-07.md.",
+    "approval": "User accepted Gate 07 at 807bb01, original eye size and angle."
   },
   {
     "id": "face-assembly",
@@ -6109,9 +6114,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "245e1dc7b1e2318342924e51adec17fbe6b83a44ca795c3004d0c7d99ae2914e",
-    "notes": "Gate 07 facial features. See reviews/relaxed-07.md."
+    "notes": "Gate 07 facial features. See reviews/relaxed-07.md.",
+    "approval": "User accepted Gate 07 at 807bb01, original eye size and angle."
   },
   {
     "id": "face-shirt",
@@ -6120,9 +6126,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "6d413be20d98596b37e98fc5a283a3e508a34cdf956fa81de5f7ef0ff030233e",
-    "notes": "Gate 07 facial features. See reviews/relaxed-07.md."
+    "notes": "Gate 07 facial features. See reviews/relaxed-07.md.",
+    "approval": "User accepted Gate 07 at 807bb01, original eye size and angle."
   },
   {
     "id": "face-no-vest",
@@ -6131,9 +6138,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "2e473a994609ebff01758920464bb409aad3823814bd9ea1f3f84e9dd3301c73",
-    "notes": "Gate 07 facial features. See reviews/relaxed-07.md."
+    "notes": "Gate 07 facial features. See reviews/relaxed-07.md.",
+    "approval": "User accepted Gate 07 at 807bb01, original eye size and angle."
   },
   {
     "id": "face-no-coat",
@@ -6142,9 +6150,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "91f11347ecc3dfa5191e3d7eac3c173928af981974f41ff5008b74d61b30c6fc",
-    "notes": "Gate 07 facial features. See reviews/relaxed-07.md."
+    "notes": "Gate 07 facial features. See reviews/relaxed-07.md.",
+    "approval": "User accepted Gate 07 at 807bb01, original eye size and angle."
   },
   {
     "id": "face-bare",
@@ -6153,9 +6162,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "b8ccb240595ae190a457c73c2391464b9ef205943bd2383bc759cddffb6f2d78",
-    "notes": "Gate 07 facial features. See reviews/relaxed-07.md."
+    "notes": "Gate 07 facial features. See reviews/relaxed-07.md.",
+    "approval": "User accepted Gate 07 at 807bb01, original eye size and angle."
   },
   {
     "id": "face-no-eyes",
@@ -6164,9 +6174,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "5a1f894e5751a0bde65c31338d490ba5de2f994806d42141bfe5fe2508ddeea9",
-    "notes": "Gate 07 facial features. See reviews/relaxed-07.md."
+    "notes": "Gate 07 facial features. See reviews/relaxed-07.md.",
+    "approval": "User accepted Gate 07 at 807bb01, original eye size and angle."
   },
   {
     "id": "face-no-brows",
@@ -6175,9 +6186,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "d967b17346f7704ccee9c8dd8285151194f7cc6f31dd753b39e6c649fdd8c99f",
-    "notes": "Gate 07 facial features. See reviews/relaxed-07.md."
+    "notes": "Gate 07 facial features. See reviews/relaxed-07.md.",
+    "approval": "User accepted Gate 07 at 807bb01, original eye size and angle."
   },
   {
     "id": "face-no-nose",
@@ -6186,9 +6198,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "681f40ef5805e13a90cfbb51074c4a5d42788c201b95e15df101432f812b9ce4",
-    "notes": "Gate 07 facial features. See reviews/relaxed-07.md."
+    "notes": "Gate 07 facial features. See reviews/relaxed-07.md.",
+    "approval": "User accepted Gate 07 at 807bb01, original eye size and angle."
   },
   {
     "id": "face-no-mouth",
@@ -6197,9 +6210,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "adb4a31de89988542ee3781c77cd06d765edaab3e9b341672e91234c200ef2c7",
-    "notes": "Gate 07 facial features. See reviews/relaxed-07.md."
+    "notes": "Gate 07 facial features. See reviews/relaxed-07.md.",
+    "approval": "User accepted Gate 07 at 807bb01, original eye size and angle."
   },
   {
     "id": "face-eye-l",
@@ -6208,9 +6222,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "89f2f7737c1a03adf250255db4d8e7ad611773157db1a13b60af94c214df7253",
-    "notes": "Gate 07 facial features. See reviews/relaxed-07.md."
+    "notes": "Gate 07 facial features. See reviews/relaxed-07.md.",
+    "approval": "User accepted Gate 07 at 807bb01, original eye size and angle."
   },
   {
     "id": "face-eye-r",
@@ -6219,9 +6234,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "91beb51757bbedc1cd751b3757be86cb6c3b3afa09987a4dc0efeaebc8fbff03",
-    "notes": "Gate 07 facial features. See reviews/relaxed-07.md."
+    "notes": "Gate 07 facial features. See reviews/relaxed-07.md.",
+    "approval": "User accepted Gate 07 at 807bb01, original eye size and angle."
   },
   {
     "id": "face-brow-l",
@@ -6230,9 +6246,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "57899499be42b88dbff017870638b5d1a717d562ed1a6a2545ff222144336d52",
-    "notes": "Gate 07 facial features. See reviews/relaxed-07.md."
+    "notes": "Gate 07 facial features. See reviews/relaxed-07.md.",
+    "approval": "User accepted Gate 07 at 807bb01, original eye size and angle."
   },
   {
     "id": "face-brow-r",
@@ -6241,9 +6258,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "dab89e6037f54e4b29be924629f9e1ee05e15471e702396c479add46479f2d4d",
-    "notes": "Gate 07 facial features. See reviews/relaxed-07.md."
+    "notes": "Gate 07 facial features. See reviews/relaxed-07.md.",
+    "approval": "User accepted Gate 07 at 807bb01, original eye size and angle."
   },
   {
     "id": "face-nose",
@@ -6252,9 +6270,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "70faaacf4f9c0c26074ea8676130c225b8f837acfb3d6fba360451e1c6cbc3c1",
-    "notes": "Gate 07 facial features. See reviews/relaxed-07.md."
+    "notes": "Gate 07 facial features. See reviews/relaxed-07.md.",
+    "approval": "User accepted Gate 07 at 807bb01, original eye size and angle."
   },
   {
     "id": "face-mouth",
@@ -6263,8 +6282,138 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "0505eb341b2cd96356d7f58e6ae1db24bae0d7447ccf228014e32488088960b1",
-    "notes": "Gate 07 facial features. See reviews/relaxed-07.md."
+    "notes": "Gate 07 facial features. See reviews/relaxed-07.md.",
+    "approval": "User accepted Gate 07 at 807bb01, original eye size and angle."
+  },
+  {
+    "id": "amber-90",
+    "path": "assets/front/relaxed/eyes-r1/90.json",
+    "inputs": [
+      "face-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "593e73c61621d2e29a4f231af9d6a9a0ad5e6fc4a3c1f8d9daab8d2122d5c154",
+    "notes": "Amber eye options. See reviews/relaxed-eyes.md."
+  },
+  {
+    "id": "amber-90-lowered",
+    "path": "assets/front/relaxed/eyes-r1/90-lowered.png",
+    "inputs": [
+      "amber-90"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "516233b3b68c907f75195ab5f4fcc8c6a314cbc842e70ed3fce0b64a8d352992",
+    "notes": "Amber eye options. See reviews/relaxed-eyes.md."
+  },
+  {
+    "id": "amber-90-original",
+    "path": "assets/front/relaxed/eyes-r1/90-original.png",
+    "inputs": [
+      "amber-90"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "48a4276fc063e035e37fa4d85c4c2fe5afb5891d209d12af042afc75b3f92d30",
+    "notes": "Amber eye options. See reviews/relaxed-eyes.md."
+  },
+  {
+    "id": "amber-90-raised",
+    "path": "assets/front/relaxed/eyes-r1/90-raised.png",
+    "inputs": [
+      "amber-90"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "b8f601d187403c1f6da7478c46cc4f1bc99d8a84a7a40ff79a81b94c161f0602",
+    "notes": "Amber eye options. See reviews/relaxed-eyes.md."
+  },
+  {
+    "id": "amber-100-lowered",
+    "path": "assets/front/relaxed/eyes-r1/100-lowered.png",
+    "inputs": [
+      "face-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "2b699921227e579613c9a538e28b013941639316bcfd16b88680e539de9efd4c",
+    "notes": "Amber eye options. See reviews/relaxed-eyes.md."
+  },
+  {
+    "id": "amber-100-raised",
+    "path": "assets/front/relaxed/eyes-r1/100-raised.png",
+    "inputs": [
+      "face-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "236ca013f7746e2aab9770ba710e327eadc5c5dc4083c4c2554b7d37af1005e9",
+    "notes": "Amber eye options. See reviews/relaxed-eyes.md."
+  },
+  {
+    "id": "amber-110",
+    "path": "assets/front/relaxed/eyes-r1/110.json",
+    "inputs": [
+      "face-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "dbdf2ae2d9689dce66946744a5f831073feb6d683c64a33d8ce9e3cb53d5f3fd",
+    "notes": "Amber eye options. See reviews/relaxed-eyes.md."
+  },
+  {
+    "id": "amber-110-lowered",
+    "path": "assets/front/relaxed/eyes-r1/110-lowered.png",
+    "inputs": [
+      "amber-110"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "2e2c506863030c560e6e81d812006152654a6368e1540288442862b7301ba1c4",
+    "notes": "Amber eye options. See reviews/relaxed-eyes.md."
+  },
+  {
+    "id": "amber-110-original",
+    "path": "assets/front/relaxed/eyes-r1/110-original.png",
+    "inputs": [
+      "amber-110"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "06edeaa33af1985830430a68b26c7e07c2e1b6b1d8f09097b8ceed9728da9e62",
+    "notes": "Amber eye options. See reviews/relaxed-eyes.md."
+  },
+  {
+    "id": "amber-110-raised",
+    "path": "assets/front/relaxed/eyes-r1/110-raised.png",
+    "inputs": [
+      "amber-110"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "e2ce96753a10f0054587c813ad81b95b0d24b8cf8be5716e3dea1104be079be5",
+    "notes": "Amber eye options. See reviews/relaxed-eyes.md."
+  },
+  {
+    "id": "amber-comparison",
+    "path": "assets/front/relaxed/eyes-r1/sheet.png",
+    "inputs": [
+      "amber-90-lowered",
+      "amber-90-original",
+      "amber-90-raised",
+      "amber-100-lowered",
+      "face-assembly",
+      "amber-100-raised",
+      "amber-110-lowered",
+      "amber-110-original",
+      "amber-110-raised"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "42d1ed66d6692e41d6911383dd2eda201a44731a7373462160cde66955922029",
+    "notes": "Amber eye options. See reviews/relaxed-eyes.md."
   }
 ]

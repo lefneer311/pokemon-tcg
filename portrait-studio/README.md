@@ -1,6 +1,6 @@
 # Portrait Studio
 
-**Gate 07 awaiting review.** [Amber facial features R1](reviews/relaxed-07.md) on relaxed-r1. Hold accessories pending expression and fit approval.
+**Gate 07 base approved.** [Amber eye options](reviews/relaxed-eyes.md) await review before accessories.
 
 Read [milestones](PLAN.md), [fitting](FIT.md), [review](REVIEW.md) and the [Academy guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written direction. See [local editor](AUTHORING.md) for launch, controls and limitations. See [Krita and batch validation](KRITA.md) for export conventions, fit profiles and combination review sheets.
 

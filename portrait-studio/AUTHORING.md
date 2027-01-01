@@ -60,3 +60,19 @@ Polygon checks use pixel centers with left-inclusive, right-exclusive scanlines.
 **Check selected layer** switches the canvas to an isolated, read-only diagnostic at native registration. Cyan marks insufficient coverage and pink marks excess. Gold lines connect failed contacts to their target rings. Zoom for inspection. **Save diagnostic PNG** downloads that view. **Export PNG** still renders the ordinary guide-free preview selected in the toolbar. Use **Return to preview** to resume fitting. Editing the fit dismisses the diagnostic.
 
 The editor inspects the current editable rules. Run [combination review](KRITA.md#combination-review) against a separate reviewed profile to test actual layer interactions.
+
+### Paired eyes
+
+For every style save three native fitting projects at the original angle
+(90%, 100%, 110%). Use the original project for 100%. Paint separate,
+full-canvas left and right layers at the doll's resolution. Assign exactly
+one layer per Pupil L and Pupil R contact at its matching landmark. Start
+at identity with editable, unmeshed foreground layers. Keep alternate
+styles in separate projects so the pupil contacts are unambiguous.
+
+Under **Paired eyes**, choose Size and Outer corners. Lowered and Raised
+turn the two eyes in opposite directions by 5° around their own pupils.
+Save retains the selection. Each change is one undo step. Only the pupils
+are fixed during variation. Returning to 100% Original restores the other
+contacts. Check all nine exports for clearance at the brows and nose,
+lash clipping and natural gaze before approving a style.

@@ -1,3 +1,4 @@
+import { applyEyes, eyePair, sizes, tilts } from "./eyes.mjs";
 import { verify } from "./production.mjs";
 import { runs, regions, profile } from "./profile.mjs";
 import {
@@ -579,7 +580,32 @@ for (const id of ["guides", "zoom", "mode"])
     draw();
   };
 
+for (const size of sizes) el("eyeSize").add(new Option(size + "%", size));
+for (const tilt of tilts) {
+  const label = tilt ? (tilt > 0 ? "Raised" : "Lowered") + " 5°" : "Original";
+  el("eyeTilt").add(new Option(label, tilt));
+}
+function eyeControls() {
+  const pair = eyePair(project);
+  el("eyes").hidden = !pair;
+  if (!pair) return;
+  const [{ layer: left }, { layer: right }] = pair;
+  el("eyeSize").value = left.sx === right.sx
+    ? sizes.find(s => s / 100 === left.sx) ?? "" : "";
+  el("eyeTilt").value = left.angle === -right.angle ? left.angle : "";
+}
+el("eyeSize").onchange = el("eyeTilt").onchange = () => {
+  const next = applyEyes(project, Number(el("eyeSize").value || 100),
+    Number(el("eyeTilt").value));
+  validate(next);
+  checkpoint();
+  next.layers.forEach((l, i) => images.set(l, images.get(project.layers[i])));
+  project = next;
+  cancel();
+  refresh();
+};
 function refresh() {
+  eyeControls();
   mapControls();
   el("undo").disabled = !history.length;
   el("redo").disabled = !future.length;
