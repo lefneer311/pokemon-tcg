@@ -56,11 +56,11 @@ export const leagueLineups = new Map([
   ['Sabrina', ['Saffron City Gym', 'marsh', '#ffa2cb', [['gym2-55','rear'],['gym2-58','middle'],['gym2-16','front']]]],
   ['Blaine', ['Cinnabar Island Gym', 'volcano', '#ffad68', [['gym2-32','rear'],['gym2-31','middle'],['gym2-1','front']]]],
   ['Giovanni', ['Viridian City Gym', 'earth', '#ffc073', [['gym2-42','rear'],['gym2-44','middle'],['gym2-45','front']]]],
-  ['Lorelei', ['Elite Four  ·  I', null, '#96efff', []]],
-  ['Bruno', ['Elite Four  ·  II', null, '#ffc492', []]],
-  ['Agatha', ['Elite Four  ·  III', null, '#cdb1ff', []]],
-  ['Lance', ['Elite Four  ·  IV', null, '#ffab98', []]],
-  ['Champion Gary', ['Kanto Champion', null, '#ffdf75', []]],
+  ['Lorelei', ['Elite Four  ·  I', null, '#96efff', [['base3-2','rear'],['base1-25','middle'],['base3-10','front']]]],
+  ['Bruno', ['Elite Four  ·  II', null, '#ffc492', [['base1-7','rear'],['base3-7','middle'],['base1-8','front']]]],
+  ['Agatha', ['Elite Four  ·  III', null, '#cdb1ff', [['base3-34','rear'],['base3-6','middle'],['base3-5','front']]]],
+  ['Lance', ['Elite Four  ·  IV', null, '#ffab98', [['base1-6','rear'],['base1-18','middle'],['base3-4','front']]]],
+  ['Champion Gary', ['Kanto Champion', null, '#ffdf75', [['base4-19','rear'],['base4-63','middle'],['base4-46','front']]]],
 ]);
 for (const [name, [,badge,,approved]] of leagueLineups) {
   const members = approved.map(([id,role])=>({

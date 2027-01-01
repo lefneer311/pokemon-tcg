@@ -297,14 +297,23 @@ const garden = entrance(route.find(r=>r.name==='Erika'));
 assert.deepEqual(new Set(celadonCast.map(c=>c.id)),new Set(garden.cards.map(c=>c.id)));
 for (const src of brockSources(garden.cards,celadonPaintings,celadonCast)) await access("public/"+src.url);
 
-assert.equal(leagueLineups.size,9);
+const expectedTeams = {
+  'Koga': ['gym2-9', 'gym2-47', 'gym2-50'],
+  'Sabrina': ['gym2-55', 'gym2-58', 'gym2-16'],
+  'Blaine': ['gym2-32', 'gym2-31', 'gym2-1'],
+  'Giovanni': ['gym2-42', 'gym2-44', 'gym2-45'],
+  'Lorelei': ['base3-2', 'base1-25', 'base3-10'],
+  'Bruno': ['base1-7', 'base3-7', 'base1-8'],
+  'Agatha': ['base3-34', 'base3-6', 'base3-5'],
+  'Lance': ['base1-6', 'base1-18', 'base3-4'],
+  'Champion Gary': ['base4-19', 'base4-63', 'base4-46'],
+};
+assert.equal(leagueLineups.size, Object.keys(expectedTeams).length);
 for (const [name,[,,accent,approved]] of leagueLineups) {
   const scene=route.find(s=>s.name===name);
   assert.ok(entrance(scene).cards.length);
-  assert.deepEqual(approved, name === 'Koga' ? [['gym2-9','rear'],['gym2-47','middle'],['gym2-50','front']] :
-    name === 'Sabrina' ? [['gym2-55','rear'],['gym2-58','middle'],['gym2-16','front']] :
-    name === 'Blaine' ? [['gym2-32','rear'],['gym2-31','middle'],['gym2-1','front']] :
-    name === 'Giovanni' ? [['gym2-42','rear'],['gym2-44','middle'],['gym2-45','front']] : []);
+  assert.deepEqual(approved.map(([id]) => id), expectedTeams[name], name);
+  assert.deepEqual(approved.map(([,role]) => role), ['rear','middle','front'], name);
   for (const [id] of approved) {
     assert.ok(entrance(scene).cards.some(card => card.id === id));
     await access('public/art/entrances/' + id + '.webp');
