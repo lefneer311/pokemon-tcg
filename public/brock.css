@@ -139,10 +139,6 @@
 
 /* League portraits. Leave room for the VS skip control and the supporter row. */
 [data-league] .pw-cutout {transform:none}
-[data-league="Bruno"] .pw-front .pw-cutout {
-  object-position:center;
-  transform:translateY(-6%) rotate(54deg);
-}
 [data-league] .pw-caption strong {font-size:min(5.65cqw,10cqh)}
 [data-league] .pw-caption small,[data-league] .pw-roster b {color:var(--accent)}
 [data-league] .pw-roster {border-color:var(--accent);letter-spacing:.11em}
