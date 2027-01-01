@@ -1,6 +1,6 @@
 # Local fitting desk
 
-From the repository root run `node portrait-studio/serve.mjs` with Node 22+ and open http://127.0.0.1:4173/ on the same machine. Append a port number to change it. Stop with Ctrl+C. The server only serves the editor. Files are read in the browser and downloads are local. There is no autosave.
+From the repository root run `node portrait-studio/serve.mjs` with Node 22+ and open http://127.0.0.1:4173/ on the same machine. Append a port number to change it. Stop with Ctrl+C. The local server serves the desk, player preview, approved pilot project and two named scenes. Files are read in the browser and downloads are local. There is no autosave.
 
 This prototype is for software testing until the anatomy and map gates pass. Use the [browser test](tools/browser_check.py) for synthetic inputs. The editor cannot grant approval or verify registry membership. Follow [review](REVIEW.md) before importing production files.
 
@@ -95,3 +95,9 @@ Both braid fits share Hair and Ribbon. Use braid and bow with the coat. For ligh
 To regenerate this pose's masks from the pinned R6 inputs with Node 22+ and ImageMagick, run `node portrait-studio/relaxed-dyes.mjs > /tmp/portrait.json` from the repository root. Inspect new output before registering it. Do not reuse these pigment thresholds, button centers or masks on another pose.
 
 The desk corrects the two original relaxed-r1 iris masks when opening older palette projects. Both the source digest and the mask digest must match. Save a new copy to retain the correction. Reopening the corrected copy skips the migration. Historical PNG exports stay unchanged.
+
+## Player preview
+
+Open http://127.0.0.1:4173/player.html on the same server. Allow time for the full resolution project to decode. This studio mockup starts with the approved relaxed doll and Gate 10 colors. Select a wardrobe, hairstyle, accessories, eye fit and pigments. The braid and bow follow the outer garment. Switch scenery below the portrait. Transparent PNG always excludes the background.
+
+Save choices writes one slot on this browser origin (including port). Reload or use Restore saved to discard unsaved changes. Export JSON for a portable copy, then Import JSON on another device running the same catalog. Import only previews the choices until you save. Version 1 contains selections and color overrides, with no paint, file paths or transforms. It cannot open fitting projects or game saves. Clearing site data removes the local slot.

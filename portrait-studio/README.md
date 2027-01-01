@@ -1,6 +1,6 @@
 # Portrait Studio
 
-**Gate 10 awaits [iris clearance review](reviews/relaxed-10c.md).** Gate 09 approved at 85651ac. Preserve [both wardrobe fits](reviews/relaxed-09f.md).
+**Gate 11 awaits [scene and player review](reviews/relaxed-11.md).** Gate 10 approved at 3bb36e6. Preserve [iris clearance](reviews/relaxed-10c.md) and [both wardrobe fits](reviews/relaxed-09f.md).
 
 Read [milestones](PLAN.md), [fitting](FIT.md), [review](REVIEW.md) and the [Academy guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written direction. See [local editor](AUTHORING.md) for launch, controls and limitations. See [Krita and batch validation](KRITA.md) for export conventions, fit profiles and combination review sheets.
 

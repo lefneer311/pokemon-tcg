@@ -229,3 +229,4 @@ canvas {
 #palette .row input[type="number"] { display: block; padding: 6px 2px 6px 6px; }
 #palette #colorState { color: #c3cfda; font-size: 12px; }
 #palette button { padding: 7px 4px; }
+header a { color: var(--mint); }

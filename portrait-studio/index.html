@@ -14,6 +14,7 @@
     <header>
       <strong>Portrait Studio</strong><small>FITTING DESK</small>
       <div class="row">
+        <a href="/player.html" target="_blank" rel="noopener">Player preview</a>
         <button id="open">Open project</button
         ><button id="save">Save project</button
         ><button id="export" class="primary">Export PNG</button>
@@ -37,27 +38,7 @@
         <div id="points"></div>
         <h2>03 &nbsp; Components</h2>
         <button id="add">+ Import draft PNG</button>
-        <fieldset id="palette" hidden>
-          <legend>Material colors</legend>
-          <label>Palette<select id="preset"></select></label>
-          <label>Component and material<select id="piece"></select></label>
-          <label id="linkRow"><input id="linkColor" type="checkbox"> <span></span></label>
-          <div id="colorState"></div>
-          <div class="row">
-            <input type="color" id="swatch" aria-label="Color picker">
-            <input id="hexColor" aria-label="Hex color" placeholder="#RRGGBB" maxlength="7" autocomplete="off">
-          </div>
-          <div class="row">
-            <label>R<input id="red" type="number" min="0" max="255"></label>
-            <label>G<input id="green" type="number" min="0" max="255"></label>
-            <label>B<input id="blue" type="number" min="0" max="255"></label>
-          </div>
-          <button id="applyColor" class="primary">Apply color</button>
-          <div class="row">
-            <button id="resetPiece">Reset piece</button>
-            <button id="resetColors">Reset all</button>
-          </div>
-        </fieldset>
+        <div id="colorPanel"></div>
         <fieldset id="eyes" hidden>
           <legend>Paired eyes</legend>
           <label>Size <select id="eyeSize"></select></label>

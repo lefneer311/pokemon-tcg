@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "catalog": "relaxed-r1/dye-r3",
+  "scene": "woodland",
+  "outfit": "vest",
+  "hair": "braid",
+  "size": 110,
+  "tilt": 10,
+  "fringe": true,
+  "glasses": false,
+  "chain": true,
+  "left": true,
+  "right": true,
+  "colors": [
+    "#d79952",
+    "#845132",
+    "#428259",
+    "#efd6ac",
+    "#326462",
+    "#79a997",
+    "#884632",
+    "#512638",
+    "#e3aa51",
+    "#297069",
+    "#654129",
+    "#b97a34",
+    "#5b8951",
+    null,
+    null
+  ],
+  "detached": {
+    "[\"studio.front.chain.png\",11]": "#b97a34",
+    "[\"studio.front.eye-r.png\",2]": "#428259",
+    "[\"studio.front.braid.png\",0]": "#d79952"
+  }
+}

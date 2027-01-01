@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+<title>Player portrait · Academy</title>
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<header><strong>Academy</strong><small>Player portrait</small><a href="/">Fitting desk</a></header>
+<p role="status" id="notice">Preparing the painted layers…</p>
+<main hidden>
+<section id="look">
+  <h2>01 &nbsp; Appearance</h2>
+  <label>Outfit<select id="outfit"></select></label>
+  <label>Hair<select id="hair"></select></label>
+  <div class="row">
+    <label>Eye size<select id="size"></select></label>
+    <label>Eye tilt<select id="tilt"></select></label>
+  </div>
+  <div id="extras"></div>
+  <h2>02 &nbsp; Pigments</h2>
+  <div id="colorPanel"></div>
+</section>
+<section id="portrait">
+  <canvas id="full" width="1254" height="1254" aria-label="Full player portrait"></canvas>
+  <div id="scenes" role="group" aria-label="Scene"></div>
+  <div class="row">
+    <button id="png">Portrait PNG</button><button id="clear">Transparent PNG</button>
+  </div>
+  <div class="row">
+    <button id="savePlayer" class="primary">Save choices</button><button id="restore">Restore saved</button>
+    <button id="out">Export JSON</button><button id="in">Import JSON</button>
+    <input type="file" id="file" accept=".json" hidden>
+  </div>
+  <p>Save in this browser or export your choices to use on another device.</p>
+</section>
+<section id="previews">
+  <h2>03 &nbsp; Game sizes</h2>
+  <div id="versus"><small>Versus · 340</small><canvas width="340" height="340" aria-label="Versus"></canvas><b>Player</b></div>
+  <div id="slots"></div>
+</section>
+</main>
+<script type="module" src="player.mjs"></script>
+</body>
+</html>

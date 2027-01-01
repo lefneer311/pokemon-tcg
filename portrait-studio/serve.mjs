@@ -1,8 +1,22 @@
-// Explicit allowlist keeps the studio registry and project assets off the server.
+// Only the approved pilot and two named scene files are exposed to the local preview.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 
+const art = new Map([
+  ["/pilot.json","assets/front/relaxed/dye-r3/custom.json"],
+  ["/harbour.png","assets/shared/scenes-r1/harbour.png"],
+  ["/woodland.png","assets/shared/scenes-r1/woodland.png"],
+]);
 const files = new Map([
+  ["/player.html","text/html"],
+  ["/player.css","text/css"],
+  ["/player.mjs","text/javascript"],
+  ["/layer-paint.mjs","text/javascript"],
+  ["/choices.mjs","text/javascript"],
+  ["/color-panel.mjs","text/javascript"],
+  ["/pilot.json","application/json"],
+  ["/harbour.png","image/png"],
+  ["/woodland.png","image/png"],
   ["/", "text/html"],
   ["/studio.css", "text/css"],
   ["/studio.mjs", "text/javascript"],
@@ -23,7 +37,7 @@ const server = createServer(async (req, res) => {
   try {
     const data = await readFile(
       new URL(
-        req.url === "/" ? "index.html" : req.url.slice(1),
+        art.get(req.url) ?? (req.url === "/" ? "index.html" : req.url.slice(1)),
         import.meta.url,
       ),
     );

@@ -1,5 +1,6 @@
 import {irisGuide, trimIris} from "./iris.mjs";
-import {binding, linked, pigment, hex, rgb, tint, link, resetPiece, presetColors} from "./colors.mjs";
+import {showColors} from "./color-panel.mjs";
+import {images,decode,paintLayer} from "./layer-paint.mjs";
 import { applyEyes, eyePair, sizes, tilts } from "./eyes.mjs";
 import { verify } from "./production.mjs";
 import { runs, regions, profile } from "./profile.mjs";
@@ -9,8 +10,6 @@ import {
   interior,
   validMesh,
   warp,
-  applyMask,
-  deform,
 } from "./effects.mjs";
 import {
   placement,
@@ -25,7 +24,7 @@ import {
 
 const el = (id) => document.getElementById(id);
 const canvas = document.querySelector("canvas");
-const images = new WeakMap();
+
 const history = [],
   future = [];
 let project,
@@ -99,43 +98,6 @@ for (const [key, title] of Object.entries(fields)) {
   el("fields").append(label);
 }
 
-const cache = new WeakMap();
-function surface(l, cutActive) {
-  const palette = project.palette;
-  const dyes = palette?.masks.filter(m => m.name === l.name && pigment(palette,m)) ?? [];
-  const key = dyes.map(m => m.channel + pigment(palette,m)).join(",");
-  const image = images.get(l);
-  if (!dyes.length && !l.mesh && !l.masks?.some((m) => m?.enabled)) return image;
-  const saved = cache.get(image);
-  if (saved && saved.key === key && saved.mesh === l.mesh && saved.masks === l.masks && saved.cutActive === cutActive)
-    return saved.output;
-  const output = saved?.output ?? document.createElement("canvas");
-  if (!saved) {
-    output.width = l.width;
-    output.height = l.height;
-  }
-  const ctx = output.getContext("2d", { willReadFrequently: true });
-  function read(img) {
-    ctx.clearRect(0, 0, l.width, l.height);
-    ctx.drawImage(img, 0, 0);
-    return ctx.getImageData(0, 0, l.width, l.height).data;
-  }
-  // Pin drags only change geometry. Reuse the masked source, never the last warp.
-  let pixels = saved?.pixels;
-  if (!pixels || saved.key !== key || saved.masks !== l.masks || saved.cutActive !== cutActive) {
-    pixels = read(image);
-    for (const m of l.masks ?? [])
-      if (m?.enabled && (!m.whenApproved || cutActive)) applyMask(pixels, read(images.get(m)), m);
-    for (const m of dyes) applyMask(pixels, read(images.get(m)), {color:pigment(palette,m)}, m.pivot);
-  }
-  ctx.putImageData(
-    new ImageData(l.mesh ? deform(l, pixels) : pixels, l.width, l.height),
-    0,
-    0,
-  );
-  cache.set(image, { output, pixels, key, cutActive, mesh: l.mesh, masks: l.masks });
-  return output;
-}
 const slot = () => el("slot").selectedIndex;
 const activeMask = () => current()?.masks?.[slot()];
 function setMask(m) {
@@ -458,13 +420,7 @@ function render(target, mode, guide, stack) {
   ctx.clearRect(0, 0, target.width, target.height);
   const active = new Set();
   function paint(layer, ctx = target.getContext("2d")) {
-    ctx.save();
-    if (layer !== doll) {
-      ctx.setTransform(...matrix(layer));
-      ctx.globalAlpha = layer.opacity;
-    }
-    ctx.drawImage(layer === doll ? images.get(layer) : surface(layer, active.has(layer.masks?.[0]?.whenApproved)), 0, 0);
-    ctx.restore();
+    paintLayer(ctx,layer,doll,active,project.palette);
   }
   if (mode === "Isolate") {
     if (current()) paint(current());
@@ -611,80 +567,12 @@ el("eyeSize").onchange = el("eyeTilt").onchange = () => {
   refresh();
 };
 function paletteControls() {
-  const p = project?.palette;
-  el("palette").hidden = !p;
-  if (!p) return;
-  function set(palette) {
+  showColors(project?.palette, palette => {
     checkpoint();
     project = {...project, palette};
     cancel();
     refresh();
-  }
-  const preset = el("preset"), piece = el("piece");
-  const options = [{name:"Original",colors:p.names.map(()=>null)}, ...p.presets];
-  preset.replaceChildren(...options.map(o => new Option(o.name)),new Option("Custom"));
-  preset.lastChild.disabled = true;
-  const index = options.findIndex(o => o.colors.every((v,i) => v === p.colors[i]) &&
-    p.masks.every(m => pigment(p,m) === o.colors[m.channel]));
-  preset.selectedIndex = index < 0 ? options.length : index;
-  preset.onchange = () => set(presetColors(p,options[preset.selectedIndex].colors));
-
-  const previous = piece.value;
-  const masks = [...p.masks].sort((a,b) => a.channel-b.channel);
-  piece.replaceChildren(...masks.map(m => {
-    const part = m.name.replace(/^studio\.(front|rear)\./,"").replace(/\.png$/,"");
-    return new Option(part+" · "+p.names[m.channel],binding(m));
-  }));
-  if (masks.some(m => binding(m) === previous)) piece.value = previous;
-  piece.onchange = paletteControls;
-  const m = masks[piece.selectedIndex];
-  const peers = masks.filter(other => other.channel === m.channel);
-  const shared = peers.length > 1;
-  el("linkRow").hidden = !shared;
-  el("linkRow").querySelector("span").textContent = "Link to "+p.names[m.channel];
-  el("linkColor").checked = linked(p,m);
-  el("linkColor").onchange = e => set(link(p,m,e.target.checked));
-  const current = pigment(p,m);
-  el("colorState").textContent = (current ?? "Original paint") + (shared && linked(p,m)
-    ? " · "+peers.filter(other => linked(p,other)).length+" linked" : " · Independent");
-  const picker = el("swatch"), code = el("hexColor");
-  const fields = ["red","green","blue"].map(el);
-  function sync(value, editing) {
-    for (const input of [code,...fields]) input.setCustomValidity("");
-    picker.value = value ?? "#808080";
-    if (editing !== code) code.value = value ?? "";
-    fields.forEach((field,i) => {
-      if (!fields.includes(editing)) field.value = value ? parseInt(value.slice(1+2*i,3+2*i),16) : "";
-    });
-  }
-  sync(current);
-  let read = () => hex(code.value);
-  function edit(input,parse) {
-    input.oninput = () => {
-      read = parse;
-      input.setCustomValidity("");
-      try {
-        const value = read();
-        sync(value,input);
-      } catch (error) {
-        input.setCustomValidity(error.message);
-      }
-    };
-    input.onkeydown = e => {
-      if (e.key === "Enter") { e.preventDefault(); el("applyColor").click(); }
-    };
-  }
-  edit(code,() => hex(code.value));
-  fields.forEach(field => edit(field,() => rgb(fields.map(f => f.value))));
-  picker.oninput = () => { sync(picker.value); read = () => picker.value; };
-  picker.onchange = () => set(tint(p,m,picker.value));
-  el("applyColor").onclick = () => {
-    try { set(tint(p,m,read())); }
-    catch (error) { message(error.message); el("colorState").textContent = error.message; }
-  };
-  el("resetPiece").disabled = current === null;
-  el("resetPiece").onclick = () => set(resetPiece(p,m));
-  el("resetColors").onclick = () => set({...p, colors:options[0].colors, detached:{}});
+  });
 }
 function refresh() {
   paletteControls();
@@ -1057,14 +945,6 @@ el("export").onclick = () => {
   render(target, mode, false);
   target.toBlob((blob) => download(blob, mode + ".png"));
 };
-async function decode(raster) {
-  const img = new Image();
-  img.src = raster.src;
-  await img.decode();
-  if (img.naturalWidth !== raster.width || img.naturalHeight !== raster.height)
-    throw Error("PNG dimensions changed.");
-  images.set(raster, img);
-}
 async function loadSelection(mask) {
   await decode(mask);
   const guide = await irisGuide(mask);

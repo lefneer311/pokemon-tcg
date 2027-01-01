@@ -8476,5 +8476,122 @@
     "status": "draft",
     "sha256": "24c945bf3afe139a6cc2f3b085157e39db04bfff0959bb628f6b3ac83f1ad3db",
     "notes": "Gate 10. See reviews/relaxed-10c.md."
+  },
+  {
+    "id": "preview11-harbour-art",
+    "path": "assets/shared/scenes-r1/harbour.png",
+    "origin": "new",
+    "inputs": [],
+    "sha256": "9e826eaf87485ca14d07fdb70a5e268757cfee4c7960bbde342133dbe0d0c75b",
+    "status": "draft",
+    "notes": "Gate 11. See reviews/relaxed-11.md."
+  },
+  {
+    "id": "preview11-woodland-art",
+    "path": "assets/shared/scenes-r1/woodland.png",
+    "origin": "new",
+    "inputs": [],
+    "sha256": "df179278429a292deb33c96f0f08d3c7630698c68efdf6378ab3628911e6ffa1",
+    "status": "draft",
+    "notes": "Gate 11. See reviews/relaxed-11.md."
+  },
+  {
+    "id": "preview11-choices",
+    "path": "assets/front/relaxed/player-r1/choices.json",
+    "origin": "derived",
+    "inputs": [
+      "iris-project"
+    ],
+    "sha256": "f51761519b39bff613564f51ca53570dbdb517ba531d6fb41c4efb94d82fc718",
+    "status": "draft",
+    "notes": "Gate 11. See reviews/relaxed-11.md."
+  },
+  {
+    "id": "preview11-subject",
+    "path": "assets/front/relaxed/player-r1/subject.png",
+    "origin": "derived",
+    "inputs": [
+      "iris-project"
+    ],
+    "sha256": "181abb0978eba4c126ddfea466890108959c28e16a12366c71426f4496fc72a2",
+    "status": "draft",
+    "notes": "Gate 11. See reviews/relaxed-11.md."
+  },
+  {
+    "id": "preview11-harbour",
+    "path": "assets/front/relaxed/player-r1/harbour.png",
+    "origin": "derived",
+    "inputs": [
+      "iris-project",
+      "preview11-harbour-art"
+    ],
+    "sha256": "725fd39a9e31aea9a66111fed73290bc6bece32048d5465d90a13093459faeb3",
+    "status": "draft",
+    "notes": "Gate 11. See reviews/relaxed-11.md."
+  },
+  {
+    "id": "preview11-woodland",
+    "path": "assets/front/relaxed/player-r1/woodland.png",
+    "origin": "derived",
+    "inputs": [
+      "iris-project",
+      "preview11-woodland-art"
+    ],
+    "sha256": "615220137bbd61ed1c9f502936f6c2c598340b5a4b60c045b524a37ce0eb7199",
+    "status": "draft",
+    "notes": "Gate 11. See reviews/relaxed-11.md."
+  },
+  {
+    "id": "preview11-trail",
+    "path": "assets/front/relaxed/player-r1/trail.png",
+    "origin": "derived",
+    "inputs": [
+      "iris-project",
+      "preview11-woodland-art",
+      "preview11-choices"
+    ],
+    "sha256": "5a64e1d29778b973c694238d6d4629bc5bbe187b31bf1346303bc63ed7eb5d40",
+    "status": "draft",
+    "notes": "Gate 11. See reviews/relaxed-11.md."
+  },
+  {
+    "id": "preview11-desk",
+    "path": "assets/front/relaxed/player-r1/desk.png",
+    "origin": "derived",
+    "inputs": [
+      "iris-project",
+      "preview11-harbour-art",
+      "preview11-woodland-art"
+    ],
+    "sha256": "a86f58e35ffcb0a63b4bd8dd7cafab736fc2136db8bac7f1380627fbe50a911f",
+    "status": "draft",
+    "notes": "Gate 11. See reviews/relaxed-11.md."
+  },
+  {
+    "id": "preview11-phone",
+    "path": "assets/front/relaxed/player-r1/phone.png",
+    "origin": "derived",
+    "inputs": [
+      "iris-project",
+      "preview11-harbour-art",
+      "preview11-woodland-art",
+      "preview11-choices"
+    ],
+    "sha256": "4c9268834cf866eca0893768da9d94c72d297c4662fcce21aaa8313a13cc1271",
+    "status": "draft",
+    "notes": "Gate 11. See reviews/relaxed-11.md."
+  },
+  {
+    "id": "preview11-slots",
+    "path": "assets/front/relaxed/player-r1/slots.png",
+    "origin": "derived",
+    "inputs": [
+      "iris-project",
+      "preview11-woodland-art",
+      "preview11-choices"
+    ],
+    "sha256": "9af650c48aa6870b7cbcfab7e3c6e3123f947543f1f6936c4bdbe77221289c0e",
+    "status": "draft",
+    "notes": "Gate 11. See reviews/relaxed-11.md."
   }
 ]

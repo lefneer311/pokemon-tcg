@@ -1,4 +1,4 @@
-"""Exercise the real offline UI. All inputs are ephemeral solid pixel buffers."""
+"""Exercise the offline editor with synthetic inputs and the registered player preview."""
 import base64
 import hashlib
 import json
@@ -284,11 +284,43 @@ def run(p, url):
     browser.close()
 
 
+def player_check(p, url):
+    browser = p.chromium.launch(executable_path=shutil.which("chromium"))
+    page = browser.new_page()
+    page.set_default_timeout(90000)
+    root = ROOT / "assets/front/relaxed"
+    evidence = root / "player-r1"
+
+    def pixels():
+        data = page.locator("#full").evaluate("c=>c.toDataURL().split(',')[1]")
+        return base64.b64decode(data)
+
+    page.goto(url + "player.html")
+    page.wait_for_selector("main:not([hidden])")
+    page.click("[data-scene=transparent]")
+    assert pixels() == (root / "dye-r3/custom.png").read_bytes()
+    page.set_input_files("#file", evidence / "choices.json")
+    page.wait_for_function("document.querySelector('#notice').textContent.includes('restored')")
+    expected = pixels()
+    assert expected == (evidence / "trail.png").read_bytes()
+    page.click("#savePlayer")
+    page.click("[data-scene=harbour]")
+    page.reload()
+    page.wait_for_selector("main:not([hidden])")
+    assert pixels() == expected
+    page.set_input_files("#file", {"name":"bad.json", "mimeType":"application/json", "buffer":b"{}"})
+    page.wait_for_function("document.querySelector('#notice').textContent.includes('Incompatible')")
+    assert pixels() == expected
+    browser.close()
+
+
 if __name__ == "__main__":
     server=subprocess.Popen(["node", "serve.mjs", "0"],cwd=ROOT,stdout=subprocess.PIPE,text=True)
     try:
         with sync_playwright() as playwright:
-            run(playwright,server.stdout.readline().strip())
+            url = server.stdout.readline().strip()
+            run(playwright, url)
+            player_check(playwright, url)
         print("Browser checks passed")
     finally:
         server.terminate()
