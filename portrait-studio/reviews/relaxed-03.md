@@ -18,4 +18,4 @@ cmp "$library/templates/relaxed-r1.json" portrait-studio/assets/front/relaxed/li
 - Checked front clearance at Eye clearance L and Jaw shadow, opaque coverage at Arm interior L and rear coverage at all three. Bare, rear, front and both passed with zero failed pixels and successful doll restoration. Generated diagnostic sheets in scratch storage.
 - Simulated a review decision in the disposable library, composed and forked the first revision, then synced a changed native export with mask refresh. Source pixels changed while mesh and masks matched. The rejected child could not compose. Recomposition of its parent was byte-identical.
 
-No test component, decision or rendered sheet enters the production library. Gate 03 awaits user review. Hold Gate 04 shirt work until authorized.
+No test component, decision or rendered sheet enters the production library. User approved Gate 03 at 993bab1 and authorized Gate 04.

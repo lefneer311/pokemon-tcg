@@ -1,0 +1,42 @@
+{
+  "doll_sha256": "2b4b1bda1bdefec4a99933f13298340b6298d87d725f04fd43a4f8d18e07b4ba",
+  "layers": [
+    {
+      "name": "studio.front.ivory.png",
+      "sha256": "6b7c475fc97c6fecbe08bfd50c5154914d67d82169bc367e2ec38e43efd3b209",
+      "errors_px": {
+        "Shoulder L": 2.2737367544323206e-13,
+        "Shoulder R": 0.0,
+        "Sternum": 1.1368683772161603e-13,
+        "Placket": 1.1368683772161603e-13
+      },
+      "max_px": 2.2737367544323206e-13,
+      "file": "layer-000.png",
+      "failures": [],
+      "export_sha256": "fd0f860706604d73f3aff25c99783482b46b5294987996d0f7cfcaf00d54337e"
+    }
+  ],
+  "failures": [],
+  "project_sha256": "640361d3a3aa073f2aa077f507d43cf777ae508e33e043add44153d3d0623ac7",
+  "restored": true,
+  "combinations": [
+    {
+      "file": "case-000.png",
+      "layers": [],
+      "visible_pixels": {},
+      "failures": [],
+      "failed_pixels": 0
+    },
+    {
+      "file": "case-001.png",
+      "layers": [
+        "studio.front.ivory.png"
+      ],
+      "visible_pixels": {
+        "studio.front.ivory.png": 318338
+      },
+      "failures": [],
+      "failed_pixels": 0
+    }
+  ]
+}

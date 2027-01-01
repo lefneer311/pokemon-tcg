@@ -5290,5 +5290,85 @@
     "sha256": "089f5ce53f75bd4f514677ca88d203603c27c5400a2b65d8476db0ddf36f6005",
     "notes": "Layer-free library master. See reviews/relaxed-03.md.",
     "approval": "User authorized freezing the approved Milestone 02 map at 9c614b5. No component approval."
+  },
+  {
+    "id": "shirt-source",
+    "path": "assets/front/relaxed/shirt-r1/source.png",
+    "inputs": [
+      "relaxed-doll-r1"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "8808e4fd5d04a10f75b549c8064fe7bf5dcd536ab7d236f9ae2c010d41e21819",
+    "notes": "Relaxed R1 ivory shirt, Gate 04. See reviews/relaxed-04.md."
+  },
+  {
+    "id": "shirt-master",
+    "path": "assets/front/relaxed/shirt-r1/shirt.kra",
+    "inputs": [
+      "relaxed-doll-r1",
+      "shirt-source"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "384ed371925bb6b515cadc83b1be39d739ab5c6e910ddaca23c02881f464fb10",
+    "notes": "Relaxed R1 ivory shirt, Gate 04. See reviews/relaxed-04.md."
+  },
+  {
+    "id": "shirt-project",
+    "path": "assets/front/relaxed/shirt-r1/project.json",
+    "inputs": [
+      "relaxed-template-r1",
+      "shirt-master"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "640361d3a3aa073f2aa077f507d43cf777ae508e33e043add44153d3d0623ac7",
+    "notes": "Relaxed R1 ivory shirt, Gate 04. See reviews/relaxed-04.md."
+  },
+  {
+    "id": "shirt-profile",
+    "path": "assets/front/relaxed/shirt-r1/profile.json",
+    "inputs": [
+      "shirt-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "3b183ef76f04056bbb1271a760e6e538635a7a3905f065e558a2d8e40d8299ce",
+    "notes": "Relaxed R1 ivory shirt, Gate 04. See reviews/relaxed-04.md."
+  },
+  {
+    "id": "shirt-layer-000",
+    "path": "assets/front/relaxed/shirt-r1/layer-000.png",
+    "inputs": [
+      "shirt-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "fd0f860706604d73f3aff25c99783482b46b5294987996d0f7cfcaf00d54337e",
+    "notes": "Relaxed R1 ivory shirt, Gate 04. See reviews/relaxed-04.md."
+  },
+  {
+    "id": "shirt-assembly",
+    "path": "assets/front/relaxed/shirt-r1/assembly.png",
+    "inputs": [
+      "shirt-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "1b7584ff9f0adf3c31a0ac2450db1432d4341fd643f68df2972788b76d2d470c",
+    "notes": "Relaxed R1 ivory shirt, Gate 04. See reviews/relaxed-04.md."
+  },
+  {
+    "id": "shirt-review",
+    "path": "assets/front/relaxed/shirt-r1/review.json",
+    "inputs": [
+      "shirt-project",
+      "shirt-profile"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "b808d66823e16df1cd70d3b6bd786bf2d32947946aa2c0fde0763ce275942f5c",
+    "notes": "Relaxed R1 ivory shirt, Gate 04. See reviews/relaxed-04.md."
   }
 ]

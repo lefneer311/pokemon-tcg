@@ -1,6 +1,6 @@
 # Portrait Studio
 
-**Gate 03 awaiting review.** The [approved registration](reviews/relaxed-02.md) is frozen as relaxed-r1. See the [authoring rehearsal](reviews/relaxed-03.md). Hold shirt work until explicit authorization.
+**Gate 04 awaiting fit review.** [Ivory shirt R1](reviews/relaxed-04.md) uses the frozen relaxed-r1 doll. Gate 03 approved. Hold vest work until explicit shirt approval.
 
 Read [milestones](PLAN.md), [fitting](FIT.md), [review](REVIEW.md) and the [Academy guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written direction. See [local editor](AUTHORING.md) for launch, controls and limitations. See [Krita and batch validation](KRITA.md) for export conventions, fit profiles and combination review sheets.
 

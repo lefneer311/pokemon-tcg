@@ -1,6 +1,6 @@
 # Doll-first milestones
 
-Build and test software independently of art gates. The relaxed forward doll passed Gate 01. Its approved Gate 02 registration is frozen as relaxed-r1. Gate 03 awaits review. For artwork stop after each row for explicit review. Changes of pose, anatomy or camera start a new doll revision and invalidate dependent fits until reviewed.
+Build and test software independently of art gates. The relaxed forward doll passed Gate 01. Its approved Gate 02 registration is frozen as relaxed-r1. Gate 03 passed review. Gate 04 awaits shirt fit review. For artwork stop after each row for explicit review. Changes of pose, anatomy or camera start a new doll revision and invalidate dependent fits until reviewed.
 
 | Gate | Deliverable | Evidence |
 |---|---|---|
