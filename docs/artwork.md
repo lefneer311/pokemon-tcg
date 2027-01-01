@@ -187,3 +187,11 @@ The battle uses bundled paintings by default. Mounted entrance paintings overrid
 
 - **Lance, Dragonite, front** — commit `a26d6b0`. The approved 1103×1426 PNG returned in an archive. Sharp WebP settings were quality 95, alphaQuality 100 and effort 6. The [386,852-byte export](../public/art/entrances/base3-4.webp) retained the alpha channel exactly. Gyarados remained rear and Dragonair middle. The approved PNG SHA-256 is `741e2e7d56dbfd35c54bb3f7fc60a960657da4568b26e3e169b1fe920b98358c`.
 - **Bruno, Machamp, front** — commit `2b8587b`. The user selected [direct import](../public/art/entrances/base1-8.webp). Lossless WebP retained every visible pixel. A Bruno-specific [CSS transform](../public/brock.css) rotates the displayed layer 54° clockwise and raises it 6%, preserving the source orientation in the file.
+
+### Classic Mode Pokémon variants
+
+The long-term goal is three distinct approved paintings per species in Classic Mode. Count each pose once across card IDs, corrections and file formats. Keep unused transparent originals under `artwork/classic/<species>/` outside the public bundle.
+
+| Species | Active pose | Approved spare | Third pose |
+| --- | --- | --- | --- |
+| Hitmonchan | [Bruno’s foreshortened jab](../public/art/entrances/base1-7.webp) | [Wide jab](../artwork/classic/hitmonchan/wide-jab.png) | Open |
