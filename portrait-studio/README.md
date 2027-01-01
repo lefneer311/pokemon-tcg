@@ -1,6 +1,6 @@
 # Portrait Studio
 
-**Gate 08 approved.** [Shoulder and chest drape](reviews/relaxed-09e.md) awaits Gate 09 review.
+**Gate 08 approved.** [Two shoulder braid fits](reviews/relaxed-09f.md) awaits Gate 09 review.
 
 Read [milestones](PLAN.md), [fitting](FIT.md), [review](REVIEW.md) and the [Academy guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written direction. See [local editor](AUTHORING.md) for launch, controls and limitations. See [Krita and batch validation](KRITA.md) for export conventions, fit profiles and combination review sheets.
 

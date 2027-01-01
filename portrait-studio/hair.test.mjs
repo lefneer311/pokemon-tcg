@@ -133,3 +133,55 @@ test("R5 retains the upper wrap and turns across the clavicle before the tie", (
   const pin = (1120*w+900)*4+3;
   assert.ok(braid[pin]>220 && pixels(next,"bow")[pin]>220);
 });
+
+test("R6 routes the same root over two supports with separate bindings", () => {
+  const p = load("chestnut-r6"), previous = load("chestnut-r5");
+  const fixed = project => ({...project, layers:project.layers.filter(
+    l => !/\.(braid|bow)(-light)?\.png$/.test(l.name))});
+  assert.ok(JSON.stringify(fixed(p)) === JSON.stringify(fixed(previous)));
+  const w = p.doll.width;
+  const alpha = (project,key) => execFileSync("convert",
+    ["png:-","-alpha","extract","-depth","8","gray:-"], {
+      input: Buffer.from(project.layers.find(l => l.name.endsWith("."+key+".png")).src.split(",")[1],"base64"),
+      maxBuffer: w*w*2
+    });
+  const root = alpha(previous,"braid").subarray(0,760*w);
+  for (const [suffix,x,y] of [["",819,1127],["-light",873,1128]]) {
+    const a = alpha(p,"braid"+suffix);
+    assert.ok(root.equals(a.subarray(0,760*w)));
+    const span = row => {
+      const xs = [];
+      for (let i=0;i<w;i++) if(a[row*w+i]>128) xs.push(i);
+      return {left:xs[0], right:xs.at(-1), width:xs.length};
+    };
+    const neck = span(905), shoulder = span(980), crossing = span(1055);
+    if (suffix) {
+      assert.ok(neck.left<730 && neck.right>730);
+      assert.ok(shoulder.left<804 && shoulder.right>804);
+      assert.ok(crossing.left>shoulder.left+30);
+    } else {
+      assert.ok(neck.left>760 && shoulder.left>790);
+      assert.ok(crossing.right<shoulder.right-35);
+    }
+    assert.ok(crossing.left<842 && crossing.right>842);
+    assert.ok(a[y*w+x]>220 && alpha(p,"bow"+suffix)[y*w+x]>220);
+    assert.ok(span(y).width<55 && span(1205).width>2*span(y).width);
+  }
+});
+
+test("R6 review pairs each braid with its own bow and wardrobe", () => {
+  const profile = JSON.parse(readFileSync(new URL(
+    "./assets/front/relaxed/chestnut-r6/profile.json", import.meta.url)));
+  const routes = new Set();
+  for (const {layers} of profile.combinations) {
+    const has = key => layers.includes("studio.front."+key+".png");
+    const coat = has("plum");
+    for (const suffix of ["","-light"]) {
+      if (has("bow"+suffix)) assert.ok(has("braid"+suffix));
+      if (!has("braid"+suffix)) continue;
+      assert.equal(coat, suffix==="");
+      routes.add(coat ? "coat" : has("pine") ? "vest" : has("ivory") ? "shirt" : "bare");
+    }
+  }
+  assert.deepEqual(routes,new Set(["bare","shirt","vest","coat"]));
+});

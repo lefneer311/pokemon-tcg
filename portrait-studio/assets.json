@@ -7869,5 +7869,256 @@
     "status": "draft",
     "sha256": "831f87bfd1fe14254115dca822d803e220be841d9c0ebd161773b651c14f4693",
     "notes": "Proposed anatomy diagnostics only. See reviews/relaxed-support.md."
+  },
+  {
+    "id": "chestnut6-compare",
+    "path": "assets/front/relaxed/chestnut-r6/compare.png",
+    "inputs": [
+      "chestnut5-plait",
+      "chestnut5-assembly",
+      "chestnut6-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "3dd4b6c0cbcd59c0fdc72e48a01cc9fde475fac8484e72c0d571ca8c0643b2f6",
+    "notes": "Gate 09. See reviews/relaxed-09f.md."
+  },
+  {
+    "id": "chestnut6-master",
+    "path": "assets/front/relaxed/chestnut-r6/hair.kra",
+    "inputs": [
+      "support-guide",
+      "chestnut4-fresh",
+      "chestnut4-braid",
+      "chestnut-source",
+      "gold-assembly",
+      "relaxed-doll-r1"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "f30f71959fbbb9625dd2b8ffc238c19ed638c1700e589900c573a73ffe6254a5",
+    "notes": "Gate 09. See reviews/relaxed-09f.md."
+  },
+  {
+    "id": "chestnut6-project",
+    "path": "assets/front/relaxed/chestnut-r6/project.json",
+    "inputs": [
+      "chestnut6-master",
+      "chestnut5-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "5a8ec9889b8148cc15b8ef89ba99ce555e0835e0f1f9bd04451233ec3996f364",
+    "notes": "Gate 09. See reviews/relaxed-09f.md."
+  },
+  {
+    "id": "chestnut6-profile",
+    "path": "assets/front/relaxed/chestnut-r6/profile.json",
+    "inputs": [
+      "chestnut6-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "a82c60b6c504c5cdbd357c98ae5ed4cf6002659e21aa55d24736bfb6dfd4c05b",
+    "notes": "Gate 09. See reviews/relaxed-09f.md."
+  },
+  {
+    "id": "chestnut6-review",
+    "path": "assets/front/relaxed/chestnut-r6/review.json",
+    "inputs": [
+      "chestnut6-project",
+      "chestnut6-profile"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "d70c2a753331eddfbc8d964d36fd11a9b39b9908e9b2d229488525280d6dd86b",
+    "notes": "Gate 09. See reviews/relaxed-09f.md."
+  },
+  {
+    "id": "chestnut6-assembly",
+    "path": "assets/front/relaxed/chestnut-r6/assembly.png",
+    "inputs": [
+      "chestnut6-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "cfa53a3bb188cf627c5f36f8e42a6df7df4e08f6293cbfdda6b188a15e013cc9",
+    "notes": "Gate 09. See reviews/relaxed-09f.md."
+  },
+  {
+    "id": "chestnut6-bow-light",
+    "path": "assets/front/relaxed/chestnut-r6/bow-light.png",
+    "inputs": [
+      "chestnut6-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "dcf7322f5f7da2ad93cbd46278c758305b3f3615c768a15c08988e080618edfe",
+    "notes": "Gate 09. See reviews/relaxed-09f.md."
+  },
+  {
+    "id": "chestnut6-bow",
+    "path": "assets/front/relaxed/chestnut-r6/bow.png",
+    "inputs": [
+      "chestnut6-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "52cb4ed93ea702eecd8ac20dcfbabc8644dd1508a5490475df57184cc29fa9f2",
+    "notes": "Gate 09. See reviews/relaxed-09f.md."
+  },
+  {
+    "id": "chestnut6-braid-light",
+    "path": "assets/front/relaxed/chestnut-r6/braid-light.png",
+    "inputs": [
+      "chestnut6-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "aaa4353fbc6f639672d479b443157bd7f170b1f0b4f6c8d69a2bb4dc94a2db12",
+    "notes": "Gate 09. See reviews/relaxed-09f.md."
+  },
+  {
+    "id": "chestnut6-braid",
+    "path": "assets/front/relaxed/chestnut-r6/braid.png",
+    "inputs": [
+      "chestnut6-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "f84ccb275e4edf0c230fa27508805bd3f76a8b3020fc7d88caf625d92eeaf713",
+    "notes": "Gate 09. See reviews/relaxed-09f.md."
+  },
+  {
+    "id": "chestnut6-coat-shirt",
+    "path": "assets/front/relaxed/chestnut-r6/coat-shirt.png",
+    "inputs": [
+      "chestnut6-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "15ece449228738cec4de47e2afa722de33d9015ce6ac8e3463a06b6d50acd8b1",
+    "notes": "Gate 09. See reviews/relaxed-09f.md."
+  },
+  {
+    "id": "chestnut6-edges",
+    "path": "assets/front/relaxed/chestnut-r6/edges.png",
+    "inputs": [
+      "chestnut6-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "bf89b59f357f1a7b7a187fa430d7968ba4bbd6d0f43a39db9c624f4a563ef237",
+    "notes": "Gate 09. See reviews/relaxed-09f.md."
+  },
+  {
+    "id": "chestnut6-neck",
+    "path": "assets/front/relaxed/chestnut-r6/neck.png",
+    "inputs": [
+      "chestnut6-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "d4c23635972ace0373ba6ee10406f6b34f91a1743cc2c420f747c7a085123cd4",
+    "notes": "Gate 09. See reviews/relaxed-09f.md."
+  },
+  {
+    "id": "chestnut6-no-accessories",
+    "path": "assets/front/relaxed/chestnut-r6/no-accessories.png",
+    "inputs": [
+      "chestnut6-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "f8dc539b1e1ce5fe331e692a4dd96a987f360f7e207e66822a19e2e8bd86ba8d",
+    "notes": "Gate 09. See reviews/relaxed-09f.md."
+  },
+  {
+    "id": "chestnut6-plain",
+    "path": "assets/front/relaxed/chestnut-r6/plain.png",
+    "inputs": [
+      "chestnut6-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "0c5e75b535bad579bd66b02841b1c818a60f4a9a32c7d63c69803765b53dfb06",
+    "notes": "Gate 09. See reviews/relaxed-09f.md."
+  },
+  {
+    "id": "chestnut6-plait",
+    "path": "assets/front/relaxed/chestnut-r6/plait.png",
+    "inputs": [
+      "chestnut6-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "d8b526953cb655dacaabde8e28e19d4a910123e4b607542a5927edd620b8cb3e",
+    "notes": "Gate 09. See reviews/relaxed-09f.md."
+  },
+  {
+    "id": "chestnut6-routes",
+    "path": "assets/front/relaxed/chestnut-r6/routes.png",
+    "inputs": [
+      "chestnut6-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "bdacf6c03ba05c746723d7d0eb2fa3d2ef9d65e73334f2ecb9c40aab58d68041",
+    "notes": "Gate 09. See reviews/relaxed-09f.md."
+  },
+  {
+    "id": "chestnut6-shirt",
+    "path": "assets/front/relaxed/chestnut-r6/shirt.png",
+    "inputs": [
+      "chestnut6-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "39b5ed07084df318d054b01e7201f4a1b44d4b6890c1dcc8319d7ff54b6d73a0",
+    "notes": "Gate 09. See reviews/relaxed-09f.md."
+  },
+  {
+    "id": "chestnut6-tied",
+    "path": "assets/front/relaxed/chestnut-r6/tied.png",
+    "inputs": [
+      "chestnut6-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "7bb02908bafe37babf1dd2cf28a0ed4314a5963a29d4a8e526ee7aaed1799478",
+    "notes": "Gate 09. See reviews/relaxed-09f.md."
+  },
+  {
+    "id": "chestnut6-unbowed",
+    "path": "assets/front/relaxed/chestnut-r6/unbowed.png",
+    "inputs": [
+      "chestnut6-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "faa9138f28330bd00c3c09254256739ba04944a7f754348a1b8d4f6de67a6ad3",
+    "notes": "Gate 09. See reviews/relaxed-09f.md."
+  },
+  {
+    "id": "chestnut6-vest-bow",
+    "path": "assets/front/relaxed/chestnut-r6/vest-bow.png",
+    "inputs": [
+      "chestnut6-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "6932fc97760de4e087d4e4c7ca527c5d35bac949698894772e7108d7676a5e1c",
+    "notes": "Gate 09. See reviews/relaxed-09f.md."
+  },
+  {
+    "id": "chestnut6-vest",
+    "path": "assets/front/relaxed/chestnut-r6/vest.png",
+    "inputs": [
+      "chestnut6-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "242ed38106e846abece9c9110cc85e76233c30a8aea9b624dad84de2cc1d157c",
+    "notes": "Gate 09. See reviews/relaxed-09f.md."
   }
 ]
