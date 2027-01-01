@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'"
+    />
+    <title>Portrait Studio · Fitting</title>
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body>
+    <header>
+      <strong>Portrait Studio</strong><small>FITTING DESK</small>
+      <div class="row">
+        <button id="open">Open project</button
+        ><button id="save">Save project</button
+        ><button id="export" class="primary">Export PNG</button>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <h2>01 &nbsp; Doll</h2>
+        <button id="base">New from doll PNG</button>
+        <p id="identity">Locked at native size on import.</p>
+        <h2>02 &nbsp; Landmarks</h2>
+        <form id="mark" class="row">
+          <input
+            id="pointName"
+            placeholder="e.g. Left shoulder"
+            aria-label="Landmark name"
+            maxlength="64"
+            required
+          /><button>Add</button>
+        </form>
+        <div id="points"></div>
+        <h2>03 &nbsp; Components</h2>
+        <button id="add">+ Import draft PNG</button>
+        <div id="layers"></div>
+      </aside>
+      <section>
+        <nav class="row">
+          <button id="undo">Undo</button><button id="redo">Redo</button>
+          <select id="mode" aria-label="Preview">
+            <option>Assembly</option>
+            <option>Doll only</option>
+            <option>Isolate</option>
+          </select>
+          <label><input type="checkbox" checked id="guides" /> Guides</label>
+          <select id="zoom" aria-label="Zoom">
+            <option value="0">Fit</option>
+            <option value=".5">50%</option>
+            <option value="1">100%</option>
+            <option value="2">200%</option>
+          </select>
+        </nav>
+        <div id="viewport">
+          <div id="empty">
+            <small>NEW PROJECT</small>
+            <h1>Start with a doll</h1>
+            <p>
+              Load a transparent PNG to establish the canvas.<br />Files stay in
+              this browser until you save.
+            </p>
+            <button class="primary" id="start">Choose doll PNG</button>
+          </div>
+          <canvas hidden aria-label="Live fitting canvas"></canvas>
+        </div>
+        <footer>
+          <span role="status" id="status">Ready</span><span id="coords"></span>
+        </footer>
+      </section>
+      <aside>
+        <h2>Placement</h2>
+        <p id="selection">Select a draft to fit it.</p>
+        <div class="row">
+          <button id="lock">Lock</button><button id="visibility">Hide</button
+          ><button id="remove">Remove</button>
+        </div>
+        <fieldset id="controls" disabled>
+          <div class="row">
+            <button id="back">Lower</button><button id="up">Raise</button>
+          </div>
+          <label><input type="checkbox" id="behind" /> Behind doll</label>
+          <div class="pair" id="fields"></div>
+          <label
+            >Opacity
+            <input id="opacity" type="range" min="0" max="1" step=".01"
+          /></label>
+          <div class="row">
+            <button id="pivot">Set pivot</button
+            ><button id="reset">Reset fit</button>
+          </div>
+          <h2>Landmark fit</h2>
+          <label>Target A<select id="a"></select></label>
+          <label>Target B<select id="b"></select></label>
+          <button id="snap">Snap pivot to A</button>
+          <button id="align">Match two points</button>
+          <p>
+            Choose two targets, then click their counterparts on the draft in
+            order. This sets position, angle and uniform scale.
+          </p>
+          <button id="contact">Record contact for A</button>
+          <div id="residuals"></div>
+          <button id="clearContacts">Clear contacts</button>
+          <button id="replace">Reload source PNG</button>
+        </fieldset>
+      </aside>
+    </main>
+    <input hidden type="file" id="file" />
+    <script type="module" src="studio.mjs"></script>
+  </body>
+</html>

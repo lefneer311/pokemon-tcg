@@ -1,0 +1,516 @@
+import {
+  placement,
+  matrix,
+  local,
+  pivot,
+  align,
+  validateFit,
+  project as mapPoint,
+  validate,
+} from "./geometry.mjs";
+
+const el = (id) => document.getElementById(id);
+const canvas = document.querySelector("canvas");
+const images = new WeakMap();
+const history = [],
+  future = [];
+let project,
+  selected = -1,
+  action,
+  drag,
+  dirty = false;
+const current = () => project?.layers[selected];
+const message = (s) => (el("status").textContent = s);
+const cancel = () => {
+  action = null;
+  drag = null;
+  message("Drag the selected draft to position it.");
+};
+const fields = {
+  x: "Pivot X",
+  y: "Pivot Y",
+  angle: "Clockwise °",
+  sx: "Scale X",
+  sy: "Scale Y",
+};
+const round = (n) => Math.round(n * 1000) / 1000;
+
+function checkpoint() {
+  history.push({ project, selected });
+  if (history.length > 60) history.shift();
+  future.length = 0;
+  dirty = true;
+}
+function step(from, to) {
+  if (!from.length) return;
+  to.push({ project, selected });
+  ({ project, selected } = from.pop());
+  cancel();
+  dirty = true;
+  refresh();
+}
+el("undo").onclick = () => step(history, future);
+el("redo").onclick = () => step(future, history);
+function change(update, record = true) {
+  const l = current();
+  if (!l || (l.locked && !("locked" in update || "visible" in update))) return;
+  const next = { ...l, ...update };
+  const layers = project.layers.with(selected, next);
+  try {
+    validateFit(next);
+  } catch {
+    refresh();
+    message("Check the input. Scale must be between 0.01 and 100.");
+    return;
+  }
+  if (record) checkpoint();
+  images.set(next, update.src ? images.get(update) : images.get(l));
+  project = { ...project, layers };
+  if (record) {
+    cancel();
+    refresh();
+  } else draw();
+}
+for (const [key, title] of Object.entries(fields)) {
+  const label = document.createElement("label");
+  const input = document.createElement("input");
+  input.id = key;
+  input.type = "number";
+  input.step = key.startsWith("s") ? ".01" : "1";
+  input.onchange = () => change({ [key]: input.valueAsNumber });
+  label.append(title, input);
+  el("fields").append(label);
+}
+
+function render(target, mode, guide) {
+  const { doll, layers, points } = project;
+  const ctx = target.getContext("2d");
+  ctx.clearRect(0, 0, target.width, target.height);
+  function paint(layer) {
+    ctx.save();
+    if (layer !== doll) {
+      ctx.setTransform(...matrix(layer));
+      ctx.globalAlpha = layer.opacity;
+    }
+    ctx.drawImage(images.get(layer), 0, 0);
+    ctx.restore();
+  }
+  if (mode === "Isolate") {
+    if (current()) paint(current());
+  } else {
+    const visible = layers.filter((l) => mode === "Assembly" && l.visible);
+    visible.filter((l) => l.behind).forEach(paint);
+    paint(doll);
+    visible.filter((l) => !l.behind).forEach(paint);
+  }
+  if (!guide) return;
+  const unit = target.width / target.getBoundingClientRect().width;
+  ctx.lineWidth = unit * 1.5;
+  ctx.font = "bold " + 12 * unit + "px system-ui";
+  function marker({ x, y }, text, color) {
+    ctx.beginPath();
+    ctx.arc(x, y, 5 * unit, 0, 2 * Math.PI);
+    ctx.fillStyle = "#132026";
+    ctx.fill();
+    ctx.strokeStyle = color;
+    ctx.stroke();
+    ctx.strokeStyle = "#132026";
+    ctx.lineWidth = 3 * unit;
+    ctx.fillStyle = color;
+    ctx.strokeText(text, x + 9 * unit, y + 4 * unit);
+    ctx.fillText(text, x + 9 * unit, y + 4 * unit);
+    ctx.lineWidth = unit * 1.5;
+  }
+  for (const m of points) marker(m, m.name, "#9de1ca");
+  const l = current();
+  if (l && mode !== "Doll only" && (l.visible || mode === "Isolate")) {
+    ctx.save();
+    ctx.transform(...matrix(l));
+    ctx.strokeStyle = "#ffc479";
+    ctx.setLineDash([5 * unit, 4 * unit]);
+    ctx.strokeRect(0, 0, l.width, l.height);
+    ctx.restore();
+    marker(l, "Pivot", "#ffc479");
+  }
+}
+function draw() {
+  if (!project) return;
+  const { width, height } = project.doll;
+  const view = el("viewport");
+  const zoom =
+    Number(el("zoom").value) ||
+    Math.min(view.clientWidth / width, view.clientHeight / height) * 0.94;
+  canvas.style.width = width * zoom + "px";
+  canvas.style.height = height * zoom + "px";
+  render(canvas, el("mode").value, el("guides").checked);
+  el("residuals").replaceChildren();
+  for (const c of current()?.contacts ?? []) {
+    const target = project.points.find((m) => m.name === c.name);
+    const q = mapPoint(current(), c);
+    const result = document.createElement("p");
+    result.textContent =
+      c.name +
+      " · " +
+      round(Math.hypot(q.x - target.x, q.y - target.y)) +
+      " px error";
+    el("residuals").append(result);
+  }
+  for (const key in fields)
+    el(key).value = current() ? round(current()[key]) : "";
+}
+new ResizeObserver(draw).observe(el("viewport"));
+for (const id of ["guides", "zoom", "mode"])
+  el(id).onchange = () => {
+    cancel();
+    draw();
+  };
+
+function refresh() {
+  el("undo").disabled = !history.length;
+  el("redo").disabled = !future.length;
+  for (const id of [
+    "save",
+    "export",
+    "add",
+    "pointName",
+    "mode",
+    "zoom",
+    "guides",
+  ])
+    el(id).disabled = !project;
+  el("mark").querySelector("button").disabled = !project;
+  const l = current();
+  el("controls").disabled = !l || l.locked;
+  el("remove").disabled = !l || l.locked;
+  el("visibility").disabled = el("lock").disabled = !l;
+  if (!project) return;
+  const { doll, points, layers } = project;
+  canvas.hidden = false;
+  el("empty").hidden = true;
+  if (canvas.width !== doll.width) canvas.width = doll.width;
+  if (canvas.height !== doll.height) canvas.height = doll.height;
+  el("identity").textContent =
+    doll.name + " · " + doll.width + " × " + doll.height + " · Locked";
+  el("selection").textContent = l?.name || "Select a draft to fit it.";
+  el("lock").textContent = l?.locked ? "Unlock" : "Lock";
+  el("visibility").textContent = l?.visible ? "Hide" : "Show";
+  el("behind").checked = !!l?.behind;
+  el("opacity").value = l?.opacity ?? 1;
+  el("points").replaceChildren();
+  for (const id of ["a", "b"]) {
+    const select = el(id),
+      prior = select.value;
+    select.replaceChildren(...points.map((p) => new Option(p.name, p.name)));
+    if (points.some((p) => p.name === prior)) select.value = prior;
+    if (id === "b" && points.length > 1 && select.value === el("a").value)
+      select.selectedIndex = el("a").selectedIndex === 0 ? 1 : 0;
+  }
+  for (const p of points) {
+    const row = document.createElement("div"),
+      text = document.createElement("span"),
+      del = document.createElement("button");
+    row.className = "row";
+    text.textContent = p.name + " · " + round(p.x) + ", " + round(p.y);
+    del.textContent = "×";
+    del.setAttribute("aria-label", "Delete " + p.name);
+    del.onclick = () => {
+      if (layers.some((l) => l.contacts.some((c) => c.name === p.name)))
+        return message("Remove the component contacts using this point first.");
+      checkpoint();
+      project = { ...project, points: points.filter((m) => m !== p) };
+      cancel();
+      refresh();
+    };
+    row.append(text, del);
+    el("points").append(row);
+  }
+  el("contact").disabled = !points.length;
+  el("clearContacts").disabled = !l?.contacts.length;
+  el("snap").disabled = !points.length;
+  el("align").disabled = points.length < 2;
+  el("layers").replaceChildren();
+  for (const layer of layers
+    .toReversed()
+    .sort((a, b) => Number(a.behind) - Number(b.behind))) {
+    const button = document.createElement("button");
+    button.textContent =
+      (layer.visible ? "● " : "○ ") +
+      layer.name +
+      (layer.locked ? " · Locked" : "") +
+      (layer.behind ? " · Rear" : "");
+    if (l === layer) button.className = "active";
+    button.onclick = () => {
+      selected = layers.indexOf(layer);
+      cancel();
+      refresh();
+    };
+    el("layers").append(button);
+  }
+  draw();
+}
+
+function rearrange(direction) {
+  const layers = project.layers.slice();
+  const item = layers[selected];
+  let dest = selected + direction;
+  if (direction) {
+    while (layers[dest] && layers[dest].behind !== item.behind)
+      dest += direction;
+    if (!layers[dest]) return;
+  }
+  checkpoint();
+  layers.splice(selected, 1);
+  if (direction) layers.splice(dest, 0, item);
+  selected = Math.min(dest, layers.length - 1);
+  project = { ...project, layers };
+  cancel();
+  refresh();
+}
+el("up").onclick = () => rearrange(1);
+el("back").onclick = () => rearrange(-1);
+el("remove").onclick = () => rearrange(0);
+el("lock").onclick = () => change({ locked: !current().locked });
+el("visibility").onclick = () => change({ visible: !current().visible });
+el("behind").onchange = (e) => change({ behind: e.target.checked });
+el("opacity").oninput = (e) => change({ opacity: +e.target.value });
+el("reset").onclick = () =>
+  change(placement(current().width, current().height));
+el("mark").onsubmit = (e) => {
+  e.preventDefault();
+  const name = el("pointName").value.trim();
+  if (!name || project.points.some((p) => p.name === name))
+    return message("Choose a unique landmark name.");
+  action = { name };
+  el("guides").checked = true;
+  el("mode").value = "Doll only";
+  draw();
+  message("Click the doll to place " + name + ". Esc cancels.");
+};
+function target(id) {
+  return project.points[el(id).selectedIndex];
+}
+el("snap").onclick = () => {
+  const { x, y } = target("a");
+  change({ x, y });
+};
+function pick(task) {
+  action = task;
+  el("mode").value = "Isolate";
+  draw();
+  message(
+    task.pivot
+      ? "Click a pivot on the draft."
+      : "Click the draft point for " + task.targets[0].name + ".",
+  );
+}
+el("contact").onclick = () => pick({ targets: [target("a")], source: [] });
+el("clearContacts").onclick = () => change({ contacts: [] });
+el("pivot").onclick = () => pick({ pivot: true });
+el("align").onclick = () => {
+  if (target("a") === target("b"))
+    return message("Choose different landmarks.");
+  pick({ targets: [target("a"), target("b")], source: [] });
+};
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    cancel();
+    el("mode").value = "Assembly";
+    refresh();
+  }
+});
+function position(e) {
+  const r = canvas.getBoundingClientRect();
+  return {
+    x: ((e.clientX - r.left) * canvas.width) / r.width,
+    y: ((e.clientY - r.top) * canvas.height) / r.height,
+  };
+}
+canvas.onpointerdown = (e) => {
+  if (e.button !== 0) return;
+  const p = position(e),
+    l = current();
+  if (action?.name) {
+    checkpoint();
+    project = {
+      ...project,
+      points: [...project.points, { name: action.name, ...p }],
+    };
+    el("pointName").value = "";
+    cancel();
+    el("mode").value = "Assembly";
+    refresh();
+    return;
+  }
+  if (!l || l.locked || el("mode").value === "Doll only") return;
+  if (action) {
+    const point = local(l, p);
+    if (point.x < 0 || point.y < 0 || point.x > l.width || point.y > l.height)
+      return message("Choose a point inside the draft.");
+    if (action.pivot) {
+      el("mode").value = "Assembly";
+      change(pivot(l, p));
+      return;
+    }
+    action.source.push(point);
+    if (action.source.length < action.targets.length)
+      return message(
+        "Click the draft point for " + action.targets[1].name + ".",
+      );
+    try {
+      const fit =
+        action.targets.length === 2 ? align(action.source, action.targets) : {};
+      const contacts = l.contacts.filter(
+        (c) => !action.targets.some((m) => m.name === c.name),
+      );
+      fit.contacts = contacts.concat(
+        action.source.map((p, i) => ({ ...p, name: action.targets[i].name })),
+      );
+      el("mode").value = "Assembly";
+      change(fit);
+    } catch (err) {
+      cancel();
+      message(err.message);
+    }
+    return;
+  }
+  if (!l.visible && el("mode").value !== "Isolate") return;
+  canvas.setPointerCapture(e.pointerId);
+  drag = { p, l };
+};
+canvas.onpointermove = (e) => {
+  const p = position(e);
+  el("coords").textContent = Math.round(p.x) + " , " + Math.round(p.y) + " px";
+  if (!drag) return;
+  if (!drag.moved) {
+    checkpoint();
+    drag.moved = true;
+  }
+  change({ x: drag.l.x + p.x - drag.p.x, y: drag.l.y + p.y - drag.p.y }, false);
+};
+canvas.onlostpointercapture = () => {
+  if (drag) {
+    drag = null;
+    refresh();
+  }
+};
+
+function download(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+el("save").onclick = () => {
+  validate(project);
+  download(
+    new Blob([JSON.stringify(project)], { type: "application/json" }),
+    "portrait.json",
+  );
+  dirty = false;
+  message("Project download requested.");
+};
+el("export").onclick = () => {
+  const target = document.createElement("canvas");
+  target.width = canvas.width;
+  target.height = canvas.height;
+  const mode = el("mode").value;
+  if (mode === "Isolate" && !current())
+    return message("Select a component first.");
+  render(target, mode, false);
+  target.toBlob((blob) => download(blob, mode + ".png"));
+};
+async function decode(raster) {
+  const img = new Image();
+  img.src = raster.src;
+  await img.decode();
+  if (img.naturalWidth !== raster.width || img.naturalHeight !== raster.height)
+    throw Error("PNG dimensions changed.");
+  images.set(raster, img);
+}
+async function load(file, task) {
+  if (task === "open" || task === "base") {
+    if (dirty && !confirm("Discard unsaved changes?")) return;
+  }
+  if (task === "open") {
+    const next = validate(JSON.parse(await file.text()));
+    await decode(next.doll);
+    for (const layer of next.layers) await decode(layer);
+    project = next;
+  } else {
+    const src = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(file);
+    });
+    const header = new DataView(await file.slice(0, 24).arrayBuffer());
+    const raster = {
+      name: file.name,
+      src,
+      width: header.getUint32(16),
+      height: header.getUint32(20),
+    };
+    validate({ version: 1, doll: raster, points: [], layers: [] });
+    await decode(raster);
+    if (task === "base")
+      project = { version: 1, doll: raster, layers: [], points: [] };
+    else if (task === "replace") {
+      const l = current();
+      if (l.width !== raster.width || l.height !== raster.height)
+        throw Error("Reload requires the same native dimensions.");
+      change(raster);
+      return;
+    } else {
+      const layer = {
+        ...raster,
+        ...placement(raster.width, raster.height),
+        contacts: [],
+        visible: true,
+        locked: false,
+        opacity: 1,
+        behind: false,
+      };
+      images.set(layer, images.get(raster));
+      checkpoint();
+      project = { ...project, layers: [...project.layers, layer] };
+    }
+  }
+  if (task !== "add") {
+    history.length = future.length = 0;
+    dirty = false;
+  }
+  selected = project.layers.length - 1;
+  el("mode").value = "Assembly";
+  cancel();
+  refresh();
+}
+for (const id of ["start", "base", "add", "replace", "open"]) {
+  el(id).onclick = () => {
+    const file = el("file");
+    file.accept = id === "open" ? ".json" : "image/png";
+    file.value = "";
+    file.onchange = async () => {
+      if (!file.files.length) return;
+      document.querySelector("main").inert = true;
+      document.querySelector("header").inert = true;
+      try {
+        await load(file.files[0], id === "start" ? "base" : id);
+      } catch (error) {
+        message("Could not load file. " + error.message);
+      } finally {
+        document.querySelector("main").inert = document.querySelector(
+          "header",
+        ).inert = false;
+      }
+    };
+    file.click();
+  };
+}
+window.onbeforeunload = (e) => {
+  if (dirty) {
+    e.preventDefault();
+    e.returnValue = true;
+  }
+};
+refresh();

@@ -1,24 +1,18 @@
-# Painted player portraits
+# Portrait Studio
 
-This is a new production line for original player artwork. The working Story Mode editor stays available. Start with a finished illustration. Keep the playable editor untouched.
+**Current work · 03 authoring prototype only.** No new art. Gates 01 and 02 are pending. Mira, the earlier illustration-first experiments, registration pins, reviews and batch scripts are historical. No approved doll has been imported or inferred. Do not use old assemblies as new inputs. Keep the shipped game separate.
 
-## Start here
+Read [milestones](PLAN.md), [fitting](FIT.md), [review](REVIEW.md) and the [Academy guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written direction. See [local editor](AUTHORING.md) for launch, controls and limitations.
 
-**01B · [Direct anatomy review](reviews/direct.md) pending.** Use direct.mjs only for the head and skin. Earlier masked assemblies are historical. Do not run garment assembly or change clothing before explicit approval.
-
-From the repository root with the project's Node version, run
+Run from the repository root with Node 22+ and Python with Playwright and Chromium for the browser check.
 
 ```sh
 node portrait-studio/check.mjs
-node --test portrait-studio/check.test.mjs portrait-studio/fit.test.mjs portrait-studio/vest-fit.test.mjs
-node portrait-studio/direct.mjs
+node --test portrait-studio/*.test.mjs
+python3 portrait-studio/tools/browser_check.py
 ```
 
-The first checks catalog structure, registered file integrity and declared lineage. The second exercises registry and shirt regressions. Neither command draws a portrait. Review [the production plan](PLAN.md), [the review instructions](REVIEW.md) and [the Academy text guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written style and scoring guidance. Begin with fresh studio examples, without importing any images from the guide or game.
-
-### Current work order
-
-Compare individual raster paintings to the approved image at native scale. Check drape, shoulder slope and chest opening before expanding. Require assembled fit approval before 02. Historical proof.mjs and paint.mjs reference rejected studies. The vest check compares both on and off with the registered images. The third check requires ImageMagick 6 and verifies fixed registration and the shirt assembly. wash.mjs covers historical trials only.
+Registry checks cover historical files too. The catalog and its 108 pilot states are legacy test data, not current scope or a mandatory canvas size. No art generation, deployment or integration is part of these checks.
 
 ## What lives here
 

@@ -40,7 +40,7 @@ export function checkRegistry(root, rows) {
     } else if (entry.name === 'tools') {
       assert(entry.isDirectory(), 'expected tools directory');
       for (const tool of readdirSync(join(root, 'tools'), {withFileTypes:true})) {
-        assert(tool.isFile() && /^(krita_export\.py|krita\.sh|inspect_fit\.py|requirements\.txt)$/.test(tool.name), 'unexpected studio tool '+tool.name);
+        assert(tool.isFile() && /^(krita_export\.py|krita\.sh|inspect_fit\.py|browser_check\.py|measure_contacts\.py|requirements\.txt)$/.test(tool.name), 'unexpected studio tool '+tool.name);
       }
     } else if (entry.name === 'reviews') {
       assert(entry.isDirectory(), 'expected reviews directory');

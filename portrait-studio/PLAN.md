@@ -1,30 +1,25 @@
-# How the portrait is built
+# Doll-first milestones
 
-**Goal.** A player can change any supported choice and keep the same person, pose, materials and lighting. The editable illustration is the source of truth. A finished image is a render of those parts.
+Build and test software independently of art gates. Current authorization covers tools and instructions only. For artwork stop after each row for explicit review. Changes of pose, anatomy or camera start a new doll revision and invalidate dependent fits until reviewed.
 
-## Milestones and evidence
-
-| Step | Produce | Decision before expanding |
+| Gate | Deliverable | Evidence |
 |---|---|---|
-| 01A · Illustration | One finished transparent portrait in the Academy style. Resolve expression, anatomy, garment weight and lighting in the complete image. | Stop for explicit approval of this exact illustration. Revise the whole portrait if declined. |
-| 01B · Registration | After approval, study that image for axes, landmarks, boundaries and depth. Construct new guides, complete hidden surfaces and watercolor raster swaps. | Compare the assembly to the approved illustration at equal scale. Obtain fit approval before production layers. |
-| 02 · Independence | Approved construction painted in layers. Add a pair of eyes, nose, mouth and a complete brow pair. Build a minimal offline compositor and the six views in REVIEW. | Are the hidden surfaces complete? Does the same brow work bald and under the fringe? Verify the actual exported stack. |
-| 03 · Swaps | Add a second brow pair and a short nape. Finish both fringes and the braid. Render 108 diagnostic states and individual facial omissions. | Review visible changes, empty slots and reversibility. Repair the affected layer and rerun. |
-| 04 · Intersections | Fitted cap, glasses, earrings, second nose, high collar, contrasting pigments and two fresh scenes | Test the full high-risk groups listed in REVIEW. Resolve geometry before adding more styles. |
-| 05 · Transfer | Rebuild the same player's small catalog on a new frontal drawing | Compare identical selections across views for identity, accuracy and time per accepted piece. |
-| 06 · Catalog | Expand toward the six source views and five to ten options per category in catalog.json | Complete five viable options across supported views first. Audit parity and review in game-sized mockups before expansion. |
-| 07 · Integration | Separate, explicitly scoped game change with save migration, tests and rollback | Only after the studio works. No publishing during art reviews. |
+| 01 | One unadorned continuous original doll, including face planes and ears | Bare full-size anatomy, lighting and silhouette |
+| 02 | Named landmarks, attachment curves and protected regions | Overlay and clean view with identical native bounds |
+| 03 | Local authoring bench | Import, fit, inspect, save, reload and transparent export. Test mesh and mask workflows before production use |
+| 04 | Shirt drawn over the locked doll | Neckline, armholes and hidden surfaces |
+| 05 | Vest | Shirt alone and layered, verify placket and sleeve clearance |
+| 06 | Coat with separate depth pieces | All supported outfit stacks, collar and lapel contacts |
+| 07 | Separate eyes, brows, nose and mouth | Expression, perspective, individual omissions |
+| 08 | Spectacles, earrings and necklace | Bridge, temples, piercing and gravity in this pose |
+| 09 | Front, top and back hair, extensions and ties | Shared joins and combination sheets including accessories |
+| 10 | Per-material dye masks and ramps | Extreme colors preserve texture, ink and lighting |
+| 11 | Scenes and player preview | Transparent subject, portraits in game-sized mockups and saved choices |
+| 12 | Catalog and pose expansion | One complete pilot first. Measure fit time, parity and defects per doll |
 
-Update the handoff when review evidence warrants it. Preserve rejected studies as rejected records, never as inputs to the next job.
+## Hybrid production
 
-## The drawing system after illustration approval
-
-- Design the same person in every pose. Start relaxed and forward-facing. Repeat illustration approval separately for the reverse quarter-turn and subsequent views. Mirror an assembled subject only where light, handedness and other asymmetry permit it. Leave scenes, UI and lettering fixed. A mirror shortcut must not change the player's identity.
-- Use the approved illustration’s native pixel grid throughout each pose. Mira is 1254 × 1254, top left (0,0), unmirrored. Preview sizes are display only. Follow [fixed registration](REVIEW.md#fixed-registration).
-- Construct new geometry with editable paths and named marks. Define a scalp curve, hair overlap band, temples, eye axis, eyelid and brow tracks, nose bridge and projection, mouth axis, jaw, ear roots, neck edges, clavicles, sternum direction, unequal shoulder slopes and collar opening. Record depth as well as position. Store intended coverage and protected regions separately from candidate paint.
-- Draw the entire scalp, ears, jaw, neck, shoulders, upper arms and a modest neutral base garment. Preserve the jaw shadow on the anatomy. Complete the shoulder underneath long hair. Split the collar into rear and foreground. Use the same anatomy for every outfit in that view.
-- Paint each part independently in raster from the approved portrait, including fit trials. Use coordinates only for measurement. Do not render paths, trace silhouettes, apply grain to vector fills or force paint into geometric templates. Keep editable sources with named groups for guide, ink, local color, shaped shadow, highlights, texture, material masks and any local cast shadow. A layered drawing or registered group of source files is acceptable. Exclude guides from the export.
-- Draw with neighbors visible. Hide them to finish covered portions. Try the shortest, widest and highest neighbors before adding detail. Export a common transparent square for each piece. No flattened master decomposition, image subtraction, per-channel corrections, silhouette repair images, baked adjacent colors or global fixes triggered by a selector.
+Krita owns editable raster paintings and local corrections. Use lossless transparent PNG for interchange, JSON for reversible registration. The local editor owns live placement. OpenCV can measure overlap and residuals independently. Blender may supply authorized camera, pose and garment references for later views. Controlled generation is optional for commissioned drafts only. Record all inputs. Never assume a generated placement is accurate. Evaluate PixiJS mesh and shader rendering for production once native exports are verified. Separate integration approval is required before game changes.
 
 ## Visual direction
 
@@ -35,8 +30,8 @@ Use the Academy's Sunlit Analog Adventure treatment. Create new close-up samples
 | Player choice | What the renderer owns |
 |---|---|
 | Eyes and eyebrows | Coordinated near/far pairs, separate choices. Keep the brows complete under the fringe. Iris pigment excludes lashes, sclera and catchlights. |
-| Nose and mouth | Nose owns its local contour and occlusion mask for the far frame. Mouth owns expression accents. Respect the jaw envelope or draw a compatible lower face. |
-| Front and rear hair | Share a crown overlap band and dye ramp. Front owns the fringe. Rear reaches the roots and can own a foreground crossing, braid and separate tie. The tie follows its hairstyle. |
+| Nose and mouth | Nose owns its local contour and occlusion mask for the far frame. Mouth owns expression accents. Respect the jaw envelope or reject the expression. |
+| Front, crown and rear hair | Share a crown overlap band and dye ramp. Front owns the fringe. Rear reaches the roots and can own a foreground crossing, braid and separate tie. The tie follows its hairstyle. |
 | Clothing | Rear collar behind the body and complete garment in front. Two material channels, fixed neck. |
 | Eyewear and earrings | Separate near/far frames, temples and contacts. Use the ear and projected nose to hide the right portions, including the far pad. |
 | Headwear | Clip only the affected hair at the fitted rim. If the volume requires compression, draw a declared local hair variant. Model the visible underside of the bill and avoid exposing the crown interior. |
