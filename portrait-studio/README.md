@@ -2,14 +2,17 @@
 
 **Current work · 03 authoring prototype only.** No new art. Gates 01 and 02 are pending. Mira, the earlier illustration-first experiments, registration pins, reviews and batch scripts are historical. No approved doll has been imported or inferred. Do not use old assemblies as new inputs. Keep the shipped game separate.
 
-Read [milestones](PLAN.md), [fitting](FIT.md), [review](REVIEW.md) and the [Academy guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written direction. See [local editor](AUTHORING.md) for launch, controls and limitations.
+Read [milestones](PLAN.md), [fitting](FIT.md), [review](REVIEW.md) and the [Academy guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written direction. See [local editor](AUTHORING.md) for launch, controls and limitations. See [Krita and batch validation](KRITA.md) for export conventions and fit profiles.
 
 Run from the repository root with Node 22+ and Python with Playwright and Chromium for the browser check.
 
 ```sh
 node portrait-studio/check.mjs
 node --test portrait-studio/*.test.mjs
-python3 portrait-studio/tools/browser_check.py
+python3 -m venv /tmp/portrait-fit
+/tmp/portrait-fit/bin/pip install -r portrait-studio/tools/requirements.txt
+STUDIO_PYTHON=/tmp/portrait-fit/bin/python /tmp/portrait-fit/bin/python portrait-studio/tools/browser_check.py
+/tmp/portrait-fit/bin/python portrait-studio/tools/batch_check.py
 ```
 
 Registry checks cover historical files too. The catalog and its 108 pilot states are legacy test data, not current scope or a mandatory canvas size. No art generation, deployment or integration is part of these checks.

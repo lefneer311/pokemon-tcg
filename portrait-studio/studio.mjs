@@ -336,6 +336,7 @@ function refresh() {
       (layer.locked ? " · Locked" : "") +
       (layer.behind ? " · Rear" : "");
     if (l === layer) button.className = "active";
+    button.dataset.layer = layers.indexOf(layer);
     button.onclick = () => {
       selected = layers.indexOf(layer);
       cancel();
