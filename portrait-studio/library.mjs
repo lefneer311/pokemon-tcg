@@ -1,3 +1,4 @@
+import { requireSupportMap } from "./support-map.mjs";
 // Disk-backed production library. Records are write-once; no asset discovery.
 import { createHash } from "node:crypto";
 import {
@@ -155,6 +156,7 @@ export async function library(root, cmd, ...args) {
   switch (cmd) {
     case "template": {
       const p = await project(b);
+      requireSupportMap(p);
       const template = await stamp(p, key(a));
       put("templates", a, {
         version: 2,

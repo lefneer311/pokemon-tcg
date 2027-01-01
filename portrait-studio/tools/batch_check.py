@@ -48,6 +48,7 @@ def rehearse(root, project, source_dir, profile, doc):
             raise AssertionError((args, result.stderr))
         return json.loads(result.stdout) if result.stdout else None
 
+    from support_fixture import add_support
     mapped = json.loads(json.dumps(project))
     mapped["paths"] = [dict(kind="polygon", name="zone", vertices=[
         dict(x=x, y=y) for x, y in [(0,0), (4,0), (4,6), (0,6)]])]
@@ -55,6 +56,10 @@ def rehearse(root, project, source_dir, profile, doc):
         layer["rules"] = [dict(name="zone", lo=255, hi=255)]
     name = mapped["layers"][1]["name"]
     raw = root/"map.json"
+    raw.write_text(json.dumps(mapped))
+    command("template", "incomplete", raw, fail=True)
+    add_support(mapped)
+    profile = dict(profile, points=mapped["points"])
     raw.write_text(json.dumps(mapped))
     command("template", "pose1", raw)
     command("template", "pose1", raw, fail=True)
@@ -66,7 +71,7 @@ def rehearse(root, project, source_dir, profile, doc):
     command("bind", "pose1", source_dir/"project.json", plain)
     applied = root/"applied.json"
     command("apply", "fit1", plain, name, applied)
-    assert json.loads(applied.read_text())["layers"][1]["contacts"] == mapped["points"]
+    assert json.loads(applied.read_text())["layers"][1]["contacts"] == project["points"]
     command("bind", "pose2", bound, root/"wrong", fail=True)
     command("store", "v1", bound, name, "top", "body")
     command("compose", "pose1", root/"early", "v1", fail=True)

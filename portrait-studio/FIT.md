@@ -61,3 +61,43 @@ without changing the doll map.
   individually. Passing them does not establish natural weight or motion.
 
 For the relaxed doll see the [proposed shoulder support study](reviews/relaxed-support.md). Keep surface guides separate from garment contacts and hair control points.
+
+## Required support map for every new doll (Gate 02)
+
+Before freezing any new doll or registration revision, place the following
+points on **both** sides of the unclothed doll, even if the first design
+has short hair. Append a space and viewer-side suffix `L` or `R` to each
+exact name. Use native coordinates specific to this pose, never mirrored
+defaults. Retain all other required landmarks, paths and protected regions.
+
+| Point | What to locate |
+| --- | --- |
+| Neck turn | Where the neck changes direction toward the shoulder |
+| Trapezius | Upper support on the slope from neck to shoulder |
+| Shoulder slope | Outer transition toward the shoulder cap |
+| Clavicle hollow | Medial start beside the throat |
+| Clavicle crossing | Intermediate point along the painted clavicle ridge |
+| Clavicle | Existing lateral endpoint near the shoulder |
+| Chest plane | Upper chest below the ridge |
+| Lower chest | Lower visible chest plane toward the crop |
+
+Trace two quadratic curves per side. `Clavicle inner L` runs from
+`Clavicle hollow L` to `Clavicle crossing L`. `Clavicle outer L` continues
+from that crossing to `Clavicle L`. Repeat with R. Use the exact shared
+endpoint and shape each control handle to the anatomy. The library allows
+one native pixel of placement error per endpoint. Same-side points must
+be distinct. A short curve that stops before the lateral endpoint fails.
+
+Submit a clean view and a full-size overlay showing the chain of supports
+on each side. For a turned pose mark inferred landmarks in the review
+notes and supply a side or depth sketch where the contact order is unclear.
+Resolve uncertain or cropped anatomy with the reviewer before freeze.
+Review the shape, perspective and weight-bearing surfaces visually.
+The template check only verifies structure. Keep hair, garment thickness,
+contact shadows and the point where fabric or hair lifts free in separate
+fit studies. Compare bare, shirt, vest and coat routes when those layers
+exist. Never promote a silhouette overlap percentage to proof of contact.
+
+This requirement applies to new freezes. The [R1 study](reviews/relaxed-support.md)
+is a one-sided diagnostic for a legacy map. It supplies no default coordinates
+and does not change that template or approve the braid.

@@ -14,7 +14,7 @@ node "$studio" "$lib" compose pose-r1 empty.json
 node "$studio" "$lib" bind pose-r1 export/project.json bound.json
 ```
 
-Use a reviewed doll with at least one landmark and one contour from the [fitting desk](AUTHORING.md). The template saves its original PNG, native dimensions, points and paths without components. Use polygons for protected boundaries. Each attachment preset specifies which side of a boundary a part may occupy through its alpha rules. Include all needed contours before freezing. A changed map requires a new template ID and new fit review.
+Use a reviewed doll with the complete [Gate 02 support map](FIT.md#required-support-map-for-every-new-doll-gate-02) from the [fitting desk](AUTHORING.md). New template creation checks both sides. Existing templates remain readable. The template saves its original PNG, native dimensions, points and paths without components. Use polygons for protected boundaries. Each attachment preset specifies which side of a boundary a part may occupy through its alpha rules. Include all needed contours before freezing. A changed map requires a new template ID and new fit review.
 
 Open empty.json to start a project or bind a [Krita export](KRITA.md) with identical doll bytes. Binding rejects conflicting registration. The editor disables map changes and verifies the registration digest on open. The independent fit profile remains a separate reviewed file.
 

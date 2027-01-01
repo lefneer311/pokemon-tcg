@@ -1,4 +1,5 @@
 # Player portrait work
+Every new doll requires the bilateral shoulder, clavicle and chest support map in [Gate 02](portrait-studio/FIT.md#required-support-map-for-every-new-doll-gate-02). Obtain explicit overlay approval before freezing registration. Preserve existing frozen revisions.
 
 These instructions apply to the new painted player avatar project. Other Story Mode work retains its existing workflow.
 

@@ -5,7 +5,7 @@ Build and test software independently of art gates. The relaxed forward doll pas
 | Gate | Deliverable | Evidence |
 |---|---|---|
 | 01 | One unadorned continuous original doll, including face planes and ears | Bare full-size anatomy, lighting and silhouette |
-| 02 | Named landmarks, attachment curves and protected regions | Overlay and clean view with identical native bounds |
+| 02 | Named landmarks, bilateral [support map](FIT.md#required-support-map-for-every-new-doll-gate-02), attachment curves and protected regions | Review both shoulder and chest surfaces and continuous clavicles on a native overlay beside the clean doll before freeze |
 | 03 | Local authoring bench | Run the synthetic production rehearsal. Verify template, preset, mesh, mask, sync, revision and combination workflows on the reviewed doll before production use |
 | 04 | Shirt drawn over the locked doll | Neckline, armholes and hidden surfaces |
 | 05 | Vest | Shirt alone and layered, verify placket and sleeve clearance |

@@ -6,7 +6,7 @@ This prototype is for software testing until the anatomy and map gates pass. Use
 
 ## Working with a draft
 
-1. **New from doll PNG** sets the native canvas and locks the doll. Name a landmark, press **Add**, then click the doll. Repeat for attachment and independent inspection points.
+1. **New from doll PNG** sets the native canvas and locks the doll. Name a landmark, press **Add**, then click the doll. Repeat for attachment and independent inspection points. For each new doll, complete the [required bilateral support map](FIT.md#required-support-map-for-every-new-doll-gate-02) and review the native overlay before creating the template.
 2. **Import draft PNG** adds a separate source. Choose the layer in Components. Drag to move, or enter pivot coordinates. **Set pivot** changes the rotation center without moving the artwork. **Snap pivot to A** places that center on a landmark.
 3. Choose distinct targets A and B. Press **Match two points** and click the corresponding features on the isolated draft in A then B order. This solves position, clockwise angle and uniform scale. Scale 1 means native size. For manual fitting, X and Y scale along source axes before rotation.
 4. Choose a third target as A and use **Record contact for A** to click its counterpart. Check the error in native pixels as you adjust. The two solved points alone cannot establish fit. Inspect contours, perspective, lighting and occlusions at 100% with guides off.

@@ -1,4 +1,5 @@
 # Review gates
+Gate 02 requires the [bilateral support map](FIT.md#required-support-map-for-every-new-doll-gate-02) on every new doll. Check the bare overlay at native size, clavicle continuity, shoulder pitch and chest depth on both sides. Record inferred points, resolve ambiguous depth with a side sketch and obtain explicit review before freezing.
 
 Tool checks may run before any art. Use synthetic cases, including failures. Do not submit mock data for artistic approval. During commissioned work the first decision is the continuous bare doll alone. Review anatomy, pose, negative space, jaw, neck length, clavicles, shoulder pitch, lighting and scale. Then review the landmark overlay. Freeze the doll ID, source digest, native dimensions and map revision. No old approval transfers.
 

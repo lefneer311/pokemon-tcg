@@ -8,3 +8,8 @@ description: Use for a fresh player avatar, view, anatomical family, guide overl
 Read AGENTS.md and portrait-studio/{README,PLAN,FIT,REVIEW}.md. Follow the current scope and run the README checks.
 
 When commissioned, paint the blank-faced doll as one continuous watercolor surface from scalp and ears through jaw, neck, clavicles and shoulders. Resolve volume, gaze direction, lighting and crop before clothing. No stitched anatomy. Present alone, stop for approval, then map the named native points and contours in FIT.md. Review the overlay separately. A new pose needs a new doll and map.
+
+Every new Gate 02 map must include the bilateral support points and connected
+clavicle curves specified in FIT.md, including dolls with no planned braid.
+Review the full-size bare overlay and inferred depth before template freeze.
+Keep garment and accessory paths separate from the anatomical map.

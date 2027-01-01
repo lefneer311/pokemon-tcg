@@ -1,10 +1,13 @@
 """Exercise the real offline UI. All inputs are ephemeral solid pixel buffers."""
 import json
+import sys
 import os
 import tempfile
 import shutil
 import subprocess
 from pathlib import Path
+sys.dont_write_bytecode = True
+from support_fixture import add_support
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -151,6 +154,10 @@ def run(p, url):
     if python := os.environ.get("STUDIO_PYTHON"):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)
+            fixture = json.loads(mapped)
+            add_support(fixture)
+            mapped = json.dumps(fixture).encode()
+            config = json.dumps(dict(json.loads(config), points=fixture["points"])).encode()
             (path/"project.json").write_bytes(mapped)
             (path/"profile.json").write_bytes(config)
             def library(*args):
