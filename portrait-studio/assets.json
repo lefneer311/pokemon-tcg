@@ -5039,9 +5039,9 @@
       "mira-forward-01"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "c68ca18087eb3c5d004cdbc450b49a9e2f61f55fc6d5000b5c5774ef6c72fa76",
-    "notes": "See reviews/neck.md"
+    "notes": "See reviews/neck.md User rejected the split neck. Historical evidence only."
   },
   {
     "id": "mira-fixed-neck-shirt",
@@ -5052,9 +5052,9 @@
       "mira-fixed-shade"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "63e751a906b8e0b67bd0669abbd214798f98785d38b4f4695d4d318e5c3cfb55",
-    "notes": "See reviews/neck.md"
+    "notes": "See reviews/neck.md User rejected the split neck. Historical evidence only."
   },
   {
     "id": "mira-fixed-neck-vest",
@@ -5065,9 +5065,9 @@
       "mira-fixed-shade"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "502fc9c01555d889ba2ae08836fdc4bf3974925127ea25bfd867768fcaec576b",
-    "notes": "See reviews/neck.md"
+    "notes": "See reviews/neck.md User rejected the split neck. Historical evidence only."
   },
   {
     "id": "mira-fixed-neck-coat-shirt",
@@ -5078,9 +5078,9 @@
       "mira-fixed-shade"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "edc7372608d3d5a02f4738d0ffb2a9c8f3717fc16c7af8e05ca52600de414afa",
-    "notes": "See reviews/neck.md"
+    "notes": "See reviews/neck.md User rejected the split neck. Historical evidence only."
   },
   {
     "id": "mira-fixed-neck-coat-vest",
@@ -5091,9 +5091,9 @@
       "mira-fixed-shade"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "1d8151bfef4d8383188159c312b3b00a3885bb1cabd356f8ebdad0953d29f813",
-    "notes": "See reviews/neck.md"
+    "notes": "See reviews/neck.md User rejected the split neck. Historical evidence only."
   },
   {
     "id": "mira-fixed-sienna",
@@ -5102,9 +5102,9 @@
       "mira-forward-01"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "fc3b40cbc2b58a035e52ec48d1176a8a8ae6f0d28ab7b369060a2d83c48c945c",
-    "notes": "See reviews/neck.md"
+    "notes": "See reviews/neck.md User rejected the split neck. Historical evidence only."
   },
   {
     "id": "mira-fixed-tone-shirt",
@@ -5115,9 +5115,9 @@
       "mira-fixed-return"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "08b6ab20a9d6120d04a8a4cbda4122e1765f3383ca00b6bea111725b12b7d08f",
-    "notes": "See reviews/neck.md"
+    "notes": "See reviews/neck.md User rejected the split neck. Historical evidence only."
   },
   {
     "id": "mira-fixed-tone-vest",
@@ -5128,9 +5128,9 @@
       "mira-fixed-return"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "94fb7fc3a93d1e9e8eb0f290dc8088803d4502c001c948a4020754fdc94a7266",
-    "notes": "See reviews/neck.md"
+    "notes": "See reviews/neck.md User rejected the split neck. Historical evidence only."
   },
   {
     "id": "mira-fixed-tone-coat-shirt",
@@ -5141,9 +5141,9 @@
       "mira-fixed-return"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "d6f510e94abe1de35ca114cd375be5ea52e049f23866aa2c923fcf0153fd8646",
-    "notes": "See reviews/neck.md"
+    "notes": "See reviews/neck.md User rejected the split neck. Historical evidence only."
   },
   {
     "id": "mira-fixed-tone-coat-vest",
@@ -5154,8 +5154,71 @@
       "mira-fixed-return"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "rejected",
     "sha256": "b6ebfb0650be15fa79c30fbf0e72eeb16ca5186a40252e813b73a70fdfbfbce6",
-    "notes": "See reviews/neck.md"
+    "notes": "See reviews/neck.md User rejected the split neck. Historical evidence only."
+  },
+  {
+    "id": "mira-fixed-skin",
+    "path": "assets/front/mira/fixed/skin.png",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "e512e0c8981798b31a7887dc2fd8faa745b503389d98db37bb9c9e3bda6da175",
+    "notes": "See reviews/single.md"
+  },
+  {
+    "id": "mira-fixed-single-shirt",
+    "path": "assets/front/mira/fixed/single-shirt.png",
+    "inputs": [
+      "mira-fixed-review-02",
+      "mira-fixed-skin",
+      "mira-fixed-head03"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "0533cca1a0c8a1856e1882b1649ef89466797d522253519144e6381de8607eab",
+    "notes": "See reviews/single.md"
+  },
+  {
+    "id": "mira-fixed-single-vest",
+    "path": "assets/front/mira/fixed/single-vest.png",
+    "inputs": [
+      "mira-fixed-vest-review-02",
+      "mira-fixed-skin",
+      "mira-fixed-head03"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "f7a7bd4ce758b578c7dde055b34f5d3663a22e23d6fc43e28ab08d6951556dab",
+    "notes": "See reviews/single.md"
+  },
+  {
+    "id": "mira-fixed-single-coat-shirt",
+    "path": "assets/front/mira/fixed/single-coat-shirt.png",
+    "inputs": [
+      "mira-fixed-coat-shirt-02",
+      "mira-fixed-skin",
+      "mira-fixed-head03"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "857f4aed358cf475eb56cf4382869fb27389e536b9117896c8e1c078cb4eb185",
+    "notes": "See reviews/single.md"
+  },
+  {
+    "id": "mira-fixed-single-coat-vest",
+    "path": "assets/front/mira/fixed/single-coat-vest.png",
+    "inputs": [
+      "mira-fixed-coat-vest-02",
+      "mira-fixed-skin",
+      "mira-fixed-head03"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "7bd47794b756bf9fe80227961fe2163d29b2ea52383f174e91c700d7cdee9444",
+    "notes": "See reviews/single.md"
   }
 ]

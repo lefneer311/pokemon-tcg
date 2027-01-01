@@ -20,8 +20,6 @@ def export():
             node = doc.createNode(layer.stem, "paintlayer")
             root.addChildNode(node, None)
             node.setPixelData(layer.read_bytes(), 0, 0, 1254, 1254)
-            if layer.stem == "-2-stand" and (out / "7b-neck.bgra").exists():
-                node.setVisible(False)
             node.setLocked(True)
         doc.refreshProjection()
         doc.waitForDone()
