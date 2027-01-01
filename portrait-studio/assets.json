@@ -5232,5 +5232,25 @@
     "status": "draft",
     "sha256": "89f91bdb212f4db53ade2461208503e2b7e027023f0faeda02fab633ab64f407",
     "notes": "See reviews/direct.md"
+  },
+  {
+    "id": "relaxed-source-r1",
+    "path": "assets/front/relaxed/doll-r1/source.png",
+    "origin": "new",
+    "inputs": [],
+    "status": "draft",
+    "sha256": "2dcc2b2e8c77f563090a558f5ec7f480a880c89cf06a2f4b45e55f852be597ec",
+    "notes": "See reviews/relaxed-01.md. First generation, retained only for provenance."
+  },
+  {
+    "id": "relaxed-doll-r1",
+    "path": "assets/front/relaxed/doll-r1/doll.png",
+    "origin": "derived",
+    "inputs": [
+      "relaxed-source-r1"
+    ],
+    "status": "draft",
+    "sha256": "2b4b1bda1bdefec4a99933f13298340b6298d87d725f04fd43a4f8d18e07b4ba",
+    "notes": "See reviews/relaxed-01.md. Continuous underpainting for anatomical review."
   }
 ]

@@ -1,6 +1,6 @@
 # Doll-first milestones
 
-Build and test software independently of art gates. Current authorization covers tools and instructions only. For artwork stop after each row for explicit review. Changes of pose, anatomy or camera start a new doll revision and invalidate dependent fits until reviewed.
+Build and test software independently of art gates. The first relaxed forward doll is awaiting Gate 01 approval. For artwork stop after each row for explicit review. Changes of pose, anatomy or camera start a new doll revision and invalidate dependent fits until reviewed.
 
 | Gate | Deliverable | Evidence |
 |---|---|---|
