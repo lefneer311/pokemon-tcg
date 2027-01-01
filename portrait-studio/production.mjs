@@ -20,6 +20,13 @@ export async function seal(layer, template, record) {
   return { ...record, sha256: await digest({ template, record, fixed }) };
 }
 export async function verify(p) {
+  if (p.palette) {
+    const owners = new Map();
+    for (const m of p.palette.masks) {
+      if (!owners.has(m.name)) owners.set(m.name,await digest(p.layers.find(l => l.name === m.name).src));
+      if (owners.get(m.name) !== m.owner) throw Error("Changed material source " + m.name);
+    }
+  }
   if (p.template) {
     const { id, sha256 } = p.template;
     if (!id || sha256 !== (await stamp(p, id)).sha256)

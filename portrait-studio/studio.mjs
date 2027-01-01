@@ -99,10 +99,13 @@ for (const [key, title] of Object.entries(fields)) {
 
 const cache = new WeakMap();
 function surface(l, cutActive) {
+  const palette = project.palette;
+  const dyes = palette?.masks.filter(m => m.name === l.name && palette.colors[m.channel]) ?? [];
+  const key = dyes.map(m => m.channel + palette.colors[m.channel]).join(",");
   const image = images.get(l);
-  if (!l.mesh && !l.masks?.some((m) => m?.enabled)) return image;
+  if (!dyes.length && !l.mesh && !l.masks?.some((m) => m?.enabled)) return image;
   const saved = cache.get(image);
-  if (saved && saved.mesh === l.mesh && saved.masks === l.masks && saved.cutActive === cutActive)
+  if (saved && saved.key === key && saved.mesh === l.mesh && saved.masks === l.masks && saved.cutActive === cutActive)
     return saved.output;
   const output = saved?.output ?? document.createElement("canvas");
   if (!saved) {
@@ -117,17 +120,18 @@ function surface(l, cutActive) {
   }
   // Pin drags only change geometry. Reuse the masked source, never the last warp.
   let pixels = saved?.pixels;
-  if (!pixels || saved.masks !== l.masks || saved.cutActive !== cutActive) {
+  if (!pixels || saved.key !== key || saved.masks !== l.masks || saved.cutActive !== cutActive) {
     pixels = read(image);
     for (const m of l.masks ?? [])
       if (m?.enabled && (!m.whenApproved || cutActive)) applyMask(pixels, read(images.get(m)), m);
+    for (const m of dyes) applyMask(pixels, read(images.get(m)), {color:palette.colors[m.channel]}, m.pivot);
   }
   ctx.putImageData(
     new ImageData(l.mesh ? deform(l, pixels) : pixels, l.width, l.height),
     0,
     0,
   );
-  cache.set(image, { output, pixels, cutActive, mesh: l.mesh, masks: l.masks });
+  cache.set(image, { output, pixels, key, cutActive, mesh: l.mesh, masks: l.masks });
   return output;
 }
 const slot = () => el("slot").selectedIndex;
@@ -604,7 +608,46 @@ el("eyeSize").onchange = el("eyeTilt").onchange = () => {
   cancel();
   refresh();
 };
+function paletteControls() {
+  const panel = el("palette"), palette = project?.palette;
+  panel.hidden = !palette;
+  panel.replaceChildren();
+  if (!palette) return;
+  function set(colors) {
+    checkpoint();
+    project = {...project, palette: {...palette, colors}};
+    cancel();
+    refresh();
+  }
+  const title = document.createElement("legend");
+  title.textContent = "Material colors";
+  const preset = document.createElement("select");
+  preset.id = "preset";
+  preset.setAttribute("aria-label", "Palette");
+  const options = [{name:"Original",colors:palette.names.map(()=>null)}, ...palette.presets];
+  for (const {name} of options) preset.add(new Option(name));
+  preset.add(new Option("Custom"));
+  preset.lastChild.disabled = true;
+  const index = options.findIndex(o => o.colors.every((v,i) => v === palette.colors[i]));
+  preset.selectedIndex = index < 0 ? options.length : index;
+  preset.onchange = () => set(options[preset.selectedIndex].colors);
+  panel.append(title,preset);
+  palette.names.forEach((name,i) => {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "color";
+    input.value = palette.colors[i] ?? palette.presets[0].colors[i];
+    input.onchange = () => set(palette.colors.with(i,input.value));
+    const reset = document.createElement("button");
+    reset.textContent = "Reset";
+    reset.disabled = !palette.colors[i];
+    reset.onclick = () => set(palette.colors.with(i,null));
+    label.append(name,input);
+    panel.append(label,reset);
+  });
+}
 function refresh() {
+  paletteControls();
   eyeControls();
   mapControls();
   el("undo").disabled = !history.length;
@@ -718,6 +761,7 @@ function refresh() {
 function rearrange(direction) {
   const layers = project.layers.slice();
   const item = layers[selected];
+  if (!direction && project.palette?.masks.some(m => m.name === item.name)) return message("Keep palette sources attached.");
   let dest = selected + direction;
   if (direction) {
     while (layers[dest] && layers[dest].behind !== item.behind)
@@ -988,6 +1032,7 @@ async function load(file, task) {
   if (task === "open") {
     const next = await verify(validate(JSON.parse(await file.text())));
     await decode(next.doll);
+    for (const mask of next.palette?.masks ?? []) await decode(mask);
     for (const layer of next.layers) {
       await decode(layer);
       for (const m of layer.masks ?? []) if (m) await decode(m);
@@ -1024,12 +1069,14 @@ async function load(file, task) {
       setMask(raster);
       return;
     } else if (task === "replace") {
+      if (project.palette?.masks.some(m => m.name === current().name)) throw Error("Rebuild the palette for a new source.");
       const l = current();
       if (l.width !== raster.width || l.height !== raster.height)
         throw Error("Reload requires the same native dimensions.");
       change(raster);
       return;
     } else {
+      if (project.palette?.masks.some(m => m.name === raster.name)) throw Error("Duplicate palette source.");
       const layer = {
         ...raster,
         ...placement(raster.width, raster.height),

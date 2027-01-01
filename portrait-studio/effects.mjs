@@ -124,7 +124,7 @@ export function deform(l, data) {
 }
 const luminance = (d, i) =>
   (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255;
-export function applyMask(data, mask, { invert, color }) {
+export function applyMask(data, mask, { invert, color }, pivot) {
   const rgb = color
     ?.slice(1)
     .match(/../g)
@@ -138,9 +138,19 @@ export function applyMask(data, mask, { invert, color }) {
     }
     if (!w) continue;
     const t = luminance(data, i);
+    const v = t * 255;
+    // Material pivots are sampled in the source pigment. Retain some of its
+    // value contrast and limit highlight gain on very light source fabrics.
+    const low = pivot && v < pivot ? (v / pivot) ** 0.82 : 0;
     for (let c = 0; c < 3; c++) {
-      const dye =
-        t < 0.5 ? 2 * t * rgb[c] : rgb[c] + (2 * t - 1) * (255 - rgb[c]);
+      let dye;
+      if (pivot) {
+        const mid = 0.85 * rgb[c] + 0.15 * pivot;
+        dye = v < pivot ? mid * low
+          : mid + (v - pivot) * (255 - mid) / Math.max(115, 255 - pivot);
+      } else {
+        dye = t < 0.5 ? 2 * t * rgb[c] : rgb[c] + (2 * t - 1) * (255 - rgb[c]);
+      }
       data[i + c] += w * (dye - data[i + c]);
     }
   }

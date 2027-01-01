@@ -76,3 +76,13 @@ Save retains the selection. Each change is one undo step. Only the pupils
 are fixed during variation. Returning to 100% Original restores the other
 contacts. Check all twelve exports for clearance at the brows and nose,
 lash clipping and natural gaze before approving a style.
+
+## Shared material controls
+
+Open [the relaxed palette project](assets/front/relaxed/dye-r1/project.json) in this version of the desk. Older builds may silently ignore the palette. Under **Material colors**, select a preset, then choose individual colors. A disabled Reset means the channel uses original paint. Its picker starts at the Harbour suggestion. Reset one channel or choose Original to bypass the whole palette. Save to a new project to retain custom colors. PNG export includes the visible colors.
+
+The optional project-level palette links masks to a unique layer name and the digest of its embedded source. Each selection has its own luminance pivot and references a shared color by index. The desk applies the selections after layer masks and before deformation. The palette can tint locked garments without changing their signed data. Reloading or removing a palette source requires rebuilding the palette. The separate layer-level A and B controls remain available for unsealed drafts. Leave those off when evaluating the shared palette.
+
+Both braid fits share Hair and Ribbon. Use braid and bow with the coat. For lighter outfits hide those two, plum and lining, then show braid-light with optional bow-light. Hide pine and returns together to remove the vest. Clothing selection is manual.
+
+To regenerate this pose's masks from the pinned R6 inputs with Node 22+ and ImageMagick, run `node portrait-studio/relaxed-dyes.mjs > /tmp/portrait.json` from the repository root. Inspect new output before registering it. Do not reuse these pigment thresholds, button centers or masks on another pose.

@@ -1,4 +1,6 @@
 """Exercise the real offline UI. All inputs are ephemeral solid pixel buffers."""
+import base64
+import hashlib
 import json
 import sys
 import os
@@ -181,6 +183,32 @@ def run(p, url):
                 assert "Could not load" in page.inner_text("#status")
                 assert download("export") == image
             assert (path/"out/assembly.png").read_bytes() == image
+    dyed = json.loads(saved)
+    layer = dyed["layers"][0]
+    owner = hashlib.sha256(json.dumps(layer["src"]).encode()).hexdigest()
+    mask = dict(name=layer["name"], width=100, height=100, channel=0,
+                pivot=80, owner=owner, src="data:image/png;base64," +
+                base64.b64encode(solid("white", 100)).decode())
+    dyed["palette"] = dict(names=["Cloth"], colors=[None], masks=[mask],
+                           presets=[dict(name="Green", colors=["#00ff00"])])
+    upload("open", "palette.json", json.dumps(dyed).encode(), "application/json")
+    assert download("export") == image
+    page.select_option("#preset", label="Green")
+    green = download("export")
+    assert green != image
+    page.click("#undo")
+    assert download("export") == image
+    page.click("#redo")
+    tinted = download("save")
+    assert json.loads(tinted)["layers"] == dyed["layers"]
+    upload("open", "tinted.json", tinted, "application/json")
+    assert download("export") == green
+    page.click("#palette button")
+    assert download("export") == image
+    download("save")
+    mask["owner"] = "invalid"
+    upload("open", "stale.json", json.dumps(dyed).encode(), "application/json")
+    assert "Changed material source" in page.inner_text("#status")
     legacy = json.loads(saved)
     legacy["version"] = 1
     upload("open", "legacy.json", json.dumps(legacy).encode(), "application/json")

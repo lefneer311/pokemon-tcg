@@ -8120,5 +8120,224 @@
     "status": "draft",
     "sha256": "242ed38106e846abece9c9110cc85e76233c30a8aea9b624dad84de2cc1d157c",
     "notes": "Gate 09. See reviews/relaxed-09f.md."
+  },
+  {
+    "id": "dye-festival-shirt",
+    "path": "assets/front/relaxed/dye-r1/Festival-shirt.png",
+    "inputs": [
+      "dye-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "5e75257e40ea01febdbbbb5a138cf5d8fd0c89dadfaa457d5f3c2e2c6d69da21",
+    "notes": "Gate 10. See reviews/relaxed-10.md."
+  },
+  {
+    "id": "dye-festival-vest",
+    "path": "assets/front/relaxed/dye-r1/Festival-vest.png",
+    "inputs": [
+      "dye-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "a9d05ca09ec0803cf3234de7a871aa69b11f21f6a76f5d33450f5a437b33643c",
+    "notes": "Gate 10. See reviews/relaxed-10.md."
+  },
+  {
+    "id": "dye-festival",
+    "path": "assets/front/relaxed/dye-r1/Festival.png",
+    "inputs": [
+      "dye-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "9ea9dc5da5304b7ab230e15e175b26ff29c628b4aeff5d8d9ed31ec327a966a3",
+    "notes": "Gate 10. See reviews/relaxed-10.md."
+  },
+  {
+    "id": "dye-harbour-shirt",
+    "path": "assets/front/relaxed/dye-r1/Harbour-shirt.png",
+    "inputs": [
+      "dye-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "449ed28df073620cc47466ec6a18a11c0c55ac5886b42ca11c57bbabe22727d3",
+    "notes": "Gate 10. See reviews/relaxed-10.md."
+  },
+  {
+    "id": "dye-harbour-vest",
+    "path": "assets/front/relaxed/dye-r1/Harbour-vest.png",
+    "inputs": [
+      "dye-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "71b874691bf5b734f2dc1916eba96926c0c9b849c71c323908fd42418da66778",
+    "notes": "Gate 10. See reviews/relaxed-10.md."
+  },
+  {
+    "id": "dye-harbour",
+    "path": "assets/front/relaxed/dye-r1/Harbour.png",
+    "inputs": [
+      "dye-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "ea9ac46ec8a6b11d1593907892d71e31b77270712f1cee0d713012d35371bde2",
+    "notes": "Gate 10. See reviews/relaxed-10.md."
+  },
+  {
+    "id": "dye-honey-shirt",
+    "path": "assets/front/relaxed/dye-r1/Honey-shirt.png",
+    "inputs": [
+      "dye-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "a7ee861d0624e9769f7575351c10ac9e35e4dbc1be2ee87bf3c51c037c7c8194",
+    "notes": "Gate 10. See reviews/relaxed-10.md."
+  },
+  {
+    "id": "dye-honey-vest",
+    "path": "assets/front/relaxed/dye-r1/Honey-vest.png",
+    "inputs": [
+      "dye-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "b90f5b69b543f698e64263d6817ff608f6718e927f79e1a088cefa5771021596",
+    "notes": "Gate 10. See reviews/relaxed-10.md."
+  },
+  {
+    "id": "dye-honey",
+    "path": "assets/front/relaxed/dye-r1/Honey.png",
+    "inputs": [
+      "dye-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "f038228adb7d5836997902dd596d344c1dcecbc65d68f87ba0966348a93a1156",
+    "notes": "Gate 10. See reviews/relaxed-10.md."
+  },
+  {
+    "id": "dye-midnight-shirt",
+    "path": "assets/front/relaxed/dye-r1/Midnight-shirt.png",
+    "inputs": [
+      "dye-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "da47db67a94202ea786bfb2162467211fae41ad11e00cfef07016e6a446e1631",
+    "notes": "Gate 10. See reviews/relaxed-10.md."
+  },
+  {
+    "id": "dye-midnight-vest",
+    "path": "assets/front/relaxed/dye-r1/Midnight-vest.png",
+    "inputs": [
+      "dye-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "5c1822293b867121f0077b8668651895343c902152ceae63e90fd7bd1db1d045",
+    "notes": "Gate 10. See reviews/relaxed-10.md."
+  },
+  {
+    "id": "dye-midnight",
+    "path": "assets/front/relaxed/dye-r1/Midnight.png",
+    "inputs": [
+      "dye-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "fb09f7404cd4ceeee35df6aca060cfe75ac6fd8ff5986dac80cbd63bc54928ef",
+    "notes": "Gate 10. See reviews/relaxed-10.md."
+  },
+  {
+    "id": "dye-pale-shirt",
+    "path": "assets/front/relaxed/dye-r1/Pale-shirt.png",
+    "inputs": [
+      "dye-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "df417eaeb816e57295c273b414e0055feaa351da78491eab35ca4e12cade39b9",
+    "notes": "Gate 10. See reviews/relaxed-10.md."
+  },
+  {
+    "id": "dye-pale-vest",
+    "path": "assets/front/relaxed/dye-r1/Pale-vest.png",
+    "inputs": [
+      "dye-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "c62442d3266f535c9ba3fc3362461a6f1dd7880d0c13d06089fca7c0a2449239",
+    "notes": "Gate 10. See reviews/relaxed-10.md."
+  },
+  {
+    "id": "dye-pale",
+    "path": "assets/front/relaxed/dye-r1/Pale.png",
+    "inputs": [
+      "dye-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "fd94de225eda6fe96f819bdefa930419e05471910adcbaad155696ed87804c51",
+    "notes": "Gate 10. See reviews/relaxed-10.md."
+  },
+  {
+    "id": "dye-comparison",
+    "path": "assets/front/relaxed/dye-r1/comparison.png",
+    "inputs": [
+      "chestnut6-assembly",
+      "dye-honey",
+      "dye-harbour",
+      "dye-midnight",
+      "dye-festival",
+      "dye-pale"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "3cd350c1db8143e98c7e6d5dde5c3f8b1ff75509e3e7d0c68bb6c80671be0fbe",
+    "notes": "Gate 10. See reviews/relaxed-10.md."
+  },
+  {
+    "id": "dye-project",
+    "path": "assets/front/relaxed/dye-r1/project.json",
+    "inputs": [
+      "chestnut6-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "0972c43431153045cd3fdb0d655ab4d72d4dc809dbc2022c4482bc7df4d1e02c",
+    "notes": "Gate 10. See reviews/relaxed-10.md."
+  },
+  {
+    "id": "dye-review",
+    "path": "assets/front/relaxed/dye-r1/review.json",
+    "inputs": [
+      "dye-project",
+      "chestnut6-profile"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "4d0a5212c5d9acb0e7e10c4f46d72f2e6e18f6e80df447b8515561eaa5a97ed0",
+    "notes": "Gate 10. See reviews/relaxed-10.md."
+  },
+  {
+    "id": "dye-sizes",
+    "path": "assets/front/relaxed/dye-r1/sizes.png",
+    "inputs": [
+      "dye-honey",
+      "dye-harbour",
+      "dye-midnight",
+      "dye-festival",
+      "dye-pale"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "3b0e85bd4b673c3f2e92d1035d087f2ba475059bfaf6697e354e8e7a2f63c283",
+    "notes": "Gate 10. See reviews/relaxed-10.md."
   }
 ]

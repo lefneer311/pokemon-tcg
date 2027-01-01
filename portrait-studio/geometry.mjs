@@ -160,6 +160,26 @@ export function validate(p) {
       [l.behind, l.visible, l.locked].every((v) => typeof v === "boolean"),
     );
   }
+  if (p.palette !== undefined) {
+    const {names, colors, presets, masks} = p.palette;
+    require(Array.isArray(names) && names.length && names.length <= 64 &&
+      names.every(label) && new Set(names).size === names.length);
+    const valid = (values, nullable) => Array.isArray(values) && values.length === names.length &&
+      values.every(v => (nullable && v === null) || (typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v)));
+    require(valid(colors,true) && Array.isArray(presets) && presets.length &&
+      presets.every(o => label(o.name) && valid(o.colors,false)));
+    require(Array.isArray(masks) && masks.length && masks.length <= p.layers.length * names.length);
+    const seen = new Set();
+    for (const m of masks) {
+      raster(m);
+      const layers = p.layers.filter(l => l.name === m.name);
+      const id = JSON.stringify([m.name,m.channel]);
+      require(layers.length === 1 && layers[0].width === m.width && layers[0].height === m.height &&
+        Number.isInteger(m.channel) && names[m.channel] && Number.isInteger(m.pivot) &&
+        m.pivot > 0 && m.pivot < 255 && !seen.has(id));
+      seen.add(id);
+    }
+  }
   validateMap(p);
   return p;
 }
