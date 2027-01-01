@@ -221,18 +221,11 @@ canvas {
   white-space: pre-line;
 }
 
-#palette:not([hidden]) {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 4px 8px;
-  margin: 16px 0;
-}
-#palette > * { margin: 0; }
-#palette select { grid-column: 1 / -1; }
-#palette label {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-#palette input[type="color"] { width: 38px; height: 30px; padding: 2px; }
-#palette button { padding: 4px 7px; }
+#palette { margin: 16px 0; }
+#palette legend { color: var(--mint); }
+#palette select { display: block; margin-top: 4px; }
+#palette #swatch { max-width: 48px; height: 36px; padding: 2px; }
+#palette .row > * { min-width: 0; }
+#palette .row input[type="number"] { display: block; padding: 6px 2px 6px 6px; }
+#palette #colorState { color: #c3cfda; font-size: 12px; }
+#palette button { padding: 7px 4px; }

@@ -203,7 +203,16 @@ def run(p, url):
     assert json.loads(tinted)["layers"] == dyed["layers"]
     upload("open", "tinted.json", tinted, "application/json")
     assert download("export") == green
-    page.click("#palette button")
+    page.fill("#hexColor", "FF00ab")
+    page.click("#applyColor")
+    assert [page.input_value("#"+key) for key in ("red","green","blue")] == ["255","0","171"]
+    page.fill("#red", "256")
+    page.click("#applyColor")
+    assert "255" in page.inner_text("#colorState")
+    page.fill("#red", "13")
+    page.click("#applyColor")
+    assert page.input_value("#hexColor") == "#0d00ab"
+    page.click("#resetPiece")
     assert download("export") == image
     download("save")
     mask["owner"] = "invalid"

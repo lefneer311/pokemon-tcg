@@ -1,3 +1,4 @@
+import {binding} from "./colors.mjs";
 import { validateMap } from "./profile.mjs";
 import { validMesh } from "./effects.mjs";
 // Component pivot is local. Its destination is in native doll pixels.
@@ -167,18 +168,25 @@ export function validate(p) {
     const valid = (values, nullable) => Array.isArray(values) && values.length === names.length &&
       values.every(v => (nullable && v === null) || (typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v)));
     require(valid(colors,true) && Array.isArray(presets) && presets.length &&
-      presets.every(o => label(o.name) && valid(o.colors,false)));
+      presets.every(o => label(o.name) && valid(o.colors,true)));
     require(Array.isArray(masks) && masks.length && masks.length <= p.layers.length * names.length);
     const seen = new Set();
     for (const m of masks) {
       raster(m);
       const layers = p.layers.filter(l => l.name === m.name);
-      const id = JSON.stringify([m.name,m.channel]);
+      const id = binding(m);
       require(layers.length === 1 && layers[0].width === m.width && layers[0].height === m.height &&
         Number.isInteger(m.channel) && names[m.channel] && Number.isInteger(m.pivot) &&
         m.pivot > 0 && m.pivot < 255 && !seen.has(id));
       seen.add(id);
     }
+  }
+  if (p.palette?.detached !== undefined) {
+    const {masks,detached} = p.palette;
+    const ids = new Set(masks.map(binding));
+    require(detached && typeof detached === "object" && !Array.isArray(detached));
+    for (const [id,value] of Object.entries(detached))
+      require(ids.has(id) && (value === null || (typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value))));
   }
   validateMap(p);
   return p;

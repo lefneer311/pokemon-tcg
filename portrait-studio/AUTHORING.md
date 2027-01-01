@@ -79,7 +79,14 @@ lash clipping and natural gaze before approving a style.
 
 ## Shared material controls
 
-Open [the relaxed palette project](assets/front/relaxed/dye-r1/project.json) in this version of the desk. Older builds may silently ignore the palette. Under **Material colors**, select a preset, then choose individual colors. A disabled Reset means the channel uses original paint. Its picker starts at the Harbour suggestion. Reset one channel or choose Original to bypass the whole palette. Save to a new project to retain custom colors. PNG export includes the visible colors.
+Open [the editable example](assets/front/relaxed/dye-r2/custom.json) in the current desk. Older builds ignore overrides. Choose **Reset all** for the original portrait with all groups linked. Projects from [the first palette study](assets/front/relaxed/dye-r1/project.json) retain their 31 masks and start linked. The new example also includes nose and mouth selections.
+
+1. Pick a component and material. A shared material starts linked to its peers, including hidden layers. Clear **Link** to keep the current color and edit just that piece. Rechecking it adopts the group's current color.
+2. Enter a six-digit hex value with or without #, or three whole numbers from 0 through 255. Press Enter or **Apply color**. The color picker applies on selection. These values specify the pigment midtone. The painted light and shade still vary across the surface.
+3. **Reset piece** restores the selected material's original paint, detaching it when shared. **Original** clears every pigment while retaining the link choices. Other presets replace all pigments and retain those choices. **Reset all** clears pigments and restores default links. Undo and redo cover these operations.
+4. Save the project JSON to keep the choices. Reopen it with **Open project**. A PNG captures the visible result only. The offline desk does not write to game saves.
+
+To build the extended project from the first study with all controls at their original values run `node portrait-studio/component-dyes.mjs > /tmp/component-colors.json` from the repository root. Overrides are stored under `palette.detached` by layer name and channel index. An absent key follows the group. An explicit null restores that selection's original pixels.
 
 The optional project-level palette links masks to a unique layer name and the digest of its embedded source. Each selection has its own luminance pivot and references a shared color by index. The desk applies the selections after layer masks and before deformation. The palette can tint locked garments without changing their signed data. Reloading or removing a palette source requires rebuilding the palette. The separate layer-level A and B controls remain available for unsealed drafts. Leave those off when evaluating the shared palette.
 

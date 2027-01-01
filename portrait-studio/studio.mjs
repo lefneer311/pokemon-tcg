@@ -1,3 +1,4 @@
+import {binding, linked, pigment, hex, rgb, tint, link, resetPiece, presetColors} from "./colors.mjs";
 import { applyEyes, eyePair, sizes, tilts } from "./eyes.mjs";
 import { verify } from "./production.mjs";
 import { runs, regions, profile } from "./profile.mjs";
@@ -100,8 +101,8 @@ for (const [key, title] of Object.entries(fields)) {
 const cache = new WeakMap();
 function surface(l, cutActive) {
   const palette = project.palette;
-  const dyes = palette?.masks.filter(m => m.name === l.name && palette.colors[m.channel]) ?? [];
-  const key = dyes.map(m => m.channel + palette.colors[m.channel]).join(",");
+  const dyes = palette?.masks.filter(m => m.name === l.name && pigment(palette,m)) ?? [];
+  const key = dyes.map(m => m.channel + pigment(palette,m)).join(",");
   const image = images.get(l);
   if (!dyes.length && !l.mesh && !l.masks?.some((m) => m?.enabled)) return image;
   const saved = cache.get(image);
@@ -124,7 +125,7 @@ function surface(l, cutActive) {
     pixels = read(image);
     for (const m of l.masks ?? [])
       if (m?.enabled && (!m.whenApproved || cutActive)) applyMask(pixels, read(images.get(m)), m);
-    for (const m of dyes) applyMask(pixels, read(images.get(m)), {color:palette.colors[m.channel]}, m.pivot);
+    for (const m of dyes) applyMask(pixels, read(images.get(m)), {color:pigment(palette,m)}, m.pivot);
   }
   ctx.putImageData(
     new ImageData(l.mesh ? deform(l, pixels) : pixels, l.width, l.height),
@@ -609,42 +610,80 @@ el("eyeSize").onchange = el("eyeTilt").onchange = () => {
   refresh();
 };
 function paletteControls() {
-  const panel = el("palette"), palette = project?.palette;
-  panel.hidden = !palette;
-  panel.replaceChildren();
-  if (!palette) return;
-  function set(colors) {
+  const p = project?.palette;
+  el("palette").hidden = !p;
+  if (!p) return;
+  function set(palette) {
     checkpoint();
-    project = {...project, palette: {...palette, colors}};
+    project = {...project, palette};
     cancel();
     refresh();
   }
-  const title = document.createElement("legend");
-  title.textContent = "Material colors";
-  const preset = document.createElement("select");
-  preset.id = "preset";
-  preset.setAttribute("aria-label", "Palette");
-  const options = [{name:"Original",colors:palette.names.map(()=>null)}, ...palette.presets];
-  for (const {name} of options) preset.add(new Option(name));
-  preset.add(new Option("Custom"));
+  const preset = el("preset"), piece = el("piece");
+  const options = [{name:"Original",colors:p.names.map(()=>null)}, ...p.presets];
+  preset.replaceChildren(...options.map(o => new Option(o.name)),new Option("Custom"));
   preset.lastChild.disabled = true;
-  const index = options.findIndex(o => o.colors.every((v,i) => v === palette.colors[i]));
+  const index = options.findIndex(o => o.colors.every((v,i) => v === p.colors[i]) &&
+    p.masks.every(m => pigment(p,m) === o.colors[m.channel]));
   preset.selectedIndex = index < 0 ? options.length : index;
-  preset.onchange = () => set(options[preset.selectedIndex].colors);
-  panel.append(title,preset);
-  palette.names.forEach((name,i) => {
-    const label = document.createElement("label");
-    const input = document.createElement("input");
-    input.type = "color";
-    input.value = palette.colors[i] ?? palette.presets[0].colors[i];
-    input.onchange = () => set(palette.colors.with(i,input.value));
-    const reset = document.createElement("button");
-    reset.textContent = "Reset";
-    reset.disabled = !palette.colors[i];
-    reset.onclick = () => set(palette.colors.with(i,null));
-    label.append(name,input);
-    panel.append(label,reset);
-  });
+  preset.onchange = () => set(presetColors(p,options[preset.selectedIndex].colors));
+
+  const previous = piece.value;
+  const masks = [...p.masks].sort((a,b) => a.channel-b.channel);
+  piece.replaceChildren(...masks.map(m => {
+    const part = m.name.replace(/^studio\.(front|rear)\./,"").replace(/\.png$/,"");
+    return new Option(part+" · "+p.names[m.channel],binding(m));
+  }));
+  if (masks.some(m => binding(m) === previous)) piece.value = previous;
+  piece.onchange = paletteControls;
+  const m = masks[piece.selectedIndex];
+  const peers = masks.filter(other => other.channel === m.channel);
+  const shared = peers.length > 1;
+  el("linkRow").hidden = !shared;
+  el("linkRow").querySelector("span").textContent = "Link to "+p.names[m.channel];
+  el("linkColor").checked = linked(p,m);
+  el("linkColor").onchange = e => set(link(p,m,e.target.checked));
+  const current = pigment(p,m);
+  el("colorState").textContent = (current ?? "Original paint") + (shared && linked(p,m)
+    ? " · "+peers.filter(other => linked(p,other)).length+" linked" : " · Independent");
+  const picker = el("swatch"), code = el("hexColor");
+  const fields = ["red","green","blue"].map(el);
+  function sync(value, editing) {
+    for (const input of [code,...fields]) input.setCustomValidity("");
+    picker.value = value ?? "#808080";
+    if (editing !== code) code.value = value ?? "";
+    fields.forEach((field,i) => {
+      if (!fields.includes(editing)) field.value = value ? parseInt(value.slice(1+2*i,3+2*i),16) : "";
+    });
+  }
+  sync(current);
+  let read = () => hex(code.value);
+  function edit(input,parse) {
+    input.oninput = () => {
+      read = parse;
+      input.setCustomValidity("");
+      try {
+        const value = read();
+        sync(value,input);
+      } catch (error) {
+        input.setCustomValidity(error.message);
+      }
+    };
+    input.onkeydown = e => {
+      if (e.key === "Enter") { e.preventDefault(); el("applyColor").click(); }
+    };
+  }
+  edit(code,() => hex(code.value));
+  fields.forEach(field => edit(field,() => rgb(fields.map(f => f.value))));
+  picker.oninput = () => { sync(picker.value); read = () => picker.value; };
+  picker.onchange = () => set(tint(p,m,picker.value));
+  el("applyColor").onclick = () => {
+    try { set(tint(p,m,read())); }
+    catch (error) { message(error.message); el("colorState").textContent = error.message; }
+  };
+  el("resetPiece").disabled = current === null;
+  el("resetPiece").onclick = () => set(resetPiece(p,m));
+  el("resetColors").onclick = () => set({...p, colors:options[0].colors, detached:{}});
 }
 function refresh() {
   paletteControls();
