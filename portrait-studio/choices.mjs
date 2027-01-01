@@ -9,7 +9,8 @@ export const toggles = ["fringe","glasses","chain","left","right"];
 
 export function initial(p) {
   return {
-    version:1, catalog:p.template?.id==="lark-r1"?"lark-r1/paint-r1":"relaxed-r1/dye-r3", scene:"harbour",
+    version:1, catalog:p.study?"lark-r1/expression-r2":p.template?.id==="lark-r1"?"lark-r1/paint-r1":"relaxed-r1/dye-r3", scene:"harbour",
+    ...(p.study ? {expression:"laugh",shadows:true,materials:true} : {}),
     outfit:"ensemble", hair:"bow", size:100, tilt:0,
     fringe:true, glasses:true, chain:true, left:true, right:true,
     colors:p.palette.colors, detached:p.palette.detached ?? {}
@@ -21,6 +22,7 @@ export function choices(p,input) {
   const base = initial(p);
   const check = ok => { if (!ok) throw Error("Incompatible or damaged player choices."); };
   check(input && input.version===base.version && input.catalog===base.catalog);
+  if(p.study)check(["laugh","smile"].includes(input.expression) && typeof input.shadows==="boolean" && typeof input.materials==="boolean");
   check(Object.keys(input).every(key => Object.hasOwn(base,key)));
   check(scenes.includes(input.scene) && outfits.includes(input.outfit) && styles.includes(input.hair));
   check(sizes.includes(input.size) && tilts.includes(input.tilt));

@@ -9316,5 +9316,220 @@
     "sha256": "c36b6cfb26e6fe6ee212fe8d2d2a758987de467679dc6eb7bd05746a8284454a",
     "status": "draft",
     "notes": "Lark autonomous R1. See reviews/lark.md and reviews/lark-process.md."
+  },
+  {
+    "id": "lark2-face",
+    "path": "assets/three-quarter/lark-r2/face.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-face-source"
+    ],
+    "sha256": "0a84537deb2b4036426dac58e80254383b4e27ece6640cd9ddd1f85431dccdad",
+    "status": "draft",
+    "notes": "Lark expression and finishing study. See reviews/lark-r2.md."
+  },
+  {
+    "id": "lark2-choices",
+    "path": "assets/three-quarter/lark-r2/choices.json",
+    "origin": "derived",
+    "inputs": [
+      "lark-project"
+    ],
+    "sha256": "b3fc1f044fea2f6814420ffa4c8263a0f6adda951defb414be431f5e57aad1a4",
+    "status": "draft",
+    "notes": "Lark expression and finishing study. See reviews/lark-r2.md."
+  },
+  {
+    "id": "lark2-full",
+    "path": "assets/three-quarter/lark-r2/full.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark2-face"
+    ],
+    "sha256": "b0c538bea53616f52fa3ef8f3bdcde66dafe95809b7fb7db1dc1c1ada5979993",
+    "status": "draft",
+    "notes": "Lark expression and finishing study. See reviews/lark-r2.md."
+  },
+  {
+    "id": "lark2-harbour",
+    "path": "assets/three-quarter/lark-r2/harbour.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark2-face",
+      "preview11-harbour-art"
+    ],
+    "sha256": "c98b2bbdaabcceb3417184482a36b13e57c89589042b13114bf8dd5bb385b2de",
+    "status": "draft",
+    "notes": "Lark expression and finishing study. See reviews/lark-r2.md."
+  },
+  {
+    "id": "lark2-smile",
+    "path": "assets/three-quarter/lark-r2/smile.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark2-face",
+      "preview11-harbour-art"
+    ],
+    "sha256": "e4faa49fa86e64de79763f3c8bb0a8f25a7f1900a73e6fa1b74e43a0876301f5",
+    "status": "draft",
+    "notes": "Lark expression and finishing study. See reviews/lark-r2.md."
+  },
+  {
+    "id": "lark2-binding",
+    "path": "assets/three-quarter/lark-r2/binding.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark2-face",
+      "preview11-harbour-art"
+    ],
+    "sha256": "b4f02d7b07d3eb80c527b137d3e5075aaa55c148d7e98d6938e3304835c34d49",
+    "status": "draft",
+    "notes": "Lark expression and finishing study. See reviews/lark-r2.md."
+  },
+  {
+    "id": "lark2-no-shadow",
+    "path": "assets/three-quarter/lark-r2/no-shadow.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark2-face",
+      "preview11-harbour-art"
+    ],
+    "sha256": "090e9e94413b7e44d8558c87ecf995414cb3fb72a92829b6b657571c8e6f83c5",
+    "status": "draft",
+    "notes": "Lark expression and finishing study. See reviews/lark-r2.md."
+  },
+  {
+    "id": "lark2-face-only",
+    "path": "assets/three-quarter/lark-r2/face-only.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark2-face",
+      "preview11-harbour-art"
+    ],
+    "sha256": "d864be1c34787fe51ec6240d1e46f68623f7f23190dd9866dc716cfb698239e5",
+    "status": "draft",
+    "notes": "Lark expression and finishing study. See reviews/lark-r2.md."
+  },
+  {
+    "id": "lark2-map",
+    "path": "assets/three-quarter/lark-r2/map.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark2-face",
+      "preview11-harbour-art"
+    ],
+    "sha256": "3244fc2decfcce4cf1d91bfb945ebef4f40bc487b0a8037e19db2e645722694e",
+    "status": "draft",
+    "notes": "Lark expression and finishing study. See reviews/lark-r2.md."
+  },
+  {
+    "id": "lark2-sizes",
+    "path": "assets/three-quarter/lark-r2/sizes.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark2-face",
+      "preview11-harbour-art"
+    ],
+    "sha256": "7962043d80bf76af87ad5782a6613b985288bc94769ceea7b9a9d23d96562c66",
+    "status": "draft",
+    "notes": "Lark expression and finishing study. See reviews/lark-r2.md."
+  },
+  {
+    "id": "lark2-laugh-grid",
+    "path": "assets/three-quarter/lark-r2/laugh-grid.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark2-face",
+      "preview11-harbour-art"
+    ],
+    "sha256": "c3d2b209e41efe75cd2055643b7d7224e8c9277c4c284b25f7ceff400c1f8b20",
+    "status": "draft",
+    "notes": "Lark expression and finishing study. See reviews/lark-r2.md."
+  },
+  {
+    "id": "lark2-smile-grid",
+    "path": "assets/three-quarter/lark-r2/smile-grid.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark2-face",
+      "preview11-harbour-art"
+    ],
+    "sha256": "52a594ed49500fe02328e14cc3b34cbc2d7214f4214a27d25e282248b866019f",
+    "status": "draft",
+    "notes": "Lark expression and finishing study. See reviews/lark-r2.md."
+  },
+  {
+    "id": "lark2-player",
+    "path": "assets/three-quarter/lark-r2/player.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark2-face",
+      "preview11-harbour-art",
+      "preview11-woodland-art"
+    ],
+    "sha256": "1367f63191db6f5c8244954abbcc221bf8169d105a4b85d0bc57fea6b534b20f",
+    "status": "draft",
+    "notes": "Lark expression and finishing study. See reviews/lark-r2.md."
+  },
+  {
+    "id": "lark2-knit",
+    "path": "assets/three-quarter/lark-r2/knit.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark2-face",
+      "lark2-choices",
+      "preview11-woodland-art"
+    ],
+    "sha256": "41747055accf3427a00ea8959835d3bec2dcf69910f7e5d24c916caee45e60c4",
+    "status": "draft",
+    "notes": "Lark expression and finishing study. See reviews/lark-r2.md."
+  },
+  {
+    "id": "lark2-comparison",
+    "path": "assets/three-quarter/lark-r2/comparison.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-harbour",
+      "lark2-harbour"
+    ],
+    "sha256": "e9c7d751173284c76390178c8cbe235a476845749cd5e3d19f92938f32b499cb",
+    "status": "draft",
+    "notes": "Lark expression and finishing study. See reviews/lark-r2.md."
+  },
+  {
+    "id": "lark2-expressions",
+    "path": "assets/three-quarter/lark-r2/expressions.png",
+    "origin": "derived",
+    "inputs": [
+      "lark2-harbour",
+      "lark2-smile"
+    ],
+    "sha256": "bcacba18e7c27e8f35e23e1c22ea2be019abd96b1f678d739baa923accedb4f4",
+    "status": "draft",
+    "notes": "Lark expression and finishing study. See reviews/lark-r2.md."
+  },
+  {
+    "id": "lark2-finish",
+    "path": "assets/three-quarter/lark-r2/finish.png",
+    "origin": "derived",
+    "inputs": [
+      "lark2-face-only",
+      "lark2-harbour"
+    ],
+    "sha256": "cbd9885207504f51147773a2111a310024507438f7866ff08eafafbd81c47d7e",
+    "status": "draft",
+    "notes": "Lark expression and finishing study. See reviews/lark-r2.md."
   }
 ]

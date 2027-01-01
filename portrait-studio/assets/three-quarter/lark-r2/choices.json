@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "catalog": "lark-r1/expression-r2",
+  "scene": "woodland",
+  "expression": "smile",
+  "shadows": true,
+  "materials": true,
+  "outfit": "vest",
+  "hair": "waves",
+  "size": 100,
+  "tilt": 0,
+  "fringe": true,
+  "glasses": false,
+  "chain": true,
+  "left": true,
+  "right": true,
+  "colors": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "detached": {}
+}

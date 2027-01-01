@@ -20,3 +20,7 @@ These instructions apply to the new painted player avatar project. Other Story M
 Follow [milestones](portrait-studio/PLAN.md), [fit](portrait-studio/FIT.md) and [review](portrait-studio/REVIEW.md). Technical work can precede art. Never transform the doll or borrow another anatomy mask. Draft components can move, rotate, scale independently, deform, be masked or repainted while previewed on the doll. Preserve originals. After explicit approval freeze the fitted revision, controls and registration. Reopen changes as a versioned draft. Approval of one pose or a tool does not approve another pose or any art.
 
 Keep named design references separate from each doll's fitted versions. Use only declared eligible inputs. No unsolicited external generation or uploads. Keep synthetic tests out of the art registry.
+
+## Assembled portrait review
+
+Use [the finishing protocol](portrait-studio/REVIEW.md#independent-artistic-review) before proposing catalog expansion. Map far and near lids, pupil anchors, orbits and cheek response per pose. Fit expressions as coordinated sets. Keep contact shadows on named receivers and material corrections reversible. Supply guide-free native A/B frames and a blind review before disclosing generation history, defects, timing or test scores. An author’s self-assessment cannot substitute for an independent decision. Keep the submitted source revision reproducible.

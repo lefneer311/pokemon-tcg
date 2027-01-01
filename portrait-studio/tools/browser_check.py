@@ -338,6 +338,50 @@ def player_check(p, url):
     browser.close()
 
 
+def study_check(p, url):
+    browser = p.chromium.launch(executable_path=shutil.which("chromium"))
+    page = browser.new_page()
+    page.set_default_timeout(120000)
+    folder = ROOT / "assets/three-quarter/lark-r2"
+
+    def check(frame):
+        data = page.locator("#full").evaluate("c=>c.toDataURL().split(',')[1]")
+        assert base64.b64decode(data) == (folder / frame).read_bytes(), frame
+
+    page.goto(url + "player.html#lark-r2")
+    page.wait_for_selector("main:not([hidden])")
+    check("harbour.png")
+    page.uncheck("#shadows")
+    check("no-shadow.png")
+    page.uncheck("#materials")
+    check("face-only.png")
+    page.check("#shadows")
+    page.check("#materials")
+    check("harbour.png")
+    page.check("#guides")
+    check("map.png")
+    page.uncheck("#guides")
+    page.select_option("#expression", "smile")
+    check("smile.png")
+    page.select_option("#expression", "laugh")
+    check("harbour.png")
+    page.set_input_files("#file", folder / "choices.json")
+    page.locator("#notice").filter(has_text="restored").wait_for()
+    check("knit.png")
+    page.goto(url + "critique.html")
+    page.wait_for_selector("form button:enabled")
+    assert page.locator("figure").count() == 2
+    assert "Lark" not in page.inner_text("body")
+    page.click("figure:first-child button")
+    assert page.locator("img.native").count() == 1
+    page.select_option("select", "Neither passes")
+    page.fill("textarea", "Synthetic review workflow check")
+    page.click("form button")
+    assert "R1" in page.inner_text("body") and "R2" in page.inner_text("body")
+    assert page.is_disabled("textarea")
+    browser.close()
+
+
 if __name__ == "__main__":
     server=subprocess.Popen(["node", "serve.mjs", "0"],cwd=ROOT,stdout=subprocess.PIPE,text=True)
     try:
@@ -345,6 +389,7 @@ if __name__ == "__main__":
             url = server.stdout.readline().strip()
             run(playwright, url)
             player_check(playwright, url)
+            study_check(playwright, url)
         print("Browser checks passed")
     finally:
         server.terminate()

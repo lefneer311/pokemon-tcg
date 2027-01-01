@@ -1,3 +1,4 @@
+import {loadFace,renderFinish,drawMap} from "./finish.mjs";
 import {storageKey as relaxedKey, scenes, outfits, styles, toggles, initial, choices, equipped} from "./choices.mjs";
 import {validate} from "./geometry.mjs";
 import {verify} from "./production.mjs";
@@ -24,9 +25,10 @@ function download(blob,name) {
 }
 
 async function start() {
-  const lark = location.hash==="#lark";
-  const storageKey = lark ? "portrait-studio/player/lark-r1" : relaxedKey;
-  el("pose").value = lark ? "lark" : "relaxed";
+  const study = location.hash==="#lark-r2";
+  const lark = study || location.hash==="#lark";
+  const storageKey = study ? "portrait-studio/player/lark-r2" : lark ? "portrait-studio/player/lark-r1" : relaxedKey;
+  el("pose").value = study ? "lark-r2" : lark ? "lark" : "relaxed";
   el("pose").onchange = () => { location.hash = el("pose").value; };
   window.onhashchange = () => location.reload();
   const response = await fetch(lark ? "/lark.json" : "/pilot.json");
@@ -45,12 +47,21 @@ async function start() {
     for (const m of l.masks) if (m) await decode(m);
   }
   for (const m of base.palette.masks) await decode(m);
+  const sheet = study ? await loadFace(base) : null;
+  if(study){
+    base.study=true;
+    el("finish").hidden=false;
+    el("expression").onchange=e=>edit({expression:e.target.value});
+    for(const key of ["shadows","materials"])el(key).onchange=e=>edit({[key]:e.target.checked});
+    el("guides").onchange=draw;
+  }
   let state = initial(base);
   function draw() {
     const ctx = full.getContext("2d");
     ctx.clearRect(0,0,1254,1254);
     if (state.scene!=="transparent") ctx.drawImage(backgrounds.get(state.scene),0,0);
     ctx.drawImage(subject,0,0);
+    if(study && el("guides").checked)drawMap(ctx,state);
     for (const canvas of document.querySelectorAll("#previews canvas")) {
       const g = canvas.getContext("2d");
       g.clearRect(0,0,canvas.width,canvas.height);
@@ -72,7 +83,12 @@ async function start() {
     const active = new Set(visible.map(l=>l.approval?.sha256).filter(Boolean));
     const ctx = subject.getContext("2d");
     ctx.clearRect(0,0,1254,1254);
-    for (const layer of [...visible.filter(l=>l.behind),base.doll,...visible.filter(l=>!l.behind)])
+    const ordered = [...visible.filter(l=>l.behind),base.doll,...visible.filter(l=>!l.behind)];
+    if(study){
+      renderFinish(ctx,base,ordered,palette,state,sheet);
+      el("expression").value=state.expression;
+      for(const key of ["shadows","materials"])el(key).checked=state[key];
+    } else for (const layer of ordered)
       paintLayer(ctx,layer,base.doll,active,palette);
     draw();
     for (const k of toggles) el(k).checked = state[k];
@@ -147,7 +163,7 @@ async function start() {
   el("png").onclick = ()=>full.toBlob(b=>download(b,"portrait.png"));
   el("clear").onclick = ()=>subject.toBlob(b=>download(b,"subject.png"));
   refresh();
-  notify(lark ? "Lark · Three-quarter draft" : "Relaxed portrait · Original fit");
+  notify(study ? "Lark · Expression study" : lark ? "Lark · Three-quarter draft" : "Relaxed portrait · Original fit");
   try {
     const saved = localStorage.getItem(storageKey);
     if (saved) restore(saved);

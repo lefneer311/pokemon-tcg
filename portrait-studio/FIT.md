@@ -101,3 +101,12 @@ exist. Never promote a silhouette overlap percentage to proof of contact.
 This requirement applies to new freezes. The [R1 study](reviews/relaxed-support.md)
 is a one-sided diagnostic for a legacy map. It supplies no default coordinates
 and does not change that template or approve the braid.
+
+## Facial fitting and contact light
+
+Use one native facial rig per registered doll. [Lark](expression.mjs) is a study in screen coordinates. Its projection is valid only for the template digest in that file.
+
+1. Mark both pupils, tear ducts and outer corners independently. Trace separate quadratic lid controls above and below each iris. Mark the orbital plane, brows, cheek apex and extent, and mouth bounds. Check convergence in the assembled face. A pupil anchor alone cannot establish a believable gaze.
+2. Give each expression a lid opening, brow displacement, cheek lift, color response and matching mouth. Keep approved anatomy immutable. Rotate about each projected pupil with opposite signs. Check all fits for collisions, particularly the far hinge, catchlight and lower eyelid. Derive a separate iris mask when changing paint. Do not transfer the original selection blindly.
+3. List each caster, receiver, depth, light direction, blur and density. Render from the visible caster alpha into the isolated receiving layer before compositing. No active receiver means no shadow. Check braid, collar, frame, jewelry and ribbon with each neighbor removed. Keep guide paint out of the transparent subject.
+4. Compare materials at equal scale with a shared light. Record treatment strength per surface. Preserve transparent pixels, registration, facial ink and highlights. Evaluate edge quality, local saturation, paper grain and visible shifts across all boundaries before applying the treatment to other poses. A color correction cannot repair contradictory light or a poorly placed accessory.

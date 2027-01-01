@@ -42,3 +42,10 @@ Export ordinary RGBA pieces. Use the same source-over operation in previews and 
 ## Later integration
 
 The current editor combines hair into one field and exposes two clothing colors. Independent front and rear hair and outfit IDs require a versioned save format. Preserve the original appearance until the user explicitly saves a new one. Test old values, validation, offline behavior, profiles, battle displays and tournament posters. Store selections independently from a cached render. Keep the game usable while studio work proceeds.
+
+### Quality checks for new production passes
+
+- Gate 02 records projected pupil centers, near and far corners, lid curves, brow support and cheek volumes. Keep inferred points explicit.
+- Gate 07 fits a coordinated expression and its alternate. Compare expression changes without accessories, then with frames at every supported size and inclination. See [facial fitting](FIT.md#facial-fitting-and-contact-light).
+- Gates 08–10 assign shadow ownership and treatment per material. Compare with each effect disabled and include a binding without decoration.
+- Gate 11 captures matched native and reduced frames. Gate 12 collects [independent judgment](REVIEW.md#independent-artistic-review) before attributing errors or authorizing expansion. Lark R2 is a study with the existing map and a supplementary expression rig.

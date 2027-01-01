@@ -1,0 +1,17 @@
+body{margin:0 auto;background:#1e2426;color:#f5f1e7;font:16px/1.45 system-ui}
+header,main{padding:1rem 3vw}
+header{background:#171c1d;color:#debc87}
+h1{font:normal clamp(1.6rem,3vw,3.2rem) Georgia;margin:.5em 0}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:1rem}
+figure{margin:0}
+figcaption{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+div{overflow:auto;max-height:80vh}
+img{width:100%;display:block}
+.native{width:1254px}
+form{max-width:50rem;margin:1.25rem auto}
+label,textarea,select{display:block;margin:.6rem 0}
+textarea{width:100%;box-sizing:border-box}
+button,textarea,select{font:inherit;border:none;padding:.45rem .8rem;border-radius:.3rem;background:#fff8e9;color:#192c2e}
+button{background:#efc890;cursor:pointer}
+button:disabled{opacity:.5}
+a{color:#efc890}

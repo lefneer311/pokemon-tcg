@@ -105,3 +105,11 @@ Save choices writes one slot on this browser origin (including port). Reload or 
 ### Lark three-quarter candidate
 
 Select Lark in the player or open http://127.0.0.1:4173/player.html#lark. Save before changing portraits. Switching reloads the project and discards unsaved changes. Each doll has an independent browser slot and catalog ID. Importing the other doll’s JSON is rejected. Blue hour exercises linked pigments and the separate metal and fabric controls. See [the review](reviews/lark.md) for the downloadable project, layered master and quality notes.
+
+### Expression and finishing study
+
+Start the local server as above. Open http://127.0.0.1:4173/critique.html first for a randomized comparison. Actual size enables scrolling. The reviewer can download their judgment after revealing the two versions. Nothing is sent or automatically saved. This hides labels in the interface only. It is not a secure anonymity system.
+
+Open http://127.0.0.1:4173/player.html#lark-r2 to inspect the study. Select Laugh or Smile, then compare Contact shadows and Match materials separately. Show facial map draws on the scene canvas and the scene PNG for diagnostics. Turn it off before exporting artwork. Transparent PNG always omits guides. The overlay switch is temporary. The other controls have a dedicated saved slot and JSON catalog. The original Lark slot remains separate.
+
+The study renders the original registered project through [the finishing pass](finish.mjs). Its additional sheet and [rig](expression.mjs) are required. Opening the original project in the fitting desk or Krita reproduces the earlier source layers only. Revisions to this study need their own scene exports, choices and review evidence.

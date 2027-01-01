@@ -45,3 +45,11 @@ Copy this list into a review entry for the milestone.
 - Technical status, visual recommendation, actual reviewer decision and date, remaining work
 
 The technical result and artistic decision are separate. Stop expansion where a defect would be multiplied across poses. Do not mark an unrendered asset complete.
+
+## Independent artistic review
+
+Start a fresh review with a person who did not produce the portrait. Use the local [blind review](AUTHORING.md#expression-and-finishing-study) or neutral randomized frames. Present the same doll, crop, outfit, scene and expression at equal resolution. Hide identifiers, technical results, generation effort, the producer's score and defect hypotheses. A reviewer who has already studied both revisions is informed, even when the order is randomized.
+
+First record what the character appears to be looking at and feeling, the first visual distraction, whether weight and light read naturally, and whether the surfaces appear painted together. Compare the full frame and native face, then actual game-size crops. Allow both or neither to pass. Download the judgment before discussing the process. Keep independent notes separate from the producer’s assessment and the technical report. Do not commit private feedback without authorization.
+
+After reveal, inspect named issue crops, the overlay and effect switches. Score the guide's eight criteria with reasons and link the exact hashes. Report missing evidence and disagreements. An automated workflow test never counts as a reviewer. Record the user's final decision separately.

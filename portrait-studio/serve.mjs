@@ -1,14 +1,25 @@
-// Only the approved pilot and two named scene files are exposed to the local preview.
+// Expose only named player projects, study references and shared scenes.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 
 const art = new Map([
+  ["/review-original.png","assets/three-quarter/lark/harbour.png"],
+  ["/review-study.png","assets/three-quarter/lark-r2/harbour.png"],
+  ["/expression.png","assets/three-quarter/lark-r2/face.png"],
   ["/lark.json","assets/three-quarter/lark/project.json"],
   ["/pilot.json","assets/front/relaxed/dye-r3/custom.json"],
   ["/harbour.png","assets/shared/scenes-r1/harbour.png"],
   ["/woodland.png","assets/shared/scenes-r1/woodland.png"],
 ]);
 const files = new Map([
+  ["/critique.html","text/html"],
+  ["/critique.mjs","text/javascript"],
+  ["/critique.css","text/css"],
+  ["/review-original.png","image/png"],
+  ["/review-study.png","image/png"],
+  ["/expression.png","image/png"],
+  ["/expression.mjs","text/javascript"],
+  ["/finish.mjs","text/javascript"],
   ["/lark.json","application/json"],
   ["/player.html","text/html"],
   ["/player.css","text/css"],
