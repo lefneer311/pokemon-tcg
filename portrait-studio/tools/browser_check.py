@@ -15,12 +15,19 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def check_eye_labels(page, size, tilt):
+    for selector, expected in [(size, ["Small", "Medium", "Large"]),
+                               (tilt, ["Lowered", "Natural", "Raised", "High"])]:
+        assert page.locator(selector + " option").all_text_contents() == expected
+
+
 def run(p, url):
     browser = p.chromium.launch(executable_path=shutil.which("chromium"))
     page = browser.new_page(viewport={"width": 1280, "height": 800})
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(url)
+    check_eye_labels(page, "#eyeSize", "#eyeTilt")
     assert page.request.get(url + "assets.json").status == 404
     page.set_default_timeout(20000)
 
@@ -297,6 +304,7 @@ def player_check(p, url):
 
     page.goto(url + "player.html")
     page.wait_for_selector("main:not([hidden])")
+    check_eye_labels(page, "#size", "#tilt")
     page.click("[data-scene=transparent]")
     assert pixels() == (root / "dye-r3/custom.png").read_bytes()
     page.set_input_files("#file", evidence / "choices.json")

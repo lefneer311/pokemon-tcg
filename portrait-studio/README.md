@@ -1,6 +1,6 @@
 # Portrait Studio
 
-**Gate 11 awaits [scene and player review](reviews/relaxed-11.md).** Gate 10 approved at 3bb36e6. Preserve [iris clearance](reviews/relaxed-10c.md) and [both wardrobe fits](reviews/relaxed-09f.md).
+**Gate 11 approved.** [Gate 12 pilot inventory](reviews/relaxed-12.md) is ready for review. No second doll commissioned.
 
 Read [milestones](PLAN.md), [fitting](FIT.md), [review](REVIEW.md) and the [Academy guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written direction. See [local editor](AUTHORING.md) for launch, controls and limitations. See [Krita and batch validation](KRITA.md) for export conventions, fit profiles and combination review sheets.
 
@@ -10,6 +10,7 @@ Run from the repository root with Node 22+ and Python with Playwright and Chromi
 
 ```sh
 node portrait-studio/check.mjs
+node portrait-studio/expansion.mjs
 node --test portrait-studio/*.test.mjs
 python3 -m venv /tmp/portrait-fit
 /tmp/portrait-fit/bin/pip install -r portrait-studio/tools/requirements.txt

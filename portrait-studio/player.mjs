@@ -2,7 +2,7 @@ import {storageKey, scenes, outfits, styles, toggles, initial, choices, equipped
 import {validate} from "./geometry.mjs";
 import {verify} from "./production.mjs";
 import {decode, images, paintLayer} from "./layer-paint.mjs";
-import {applyEyes, sizes, tilts} from "./eyes.mjs";
+import {applyEyes, sizes, tilts, sizeNames, tiltNames} from "./eyes.mjs";
 import {showColors} from "./color-panel.mjs";
 
 const el = id => document.getElementById(id);
@@ -94,8 +94,8 @@ async function start() {
   }
   select("outfit",outfits,["Shirt","Shirt and vest","Shirt and coat","Shirt, vest and coat"]);
   select("hair",styles,["Short waves","Braid","Braid with bow"]);
-  select("size",sizes,sizes.map(n=>n+"%"));
-  select("tilt",tilts,tilts.map(n=>n+"°"));
+  select("size",sizes,sizes.map(n=>sizeNames[n]));
+  select("tilt",tilts,tilts.map(n=>tiltNames[n]));
   toggles.forEach((key,i)=>{
     const label = document.createElement("label"), input = document.createElement("input");
     input.type = "checkbox";

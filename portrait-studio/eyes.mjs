@@ -2,6 +2,8 @@
 // "raised" means the outer corner rises on both sides of the portrait.
 export const sizes = [90, 100, 110];
 export const tilts = [-5, 0, 10, 15];
+export const sizeNames = {90:"Small", 100:"Medium", 110:"Large"};
+export const tiltNames = {"-5":"Lowered", 0:"Natural", 10:"Raised", 15:"High"};
 
 export function eyePair(p) {
   if (!p?.template) return;

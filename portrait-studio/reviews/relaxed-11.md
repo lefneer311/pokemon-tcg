@@ -1,6 +1,6 @@
 # Gate 11 · Player portrait
 
-Pending artistic review on feature/painted-avatars. The user approved Gate 10 at 3bb36e6. The [local player](../AUTHORING.md#player-preview) loads iris-project directly. No live game or save migration.
+User approved d5f9c4c on feature/painted-avatars and the subsequent named size and tilt controls. Screenshots predate the label change. The user approved Gate 10 at 3bb36e6. The [local player](../AUTHORING.md#player-preview) loads iris-project directly. No live game or save migration.
 
 [Transparent](../assets/front/relaxed/player-r1/subject.png) · [Harbour](../assets/front/relaxed/player-r1/harbour.png) · [Woodland](../assets/front/relaxed/player-r1/woodland.png) · [Restored trail outfit](../assets/front/relaxed/player-r1/trail.png) · [Choices](../assets/front/relaxed/player-r1/choices.json)
 

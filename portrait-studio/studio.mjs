@@ -1,7 +1,7 @@
 import {irisGuide, trimIris} from "./iris.mjs";
 import {showColors} from "./color-panel.mjs";
 import {images,decode,paintLayer} from "./layer-paint.mjs";
-import { applyEyes, eyePair, sizes, tilts } from "./eyes.mjs";
+import { applyEyes, eyePair, sizes, tilts, sizeNames, tiltNames } from "./eyes.mjs";
 import { verify } from "./production.mjs";
 import { runs, regions, profile } from "./profile.mjs";
 import {
@@ -542,11 +542,8 @@ for (const id of ["guides", "zoom", "mode"])
     draw();
   };
 
-for (const size of sizes) el("eyeSize").add(new Option(size + "%", size));
-for (const tilt of tilts) {
-  const label = tilt ? (tilt > 0 ? "Raised" : "Lowered") + " " + Math.abs(tilt) + "°" : "Original";
-  el("eyeTilt").add(new Option(label, tilt));
-}
+for (const size of sizes) el("eyeSize").add(new Option(sizeNames[size], size));
+for (const tilt of tilts) el("eyeTilt").add(new Option(tiltNames[tilt], tilt));
 function eyeControls() {
   const pair = eyePair(project);
   el("eyes").hidden = !pair;

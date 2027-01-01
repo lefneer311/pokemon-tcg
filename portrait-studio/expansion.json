@@ -1,0 +1,20 @@
+[
+  {
+    "doll": "relaxed-r1",
+    "registration": "e9f4195f9eee4dc2ba2c7a3856a6e42d4bf248e071674ba1ef1fa8969a7b7eca",
+    "project": "iris-project",
+    "sha256": "6021932228dda93934a9ddee909d7e8a2104857b1c8efc148117eacdd6cd9ef2",
+    "sessions": [],
+    "defects": [
+      ["pine","resolved","relaxed-05-r2","Vest coverage depended on shirt"],
+      ["pine","resolved","relaxed-05-r2","Oversized shoulder roll"],
+      ["pine","resolved","relaxed-05-r3","Shoulder crossed shirt"],
+      ["returns","resolved","relaxed-05-r4","Rear armholes showed over sleeves"],
+      ["crown","resolved","relaxed-09b","High hairline and bare temples"],
+      ["braid","resolved","relaxed-09c","Insufficient length and volume"],
+      ["braid","resolved","relaxed-09d","Flat attachment at shoulder"],
+      ["braid","resolved","relaxed-09f","Lower braid missed chest support"],
+      ["eye-l","resolved","relaxed-10c","Iris dye crossed both lash lines"]
+    ]
+  }
+]
