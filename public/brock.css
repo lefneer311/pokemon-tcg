@@ -139,12 +139,17 @@
 
 /* League portraits. Leave room for the VS skip control and the supporter row. */
 [data-league] .pw-cutout {transform:none}
+[data-league="Bruno"] .pw-front .pw-cutout {
+  object-position:center;
+  transform:translateY(-6%) rotate(54deg);
+}
 [data-league] .pw-caption strong {font-size:min(5.65cqw,10cqh)}
 [data-league] .pw-caption small,[data-league] .pw-roster b {color:var(--accent)}
 [data-league] .pw-roster {border-color:var(--accent);letter-spacing:.11em}
 .pewter[data-league] .pw-rear {left:1%;top:2%;width:35%;height:40%}
 .pewter[data-league] .pw-middle {left:34%;bottom:7%;width:24%;height:37%}
 .pewter[data-league] .pw-front {right:1%;bottom:6%;width:33%;height:47%}
+.pewter[data-league="Bruno"] .pw-front {width:min(33%,59cqh)}
 [data-league="Champion Gary"] .pw-caption strong {font-size:min(9cqw,15cqh);color:#ffe9a1}
 [data-league="Champion Gary"] .pw-leader {filter:drop-shadow(0 0 2cqh #ffca639e)}
 [data-league="Champion Gary"] .pw-light {box-shadow:inset 0 0 0 .5cqh #ffe396}
@@ -152,6 +157,7 @@
   .pewter[data-league] .pw-rear {width:52%;height:27%}
   .pewter[data-league] .pw-middle {width:43%;height:23%;left:2%;bottom:20%}
   .pewter[data-league] .pw-front {width:51%;height:26%;bottom:18%}
+  .pewter[data-league="Bruno"] .pw-front {width:min(51%,32cqh)}
   [data-league] .pw-caption strong {font-size:min(11cqw,7.6cqh)}
 }
 @media (prefers-reduced-motion:no-preference) {
