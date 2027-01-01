@@ -1,3 +1,4 @@
+import {irisGuide, trimIris} from "./iris.mjs";
 import {binding, linked, pigment, hex, rgb, tint, link, resetPiece, presetColors} from "./colors.mjs";
 import { applyEyes, eyePair, sizes, tilts } from "./eyes.mjs";
 import { verify } from "./production.mjs";
@@ -1064,6 +1065,21 @@ async function decode(raster) {
     throw Error("PNG dimensions changed.");
   images.set(raster, img);
 }
+async function loadSelection(mask) {
+  await decode(mask);
+  const guide = await irisGuide(mask);
+  if (!guide) return;
+  const canvas = document.createElement("canvas");
+  canvas.width = mask.width;
+  canvas.height = mask.height;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(images.get(mask),0,0);
+  const pixels = ctx.getImageData(0,0,mask.width,mask.height);
+  trimIris(pixels.data,mask.width,guide);
+  ctx.putImageData(pixels,0,0);
+  mask.src = canvas.toDataURL();
+  images.set(mask,canvas);
+}
 async function load(file, task) {
   if (task === "open" || task === "base") {
     if (dirty && !confirm("Discard unsaved changes?")) return;
@@ -1071,7 +1087,7 @@ async function load(file, task) {
   if (task === "open") {
     const next = await verify(validate(JSON.parse(await file.text())));
     await decode(next.doll);
-    for (const mask of next.palette?.masks ?? []) await decode(mask);
+    for (const mask of next.palette?.masks ?? []) await loadSelection(mask);
     for (const layer of next.layers) {
       await decode(layer);
       for (const m of layer.masks ?? []) if (m) await decode(m);

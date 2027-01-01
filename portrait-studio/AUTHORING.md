@@ -79,7 +79,7 @@ lash clipping and natural gaze before approving a style.
 
 ## Shared material controls
 
-Open [the editable example](assets/front/relaxed/dye-r2/custom.json) in the current desk. Older builds ignore overrides. Choose **Reset all** for the original portrait with all groups linked. Projects from [the first palette study](assets/front/relaxed/dye-r1/project.json) retain their 31 masks and start linked. The new example also includes nose and mouth selections.
+Open [the editable example](assets/front/relaxed/dye-r3/custom.json) in the current desk. Older builds ignore overrides. Choose **Reset all** for the original portrait with all groups linked. Projects from [the first palette study](assets/front/relaxed/dye-r1/project.json) retain their 31 masks and start linked. The new example also includes nose and mouth selections.
 
 1. Pick a component and material. A shared material starts linked to its peers, including hidden layers. Clear **Link** to keep the current color and edit just that piece. Rechecking it adopts the group's current color.
 2. Enter a six-digit hex value with or without #, or three whole numbers from 0 through 255. Press Enter or **Apply color**. The color picker applies on selection. These values specify the pigment midtone. The painted light and shade still vary across the surface.
@@ -93,3 +93,5 @@ The optional project-level palette links masks to a unique layer name and the di
 Both braid fits share Hair and Ribbon. Use braid and bow with the coat. For lighter outfits hide those two, plum and lining, then show braid-light with optional bow-light. Hide pine and returns together to remove the vest. Clothing selection is manual.
 
 To regenerate this pose's masks from the pinned R6 inputs with Node 22+ and ImageMagick, run `node portrait-studio/relaxed-dyes.mjs > /tmp/portrait.json` from the repository root. Inspect new output before registering it. Do not reuse these pigment thresholds, button centers or masks on another pose.
+
+The desk corrects the two original relaxed-r1 iris masks when opening older palette projects. Both the source digest and the mask digest must match. Save a new copy to retain the correction. Reopening the corrected copy skips the migration. Historical PNG exports stay unchanged.

@@ -9,6 +9,7 @@ const files = new Map([
   ["/geometry.mjs", "text/javascript"],
   ["/effects.mjs", "text/javascript"],
   ["/colors.mjs", "text/javascript"],
+  ["/iris.mjs", "text/javascript"],
   ["/eyes.mjs", "text/javascript"],
   ["/profile.mjs", "text/javascript"],
   ["/production.mjs", "text/javascript"],

@@ -8407,5 +8407,74 @@
     "status": "draft",
     "sha256": "e98ee38130df30cabfff22ce3008dcd2dd26363996e9c1c315b9d920917b02c5",
     "notes": "Gate 10. See reviews/relaxed-10b.md."
+  },
+  {
+    "id": "iris-compare",
+    "path": "assets/front/relaxed/dye-r3/compare.png",
+    "inputs": [
+      "colors-custom",
+      "iris-custom",
+      "iris-original",
+      "iris-cyan"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "f57da29dfbf6626433f279770aa13dfebea2495e24cd88345aaa667688c2289e",
+    "notes": "Gate 10. See reviews/relaxed-10c.md."
+  },
+  {
+    "id": "iris-project",
+    "path": "assets/front/relaxed/dye-r3/custom.json",
+    "inputs": [
+      "colors-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "6021932228dda93934a9ddee909d7e8a2104857b1c8efc148117eacdd6cd9ef2",
+    "notes": "Gate 10. See reviews/relaxed-10c.md."
+  },
+  {
+    "id": "iris-custom",
+    "path": "assets/front/relaxed/dye-r3/custom.png",
+    "inputs": [
+      "iris-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "181abb0978eba4c126ddfea466890108959c28e16a12366c71426f4496fc72a2",
+    "notes": "Gate 10. See reviews/relaxed-10c.md."
+  },
+  {
+    "id": "iris-cyan",
+    "path": "assets/front/relaxed/dye-r3/cyan.png",
+    "inputs": [
+      "iris-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "4f4548195762f90501e2a3c3ba84471cc5ba9650e1f9d32ccd8273a0db758bcf",
+    "notes": "Gate 10. See reviews/relaxed-10c.md."
+  },
+  {
+    "id": "iris-harbour",
+    "path": "assets/front/relaxed/dye-r3/harbour.png",
+    "inputs": [
+      "iris-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "7c8aa891307c17ede2b7becdb46751c700da9e197398c9ebf13213814351bdf4",
+    "notes": "Gate 10. See reviews/relaxed-10c.md."
+  },
+  {
+    "id": "iris-original",
+    "path": "assets/front/relaxed/dye-r3/original.png",
+    "inputs": [
+      "iris-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "24c945bf3afe139a6cc2f3b085157e39db04bfff0959bb628f6b3ac83f1ad3db",
+    "notes": "Gate 10. See reviews/relaxed-10c.md."
   }
 ]
