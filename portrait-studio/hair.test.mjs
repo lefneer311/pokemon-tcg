@@ -80,3 +80,26 @@ test("R3 turns from the nape and hangs vertically below the shoulder", () => {
   assert.ok(braid.subarray(-w).some(a=>a>128));
   assert.ok(!bow.subarray(-w).some(Boolean));
 });
+
+test("fresh braid narrows into its wrap and opens into a loose tail without a bow", () => {
+  const next = load("chestnut-r4");
+  const base = load("chestnut-r2");
+  const withoutBraid = project => ({...project, layers:project.layers.filter(
+    l => !/\.(braid|bow)\.png$/.test(l.name))});
+  assert.ok(JSON.stringify(withoutBraid(next)) === JSON.stringify(withoutBraid(base)));
+  const width = next.doll.width;
+  function alpha(key) {
+    const l = next.layers.find(l => l.name.endsWith("." + key + ".png"));
+    return execFileSync("convert", ["png:-","-alpha","extract","-depth","8","gray:-"], {
+      input: Buffer.from(l.src.split(",")[1],"base64"), maxBuffer: 2e6
+    });
+  }
+  const braid = alpha("braid");
+  const span = y => braid.subarray(y*width,(y+1)*width).filter(a => a>128).length;
+  const sections = [770,805,900,1020,1065,1090].map(span);
+  assert.ok(sections[0]>170 && sections.every((v,i) => !i || v < sections[i-1]));
+  assert.ok(span(1090)>30 && span(1090)<50);
+  assert.ok(span(1150)>span(1090)*2 && span(1200)>span(1150));
+  const pin = 1090*width+836;
+  assert.ok(braid[pin]>220 && alpha("bow")[pin]>220);
+});
