@@ -5,8 +5,8 @@ import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {planes} from './coat.mjs';
-import {fitted,outfits} from './neck.mjs';
-const layers={...planes(true,true),...fitted(true,true)};
+import {toned,outfits} from './tone.mjs';
+const layers={...planes(true,true),...toned(true,true)};
 import {size,rgba,path,convert,frame} from './shirt.mjs';
 
 const cwd=fileURLToPath(new URL('.',import.meta.url));
@@ -30,9 +30,9 @@ if(mode){
 for(const [outfit,knit,outer,base] of outfits){
  for(const enabled of [false,true]){
   const name=enabled?'head-'+outfit:outfit;
-  const id=enabled?'neck-'+outfit:base;
+  const id=enabled?'tone-'+outfit:base;
   const expected=rgba(path('mira-fixed-'+id));
-  const active=Object.keys(enabled?fitted(knit,outer):planes(knit,outer)).map(key=>names[Object.keys(layers).indexOf(key)]);
+  const active=Object.keys(enabled?toned(knit,outer):planes(knit,outer)).map(key=>names[Object.keys(layers).indexOf(key)]);
   const raw=Buffer.concat(active.map(n=>readFileSync(join(dir,n+(mode?'.check':'.bgra')))));
   const out=join(dir,name+'.png');
   convert([...frame,'bgra:-','-background','none','-flatten','PNG32:'+out],raw);

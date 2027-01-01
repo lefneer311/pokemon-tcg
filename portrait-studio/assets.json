@@ -5094,5 +5094,68 @@
     "status": "draft",
     "sha256": "1d8151bfef4d8383188159c312b3b00a3885bb1cabd356f8ebdad0953d29f813",
     "notes": "See reviews/neck.md"
+  },
+  {
+    "id": "mira-fixed-sienna",
+    "path": "assets/front/mira/fixed/sienna.png",
+    "inputs": [
+      "mira-forward-01"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "fc3b40cbc2b58a035e52ec48d1176a8a8ae6f0d28ab7b369060a2d83c48c945c",
+    "notes": "See reviews/neck.md"
+  },
+  {
+    "id": "mira-fixed-tone-shirt",
+    "path": "assets/front/mira/fixed/tone-shirt.png",
+    "inputs": [
+      "mira-fixed-neck-shirt",
+      "mira-fixed-sienna",
+      "mira-fixed-return"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "08b6ab20a9d6120d04a8a4cbda4122e1765f3383ca00b6bea111725b12b7d08f",
+    "notes": "See reviews/neck.md"
+  },
+  {
+    "id": "mira-fixed-tone-vest",
+    "path": "assets/front/mira/fixed/tone-vest.png",
+    "inputs": [
+      "mira-fixed-neck-vest",
+      "mira-fixed-sienna",
+      "mira-fixed-return"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "94fb7fc3a93d1e9e8eb0f290dc8088803d4502c001c948a4020754fdc94a7266",
+    "notes": "See reviews/neck.md"
+  },
+  {
+    "id": "mira-fixed-tone-coat-shirt",
+    "path": "assets/front/mira/fixed/tone-coat-shirt.png",
+    "inputs": [
+      "mira-fixed-neck-coat-shirt",
+      "mira-fixed-sienna",
+      "mira-fixed-return"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "d6f510e94abe1de35ca114cd375be5ea52e049f23866aa2c923fcf0153fd8646",
+    "notes": "See reviews/neck.md"
+  },
+  {
+    "id": "mira-fixed-tone-coat-vest",
+    "path": "assets/front/mira/fixed/tone-coat-vest.png",
+    "inputs": [
+      "mira-fixed-neck-coat-vest",
+      "mira-fixed-sienna",
+      "mira-fixed-return"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "b6ebfb0650be15fa79c30fbf0e72eeb16ca5186a40252e813b73a70fdfbfbce6",
+    "notes": "See reviews/neck.md"
   }
 ]

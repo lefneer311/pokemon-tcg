@@ -18,3 +18,15 @@ See [prior measurements](head.md#native-measurements-before-any-placement-change
 | Coat start at x=820 | 712 | 725 | 726 |
 
 The exposed edge runs from roughly y=658 at the jaw to y=715 at the coat. Inspect the color transition into the lower neck and the clearance above the rear lapel. The prior narrow assembly is a negative control. All four comparisons protect pixels outside x=715–879 and y=654–845. No change to projected chin height. Pending user fit review.
+
+## Tone review
+
+Keep the 99cc825 anatomy in all four outfits. Use the same live neck.mjs layers. Mask an independent watercolor wash into the new neck and cast shadow. Protect the face, torso source, wardrobe and silhouette. Compare against mira-forward-01, the sole generation input.
+
+Paint only a very large nearly uniform rectangular swatch of dark warm sienna watercolor skin shadow pigment matching the cast shadow under the chin of this portrait. Average color hex #995231, earthy muted warm medium brown, extremely subtle fine paper grain. No variation in lighting, no gradient, no figures, no neck or people. Fully opaque dense pigment across central 80 percent of square. Transparent background.
+
+[Shirt](../assets/front/mira/fixed/tone-shirt.png) · [Vest](../assets/front/mira/fixed/tone-vest.png) · [Coat](../assets/front/mira/fixed/tone-coat-shirt.png) · [All](../assets/front/mira/fixed/tone-coat-vest.png)
+
+The user accepted the anatomy at 99cc825 and flagged the shading. Keep those four frames as geometry controls. tone.mjs uses the identical live stack and masks mira-fixed-sienna and mira-fixed-return into copies of 7a-rim, 7b-neck and 8-shadow, preserving their alpha. Keep the exposed rim dark and prevent it from showing through the feathered skin. Balance the cast shadow against the original torso shadow. The batch exports these masks baked into the three review planes. Rebuild the previous state with neck.mjs. All input hashes are in assets.json.
+
+Inspect the two sides of the join at y=760. Compare 9×9 RGB means at x=728 and 758 on lit skin and x=672 and 700 under the chin. Check that the broad shadow still has paper grain. These probes are specific to this pose. The head and clothing remain unchanged. Await tone approval.
