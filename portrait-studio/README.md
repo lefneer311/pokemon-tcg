@@ -2,7 +2,7 @@
 
 **Current work · 03 authoring prototype only.** No new art. Gates 01 and 02 are pending. Mira, the earlier illustration-first experiments, registration pins, reviews and batch scripts are historical. No approved doll has been imported or inferred. Do not use old assemblies as new inputs. Keep the shipped game separate.
 
-Read [milestones](PLAN.md), [fitting](FIT.md), [review](REVIEW.md) and the [Academy guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written direction. See [local editor](AUTHORING.md) for launch, controls and limitations. See [Krita and batch validation](KRITA.md) for export conventions and fit profiles.
+Read [milestones](PLAN.md), [fitting](FIT.md), [review](REVIEW.md) and the [Academy guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written direction. See [local editor](AUTHORING.md) for launch, controls and limitations. See [Krita and batch validation](KRITA.md) for export conventions, fit profiles and combination review sheets.
 
 Run from the repository root with Node 22+ and Python with Playwright and Chromium for the browser check.
 

@@ -131,6 +131,11 @@ def run(p, url):
     page.click("#protect")
     page.click("#inspect")
     assert "alpha 255" in page.inner_text("#report")
+    assert page.evaluate("Array.from(document.querySelector('canvas').getContext('2d').getImageData(20,20,1,1).data)") == [255,48,98,255]
+    assert download("saveInspection") != image
+    assert download("export") == image
+    page.click("#clearInspection")
+    assert page.is_hidden("#inspection")
     page.click("#undo")
     page.locator("#limits input").first.fill("0.5")
     page.locator("#limits input").first.press("Tab")

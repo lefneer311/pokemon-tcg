@@ -32,6 +32,7 @@ let project,
 const current = () => project?.layers[selected];
 const message = (s) => (el("status").textContent = s);
 const cancel = () => {
+  inspecting = false;
   action = null;
   pathHint();
   drag = null;
@@ -263,6 +264,7 @@ el("paths").onchange = () => {
   draw();
 };
 el("editPath").onclick = () => {
+  cancel();
   action = { edit: selectedShape() };
   el("guides").checked = true;
   draw();
@@ -289,6 +291,7 @@ for (const kind of ["curve", "polygon"])
     const name = el("pathName").value.trim();
     if (!name || project.paths?.some((s) => s.name === name))
       return message("Enter a unique contour name.");
+    cancel();
     action = { shape: { name, kind, vertices: [] } };
     el("guides").checked = true;
     pathHint();
@@ -340,36 +343,36 @@ for (const id of ["protect", "cover", "assign", "unassign"])
     }
     change({ rules });
   };
-el("inspect").onclick = () => {
-  const l = current(),
-    report = el("report");
-  if (!l.rules?.length || !l.contacts.length) {
-    report.textContent = "Add a contact and a contour rule.";
-    return;
-  }
-  const target = document.createElement("canvas");
-  target.width = canvas.width;
-  target.height = canvas.height;
-  render(target, "Isolate", false);
-  const rgba = target
-    .getContext("2d")
-    .getImageData(0, 0, target.width, target.height).data;
+function diagnostic(target, l) {
+  const ctx = target.getContext("2d");
+  const { width, height } = target;
+  const image = ctx.getImageData(0, 0, width, height);
+  const rgba = image.data;
+  const issues = [],
+    vectors = [];
+  const flags = new Uint8Array(width * height);
   for (const c of l.contacts) {
     const q = mapPoint(l, warp(l, c)),
       p = project.points.find((p) => p.name === c.name);
-    if (Math.hypot(q.x - p.x, q.y - p.y) > (c.limit ?? 1)) {
-      report.textContent = c.name + " exceeds contact tolerance.";
-      return;
+    const d = Math.hypot(q.x - p.x, q.y - p.y);
+    if (d > (c.limit ?? 1)) {
+      issues.push(
+        c.name + " · " + round(d) + " px exceeds " + (c.limit ?? 1) + " px",
+      );
+      vectors.push([q, p]);
     }
   }
   for (const rule of l.rules) {
+    let count = 0,
+      first;
     for (const [x, y, w, , lo, hi] of regions(project, { rules: [rule] })) {
       for (let i = x; i < x + w; i++) {
-        const a = rgba[4 * (y * target.width + i) + 3];
+        const id = y * width + i,
+          a = rgba[id * 4 + 3];
         if (a < lo || a > hi) {
-          report.textContent =
-            rule.name +
-            " · alpha " +
+          flags[id] |= a < lo ? 1 : 2;
+          first ??=
+            "alpha " +
             a +
             " at (" +
             i +
@@ -379,13 +382,46 @@ el("inspect").onclick = () => {
             lo +
             "–" +
             hi;
-          return;
+          count++;
         }
       }
     }
+    if (count) issues.push(rule.name + " · " + count + " pixels · " + first);
   }
-  report.textContent = "Selected contacts and regions passed.";
+  for (let i = 0; i < flags.length; i++)
+    if (flags[i])
+      rgba.set(flags[i] === 1 ? [0, 219, 255, 255] : [255, 48, 98, 255], 4 * i);
+  ctx.putImageData(image, 0, 0);
+  ctx.strokeStyle = "#ffd75a";
+  ctx.lineWidth = Math.max(1, width / 500);
+  for (const [q, p] of vectors) {
+    ctx.beginPath();
+    ctx.moveTo(q.x, q.y);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, ctx.lineWidth * 3, 0, 2 * Math.PI);
+    ctx.stroke();
+  }
+  return issues;
+}
+let inspecting = false;
+el("inspect").onclick = () => {
+  const l = current();
+  if (!l.rules?.length || !l.contacts.length) {
+    el("report").textContent = "Add a contact and a contour rule.";
+    return;
+  }
+  cancel();
+  inspecting = true;
+  draw();
 };
+el("clearInspection").onclick = () => {
+  inspecting = false;
+  draw();
+};
+el("saveInspection").onclick = () =>
+  canvas.toBlob((blob) => download(blob, "diagnostic.png"));
 el("profile").onclick = async () => {
   try {
     const data = await profile(project);
@@ -398,7 +434,15 @@ el("profile").onclick = async () => {
   }
 };
 
-function render(target, mode, guide) {
+// Render explicit stacks without disturbing visibility, selection or history.
+export function reviewFrame(indices) {
+  const target = document.createElement("canvas");
+  target.width = project.doll.width;
+  target.height = project.doll.height;
+  render(target, "Assembly", false, new Set(indices));
+  return target.toDataURL("image/png");
+}
+function render(target, mode, guide, stack) {
   const { doll, layers, points } = project;
   const ctx = target.getContext("2d");
   ctx.clearRect(0, 0, target.width, target.height);
@@ -414,7 +458,9 @@ function render(target, mode, guide) {
   if (mode === "Isolate") {
     if (current()) paint(current());
   } else {
-    const visible = layers.filter((l) => mode === "Assembly" && l.visible);
+    const visible = layers.filter(
+      (l, i) => mode === "Assembly" && (stack ? stack.has(i) : l.visible),
+    );
     visible.filter((l) => l.behind).forEach(paint);
     paint(doll);
     visible.filter((l) => !l.behind).forEach(paint);
@@ -474,7 +520,14 @@ function draw() {
     Math.min(view.clientWidth / width, view.clientHeight / height) * 0.94;
   canvas.style.width = width * zoom + "px";
   canvas.style.height = height * zoom + "px";
-  render(canvas, el("mode").value, el("guides").checked);
+  el("inspection").hidden = !inspecting;
+  if (inspecting) {
+    render(canvas, "Isolate", false);
+    const issues = diagnostic(canvas, current());
+    el("report").textContent = issues.length
+      ? issues.join("\n")
+      : "Selected contacts and regions passed.";
+  } else render(canvas, el("mode").value, el("guides").checked);
   el("residuals").replaceChildren();
   for (const c of current()?.contacts ?? []) {
     const target = project.points.find((m) => m.name === c.name);
@@ -493,7 +546,7 @@ function draw() {
 new ResizeObserver(draw).observe(el("viewport"));
 for (const id of ["guides", "zoom", "mode"])
   el(id).onchange = () => {
-    cancel();
+    if (id !== "zoom") cancel();
     draw();
   };
 
@@ -616,6 +669,7 @@ el("mark").onsubmit = (e) => {
   const name = el("pointName").value.trim();
   if (!name || project.points.some((p) => p.name === name))
     return message("Choose a unique landmark name.");
+  cancel();
   action = { name };
   el("guides").checked = true;
   el("mode").value = "Doll only";
@@ -630,6 +684,7 @@ el("snap").onclick = () => {
   change({ x, y });
 };
 function pick(task) {
+  cancel();
   action = task;
   el("mode").value = "Isolate";
   draw();
@@ -662,7 +717,7 @@ function position(e) {
   };
 }
 canvas.onpointerdown = (e) => {
-  if (e.button !== 0) return;
+  if (e.button !== 0 || inspecting) return;
   const p = position(e),
     l = current();
   if (action?.shape || action?.edit) {

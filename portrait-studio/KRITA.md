@@ -50,3 +50,35 @@ After the README setup, run from the repository root with a fresh output path.
 ```
 
 The command opens a loopback server, drives the same editor in headless Chromium and exports the visible assembly plus every isolated layer, including hidden options. OpenCV checks transformed contacts and isolated alpha regions. Success publishes assembly.png, numbered layers and fit.json with source and output digests. Fit failures print a JSON report and exit nonzero. Invalid jobs and existing destinations also stop the command. No partial folder is published. Check the final assembly visually for style, anatomy, depth interactions and defects outside sampled regions.
+
+## Combination review
+
+Run the batch command with a second fresh directory for evidence. The same [README environment](README.md) runs both modes.
+
+```sh
+/tmp/portrait-fit/bin/python portrait-studio/tools/fit_batch.py fitted.json profile.json /tmp/fit-001 --review /tmp/review-001
+```
+
+Default review includes the bare doll, saved visibility, every single part, pair and triple, and the complete stack. Repeated selections run once. Hidden options participate. Use targeted cases for mutually exclusive options and when the default singles, pairs, triples and doll exceed 512 cases.
+
+Add an optional top-level `combinations` array to the independent profile. This replaces the generated cases while retaining doll-only and saved visibility checks. Such profiles require `--review`. Each list uses exact component names. Project order determines depth. Example fragment for a two-part stack with a required visible patch and a covered patch on the lower part
+
+```json
+{
+  "combinations": [
+    {"layers": ["lower.png"]},
+    {"layers": ["lower.png", "upper.png"], "visible": [
+      {"layer": "lower.png", "region": [0, 0, 4, 6, 250, 255]},
+      {"layer": "lower.png", "region": [4, 0, 5, 6, 0, 0]}
+    ]}
+  ]
+}
+```
+
+The six values are x, y, width, height, minimum and maximum visible alpha in native pixels. Effective alpha accounts for every nearer layer including the doll. A completely hidden part can be intentional. Require visibility explicitly where needed.
+
+The real editor renders each case without altering the saved choices. A separate source-over calculation uses isolated exports and profile depth. It allows one premultiplied channel unit per draw for rounding. The saved stack must match the ordinary export exactly. Rendering the doll again must restore the original PNG.
+
+- `parts-*.png` and `stacks-*.png` show numbered light/dark review tiles, twelve per page. Read full names and failures in `review.json`. A sheet pass covers the indicated technical checks only.
+- `layer-*.png` in the review directory shows isolated diagnostics with cyan gaps, pink excess and gold failed targets. `case-*.png` is the clean native combination. `errors-*.png` highlights failing stack pixels in pink.
+- A completed review preserves evidence on fit failure, exits nonzero and leaves the fitted destination unpublished. Invalid input or an interrupted render can stop before review generation. Keep review output separate from production inputs. Check native details before making an artistic decision.

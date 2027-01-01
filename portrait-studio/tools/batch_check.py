@@ -10,6 +10,7 @@ import numpy as np
 
 sys.dont_write_bytecode = True
 from fit_batch import batch, check
+import review_stacks as stacks
 from krita_bridge import export_document
 
 
@@ -32,7 +33,7 @@ def encode(layer, w, h):
     if layer.name().startswith("studio.cut."):
         data[:, :4] = 255
     else:
-        data[:] = [7, 41, 103, 255]
+        data[:] = [7, 41, 103, 255] if "front" in layer.name() else [10, 80, 110, 255]
     return cv2.imencode(".png", data)[1].tobytes()
 
 
@@ -73,7 +74,24 @@ def run(root):
                    doll_sha256=manifest["files"]["doll.png"])
     fitted = root / "fitted"
     source = json.dumps(project).encode()
-    report = batch(source, profile, fitted)
+    matrix = stacks.plan({"layers": [dict(name=str(i), visible=False) for i in range(5)]})
+    assert len(matrix) == 27 and (1, 2, 4) in matrix
+    with np.testing.assert_raises(ValueError):
+        stacks.plan(dict(profile, combinations=[dict(layers=["absent"])]))
+    evidence = root / "evidence"
+    report = batch(source, profile, fitted, evidence)
+    assert report["restored"] and len(report["combinations"]) == 4
+    for name in ("review.json", "parts-01.png", "stacks-01.png", "case-003.png"):
+        assert (evidence / name).is_file()
+    assert not (fitted / "review").exists()
+    assert report["combinations"][1]["visible_pixels"] == {rear["name"]:0, front["name"]:24}
+    stacks.sheets(evidence, report["combinations"] * 4, "pages")
+    assert (evidence / "pages-02.png").is_file()
+    corrupt = cv2.imread(str(evidence/"case-001.png"), -1)
+    corrupt[2, 2] = 0
+    stacks.write(evidence/"case-001.png", corrupt)
+    changed = stacks.compare(fitted, evidence, profile, (0,1), [], 1)
+    assert changed["failed_pixels"] == 1 and "Saved assembly mismatch" in changed["failures"]
     assert not report["failures"], report
     assert (fitted / "assembly.png").exists() and (fitted / "fit.json").exists()
     assert cv2.imread(str(fitted / "layer-001.png"), -1)[0, 0].tolist() == [7, 41, 103, 255]
@@ -84,7 +102,15 @@ def run(root):
     rear["contacts"] = project["points"]
     front["x"] += 1
     failed = root / "failed"
-    errors = batch(json.dumps(project).encode(), profile, failed)["failures"]
+    profile["combinations"] = [dict(layers=[rear["name"],front["name"]],
+        visible=[dict(layer=rear["name"],region=[0,0,1,1,255,255])])]
+    bad = root / "bad"
+    errors = batch(json.dumps(project).encode(), profile, failed, bad)["failures"]
+    assert any("visible alpha 0" in e for e in errors), errors
+    assert (bad / "errors-001.png").exists()
+    marks = cv2.imread(str(bad / "layer-001.png"), -1)
+    assert marks[0,0].tolist() == [255,219,0,255]
+    assert marks[0,4].tolist() == [98,48,255,255]
     assert not failed.exists()
     assert any("exceeds" in e for e in errors)
     assert any("alpha 0 at (0,0)" in e for e in errors)
