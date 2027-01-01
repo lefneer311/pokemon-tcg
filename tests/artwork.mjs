@@ -303,7 +303,8 @@ for (const [name,[,,accent,approved]] of leagueLineups) {
   assert.ok(entrance(scene).cards.length);
   assert.deepEqual(approved, name === 'Koga' ? [['gym2-9','rear'],['gym2-47','middle'],['gym2-50','front']] :
     name === 'Sabrina' ? [['gym2-55','rear'],['gym2-58','middle'],['gym2-16','front']] :
-    name === 'Blaine' ? [['gym2-32','rear'],['gym2-31','middle'],['gym2-1','front']] : []);
+    name === 'Blaine' ? [['gym2-32','rear'],['gym2-31','middle'],['gym2-1','front']] :
+    name === 'Giovanni' ? [['gym2-42','rear'],['gym2-44','middle'],['gym2-45','front']] : []);
   for (const [id] of approved) {
     assert.ok(entrance(scene).cards.some(card => card.id === id));
     await access('public/art/entrances/' + id + '.webp');
