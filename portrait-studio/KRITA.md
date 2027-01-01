@@ -18,7 +18,7 @@ Use exact top-level paint layer or group names. Other top-level items are ignore
 
 Split a crossing into distinct rear and front keys. Components retain their visibility and bottom-to-top order within each depth. Put grayscale masks in separate groups, hidden in the painting. Exported mask settings are independent of group visibility.
 
-In Tools → Scripts → Scripter, open and run [krita_bridge.py](tools/krita_bridge.py). Choose a writable parent outside the repository. The script creates a new portrait-studio-export directory with full-canvas PNGs, SHA-256 manifest and version 2 project.json. It refuses existing output. Keep separate revision folders. Register production inputs and outputs under [review rules](REVIEW.md) before use.
+In Tools → Scripts → Scripter, open and run [krita_bridge.py](tools/krita_bridge.py). Choose a writable parent outside the repository and select the original approved doll PNG. The bridge compares the locked projection against every decoded BGRA byte before copying the original file unchanged. Re-encoding identical pixels changes the file digest and breaks binding. For scripted exports pass original=path to export_document. The script creates a new portrait-studio-export directory with full-canvas PNGs, SHA-256 manifest and version 2 project.json. It refuses existing output. Keep separate revision folders. Register production inputs and outputs under [review rules](REVIEW.md) before use.
 
 Open project.json in the [fitting desk](AUTHORING.md). This initializes a new project with identity placement and no landmarks. For revisions to an existing draft use Reload source PNG and update affected masks in the saved fit. Preserve the approved doll and map. Recheck all changed contacts.
 

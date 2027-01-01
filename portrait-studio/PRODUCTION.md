@@ -1,6 +1,6 @@
 # Production library
 
-Gate 03 tooling only. The README checks run a disposable rehearsal. No doll or component has been commissioned or approved by these checks. The commands below describe later production use after explicit reviews. Follow [registration and review](REVIEW.md) for every production input and output.
+The relaxed forward doll and registration passed Gates 01 and 02. Copy [relaxed-r1.json](assets/front/relaxed/library/templates/relaxed-r1.json) unchanged into the private library under templates/. Never store working revisions in the registered asset tree. See the [Gate 03 rehearsal](reviews/relaxed-03.md) and follow [registration and review](REVIEW.md) for every production input and output.
 
 ## Storage and templates
 

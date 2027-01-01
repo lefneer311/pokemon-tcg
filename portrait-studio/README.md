@@ -1,6 +1,6 @@
 # Portrait Studio
 
-**Gate 02 awaiting review.** [Relaxed forward registration](reviews/relaxed-02.md) uses the approved Gate 01 doll. Hold template freezing, production rehearsal with this doll and component work until map approval. Earlier Mira work remains historical.
+**Gate 03 awaiting review.** The [approved registration](reviews/relaxed-02.md) is frozen as relaxed-r1. See the [authoring rehearsal](reviews/relaxed-03.md). Hold shirt work until explicit authorization.
 
 Read [milestones](PLAN.md), [fitting](FIT.md), [review](REVIEW.md) and the [Academy guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written direction. See [local editor](AUTHORING.md) for launch, controls and limitations. See [Krita and batch validation](KRITA.md) for export conventions, fit profiles and combination review sheets.
 

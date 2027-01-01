@@ -5262,9 +5262,10 @@
     "inputs": [
       "relaxed-doll-r1"
     ],
-    "status": "draft",
+    "status": "approved",
     "sha256": "41df4338910da4134619af1f9a6c00b27efd216d41b2c72033565815f177164a",
-    "notes": "Gate 02 registration review only. See reviews/relaxed-02.md."
+    "notes": "Frozen registration. See reviews/relaxed-02.md.",
+    "approval": "User approved Milestone 02 at 9c614b5."
   },
   {
     "id": "relaxed-overlay-r1",
@@ -5273,8 +5274,21 @@
     "inputs": [
       "relaxed-map-r1"
     ],
-    "status": "draft",
+    "status": "approved",
     "sha256": "9bf0019bfaf050a97b94e04a75def147f7b177e79f90a67e6f3b15463c1828b0",
-    "notes": "Gate 02 registration review only. See reviews/relaxed-02.md."
+    "notes": "Frozen registration. See reviews/relaxed-02.md.",
+    "approval": "User approved Milestone 02 at 9c614b5."
+  },
+  {
+    "id": "relaxed-template-r1",
+    "path": "assets/front/relaxed/library/templates/relaxed-r1.json",
+    "origin": "derived",
+    "inputs": [
+      "relaxed-map-r1"
+    ],
+    "status": "approved",
+    "sha256": "089f5ce53f75bd4f514677ca88d203603c27c5400a2b65d8476db0ddf36f6005",
+    "notes": "Layer-free library master. See reviews/relaxed-03.md.",
+    "approval": "User authorized freezing the approved Milestone 02 map at 9c614b5. No component approval."
   }
 ]

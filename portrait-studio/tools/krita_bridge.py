@@ -27,7 +27,7 @@ def encode(node, width, height):
     return bytes(data)
 
 
-def export_document(doc, destination, encoder=encode):
+def export_document(doc, destination, encoder=encode, *, original=None):
     if not doc or doc.modified() or not doc.fileName().lower().endswith(".kra"):
         raise ValueError("Save the active KRA first")
     source = Path(doc.fileName())
@@ -74,7 +74,18 @@ def export_document(doc, destination, encoder=encode):
         manifest = {"kra": source.name, "sha256": sha(source.read_bytes()), "files": {}}
 
         def raster(name):
-            data = encoder(nodes[name], w, h)
+            if name == "doll" and original is not None:
+                from PyQt5.QtGui import QImage
+                data = Path(original).read_bytes()
+                image = QImage.fromData(data, "PNG")
+                if image.width() != w or image.height() != h or sys.byteorder != "little":
+                    raise ValueError("Expected original canvas and little-endian BGRA8")
+                image = image.convertToFormat(QImage.Format_ARGB32)
+                pixels = image.constBits().asstring(image.byteCount())
+                if pixels != bytes(nodes[name].projectionPixelData(0, 0, w, h)):
+                    raise ValueError("Doll projection differs from original PNG")
+            else:
+                data = encoder(nodes[name], w, h)
             filename = name + ".png"
             (folder / filename).write_bytes(data)
             manifest["files"][filename] = sha(data)
@@ -105,7 +116,10 @@ def run():
     from PyQt5.QtWidgets import QFileDialog
     path = QFileDialog.getExistingDirectory(None, "Parent for a new portrait-studio-export folder")
     if path:
-        export_document(Krita.instance().activeDocument(), Path(path) / "portrait-studio-export")
+        original, _ = QFileDialog.getOpenFileName(None, "Select original doll PNG", "", "PNG (*.png)")
+        if original:
+            export_document(Krita.instance().activeDocument(), Path(path) / "portrait-studio-export",
+                            original=original)
 
 
 if __name__ == "__main__":
