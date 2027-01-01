@@ -13,3 +13,5 @@ The locked relaxed-r1 doll, ivory-r1 and both sealed pine pieces remain unchange
 Run tools/fit_batch.py on project.json and profile.json with fresh export and --review folders. [Report](../assets/front/relaxed/coat-r1/review.json) covers bare doll and four ivory combinations, reversing toggles with zero failed pixels. Visibility windows include the lapels, lining, sleeves, placket button and exposed chest panels. Node checks cover the former collar gap and exposed sleeve edges. Both uncoated portraits and all three approved clothing isolates matched the previous PNGs byte for byte. Registry, 36 Node tests, browser, bridge and batch checks passed.
 
 Provisional Academy scores of 2 each for style (painted folds and fine seams), lighting (warm left rim), identity (fixed doll), composition (open lapels), native output (RGBA) and provenance (registered inputs). Inspected native details and 340 px dark previews. Review shoulder volume, collar height and lapel overlap with each outfit. Game readability and alternate dyes pending. Hold Gate 07.
+
+User accepted the fit at 94b7f4a and requested continuation. Frozen as plum-r1 and plum-lining-r1.

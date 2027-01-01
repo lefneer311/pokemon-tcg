@@ -130,3 +130,43 @@ test("plum coat preserves sealed garments and fills the far collar return", asyn
         assert.ok(stack[y * 1254 + x] >= 245);
   }
 });
+
+test("relaxed face omissions restore the approved coat only beneath their own features", async () => {
+  const root = new URL("./assets/front/relaxed/", import.meta.url);
+  const face = new URL("face-r1/", root);
+  const p = JSON.parse(readFileSync(new URL("project.json", face)));
+  await verify(validate(p));
+  const raster = (name, format = "rgba") => execFileSync("convert", [
+    new URL(name + ".png", face).pathname, "-depth", "8", format + ":-",
+  ], { maxBuffer: 8e6 });
+  const base = raster("../coat-r1/assembly");
+  const full = raster("assembly");
+  const owned = new Uint8Array(1254 ** 2);
+  for (const [group, pieces] of Object.entries({
+    eyes: ["eye-l", "eye-r"], brows: ["brow-l", "brow-r"],
+    nose: ["nose"], mouth: ["mouth"],
+  })) {
+    const omitted = raster("no-" + group);
+    const mask = new Uint8Array(owned.length);
+    for (const piece of pieces) {
+      const layer = raster(piece);
+      let count = 0;
+      for (let i = 0; i < owned.length; i++) {
+        if (!layer[i * 4 + 3]) continue;
+        assert.equal(owned[i], 0, piece + " overlaps another feature");
+        mask[i] = owned[i] = 1;
+        count++;
+      }
+      assert.ok(count > 100, piece);
+    }
+    assert.notDeepEqual(omitted, full);
+    for (let i = 0; i < mask.length; i++) {
+      const expected = mask[i] ? base : full;
+      if (omitted.readUInt32LE(i * 4) !== expected.readUInt32LE(i * 4))
+        assert.fail(group + " omission differs at pixel " + i);
+    }
+  }
+  for (let i = 0; i < owned.length; i++)
+    if (!owned[i] && full.readUInt32LE(i * 4) !== base.readUInt32LE(i * 4))
+      assert.fail("Unexpected change outside the face at pixel " + i);
+});
