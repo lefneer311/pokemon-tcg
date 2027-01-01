@@ -4,17 +4,14 @@ This is a new production line for original player artwork. The working Story Mod
 
 ## Start here
 
-**01B · Coat fit approved.** Preserve the shirt at 31e5e14, vest at 51b78e4 and [both revised coat fits](reviews/coat.md#far-collar-correction) at e828804 for layering and masking only. Use the [batch workflow](FIT.md#native-batch) to verify all four outfits. [Selected head](reviews/head.md#selected-head) replaces both earlier heads. [One-piece neck](reviews/single.md) awaits review. The user rejected the split neck and tone corrections. Keep head.mjs, neck.mjs and tone.mjs out of the active pipeline. Stop before adding features or hair. Full portrait fit remains pending before 02.
+**01B · [Direct anatomy review](reviews/direct.md) pending.** Use direct.mjs only for the head and skin. Earlier masked assemblies are historical. Do not run garment assembly or change clothing before explicit approval.
 
 From the repository root with the project's Node version, run
 
 ```sh
 node portrait-studio/check.mjs
 node --test portrait-studio/check.test.mjs portrait-studio/fit.test.mjs portrait-studio/vest-fit.test.mjs
-node portrait-studio/shirt.mjs
-node portrait-studio/vest.mjs
-node portrait-studio/coat.mjs
-node portrait-studio/single.mjs
+node portrait-studio/direct.mjs
 ```
 
 The first checks catalog structure, registered file integrity and declared lineage. The second exercises registry and shirt regressions. Neither command draws a portrait. Review [the production plan](PLAN.md), [the review instructions](REVIEW.md) and [the Academy text guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written style and scoring guidance. Begin with fresh studio examples, without importing any images from the guide or game.

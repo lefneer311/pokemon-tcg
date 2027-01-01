@@ -5220,5 +5220,17 @@
     "status": "draft",
     "sha256": "7bd47794b756bf9fe80227961fe2163d29b2ea52383f174e91c700d7cdee9444",
     "notes": "See reviews/single.md"
+  },
+  {
+    "id": "mira-fixed-direct",
+    "path": "assets/front/mira/fixed/direct.png",
+    "inputs": [
+      "mira-fixed-skin",
+      "mira-fixed-head03"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "89f91bdb212f4db53ade2461208503e2b7e027023f0faeda02fab633ab64f407",
+    "notes": "See reviews/direct.md"
   }
 ]
