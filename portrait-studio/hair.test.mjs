@@ -27,3 +27,30 @@ test("chestnut crown, fringe, braid and bow share painted joins", () => {
       assert.equal(part(x,y),0,name);
   }
 });
+
+test("R2 fills both temples, lowers the open hairline and broadens the braid", () => {
+  const next = load("chestnut-r2");
+  const layers = next.layers.slice(12,17);
+  const restored = [...next.layers.slice(0,12), ...next.layers.slice(17)];
+  assert.ok(JSON.stringify({...next, layers:restored}) === JSON.stringify(load("gold-r1")));
+  assert.deepEqual(layers.map(l => l.name), parts.map(l => l.name));
+  function coverage(layer) {
+    const alpha = execFileSync("convert", ["png:-","-alpha","extract","-depth","8","gray:-"], {
+      input: Buffer.from(layer.src.split(",")[1],"base64"), maxBuffer: 2e6
+    });
+    return (x,y,w=1,h=1) => {
+      let count = 0;
+      for (let j=y; j<y+h; j++)
+        for (let i=x; i<x+w; i++) if (alpha[j*layer.width+i]>128) count++;
+      return count;
+    };
+  }
+  const crown = coverage(layers[1]);
+  assert.ok(crown(365,360,55,90)>3500);
+  assert.ok(crown(840,380,55,90)>3500);
+  assert.equal(crown(638,245),1);
+  assert.equal(crown(638,260),0);
+  const braid = coverage(layers[3]);
+  assert.ok(braid(700,800,400,200)>1.35*coverage(parts[3])(700,800,400,200));
+  assert.ok(braid(931,1043) && coverage(layers[4])(931,1043));
+});
