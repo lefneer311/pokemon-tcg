@@ -18,7 +18,7 @@ Cyan dots mark the supports. White tracks the outermost painted pixels including
 
 Use the [Krita 5.2.9 master](../assets/front/relaxed/chestnut-r6/hair.kra) for isolated paints and the [desk project](../assets/front/relaxed/chestnut-r6/project.json) for final jewellery depth. Toggle braid and bow off before enabling braid-light and optional bow-light without the coat. Selection is manual. The light shadow uses the bare silhouette for all three light outfits. Look for lifted edges at the shirt collar and check whether the coat carries the weight convincingly.
 
-The first light trial cut a lock flat under the jaw. The revised mask lets that lock cross the outer neck. Only braid-light intentionally overlaps the lateral Neck opening polygon. The [batch profile](../assets/front/relaxed/chestnut-r6/profile.json) protects the middle neck and pendant instead with rectangles (500,810,166,225) and (666,970,43,65). Keep those extra checks when regenerating the profile. The coat keeps the entire clearance. [Combination report](../assets/front/relaxed/chestnut-r6/review.json). Gate 09 remains open. Academy §10 assessment remains provisional as in R4. Game crops pending.
+The first light trial cut a lock flat under the jaw. The revised mask lets that lock cross the outer neck. Only braid-light intentionally overlaps the lateral Neck opening polygon. The [batch profile](../assets/front/relaxed/chestnut-r6/profile.json) protects the middle neck and pendant instead with rectangles (500,810,166,225) and (666,970,43,65). Keep those extra checks when regenerating the profile. The coat keeps the entire clearance. [Combination report](../assets/front/relaxed/chestnut-r6/review.json). Gate 09 was approved after this review. Academy §10 assessment remains provisional as in R4. Game crops pending.
 
 Follow the [R5 input setup](relaxed-09e.md) with support-r1/guide.json, gold-r1/assembly.png and R2 back and crown. Save this as pins.mjs. Pins encode target y and x, tangent, source y and sampling rate.
 
@@ -64,3 +64,36 @@ Fraction of painted braid pixels over the underlying silhouette, using alpha abo
 |1055|100%|100%|100%|100%|
 
 All 53 studio tests, registry, browser and bridge checks passed. The native batch passed 22 layers and 21 combinations including reverse replay. Gold, short and swept reference renders matched byte for byte. Artistic review pending.
+
+## Approval
+
+2027-01-01 workspace clock. The user approved Gate 09 at 85651aca79add619f0fd5bbeff38ab249a4c51e1. Preserve the short and swept styles and both R6 braid and bow pairs. Keep the light pair for bare, shirt and vest views and the raised collar pair for the coat. Reopen changes in a separate revision. Gate 10 is pending.
+
+This decision covers the fitted artwork. Earlier trials and the provisional anatomical guide remain unapproved. Registry entries retain draft status because the lineage includes these inputs. The following hashes pin the reviewed files and supporting evidence.
+
+| Asset | SHA-256 |
+|---|---|
+| chestnut2-short | b9ffb4446c35b53c1f6e0372e225ddda596e42c9a4c3987d0641c2eb74bf0da3 |
+| chestnut2-swept | ab8dbf67b0e0dbdf5195cb5c6ff4e152f0d51044cc1ac7779fe06249cd10819f |
+| chestnut6-compare | 3dd4b6c0cbcd59c0fdc72e48a01cc9fde475fac8484e72c0d571ca8c0643b2f6 |
+| chestnut6-master | f30f71959fbbb9625dd2b8ffc238c19ed638c1700e589900c573a73ffe6254a5 |
+| chestnut6-project | 5a8ec9889b8148cc15b8ef89ba99ce555e0835e0f1f9bd04451233ec3996f364 |
+| chestnut6-profile | a82c60b6c504c5cdbd357c98ae5ed4cf6002659e21aa55d24736bfb6dfd4c05b |
+| chestnut6-review | d70c2a753331eddfbc8d964d36fd11a9b39b9908e9b2d229488525280d6dd86b |
+| chestnut6-assembly | cfa53a3bb188cf627c5f36f8e42a6df7df4e08f6293cbfdda6b188a15e013cc9 |
+| chestnut6-bow-light | dcf7322f5f7da2ad93cbd46278c758305b3f3615c768a15c08988e080618edfe |
+| chestnut6-bow | 52cb4ed93ea702eecd8ac20dcfbabc8644dd1508a5490475df57184cc29fa9f2 |
+| chestnut6-braid-light | aaa4353fbc6f639672d479b443157bd7f170b1f0b4f6c8d69a2bb4dc94a2db12 |
+| chestnut6-braid | f84ccb275e4edf0c230fa27508805bd3f76a8b3020fc7d88caf625d92eeaf713 |
+| chestnut6-coat-shirt | 15ece449228738cec4de47e2afa722de33d9015ce6ac8e3463a06b6d50acd8b1 |
+| chestnut6-edges | bf89b59f357f1a7b7a187fa430d7968ba4bbd6d0f43a39db9c624f4a563ef237 |
+| chestnut6-neck | d4c23635972ace0373ba6ee10406f6b34f91a1743cc2c420f747c7a085123cd4 |
+| chestnut6-no-accessories | f8dc539b1e1ce5fe331e692a4dd96a987f360f7e207e66822a19e2e8bd86ba8d |
+| chestnut6-plain | 0c5e75b535bad579bd66b02841b1c818a60f4a9a32c7d63c69803765b53dfb06 |
+| chestnut6-plait | d8b526953cb655dacaabde8e28e19d4a910123e4b607542a5927edd620b8cb3e |
+| chestnut6-routes | bdacf6c03ba05c746723d7d0eb2fa3d2ef9d65e73334f2ecb9c40aab58d68041 |
+| chestnut6-shirt | 39b5ed07084df318d054b01e7201f4a1b44d4b6890c1dcc8319d7ff54b6d73a0 |
+| chestnut6-tied | 7bb02908bafe37babf1dd2cf28a0ed4314a5963a29d4a8e526ee7aaed1799478 |
+| chestnut6-unbowed | faa9138f28330bd00c3c09254256739ba04944a7f754348a1b8d4f6de67a6ad3 |
+| chestnut6-vest-bow | 6932fc97760de4e087d4e4c7ca527c5d35bac949698894772e7108d7676a5e1c |
+| chestnut6-vest | 242ed38106e846abece9c9110cc85e76233c30a8aea9b624dad84de2cc1d157c |

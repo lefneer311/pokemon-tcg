@@ -1,6 +1,6 @@
 # Portrait Studio
 
-**Gate 08 approved.** [Two shoulder braid fits](reviews/relaxed-09f.md) awaits Gate 09 review.
+**Gate 09 approved at 85651ac.** Preserve [both wardrobe fits](reviews/relaxed-09f.md). Gate 10 material recoloring is pending.
 
 Read [milestones](PLAN.md), [fitting](FIT.md), [review](REVIEW.md) and the [Academy guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written direction. See [local editor](AUTHORING.md) for launch, controls and limitations. See [Krita and batch validation](KRITA.md) for export conventions, fit profiles and combination review sheets.
 

@@ -185,3 +185,12 @@ test("R6 review pairs each braid with its own bow and wardrobe", () => {
   }
   assert.deepEqual(routes,new Set(["bare","shirt","vest","coat"]));
 });
+
+test("Gate 09 reviewed files retain their approved hashes", () => {
+  const review = readFileSync(new URL("./reviews/relaxed-09f.md", import.meta.url),"utf8");
+  const registry = JSON.parse(readFileSync(new URL("./assets.json", import.meta.url)));
+  const pins = [...review.matchAll(/^\| (chestnut[26]-[\w-]+) \| ([a-f0-9]{64}) \|$/gm)];
+  assert.equal(pins.length,24);
+  for (const [,id,hash] of pins)
+    assert.equal(registry.find(item => item.id === id)?.sha256,hash,id);
+});
