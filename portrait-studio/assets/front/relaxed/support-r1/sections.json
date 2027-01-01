@@ -1,0 +1,106 @@
+[
+  {
+    "name": "Upper wrap",
+    "y": 805,
+    "left": 736,
+    "right": 924,
+    "mean": 820,
+    "overlap": {
+      "bare": 0,
+      "shirt": 0,
+      "vest": 0,
+      "coat": 27
+    }
+  },
+  {
+    "name": "Neck exit",
+    "y": 905,
+    "left": 737,
+    "right": 866,
+    "mean": 802,
+    "overlap": {
+      "bare": 0,
+      "shirt": 7,
+      "vest": 7,
+      "coat": 100
+    }
+  },
+  {
+    "name": "Shoulder approach",
+    "y": 955,
+    "left": 758,
+    "right": 888,
+    "mean": 818,
+    "overlap": {
+      "bare": 11,
+      "shirt": 29,
+      "vest": 29,
+      "coat": 100
+    }
+  },
+  {
+    "name": "Trapezius",
+    "y": 980,
+    "left": 756,
+    "right": 871,
+    "mean": 814,
+    "overlap": {
+      "bare": 42,
+      "shirt": 54,
+      "vest": 54,
+      "coat": 100
+    }
+  },
+  {
+    "name": "Slope",
+    "y": 1005,
+    "left": 757,
+    "right": 875,
+    "mean": 816,
+    "overlap": {
+      "bare": 77,
+      "shirt": 82,
+      "vest": 100,
+      "coat": 100
+    }
+  },
+  {
+    "name": "Clavicle",
+    "y": 1055,
+    "left": 771,
+    "right": 899,
+    "mean": 844,
+    "overlap": {
+      "bare": 100,
+      "shirt": 100,
+      "vest": 100,
+      "coat": 100
+    }
+  },
+  {
+    "name": "Binding",
+    "y": 1120,
+    "left": 877,
+    "right": 923,
+    "mean": 900,
+    "overlap": {
+      "bare": 100,
+      "shirt": 100,
+      "vest": 100,
+      "coat": 100
+    }
+  },
+  {
+    "name": "Tail",
+    "y": 1205,
+    "left": 832,
+    "right": 1045,
+    "mean": 948,
+    "overlap": {
+      "bare": 100,
+      "shirt": 100,
+      "vest": 100,
+      "coat": 100
+    }
+  }
+]

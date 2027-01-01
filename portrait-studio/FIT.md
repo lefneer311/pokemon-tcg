@@ -59,3 +59,5 @@ without changing the doll map.
   jewellery, bows and outerwear. Test the actual painted edges at contact
   heights and on each side of the turn. Choose measurements for this pose
   individually. Passing them does not establish natural weight or motion.
+
+For the relaxed doll see the [proposed shoulder support study](reviews/relaxed-support.md). Keep surface guides separate from garment contacts and hair control points.

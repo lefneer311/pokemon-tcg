@@ -1,0 +1,25 @@
+{
+  "base": "relaxed-map-r1",
+  "status": "proposal",
+  "side": "viewer right",
+  "surface": {
+    "Neck turn": [730,880],
+    "Trapezius": [804,980],
+    "Shoulder slope": [848,1005],
+    "Clavicle hollow": [709,1068],
+    "Clavicle crossing": [842,1055],
+    "Chest plane": [873,1115],
+    "Lower chest": [902,1190]
+  },
+  "clavicleExtension": [[793,1052],[858,1060],[945,1056]],
+  "stations": [
+    [805,"Upper wrap"],
+    [905,"Neck exit"],
+    [955,"Shoulder approach"],
+    [980,"Trapezius"],
+    [1005,"Slope"],
+    [1055,"Clavicle"],
+    [1120,"Binding"],
+    [1205,"Tail"]
+  ]
+}

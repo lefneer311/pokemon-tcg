@@ -7805,5 +7805,69 @@
     "status": "draft",
     "sha256": "ecfb0b50ae5fd16d56812a8a0c84d3d9a08f1a5f13cee5c88423ecb2a732db95",
     "notes": "Gate 09. See reviews/relaxed-09e.md."
+  },
+  {
+    "id": "support-guide",
+    "path": "assets/front/relaxed/support-r1/guide.json",
+    "inputs": [
+      "relaxed-map-r1",
+      "relaxed-doll-r1"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "2816736fcb40cbb54d794c4a911cf04bb19181762a332f1f161187ba9869d040",
+    "notes": "Proposed anatomy diagnostics only. See reviews/relaxed-support.md."
+  },
+  {
+    "id": "support-sections",
+    "path": "assets/front/relaxed/support-r1/sections.json",
+    "inputs": [
+      "support-guide",
+      "chestnut5-braid",
+      "relaxed-doll-r1",
+      "shirt-assembly",
+      "pine4-assembly",
+      "plum-assembly"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "b6a300a15e8e17638d986efc7c8218671ca51d6f3a8a44ad5a6b2595e060d3d7",
+    "notes": "Proposed anatomy diagnostics only. See reviews/relaxed-support.md."
+  },
+  {
+    "id": "support-anatomy",
+    "path": "assets/front/relaxed/support-r1/anatomy.png",
+    "inputs": [
+      "support-guide",
+      "relaxed-doll-r1"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "03cbcc83427cd5637e733cccab0b8e801ea566c9f0409d2d4d81928d315e0614",
+    "notes": "Proposed anatomy diagnostics only. See reviews/relaxed-support.md."
+  },
+  {
+    "id": "support-bare",
+    "path": "assets/front/relaxed/support-r1/bare.png",
+    "inputs": [
+      "support-sections",
+      "chestnut5-neck"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "a34f800d44ad989b8480ee3e810955363ea0250d2fef825e62f4864f5756ae37",
+    "notes": "Proposed anatomy diagnostics only. See reviews/relaxed-support.md."
+  },
+  {
+    "id": "support-coat",
+    "path": "assets/front/relaxed/support-r1/coat.png",
+    "inputs": [
+      "support-sections",
+      "chestnut5-plait"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "831f87bfd1fe14254115dca822d803e220be841d9c0ebd161773b651c14f4693",
+    "notes": "Proposed anatomy diagnostics only. See reviews/relaxed-support.md."
   }
 ]
