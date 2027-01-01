@@ -103,3 +103,33 @@ test("fresh braid narrows into its wrap and opens into a loose tail without a bo
   const pin = 1090*width+836;
   assert.ok(braid[pin]>220 && alpha("bow")[pin]>220);
 });
+
+test("R5 retains the upper wrap and turns across the clavicle before the tie", () => {
+  const next = load("chestnut-r5");
+  const previous = load("chestnut-r4");
+  const w = next.doll.width;
+  const pixels = (project, key) => execFileSync("convert", ["png:-","-depth","8","rgba:-"], {
+    input: Buffer.from(project.layers.find(l => l.name.endsWith("." + key + ".png")).src.split(",")[1],"base64"),
+    maxBuffer: 8e6
+  });
+  const upper = data => data.subarray(0,760*w*4);
+  const braid = pixels(next,"braid");
+  assert.ok(upper(braid).equals(upper(pixels(previous,"braid"))));
+  for (const [i,l] of next.layers.entries()) {
+    if (!/\.(braid|bow)\.png$/.test(l.name))
+      assert.ok(JSON.stringify(l) === JSON.stringify(previous.layers[i]), l.name);
+  }
+  function center(y) {
+    let sum = 0, n = 0;
+    for (let x=0; x<w; x++) {
+      if (braid[(y*w+x)*4+3]>128) { sum+=x; n++; }
+    }
+    return sum/n;
+  }
+  assert.ok(center(920)<center(805)-10);
+  assert.ok(center(1050)>center(920)+25);
+  assert.ok(center(1120)>center(1050)+40);
+  assert.ok(Math.abs(center(1120)-900)<5);
+  const pin = (1120*w+900)*4+3;
+  assert.ok(braid[pin]>220 && pixels(next,"bow")[pin]>220);
+});

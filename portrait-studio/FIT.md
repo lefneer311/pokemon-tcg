@@ -34,3 +34,28 @@ The existing batch.mjs, tools/krita_export.py and tools/inspect_fit.py job forma
 ## Collar ownership
 
 Keep the complete knit in the isolated export. A shirt-specific neckline stencil belongs in the reversible cut slot, with `whenApproved` set to the exact underlying approval SHA-256. Only the visible matching revision activates it. In isolation or against an unrelated shirt the full garment must render. Keep the stencil opaque grayscale RGBA in native bounds with the garment fit baked at identity. Apply material changes independently. Check coverage under both collar tips without the shirt, check collar visibility with it and replay all stacks in reverse. Review each new pairing before offering it. Do not assume a new collar shares an existing cut.
+
+## Hair and accessories resting on the body
+
+Trace the route on the uncovered pose first. Mark the attachment, the
+turn around the neck, the trapezius slope, the clavicle crossing, the chest
+contact and the first unsupported length. Use existing landmarks as
+references. Save intermediate guide points locally with the component,
+without changing the doll map.
+
+- Draw the centre line and both edges through each contact. Check where
+  weight presses the piece against the body, where a gap has a reason to
+  exist and where the free end can hang under gravity. A fixed socket and
+  vertical drop alone cannot describe a braid carried over a shoulder.
+- Preserve the hidden root. Turn the weave progressively around the form.
+  Rotate cross sections, fastening and loose ends with the local tangent.
+  Check for stretched links, abrupt kinks and a pasted-on attachment.
+  Keep the constriction and flare readable with decoration removed.
+- Inspect the full silhouette on the doll, shirt, vest and coat separately.
+  Thick collars may require another fitted route or depth split. Do not move
+  the body or wardrobe to make room. Inspect contact shadows on light and
+  dark cloth and transparent edges. Keep shadows removable with their item.
+- Supply a same-scale comparison with the previous fit and views without
+  jewellery, bows and outerwear. Test the actual painted edges at contact
+  heights and on each side of the turn. Choose measurements for this pose
+  individually. Passing them does not establish natural weight or motion.

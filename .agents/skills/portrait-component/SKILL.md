@@ -8,3 +8,8 @@ description: Use before any player component drawing, image generation, in-place
 Read AGENTS.md and portrait-studio/{README,PLAN,FIT,REVIEW}.md. Follow the current scope and run the README checks.
 
 Require a reviewed doll and registration before art. Declare design ID, doll revision, inputs, depth pieces, materials, attachment points and contrasting neighbors. Paint the draft on the visible locked doll in Krita. Fit by pivot rotation, translation, scale, mesh, masks or local repaint. Preserve source and hidden edges. Check isolated and assembled at each change. Export fitted RGBA and fit metadata for this doll. Never change the doll to rescue an item.
+
+For braids, scarves, straps and other pieces lying on the body, follow
+“Hair and accessories resting on the body” in FIT.md. Establish the path
+over anatomical supports before fitting decoration. Show the uncovered
+route and each wardrobe crossing. Freeze approved neighbours independently.
