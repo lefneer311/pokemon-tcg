@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -47,4 +48,30 @@ test("pine R2 reserves its collar stencil for the sealed ivory revision", async 
   }
   cut.whenApproved = "";
   assert.throws(() => validate(project));
+});
+
+test("pine crosses the ivory shoulder line on both sides", () => {
+  const width = 1254;
+  function alpha(path) {
+    const file = new URL("./assets/front/relaxed/" + path, import.meta.url);
+    return execFileSync("convert", [file.pathname, "-alpha", "extract", "-depth", "8", "gray:-"],
+      { maxBuffer: width * width });
+  }
+  const shirt = alpha("shirt-r1/layer-000.png");
+  for (const [start, end] of [[220, 380], [860, 1025]]) {
+    const contacts = [];
+    for (let x = start; x <= end; x++) {
+      let i = x;
+      while (i < shirt.length && shirt[i] < 245) i += width;
+      assert.ok(i < shirt.length);
+      for (let offset = -3; offset <= 1; offset++) contacts.push(i + offset * width);
+    }
+    // Check both the exposed knit and its actual outline after collar masking.
+    for (const file of ["layer-001.png", "assembly.png"]) {
+      const fitted = alpha("vest-r3/" + file);
+      assert.ok(contacts.every(i => fitted[i] >= 245), file + " near x=" + start);
+    }
+    const prior = alpha("vest-r2/layer-001.png");
+    assert.ok(contacts.some(i => prior[i] < 245));
+  }
 });

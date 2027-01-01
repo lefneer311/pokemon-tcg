@@ -1,0 +1,7 @@
+# Gate 05 · Pine shoulder revision 3
+
+[Ivory stack](../assets/front/relaxed/vest-r3/assembly.png) · [Vest only](../assets/front/relaxed/vest-r3/vest-only.png) · [Isolation](../assets/front/relaxed/vest-r3/layer-001.png) · [Previous review](relaxed-05-r2.md)
+
+2027-01-01 UTC, feature/painted-avatars. The user flagged the right shoulder crossing into the shirt in R2. At x=225 the half-alpha vest boundary sat nine native pixels below the shirt. Prior interior coverage tests missed this edge. Refit from vest-source on the same cubic grid with local shoulder offsets, reducing the exposed rib underside and adjusting the far shoulder transition. Same original painting, rights and settings as R1, no new generation. Krita 5.2.9 round trip and native studio export. Natural pine and conditional ivory stencil retained. See pine3 records in assets.json.
+
+Across x=220–380 and 860–1025, check a five-pixel band beginning three pixels above the first shirt pixel with alpha ≥245. R2 failed 62 columns. R3 passed all 327. The fit profile checks visible knit and relaxed.test.mjs checks isolated and assembled coverage against the approved shirt. Four combinations and reverse replay passed. Shirt removal from the vest stack leaves intact knit. Removing the vest restores the approved shirt PNG byte for byte. Style and palette unchanged. Shoulder shape awaits artistic review. Future pairings and game-size readability pending. Hold Gate 06.
