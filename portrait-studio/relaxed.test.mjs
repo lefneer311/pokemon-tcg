@@ -29,3 +29,22 @@ test("relaxed-r1 freezes the approved native doll and every Gate 02 guide", asyn
   master.points[0].x++;
   await assert.rejects(verify(master), /Changed template registration/);
 });
+
+test("pine R2 reserves its collar stencil for the sealed ivory revision", async () => {
+  const read = (name) => JSON.parse(readFileSync(
+    new URL("./assets/front/relaxed/vest-r2/" + name + ".json", import.meta.url),
+  ));
+  const project = read("project");
+  await verify(validate(project));
+  const [shirt, vest] = project.layers;
+  assert.equal(shirt.approval.revision, "ivory-r1");
+  const cut = vest.masks[0];
+  assert.equal(cut.whenApproved, shirt.approval.sha256);
+  const cases = read("profile").combinations;
+  const alone = cases.find(c => c.layers.length === 1 && c.layers[0] === vest.name);
+  for (const x of [360, 852]) {
+    assert.ok(alone.visible.some(t => t.region[0] === x && t.region[4] >= 245));
+  }
+  cut.whenApproved = "";
+  assert.throws(() => validate(project));
+});

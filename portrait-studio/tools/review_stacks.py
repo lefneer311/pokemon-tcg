@@ -45,7 +45,8 @@ def capture(page, cases, folder):
 
     for n, ids in enumerate(cases):
         (folder / f"case-{n:03}.png").write_bytes(frame(ids))
-    return frame([]) == (folder / "case-000.png").read_bytes()
+    return all(frame(ids) == (folder / f"case-{n:03}.png").read_bytes()
+               for n, ids in reversed(list(enumerate(cases))))
 
 
 def premultiplied(image):
@@ -54,7 +55,7 @@ def premultiplied(image):
     return result
 
 
-def compare(folder, dossier, profile, ids, tests, n):
+def compare(folder, dossier, profile, ids, tests, n, project=None):
     filename = f"case-{n:03}.png"
     actual = cv2.imread(str(dossier / filename), -1)
     h, w = actual.shape[:2]
@@ -70,6 +71,26 @@ def compare(folder, dossier, profile, ids, tests, n):
     for i in reversed(rear + [None] + front):
         path = dossier / "case-000.png" if i is None else folder / f"layer-{i:03}.png"
         pixels = cv2.imread(str(path), -1)
+        # Isolation always contains the entire garment. Independently apply
+        # the registered foreground stencil only for its approved neighbor.
+        if project and i is not None:
+            layer = project["layers"][i]
+            cut = (layer.get("masks") or [None])[0] or {}
+            owner = cut.get("whenApproved")
+            if owner and cut["enabled"] and any(
+                    (project["layers"][j].get("approval") or {}).get("sha256") == owner
+                    for j in ids):
+                if (layer.get("mesh") or layer["angle"] or layer["sx"] != 1 or
+                        layer["sy"] != 1 or layer["x"] != layer["px"] or layer["y"] != layer["py"]):
+                    raise ValueError("Bake conditional masks at native registration first")
+                raw = base64.b64decode(cut["src"].split(",", 1)[1], validate=True)
+                matte = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_UNCHANGED)
+                if matte.shape != pixels.shape or not np.all(matte[:, :, 3] == 255):
+                    raise ValueError("Expected opaque native RGBA stencil")
+                weight = (matte[:, :, :3] @ np.array([0.0722, 0.7152, 0.2126])) / 255
+                if cut["invert"]:
+                    weight = 1 - weight
+                pixels[:, :, 3] = np.rint(pixels[:, :, 3] * weight)
         expected += premultiplied(pixels) * remaining[:, :, None]
         if i is not None:
             contribution[layers[i]["name"]] = int(np.count_nonzero(

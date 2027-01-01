@@ -1,0 +1,9 @@
+# Gate 05 · Pine vest R2
+
+[Ivory stack](../assets/front/relaxed/vest-r2/assembly.png) · [No shirt](../assets/front/relaxed/vest-r2/vest-only.png) · [Complete knit](../assets/front/relaxed/vest-r2/layer-001.png) · [Approved shirt](../assets/front/relaxed/shirt-r1/assembly.png) · [Source and prior review](relaxed-05.md)
+
+2027-01-01 UTC on feature/painted-avatars. R1 did not pass fit review. The user identified collar dependence and an oversized rolled edge on the doll's right. R2 uses the same original vest-source pigment before fitting. No further generation or outside inputs. See assets.json for pine2 records. Doll relaxed-r1 and ivory-r1 remain sealed.
+
+Refitted from source on the native grid using cubic coordinate interpolation and alpha-weighted bilinear sampling. Moved the near armhole inward, tapered the exposed underside and softened the far turn. Removed an extrapolation artifact and confirmed a single connected knit silhouette. The registered raster, source, shirt reference, doll, material A and cut stencil are in the Krita 5.2.9 master. Use the fitting project for conditional visibility. Natural pine shown.
+
+R1 always cut two holes. R2 applies the cut only when the approved ivory layer is visible. Isolation and the shirtless case retain the full garment. The profile adds two coverage windows inside the old holes. Reproduce with tools/fit_batch.py using project.json, profile.json, a fresh export directory and --review with a fresh evidence directory. Four cases passed including reverse replay, shirt-only byte comparison, collar visibility, placket and sleeve checks. No other shirt design has been fitted. Inspect the near armhole and shoulder pitch before accepting. Academy style, palette and provenance carry over from the original source. Alternate pigments and game readability pending. Hold coat work.

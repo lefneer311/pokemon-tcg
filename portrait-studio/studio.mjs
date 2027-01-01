@@ -97,11 +97,11 @@ for (const [key, title] of Object.entries(fields)) {
 }
 
 const cache = new WeakMap();
-function surface(l) {
+function surface(l, cutActive) {
   const image = images.get(l);
   if (!l.mesh && !l.masks?.some((m) => m?.enabled)) return image;
   const saved = cache.get(image);
-  if (saved && saved.mesh === l.mesh && saved.masks === l.masks)
+  if (saved && saved.mesh === l.mesh && saved.masks === l.masks && saved.cutActive === cutActive)
     return saved.output;
   const output = saved?.output ?? document.createElement("canvas");
   if (!saved) {
@@ -116,17 +116,17 @@ function surface(l) {
   }
   // Pin drags only change geometry. Reuse the masked source, never the last warp.
   let pixels = saved?.pixels;
-  if (!pixels || saved.masks !== l.masks) {
+  if (!pixels || saved.masks !== l.masks || saved.cutActive !== cutActive) {
     pixels = read(image);
     for (const m of l.masks ?? [])
-      if (m?.enabled) applyMask(pixels, read(images.get(m)), m);
+      if (m?.enabled && (!m.whenApproved || cutActive)) applyMask(pixels, read(images.get(m)), m);
   }
   ctx.putImageData(
     new ImageData(l.mesh ? deform(l, pixels) : pixels, l.width, l.height),
     0,
     0,
   );
-  cache.set(image, { output, pixels, mesh: l.mesh, masks: l.masks });
+  cache.set(image, { output, pixels, cutActive, mesh: l.mesh, masks: l.masks });
   return output;
 }
 const slot = () => el("slot").selectedIndex;
@@ -449,13 +449,14 @@ function render(target, mode, guide, stack) {
   const { doll, layers, points } = project;
   const ctx = target.getContext("2d");
   ctx.clearRect(0, 0, target.width, target.height);
+  const active = new Set();
   function paint(layer, ctx = target.getContext("2d")) {
     ctx.save();
     if (layer !== doll) {
       ctx.setTransform(...matrix(layer));
       ctx.globalAlpha = layer.opacity;
     }
-    ctx.drawImage(layer === doll ? images.get(layer) : surface(layer), 0, 0);
+    ctx.drawImage(layer === doll ? images.get(layer) : surface(layer, active.has(layer.masks?.[0]?.whenApproved)), 0, 0);
     ctx.restore();
   }
   if (mode === "Isolate") {
@@ -464,6 +465,7 @@ function render(target, mode, guide, stack) {
     const visible = layers.filter(
       (l, i) => mode === "Assembly" && (stack ? stack.has(i) : l.visible),
     );
+    for (const l of visible) if (l.approval) active.add(l.approval.sha256);
     const ordered = [
       ...visible.filter((l) => l.behind),
       doll,

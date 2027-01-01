@@ -1,0 +1,82 @@
+{
+  "doll_sha256": "2b4b1bda1bdefec4a99933f13298340b6298d87d725f04fd43a4f8d18e07b4ba",
+  "layers": [
+    {
+      "name": "studio.front.ivory.png",
+      "sha256": "6b7c475fc97c6fecbe08bfd50c5154914d67d82169bc367e2ec38e43efd3b209",
+      "errors_px": {
+        "Shoulder L": 2.2737367544323206e-13,
+        "Shoulder R": 0.0,
+        "Sternum": 1.1368683772161603e-13,
+        "Placket": 1.1368683772161603e-13
+      },
+      "max_px": 2.2737367544323206e-13,
+      "file": "layer-000.png",
+      "failures": [],
+      "export_sha256": "fd0f860706604d73f3aff25c99783482b46b5294987996d0f7cfcaf00d54337e"
+    },
+    {
+      "name": "studio.front.pine.png",
+      "sha256": "52417e30f45247bb9ab6273c9eb4968b5d21fbbe1f7c140f3762d7ef0ac33cf7",
+      "errors_px": {
+        "Shoulder L": 0.0,
+        "Shoulder R": 0.0,
+        "Sleeve L": 0.0,
+        "Sleeve R": 0.0,
+        "Sternum": 0.0,
+        "Placket": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-001.png",
+      "failures": [],
+      "export_sha256": "4d6c82c0e1c85de74d0e9186cd668fd4f6dc72d5cce32a532325b74baccc6ab2"
+    }
+  ],
+  "failures": [],
+  "project_sha256": "2376f60d3de5058495929e6017d80f06b499dc54713ff0d1945467655a2e2cc2",
+  "restored": true,
+  "combinations": [
+    {
+      "file": "case-000.png",
+      "layers": [],
+      "visible_pixels": {},
+      "failures": [],
+      "failed_pixels": 0
+    },
+    {
+      "file": "case-001.png",
+      "layers": [
+        "studio.front.ivory.png",
+        "studio.front.pine.png"
+      ],
+      "visible_pixels": {
+        "studio.front.pine.png": 150394,
+        "studio.front.ivory.png": 318037
+      },
+      "failures": [],
+      "failed_pixels": 0
+    },
+    {
+      "file": "case-002.png",
+      "layers": [
+        "studio.front.ivory.png"
+      ],
+      "visible_pixels": {
+        "studio.front.ivory.png": 318338
+      },
+      "failures": [],
+      "failed_pixels": 0
+    },
+    {
+      "file": "case-003.png",
+      "layers": [
+        "studio.front.pine.png"
+      ],
+      "visible_pixels": {
+        "studio.front.pine.png": 171367
+      },
+      "failures": [],
+      "failed_pixels": 0
+    }
+  ]
+}

@@ -5498,5 +5498,88 @@
     "status": "draft",
     "sha256": "c1071e0934fa469b24b94bea2016dc9e1f4ed61e869459bebfc45096783df2ee",
     "notes": "Relaxed R1 pine vest. See reviews/relaxed-05.md."
+  },
+  {
+    "id": "pine2-master",
+    "path": "assets/front/relaxed/vest-r2/vest.kra",
+    "inputs": [
+      "vest-source",
+      "shirt-layer-000",
+      "relaxed-doll-r1",
+      "relaxed-template-r1"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "950e7b5e14e806d437eebcff5c7061a92af52ef897b1792a3031ca6cda0ac010",
+    "notes": "Relaxed R1 pine vest revision 2. See reviews/relaxed-05-r2.md."
+  },
+  {
+    "id": "pine2-project",
+    "path": "assets/front/relaxed/vest-r2/project.json",
+    "inputs": [
+      "ivory-r1-decisions",
+      "pine2-master",
+      "relaxed-template-r1"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "2376f60d3de5058495929e6017d80f06b499dc54713ff0d1945467655a2e2cc2",
+    "notes": "Relaxed R1 pine vest revision 2. See reviews/relaxed-05-r2.md."
+  },
+  {
+    "id": "pine2-profile",
+    "path": "assets/front/relaxed/vest-r2/profile.json",
+    "inputs": [
+      "pine2-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "60ed7e68e222a2839f3aae45215a5d26807d4871f104a890b14b044418570db7",
+    "notes": "Relaxed R1 pine vest revision 2. See reviews/relaxed-05-r2.md."
+  },
+  {
+    "id": "pine2-layer-001",
+    "path": "assets/front/relaxed/vest-r2/layer-001.png",
+    "inputs": [
+      "pine2-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "4d6c82c0e1c85de74d0e9186cd668fd4f6dc72d5cce32a532325b74baccc6ab2",
+    "notes": "Relaxed R1 pine vest revision 2. See reviews/relaxed-05-r2.md."
+  },
+  {
+    "id": "pine2-vest-only",
+    "path": "assets/front/relaxed/vest-r2/vest-only.png",
+    "inputs": [
+      "pine2-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "12e0697e3556fe9517eb350a1c7fe1586f58b784cbae0426502674de32725076",
+    "notes": "Relaxed R1 pine vest revision 2. See reviews/relaxed-05-r2.md."
+  },
+  {
+    "id": "pine2-assembly",
+    "path": "assets/front/relaxed/vest-r2/assembly.png",
+    "inputs": [
+      "pine2-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "9599f0c252ba01b5488f65ee0a1fbfe5f4f630157f641b5ae01409186a867847",
+    "notes": "Relaxed R1 pine vest revision 2. See reviews/relaxed-05-r2.md."
+  },
+  {
+    "id": "pine2-review",
+    "path": "assets/front/relaxed/vest-r2/review.json",
+    "inputs": [
+      "pine2-project",
+      "pine2-profile"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "73a47bef609ed973791681532926209e1d97a0f56fb95775285ac7debefe97d3",
+    "notes": "Relaxed R1 pine vest revision 2. See reviews/relaxed-05-r2.md."
   }
 ]

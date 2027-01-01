@@ -129,6 +129,8 @@ export function validate(p) {
       l.masks.forEach((m, i) => {
         if (m === null) return;
         raster(m);
+        if (m.whenApproved !== undefined)
+          require(i === 0 && typeof m.whenApproved === "string" && /^[a-f0-9]{64}$/.test(m.whenApproved));
         require(
           m.width === l.width &&
             m.height === l.height &&

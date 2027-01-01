@@ -30,3 +30,7 @@ Keep a design ID distinct from a doll-specific fit ID. Save each draft source, l
 ## Historical utilities
 
 The existing batch.mjs, tools/krita_export.py and tools/inspect_fit.py job format is specific to the retired Mira experiments. Do not run it as the new doll pipeline. Review the old cut-specific checks as examples only. New contact profiles must be measured against their own doll.
+
+## Collar ownership
+
+Keep the complete knit in the isolated export. A shirt-specific neckline stencil belongs in the reversible cut slot, with `whenApproved` set to the exact underlying approval SHA-256. Only the visible matching revision activates it. In isolation or against an unrelated shirt the full garment must render. Keep the stencil opaque grayscale RGBA in native bounds with the garment fit baked at identity. Apply material changes independently. Check coverage under both collar tips without the shirt, check collar visibility with it and replay all stacks in reverse. Review each new pairing before offering it. Do not assume a new collar shares an existing cut.

@@ -135,10 +135,10 @@ def batch(source, profile, destination, review=None):
         if evidence:
             report["restored"] = restored
             if not restored:
-                report["failures"].append("Doll changed after stack review")
+                report["failures"].append("Stack changed on reverse replay")
             items = report["combinations"] = []
             for n, (ids, tests) in enumerate(cases.items()):
-                item = stacks.compare(folder, evidence, profile, ids, tests, n)
+                item = stacks.compare(folder, evidence, profile, ids, tests, n, project)
                 if any(report["layers"][i]["failures"] for i in ids):
                     item["failures"].append("Includes a part that failed isolated fit")
                 items.append(item)
