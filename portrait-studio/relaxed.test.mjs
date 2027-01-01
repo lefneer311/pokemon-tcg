@@ -75,3 +75,30 @@ test("pine crosses the ivory shoulder line on both sides", () => {
     assert.ok(contacts.some(i => prior[i] < 245));
   }
 });
+
+test("pine rear armhole bands stay behind both ivory sleeves", async () => {
+  const root = new URL("./assets/front/relaxed/", import.meta.url);
+  const project = JSON.parse(readFileSync(new URL("vest-r4/project.json", root)));
+  await verify(validate(project));
+  const [shirt, front, back] = project.layers;
+  assert.equal(shirt.approval.revision, "ivory-r1");
+  assert.equal(front.behind, false);
+  assert.equal(back.behind, true);
+  const rgba = path => execFileSync("convert", [
+    new URL(path + ".png", root).pathname, "-depth", "8", "rgba:-",
+  ], { maxBuffer: 8e6 });
+  const rear = rgba("vest-r4/layer-002");
+  const rim = rgba("vest-r4/layer-001");
+  const plain = rgba("shirt-r1/assembly");
+  const dressed = rgba("vest-r4/assembly");
+  const old = rgba("vest-r3/assembly");
+  for (const [x, y] of [[263,1000], [315,1100], [321,1150],
+                         [1064,1100], [1074,1150], [1073,1200]]) {
+    const i = (y * 1254 + x) * 4;
+    assert.ok(rear[i + 3] >= 245);
+    assert.equal(rim[i + 3], 0);
+    for (let c = i; c < i + 3; c++)
+      assert.ok(Math.abs(plain[c] - dressed[c]) <= 4);
+    assert.ok(Math.abs(plain[i] - old[i]) > 50);
+  }
+});

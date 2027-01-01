@@ -1,0 +1,98 @@
+{
+  "doll_sha256": "2b4b1bda1bdefec4a99933f13298340b6298d87d725f04fd43a4f8d18e07b4ba",
+  "layers": [
+    {
+      "name": "studio.front.ivory.png",
+      "sha256": "6b7c475fc97c6fecbe08bfd50c5154914d67d82169bc367e2ec38e43efd3b209",
+      "errors_px": {
+        "Shoulder L": 2.2737367544323206e-13,
+        "Shoulder R": 0.0,
+        "Sternum": 1.1368683772161603e-13,
+        "Placket": 1.1368683772161603e-13
+      },
+      "max_px": 2.2737367544323206e-13,
+      "file": "layer-000.png",
+      "failures": [],
+      "export_sha256": "fd0f860706604d73f3aff25c99783482b46b5294987996d0f7cfcaf00d54337e"
+    },
+    {
+      "name": "studio.front.pine.png",
+      "sha256": "ef292d9570a2c4cf1ee5b4bd680c49c5739bed8289b34e650a4b5e389757d577",
+      "errors_px": {
+        "Shoulder L": 0.0,
+        "Shoulder R": 0.0,
+        "Sleeve L": 0.0,
+        "Sleeve R": 0.0,
+        "Sternum": 0.0,
+        "Placket": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-001.png",
+      "failures": [],
+      "export_sha256": "5aa56ba0061b8ae9c470186aa1ad2c57edce513299dfa0641fddd88c8ea46119"
+    },
+    {
+      "name": "studio.rear.returns.png",
+      "sha256": "2c09d7b29ac06232482e6d94190a7dca54f1de4bef4da52d2247c1c8ec535f28",
+      "errors_px": {
+        "Sternum": 0.0,
+        "Placket": 0.0
+      },
+      "max_px": 0.0,
+      "file": "layer-002.png",
+      "failures": [],
+      "export_sha256": "3fa41bc167bc84c2046027cdad3120a0054e8276302ad1d7a642a7b2d922ea66"
+    }
+  ],
+  "failures": [],
+  "project_sha256": "52c1e333349fa78f849aec5f9b5067edb269f7c759ce17362dd59a855b1c4e14",
+  "restored": true,
+  "combinations": [
+    {
+      "file": "case-000.png",
+      "layers": [],
+      "visible_pixels": {},
+      "failures": [],
+      "failed_pixels": 0
+    },
+    {
+      "file": "case-001.png",
+      "layers": [
+        "studio.front.ivory.png",
+        "studio.front.pine.png",
+        "studio.rear.returns.png"
+      ],
+      "visible_pixels": {
+        "studio.front.pine.png": 146941,
+        "studio.front.ivory.png": 317907,
+        "studio.rear.returns.png": 219
+      },
+      "failures": [],
+      "failed_pixels": 0
+    },
+    {
+      "file": "case-002.png",
+      "layers": [
+        "studio.front.ivory.png"
+      ],
+      "visible_pixels": {
+        "studio.front.ivory.png": 318338
+      },
+      "failures": [],
+      "failed_pixels": 0
+    },
+    {
+      "file": "case-003.png",
+      "layers": [
+        "studio.front.pine.png",
+        "studio.rear.returns.png"
+      ],
+      "visible_pixels": {
+        "studio.front.pine.png": 167886,
+        "studio.rear.returns.png": 5365
+      },
+      "failures": [],
+      "failed_pixels": 0
+    }
+  ]
+}

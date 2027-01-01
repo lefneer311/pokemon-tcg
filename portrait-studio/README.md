@@ -1,6 +1,6 @@
 # Portrait Studio
 
-**Gate 05 awaiting fit review.** [Pine vest R3](reviews/relaxed-05-r3.md) over approved ivory-r1. Hold coat work until explicit vest approval.
+**Gate 05 awaiting fit review.** [Pine vest R4](reviews/relaxed-05-r4.md) over approved ivory-r1. Hold coat work until explicit vest approval.
 
 Read [milestones](PLAN.md), [fitting](FIT.md), [review](REVIEW.md) and the [Academy guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written direction. See [local editor](AUTHORING.md) for launch, controls and limitations. See [Krita and batch validation](KRITA.md) for export conventions, fit profiles and combination review sheets.
 
