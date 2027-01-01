@@ -582,7 +582,7 @@ for (const id of ["guides", "zoom", "mode"])
 
 for (const size of sizes) el("eyeSize").add(new Option(size + "%", size));
 for (const tilt of tilts) {
-  const label = tilt ? (tilt > 0 ? "Raised" : "Lowered") + " 5°" : "Original";
+  const label = tilt ? (tilt > 0 ? "Raised" : "Lowered") + " " + Math.abs(tilt) + "°" : "Original";
   el("eyeTilt").add(new Option(label, tilt));
 }
 function eyeControls() {

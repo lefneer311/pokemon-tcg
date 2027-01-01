@@ -1,6 +1,8 @@
 # Amber eyes on relaxed-r1
 
-## Raised angle trial
+## Approved at ec6989b
+
+All three sizes use 5° lowered, Original, 10° raised and 15° raised. The previous 5° raised column is historical only.
 
 ![Raised angles](../assets/front/relaxed/eyes-raised/sheet.png)
 
@@ -10,9 +12,9 @@
 | 100% | [5°](../assets/front/relaxed/eyes-r1/100-raised.png) | [10°](../assets/front/relaxed/eyes-raised/100_10.png) | [15°](../assets/front/relaxed/eyes-raised/100_15.png) |
 | 110% | [5°](../assets/front/relaxed/eyes-r1/110-raised.png) | [10°](../assets/front/relaxed/eyes-raised/110_10.png) | [15°](../assets/front/relaxed/eyes-raised/110_15.png) |
 
-Review only. A temporary copy of the fitting desk at f30f543 allowed 10° and 15° in the tilt list. Both eyes rotate around their registered pupils. All three 5° controls matched the prior exports byte for byte. No changed pixel overlaps a brow, nose or mouth. Select one raised angle before updating presets.
+A temporary copy of the fitting desk at f30f543 allowed 10° and 15° in the tilt list. Both eyes rotate around their registered pupils. All three 5° controls matched the prior exports byte for byte. No changed pixel overlaps a brow, nose or mouth.
 
-The [original face](relaxed-07.md) at 807bb01 is approved. The other eight fits await review on feature/painted-avatars. Each row links an editable fitting project and three full-size exports.
+The [original face](relaxed-07.md) at 807bb01 is approved. Each row links an editable fitting project and three full-size exports.
 
 ![Amber eye comparison](../assets/front/relaxed/eyes-r1/sheet.png)
 

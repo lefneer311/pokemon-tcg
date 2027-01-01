@@ -1,7 +1,7 @@
 // Registered eye pairs share size, with opposite clockwise rotations so
 // "raised" means the outer corner rises on both sides of the portrait.
 export const sizes = [90, 100, 110];
-export const tilts = [-5, 0, 5];
+export const tilts = [-5, 0, 10, 15];
 
 export function eyePair(p) {
   if (!p?.template) return;

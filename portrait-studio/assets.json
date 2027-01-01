@@ -6294,9 +6294,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "593e73c61621d2e29a4f231af9d6a9a0ad5e6fc4a3c1f8d9daab8d2122d5c154",
-    "notes": "Amber eye options. See reviews/relaxed-eyes.md."
+    "notes": "Amber eye options. See reviews/relaxed-eyes.md.",
+    "approval": "Gate 07 accepted at ec6989b for 90%, 100% and 110% with -5, 0, 10 and 15 degrees."
   },
   {
     "id": "amber-90-lowered",
@@ -6305,9 +6306,10 @@
       "amber-90"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "516233b3b68c907f75195ab5f4fcc8c6a314cbc842e70ed3fce0b64a8d352992",
-    "notes": "Amber eye options. See reviews/relaxed-eyes.md."
+    "notes": "Amber eye options. See reviews/relaxed-eyes.md.",
+    "approval": "Gate 07 accepted at ec6989b for 90%, 100% and 110% with -5, 0, 10 and 15 degrees."
   },
   {
     "id": "amber-90-original",
@@ -6316,9 +6318,10 @@
       "amber-90"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "48a4276fc063e035e37fa4d85c4c2fe5afb5891d209d12af042afc75b3f92d30",
-    "notes": "Amber eye options. See reviews/relaxed-eyes.md."
+    "notes": "Amber eye options. See reviews/relaxed-eyes.md.",
+    "approval": "Gate 07 accepted at ec6989b for 90%, 100% and 110% with -5, 0, 10 and 15 degrees."
   },
   {
     "id": "amber-90-raised",
@@ -6338,9 +6341,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "2b699921227e579613c9a538e28b013941639316bcfd16b88680e539de9efd4c",
-    "notes": "Amber eye options. See reviews/relaxed-eyes.md."
+    "notes": "Amber eye options. See reviews/relaxed-eyes.md.",
+    "approval": "Gate 07 accepted at ec6989b for 90%, 100% and 110% with -5, 0, 10 and 15 degrees."
   },
   {
     "id": "amber-100-raised",
@@ -6360,9 +6364,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "dbdf2ae2d9689dce66946744a5f831073feb6d683c64a33d8ce9e3cb53d5f3fd",
-    "notes": "Amber eye options. See reviews/relaxed-eyes.md."
+    "notes": "Amber eye options. See reviews/relaxed-eyes.md.",
+    "approval": "Gate 07 accepted at ec6989b for 90%, 100% and 110% with -5, 0, 10 and 15 degrees."
   },
   {
     "id": "amber-110-lowered",
@@ -6371,9 +6376,10 @@
       "amber-110"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "2e2c506863030c560e6e81d812006152654a6368e1540288442862b7301ba1c4",
-    "notes": "Amber eye options. See reviews/relaxed-eyes.md."
+    "notes": "Amber eye options. See reviews/relaxed-eyes.md.",
+    "approval": "Gate 07 accepted at ec6989b for 90%, 100% and 110% with -5, 0, 10 and 15 degrees."
   },
   {
     "id": "amber-110-original",
@@ -6382,9 +6388,10 @@
       "amber-110"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "06edeaa33af1985830430a68b26c7e07c2e1b6b1d8f09097b8ceed9728da9e62",
-    "notes": "Amber eye options. See reviews/relaxed-eyes.md."
+    "notes": "Amber eye options. See reviews/relaxed-eyes.md.",
+    "approval": "Gate 07 accepted at ec6989b for 90%, 100% and 110% with -5, 0, 10 and 15 degrees."
   },
   {
     "id": "amber-110-raised",
@@ -6423,9 +6430,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "c9910635a642647ae74f30ec8f72a17f38090ac10a1e53071e4dabbd25eef19a",
-    "notes": "Raised angle trial. See reviews/relaxed-eyes.md."
+    "notes": "Raised angle trial. See reviews/relaxed-eyes.md.",
+    "approval": "Gate 07 accepted at ec6989b for 90%, 100% and 110% with -5, 0, 10 and 15 degrees."
   },
   {
     "id": "amber-90-raised-15",
@@ -6434,9 +6442,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "2e23f9312b870dd5049046356b9f3da9066f25c50eb947be1faf9667572fa739",
-    "notes": "Raised angle trial. See reviews/relaxed-eyes.md."
+    "notes": "Raised angle trial. See reviews/relaxed-eyes.md.",
+    "approval": "Gate 07 accepted at ec6989b for 90%, 100% and 110% with -5, 0, 10 and 15 degrees."
   },
   {
     "id": "amber-100-raised-10",
@@ -6445,9 +6454,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "68fbdc0ecb29f9bf67cbfad9894fa867ebfde28e183ad471f8ff0020ab49718d",
-    "notes": "Raised angle trial. See reviews/relaxed-eyes.md."
+    "notes": "Raised angle trial. See reviews/relaxed-eyes.md.",
+    "approval": "Gate 07 accepted at ec6989b for 90%, 100% and 110% with -5, 0, 10 and 15 degrees."
   },
   {
     "id": "amber-100-raised-15",
@@ -6456,9 +6466,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "1cb77c9601ed7c107a7ecd8a5c5a6135d2b59628f7a57cf450f46f8855e8b11b",
-    "notes": "Raised angle trial. See reviews/relaxed-eyes.md."
+    "notes": "Raised angle trial. See reviews/relaxed-eyes.md.",
+    "approval": "Gate 07 accepted at ec6989b for 90%, 100% and 110% with -5, 0, 10 and 15 degrees."
   },
   {
     "id": "amber-110-raised-10",
@@ -6467,9 +6478,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "f6107c06c191f546e5e476a7ae82d6d0c9d5c779109d18e708a69f33e3ba0ec6",
-    "notes": "Raised angle trial. See reviews/relaxed-eyes.md."
+    "notes": "Raised angle trial. See reviews/relaxed-eyes.md.",
+    "approval": "Gate 07 accepted at ec6989b for 90%, 100% and 110% with -5, 0, 10 and 15 degrees."
   },
   {
     "id": "amber-110-raised-15",
@@ -6478,9 +6490,10 @@
       "face-project"
     ],
     "origin": "derived",
-    "status": "draft",
+    "status": "approved",
     "sha256": "8132b49f85cfa4f4410b686b5367c90c569352902e0a366542b8f4f818370ffb",
-    "notes": "Raised angle trial. See reviews/relaxed-eyes.md."
+    "notes": "Raised angle trial. See reviews/relaxed-eyes.md.",
+    "approval": "Gate 07 accepted at ec6989b for 90%, 100% and 110% with -5, 0, 10 and 15 degrees."
   },
   {
     "id": "amber-raised-sheet",
@@ -6500,5 +6513,205 @@
     "status": "draft",
     "sha256": "3290fc2ffa4d5418c3f73093ccc5cb8fdce3ed3b195e69cd921ff10b5eeab6da",
     "notes": "Raised angle trial. See reviews/relaxed-eyes.md."
+  },
+  {
+    "id": "gold-source",
+    "path": "assets/front/relaxed/gold-r1/source.png",
+    "inputs": [],
+    "origin": "new",
+    "status": "draft",
+    "sha256": "c3864f876d64103b8e181cb0b2fdd701ade1d33d9853fbd15d2658e22e5e9672",
+    "notes": "Gate 08. See reviews/relaxed-08.md."
+  },
+  {
+    "id": "gold-master",
+    "path": "assets/front/relaxed/gold-r1/gold.kra",
+    "inputs": [
+      "gold-source",
+      "face-assembly",
+      "relaxed-doll-r1"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "3c7a39db03d9cd84155278f5a8f29dfdf9fbafa5dfe2f099b1a40ce47f2988c6",
+    "notes": "Gate 08. See reviews/relaxed-08.md."
+  },
+  {
+    "id": "gold-project",
+    "path": "assets/front/relaxed/gold-r1/project.json",
+    "inputs": [
+      "gold-master",
+      "face-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "cd0a962065c0de6ed00b6a70e8758e96263cc8425b00d4742da9a90e466771a2",
+    "notes": "Gate 08. See reviews/relaxed-08.md."
+  },
+  {
+    "id": "gold-profile",
+    "path": "assets/front/relaxed/gold-r1/profile.json",
+    "inputs": [
+      "gold-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "f157d62f6b0db0f562b355b28a60706d0e2b328baaa9776f95398f8be8c05152",
+    "notes": "Gate 08. See reviews/relaxed-08.md."
+  },
+  {
+    "id": "gold-review",
+    "path": "assets/front/relaxed/gold-r1/review.json",
+    "inputs": [
+      "gold-project",
+      "gold-profile"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "8d0692923fa35507d53578399f132e5451266f48f5b428539431005c87e082fe",
+    "notes": "Gate 08. See reviews/relaxed-08.md."
+  },
+  {
+    "id": "gold-assembly",
+    "path": "assets/front/relaxed/gold-r1/assembly.png",
+    "inputs": [
+      "gold-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "45b7f5eb9b83c859d649674cf3052d8645e95cf7f65cabd29352ee0db6ab9361",
+    "notes": "Gate 08. See reviews/relaxed-08.md."
+  },
+  {
+    "id": "gold-bare",
+    "path": "assets/front/relaxed/gold-r1/bare.png",
+    "inputs": [
+      "gold-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "f7e434dd3d582ed9244b2926ed3ff818f9ea727c62ca216b49e6f24f3134006b",
+    "notes": "Gate 08. See reviews/relaxed-08.md."
+  },
+  {
+    "id": "gold-chain",
+    "path": "assets/front/relaxed/gold-r1/chain.png",
+    "inputs": [
+      "gold-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "31da8fae2ddf5ab06cc34a66dc6afb8c337f22ed8685e2495594f97afb48c6e5",
+    "notes": "Gate 08. See reviews/relaxed-08.md."
+  },
+  {
+    "id": "gold-coat",
+    "path": "assets/front/relaxed/gold-r1/coat.png",
+    "inputs": [
+      "gold-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "44e2264b2814ad78a88b9fb665dbebdfe523a04e90b940e49080d33ca0825d6e",
+    "notes": "Gate 08. See reviews/relaxed-08.md."
+  },
+  {
+    "id": "gold-earrings",
+    "path": "assets/front/relaxed/gold-r1/earrings.png",
+    "inputs": [
+      "gold-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "b42ab61fe2857c40663602f8f0f2f82ff793114b701da41c38342a1176233d53",
+    "notes": "Gate 08. See reviews/relaxed-08.md."
+  },
+  {
+    "id": "gold-eyes",
+    "path": "assets/front/relaxed/gold-r1/eyes.png",
+    "inputs": [
+      "gold-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "34608f4008ef7c3ed11674a38334272b061a0256701d7bb18dec7afeae1d4709",
+    "notes": "Gate 08. See reviews/relaxed-08.md."
+  },
+  {
+    "id": "gold-frames",
+    "path": "assets/front/relaxed/gold-r1/frames.png",
+    "inputs": [
+      "gold-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "f0af72e7cdea08be88f335ba656f007814aa5fb97d81084b94d18435dd94cd89",
+    "notes": "Gate 08. See reviews/relaxed-08.md."
+  },
+  {
+    "id": "gold-glasses",
+    "path": "assets/front/relaxed/gold-r1/glasses.png",
+    "inputs": [
+      "gold-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "dcaa1c5ae4e9c17f0918dd359487e996c312cf6f447b85c5e86285ecc4dd4436",
+    "notes": "Gate 08. See reviews/relaxed-08.md."
+  },
+  {
+    "id": "gold-left",
+    "path": "assets/front/relaxed/gold-r1/left.png",
+    "inputs": [
+      "gold-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "7c55afa6e317a72b7c00fed11999cf72e39f65a8b74823389cc799b46fd94dfe",
+    "notes": "Gate 08. See reviews/relaxed-08.md."
+  },
+  {
+    "id": "gold-necklace",
+    "path": "assets/front/relaxed/gold-r1/necklace.png",
+    "inputs": [
+      "gold-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "07ae3ca15af89878b617950defd1542697b74e78160f5495752ddd1ee802894d",
+    "notes": "Gate 08. See reviews/relaxed-08.md."
+  },
+  {
+    "id": "gold-right",
+    "path": "assets/front/relaxed/gold-r1/right.png",
+    "inputs": [
+      "gold-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "d8460ab66097e3fbbb5c6cb26845c80e0ffda0671badb693c457a0db92274c0a",
+    "notes": "Gate 08. See reviews/relaxed-08.md."
+  },
+  {
+    "id": "gold-shirt",
+    "path": "assets/front/relaxed/gold-r1/shirt.png",
+    "inputs": [
+      "gold-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "fb514b9a11080c9428a1157bddc30939ec6ea2357613b67b441a5a71ea21e82d",
+    "notes": "Gate 08. See reviews/relaxed-08.md."
+  },
+  {
+    "id": "gold-vest",
+    "path": "assets/front/relaxed/gold-r1/vest.png",
+    "inputs": [
+      "gold-project"
+    ],
+    "origin": "derived",
+    "status": "draft",
+    "sha256": "38a189952b0aeec8190dfbb407298dafdf410b4f5c1b6382292a5df784b14118",
+    "notes": "Gate 08. See reviews/relaxed-08.md."
   }
 ]

@@ -71,8 +71,8 @@ at identity with editable, unmeshed foreground layers. Keep alternate
 styles in separate projects so the pupil contacts are unambiguous.
 
 Under **Paired eyes**, choose Size and Outer corners. Lowered and Raised
-turn the two eyes in opposite directions by 5° around their own pupils.
+turn the two eyes in opposite directions around their own pupils. Use 5° lowered, Original, 10° raised or 15° raised.
 Save retains the selection. Each change is one undo step. Only the pupils
 are fixed during variation. Returning to 100% Original restores the other
-contacts. Check all nine exports for clearance at the brows and nose,
+contacts. Check all twelve exports for clearance at the brows and nose,
 lash clipping and natural gaze before approving a style.

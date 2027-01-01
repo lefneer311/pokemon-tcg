@@ -34,7 +34,9 @@ test("saved amber sizes rotate about fixed pupils without accumulating transform
 test("reject unsupported options and protect locked eyes", () => {
   assert.throws(() => applyEyes(original, 95, 0));
   assert.throws(() => applyEyes(original, 100, 3));
-  const p = applyEyes(original, 90, 5);
+  assert.throws(() => applyEyes(original, 100, 5));
+  assert.deepEqual(tilts, [-5, 0, 10, 15]);
+  const p = applyEyes(original, 90, 15);
   eyePair(p)[1].layer.locked = true;
   assert.throws(() => applyEyes(p, 100, 0));
   assert.equal(eyePair(original)[0].layer.sx, 1);
