@@ -301,7 +301,8 @@ assert.equal(leagueLineups.size,9);
 for (const [name,[,,accent,approved]] of leagueLineups) {
   const scene=route.find(s=>s.name===name);
   assert.ok(entrance(scene).cards.length);
-  assert.deepEqual(approved, name === 'Koga' ? [['gym2-9','rear'],['gym2-47','middle'],['gym2-50','front']] : []);
+  assert.deepEqual(approved, name === 'Koga' ? [['gym2-9','rear'],['gym2-47','middle'],['gym2-50','front']] :
+    name === 'Sabrina' ? [['gym2-55','rear'],['gym2-58','middle'],['gym2-16','front']] : []);
   for (const [id] of approved) {
     assert.ok(entrance(scene).cards.some(card => card.id === id));
     await access('public/art/entrances/' + id + '.webp');

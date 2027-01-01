@@ -53,7 +53,7 @@ const cinematic = new Map([
 // pairs to the final array as they pass review, independently of deck order.
 export const leagueLineups = new Map([
   ['Koga', ['Fuchsia City Gym', 'soul', '#cca2ff', [['gym2-9','rear'],['gym2-47','middle'],['gym2-50','front']]]],
-  ['Sabrina', ['Saffron City Gym', 'marsh', '#ffa2cb', []]],
+  ['Sabrina', ['Saffron City Gym', 'marsh', '#ffa2cb', [['gym2-55','rear'],['gym2-58','middle'],['gym2-16','front']]]],
   ['Blaine', ['Cinnabar Island Gym', 'volcano', '#ffad68', []]],
   ['Giovanni', ['Viridian City Gym', 'earth', '#ffc073', []]],
   ['Lorelei', ['Elite Four  ·  I', null, '#96efff', []]],
