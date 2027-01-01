@@ -328,10 +328,22 @@ Use the [gym boxes](artwork/gym-decks.jpg) for lighting and composition. Paint a
 
 ## Battle entrance Pokémon • Onix benchmark
 
-Start each new portrait with [Brock’s approved Onix](../public/art/entrances/gym1-69.webp) open beside the trainer and the player-supplied character reference. The approved transparent master matched an image generation output byte for byte. Its original prompt is unavailable. Use the following default workflow for the remaining entrance artwork.
+Use [Onix](../public/art/entrances/gym1-69.webp) and [Dragonite](../public/art/entrances/base3-4.webp) together. Onix demonstrates how broken shadow edges and changes in line weight describe hard planes. Dragonite shows how the same lighting wraps around soft forms. Follow the [battle entrance skill](../.agents/skills/battle-entrance-art/SKILL.md) for the order of work.
 
-1. Request one independent transparent painting per creature from the image generator. Use the supplied card illustration or replacement reference for proportions, anatomy, markings and expression. Use Onix for the painting technique. Preserve anatomy when completing a cropped pose.
-2. Match Onix’s varied ink pressure, warm upper edges, broken shadow boundaries, cool bounce light, subtle pigment variation and confident silhouettes. Adapt the material treatment to skin, feathers, fur or shell. Avoid uniform outlines, broad geometric highlights and a blanket noise overlay.
-3. Compare the master with Onix at equal displayed height and against the actual trainer. Check limb count, joints, jaw, expression, perspective, shadow direction and light/dark alpha edges. If generation fails, disclose it and keep alternate techniques labeled as studies until reviewed.
-4. Review each isolated layer and the full lineup on desktop, tablet and phone. Keep faces, supporters and captions legible. Verify the deck IDs and layer roles. Layout checks establish technical fit only.
-5. Preserve the original transparent master. After artistic approval, export a transparent WebP under the card ID in public/art/entrances, register its role in public/entrance.js, update tests/artwork.mjs and run node tests/artwork.mjs. Preserve accepted teammates unchanged during revisions.
+| Reference | What to take from it |
+|---|---|
+| Latest player-supplied character artwork | Identity, proportions, pose, expression, markings and perspective. Keep a standing pose grounded when the reference shows planted feet. |
+| Approved paintings | Fine ink pressure changes, warm upper edges, cooler reflected shadow, subtle local pigment variation and a readable silhouette. Adapt the brushwork to the material. |
+| Trainer and venue | Light direction, scale and relationship to the other layers. Keep these elements out of the transparent master. |
+
+### Successful Dragonite prompt
+
+Onix's transparent master matched the generator output byte for byte. Its original prompt is unavailable. The following is the exact successful Dragonite request, with transparent background enabled separately. For future reference-based repaints, adapt the subject and visible pose details. Section 9A covers original designs.
+
+> Repaint the user's standing Dragonite reference as one standalone transparent illustration. Keep the pose, proportions, gentle expression, rightward tail, teal wings, delicate antennae, raised paw and planted feet of the supplied artwork. Use the approved Onix painting in the style reference as the guide to fine varied ink contours, matte cel-painted forms, warm upper edges, cool reflected shadow and understated gouache texture. Make it look like a finished character cel from a hand-painted adventure film. Preserve the whole silhouette with breathing room. Dragonite only, no other characters, ground, lettering or scenery.
+
+### Artistic acceptance
+
+Compare at equal displayed height. On Dragonite, trace the antennae through their tips, follow the raised paw back to the shoulder, and check that the cream plates curve around the belly. Look for clear wing attachments and weight on both feet. Apply equivalent anatomy checks to each species. Check the jaw, gaze and limb count even where forms overlap. Reject uniform outlines, broad geometric highlights, global noise, glossy gradients and cutout halos.
+
+Review the isolated master first and the complete encounter separately. Preserve the accepted pose and teammates between reviews. If the generator blocks an output, report the returned reason without guessing. Never silently replace a failed painting with procedural artwork. A direct import requires the user's choice to use the supplied artwork as-is.

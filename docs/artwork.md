@@ -133,6 +133,8 @@ your own artwork. Trade portraits use the full trainer name, including the role.
 
 ## League battle entrances
 
+Use the [battle entrance skill](../.agents/skills/battle-entrance-art/SKILL.md) and the [successful Dragonite prompt](PTCG-Academy-Art-Style-Guide.md#successful-dragonite-prompt) for deck member paintings. The table lists IDs, while [leagueLineups](../public/entrance.js) defines depth.
+
 The encounter venue, fans, trainer and three deck members are independent layers.
 Keep the original square portraits for the VS screen. The optional mounted
 `entrances/` folder accepts transparent WebP or PNG files using the IDs below.
@@ -172,3 +174,16 @@ Visit `/play/brock-review.html` on the game server to hold the scene open, switc
 Standard numbered filenames and other supported image formats also work. Each painting takes precedence over its scan. The scan preview assumes a full portrait-format Gym Heroes card. It masks the printed art window and retains scenery inside it. A finished layer needs a separately painted transparent silhouette. Check that the rear figure clears both supporters, the near figures clear Brock’s face and title, and no card borders or text remain at 16:9 and 9:16. Compare ink, cel shadows, grain and warm skylight with the trainer at actual play size.
 
 The battle uses bundled paintings by default. Mounted entrance paintings override them individually. Onix faces left in the source and is mirrored in the layout. A load error restores the regular introduction. Dashed guides only appear in review mode.
+
+### Entrance integration checklist
+
+1. Keep the approved transparent PNG unchanged outside the public directory. If an inline image has no accessible file, request that exact PNG in a ZIP or 7z archive. Inspect the archive and extract only the intended artwork. Verify the image visually, record its dimensions and SHA-256, and confirm it contains transparency. Never regenerate a missing approved master.
+2. Encode a separate WebP under `public/art/entrances/<card-id>.webp`. Compare decoded dimensions and alpha byte for byte. For an unchanged direct import also compare RGB wherever alpha is nonzero. Preserve the original aspect ratio. Check file size before shipping.
+3. For a replacement, reuse the registered slot. For lineup changes update [entrance.js](../public/entrance.js), the catalog and [artwork tests](../tests/artwork.mjs) together. Check mounted overrides when the game shows an older version. Verify the bundled layer with overrides absent.
+4. Run `node tests/artwork.mjs` from the repository root. It checks deck membership, role order and file availability. Inspect the rendered scene separately at 1440×810, 1024×768, 768×1024 and 450×800. Check the entrance motion and settled frame, silhouette, apparent ground contact, trainer face, supporters, teammate overlap, captions and Skip control.
+5. Submit the composed previews for approval. Check the diff for unrelated assets before publishing. Preserve the master and review record for future revisions.
+
+### Shipped examples
+
+- **Lance, Dragonite, front** — commit `a26d6b0`. The approved 1103×1426 PNG returned in an archive. Sharp WebP settings were quality 95, alphaQuality 100 and effort 6. The [386,852-byte export](../public/art/entrances/base3-4.webp) retained the alpha channel exactly. Gyarados remained rear and Dragonair middle. The approved PNG SHA-256 is `741e2e7d56dbfd35c54bb3f7fc60a960657da4568b26e3e169b1fe920b98358c`.
+- **Bruno, Machamp, front** — commit `2b8587b`. The user selected [direct import](../public/art/entrances/base1-8.webp). Lossless WebP retained every visible pixel. A Bruno-specific [CSS transform](../public/brock.css) rotates the displayed layer 54° clockwise and raises it 6%, preserving the source orientation in the file.
