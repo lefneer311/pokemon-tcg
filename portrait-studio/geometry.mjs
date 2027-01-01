@@ -1,3 +1,4 @@
+import { validMesh } from "./effects.mjs";
 // Component pivot is local. Its destination is in native doll pixels.
 export function placement(width, height) {
   return {
@@ -98,7 +99,9 @@ export function validate(p) {
       );
   }
   require(
-    p?.version === 1 && Array.isArray(p.layers) && Array.isArray(p.points),
+    [1, 2].includes(p?.version) &&
+      Array.isArray(p.layers) &&
+      Array.isArray(p.points),
   );
   raster(p.doll);
   const names = new Set();
@@ -117,6 +120,25 @@ export function validate(p) {
   for (const l of p.layers) {
     raster(l);
     validateFit(l);
+    if (l.mesh !== undefined) require(p.version === 2 && validMesh(l, l.mesh));
+    if (l.masks !== undefined) {
+      require(
+        p.version === 2 && Array.isArray(l.masks) && l.masks.length === 3,
+      );
+      l.masks.forEach((m, i) => {
+        if (m === null) return;
+        raster(m);
+        require(
+          m.width === l.width &&
+            m.height === l.height &&
+            typeof m.enabled === "boolean" &&
+            typeof m.invert === "boolean" &&
+            (i
+              ? typeof m.color === "string" && /^#[0-9a-f]{6}$/i.test(m.color)
+              : m.color === undefined),
+        );
+      });
+    }
     require(Array.isArray(l.contacts));
     const seen = new Set();
     for (const c of l.contacts) {

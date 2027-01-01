@@ -209,3 +209,11 @@ canvas {
     display: none;
   }
 }
+#dye {
+  width: 5rem;
+  padding: 2px;
+  height: 2rem;
+}
+#maskName {
+  overflow-wrap: anywhere;
+}

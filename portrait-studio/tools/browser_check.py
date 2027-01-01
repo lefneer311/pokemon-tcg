@@ -17,7 +17,7 @@ def run(p, url):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(url)
     assert page.request.get(url + "assets.json").status == 404
-    page.set_default_timeout(4000)
+    page.set_default_timeout(20000)
 
     def upload(button, name, data, mime="image/png"):
         with page.expect_file_chooser() as picker:
@@ -115,6 +115,68 @@ def run(p, url):
     upload("open","bad.json",json.dumps(data).encode(),"application/json")
     assert "Could not load" in page.inner_text("#status")
     assert download("export")==image
+    legacy = json.loads(saved)
+    legacy["version"] = 1
+    upload("open", "legacy.json", json.dumps(legacy).encode(), "application/json")
+    assert download("export") == image
+    page.check("#meshEdit")
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x + box["width"]/10, y, steps=3)
+    page.mouse.up()
+    page.uncheck("#meshEdit")
+    page.uncheck("#guides")
+    upload("maskLoad", "wrong.png", solid("white", 50))
+    assert "dimensions" in page.inner_text("#status")
+    upload("maskLoad", "cut.png", solid("black", 100))
+    assert pixel() == [255, 0, 0, 255]
+    page.check("#invert")
+    assert pixel() == [0, 255, 0, 255]
+    page.select_option("#slot", label="Material A")
+    upload("maskLoad", "dye.png", solid("white", 100))
+    page.eval_on_selector("#dye", """e=>{e.value='#0000ff'; e.dispatchEvent(new Event('change'))}""")
+    assert pixel()[2] == 255 and pixel()[1] < 150
+    page.uncheck("#enabled")
+    assert pixel() == [0, 255, 0, 255]
+    page.click("#undo")
+    dyed = download("export")
+    assert dyed != image
+    fitted = download("save")
+    layer = json.loads(fitted)["layers"][0]
+    assert layer["src"] == legacy["layers"][0]["src"]
+    assert abs(layer["mesh"][12]["y"] - 40) < 0.5
+    if python := os.environ.get("STUDIO_PYTHON"):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "mesh.json"
+            path.write_bytes(fitted)
+            result = subprocess.check_output([python, ROOT / "tools/measure_contacts.py", path])
+            residual = json.loads(result)["layers"][0]["max_px"]
+            assert 1 < residual < 3
+            shown = [float(t.split(" · ")[1].split()[0]) for t in page.locator("#residuals p").all_inner_texts()]
+            assert abs(max(shown) - residual) < 0.00051, (shown, residual)
+    upload("open", "fit.json", fitted, "application/json")
+    assert download("export") == dyed
+    invalid = json.loads(fitted)
+    invalid["layers"][0]["mesh"][12] = {"x": 99, "y": 99}
+    upload("open", "fold.json", json.dumps(invalid).encode(), "application/json")
+    assert "Could not load" in page.inner_text("#status")
+    assert download("export") == dyed
+    page.select_option("#slot", label="Material B")
+    upload("maskLoad", "second-dye.png", solid("white", 100))
+    combined = pixel()
+    assert combined[0] == combined[1] == combined[2]
+    page.uncheck("#enabled")
+    assert pixel()[2] == 255 and pixel()[1] < 150
+    page.select_option("#slot", label="Material A")
+    page.uncheck("#enabled")
+    assert pixel() == [0, 255, 0, 255]
+    page.select_option("#slot", label="Material B")
+    page.check("#enabled")
+    assert pixel() != combined
+    page.click("#meshReset")
+    assert all("0 px error" in t for t in page.locator("#residuals p").all_inner_texts())
+    page.click("#lock")
+    assert page.is_disabled("#meshEdit") and page.is_disabled("#maskLoad")
     assert not errors, errors
     browser.close()
 

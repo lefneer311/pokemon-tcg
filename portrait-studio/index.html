@@ -92,6 +92,21 @@
             <button id="pivot">Set pivot</button
             ><button id="reset">Reset fit</button>
           </div>
+          <h2>Surface fit</h2>
+          <label><input type="checkbox" id="meshEdit" /> Drag mesh pins</label>
+          <button id="meshReset">Clear deformation</button>
+          <h2>Masks and dyes</h2>
+          <select id="slot" aria-label="Mask channel">
+            <option>Visibility</option>
+            <option>Material A</option>
+            <option>Material B</option>
+          </select>
+          <button id="maskLoad">Load mask PNG</button>
+          <p id="maskName"></p>
+          <label><input type="checkbox" id="enabled" /> Apply mask</label
+          ><label><input type="checkbox" id="invert" /> Invert</label>
+          <label>Midtone <input type="color" id="dye" /></label>
+          <button id="maskClear">Remove mask</button>
           <h2>Landmark fit</h2>
           <label>Target A<select id="a"></select></label>
           <label>Target B<select id="b"></select></label>

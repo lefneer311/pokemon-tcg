@@ -1,4 +1,13 @@
 import {
+  grid,
+  faces,
+  interior,
+  validMesh,
+  warp,
+  applyMask,
+  deform,
+} from "./effects.mjs";
+import {
   placement,
   matrix,
   local,
@@ -64,7 +73,7 @@ function change(update, record = true) {
     return;
   }
   if (record) checkpoint();
-  images.set(next, update.src ? images.get(update) : images.get(l));
+  images.set(next, images.get(update) ?? images.get(l));
   project = { ...project, layers };
   if (record) {
     cancel();
@@ -82,6 +91,79 @@ for (const [key, title] of Object.entries(fields)) {
   el("fields").append(label);
 }
 
+const cache = new WeakMap();
+function surface(l) {
+  const image = images.get(l);
+  if (!l.mesh && !l.masks?.some((m) => m?.enabled)) return image;
+  const saved = cache.get(image);
+  if (saved && saved.mesh === l.mesh && saved.masks === l.masks)
+    return saved.output;
+  const output = saved?.output ?? document.createElement("canvas");
+  if (!saved) {
+    output.width = l.width;
+    output.height = l.height;
+  }
+  const ctx = output.getContext("2d", { willReadFrequently: true });
+  function read(img) {
+    ctx.clearRect(0, 0, l.width, l.height);
+    ctx.drawImage(img, 0, 0);
+    return ctx.getImageData(0, 0, l.width, l.height).data;
+  }
+  // Pin drags only change geometry. Reuse the masked source, never the last warp.
+  let pixels = saved?.pixels;
+  if (!pixels || saved.masks !== l.masks) {
+    pixels = read(image);
+    for (const m of l.masks ?? [])
+      if (m?.enabled) applyMask(pixels, read(images.get(m)), m);
+  }
+  ctx.putImageData(
+    new ImageData(l.mesh ? deform(l, pixels) : pixels, l.width, l.height),
+    0,
+    0,
+  );
+  cache.set(image, { output, pixels, mesh: l.mesh, masks: l.masks });
+  return output;
+}
+const slot = () => el("slot").selectedIndex;
+const activeMask = () => current()?.masks?.[slot()];
+function setMask(m) {
+  change({ masks: (current().masks ?? [null, null, null]).with(slot(), m) });
+}
+function maskControls() {
+  const m = activeMask();
+  el("maskName").textContent =
+    m?.name ?? "White selects · black or transparent excludes";
+  for (const id of ["enabled", "invert"]) {
+    el(id).disabled = !m;
+    el(id).checked = !!m?.[id];
+  }
+  el("maskClear").disabled = !m;
+  el("dye").disabled = !m || !slot();
+  el("dye").value = m?.color ?? "#888888";
+}
+el("slot").onchange = maskControls;
+el("maskClear").onclick = () => setMask(null);
+for (const id of ["enabled", "invert", "dye"])
+  el(id).onchange = () => {
+    const old = activeMask();
+    const next = {
+      ...old,
+      ...(id === "dye" ? { color: el(id).value } : { [id]: el(id).checked }),
+    };
+    images.set(next, images.get(old));
+    setMask(next);
+  };
+el("meshReset").onclick = () => change({ mesh: undefined });
+el("meshEdit").onchange = () => {
+  cancel();
+  if (el("meshEdit").checked) {
+    el("guides").checked = true;
+    if (el("mode").value === "Doll only") el("mode").value = "Assembly";
+    message("Drag an interior pin. The perimeter is fixed.");
+  }
+  draw();
+};
+
 function render(target, mode, guide) {
   const { doll, layers, points } = project;
   const ctx = target.getContext("2d");
@@ -92,7 +174,7 @@ function render(target, mode, guide) {
       ctx.setTransform(...matrix(layer));
       ctx.globalAlpha = layer.opacity;
     }
-    ctx.drawImage(images.get(layer), 0, 0);
+    ctx.drawImage(layer === doll ? images.get(layer) : surface(layer), 0, 0);
     ctx.restore();
   }
   if (mode === "Isolate") {
@@ -130,7 +212,20 @@ function render(target, mode, guide) {
     ctx.setLineDash([5 * unit, 4 * unit]);
     ctx.strokeRect(0, 0, l.width, l.height);
     ctx.restore();
-    marker(l, "Pivot", "#ffc479");
+    if (el("meshEdit").checked && !action && !l.locked) {
+      const pins = (l.mesh ?? grid(l)).map((p) => mapPoint(l, p));
+      ctx.strokeStyle = "#9de1ca";
+      ctx.beginPath();
+      for (const face of faces) {
+        ctx.moveTo(pins[face[0]].x, pins[face[0]].y);
+        for (const i of face.slice(1)) ctx.lineTo(pins[i].x, pins[i].y);
+        ctx.closePath();
+      }
+      ctx.stroke();
+      pins.forEach((p, i) => {
+        if (interior(i)) marker(p, "", "#ffc479");
+      });
+    } else marker(l, "Pivot", "#ffc479");
   }
 }
 function draw() {
@@ -146,7 +241,7 @@ function draw() {
   el("residuals").replaceChildren();
   for (const c of current()?.contacts ?? []) {
     const target = project.points.find((m) => m.name === c.name);
-    const q = mapPoint(current(), c);
+    const q = mapPoint(current(), warp(current(), c));
     const result = document.createElement("p");
     result.textContent =
       c.name +
@@ -180,6 +275,8 @@ function refresh() {
     el(id).disabled = !project;
   el("mark").querySelector("button").disabled = !project;
   const l = current();
+  maskControls();
+  if (!l || l.locked) el("meshEdit").checked = false;
   el("controls").disabled = !l || l.locked;
   el("remove").disabled = !l || l.locked;
   el("visibility").disabled = el("lock").disabled = !l;
@@ -351,14 +448,19 @@ canvas.onpointerdown = (e) => {
       change(pivot(l, p));
       return;
     }
-    action.source.push(point);
+    action.source.push(warp(l, point, true));
     if (action.source.length < action.targets.length)
       return message(
         "Click the draft point for " + action.targets[1].name + ".",
       );
     try {
       const fit =
-        action.targets.length === 2 ? align(action.source, action.targets) : {};
+        action.targets.length === 2
+          ? align(
+              action.source.map((q) => warp(l, q)),
+              action.targets,
+            )
+          : {};
       const contacts = l.contacts.filter(
         (c) => !action.targets.some((m) => m.name === c.name),
       );
@@ -374,17 +476,43 @@ canvas.onpointerdown = (e) => {
     return;
   }
   if (!l.visible && el("mode").value !== "Isolate") return;
+  if (el("meshEdit").checked) {
+    if (!el("guides").checked)
+      return message("Enable guides to see mesh pins.");
+    const mesh = l.mesh ?? grid(l);
+    let pin = -1,
+      distance = (14 * canvas.width) / canvas.getBoundingClientRect().width;
+    mesh.forEach((q, i) => {
+      const z = mapPoint(l, q),
+        d = Math.hypot(p.x - z.x, p.y - z.y);
+      if (interior(i) && d < distance) {
+        pin = i;
+        distance = d;
+      }
+    });
+    if (pin < 0) return message("Drag one of the nine interior pins.");
+    drag = { p, l, pin, mesh };
+  } else drag = { p, l };
   canvas.setPointerCapture(e.pointerId);
-  drag = { p, l };
 };
 canvas.onpointermove = (e) => {
   const p = position(e);
   el("coords").textContent = Math.round(p.x) + " , " + Math.round(p.y) + " px";
   if (!drag) return;
+  let mesh;
+  if (drag.mesh) {
+    const a = local(drag.l, drag.p),
+      b = local(drag.l, p),
+      q = drag.mesh[drag.pin];
+    mesh = drag.mesh.with(drag.pin, { x: q.x + b.x - a.x, y: q.y + b.y - a.y });
+    if (!validMesh(drag.l, mesh))
+      return message("Move rejected to prevent a mesh fold.");
+  }
   if (!drag.moved) {
     checkpoint();
     drag.moved = true;
   }
+  if (mesh) return change({ mesh }, false);
   change({ x: drag.l.x + p.x - drag.p.x, y: drag.l.y + p.y - drag.p.y }, false);
 };
 canvas.onlostpointercapture = () => {
@@ -435,7 +563,11 @@ async function load(file, task) {
   if (task === "open") {
     const next = validate(JSON.parse(await file.text()));
     await decode(next.doll);
-    for (const layer of next.layers) await decode(layer);
+    for (const layer of next.layers) {
+      await decode(layer);
+      for (const m of layer.masks ?? []) if (m) await decode(m);
+    }
+    next.version = 2;
     project = next;
   } else {
     const src = await new Promise((resolve, reject) => {
@@ -454,8 +586,19 @@ async function load(file, task) {
     validate({ version: 1, doll: raster, points: [], layers: [] });
     await decode(raster);
     if (task === "base")
-      project = { version: 1, doll: raster, layers: [], points: [] };
-    else if (task === "replace") {
+      project = { version: 2, doll: raster, layers: [], points: [] };
+    else if (task === "maskLoad") {
+      if (
+        current().width !== raster.width ||
+        current().height !== raster.height
+      )
+        throw Error("Mask must match the draft dimensions.");
+      raster.enabled = true;
+      raster.invert = false;
+      if (slot()) raster.color = activeMask()?.color ?? "#888888";
+      setMask(raster);
+      return;
+    } else if (task === "replace") {
       const l = current();
       if (l.width !== raster.width || l.height !== raster.height)
         throw Error("Reload requires the same native dimensions.");
@@ -485,7 +628,7 @@ async function load(file, task) {
   cancel();
   refresh();
 }
-for (const id of ["start", "base", "add", "replace", "open"]) {
+for (const id of ["start", "base", "add", "replace", "open", "maskLoad"]) {
   el(id).onclick = () => {
     const file = el("file");
     file.accept = id === "open" ? ".json" : "image/png";

@@ -15,7 +15,7 @@ def digest(layer):
 
 
 def measure(project):
-    if project["version"] != 1:
+    if project["version"] not in (1, 2):
         raise ValueError("Unsupported studio project")
     targets = {p["name"]: (p["x"], p["y"]) for p in project["points"]}
     report = {"doll_sha256": digest(project["doll"]), "layers": []}
@@ -24,6 +24,16 @@ def measure(project):
         errors = {}
         if points:
             local = np.array([[p["x"], p["y"]] for p in points], dtype=np.float64)
+            if "mesh" in layer:
+                grid = np.array([[q["x"], q["y"]] for q in layer["mesh"]])
+                for point in local:
+                    x, y = point * 4 / [layer["width"], layer["height"]]
+                    i, j = min(int(x), 3), min(int(y), 3)
+                    u, v = x - i, y - j
+                    k = 5*j + i
+                    # The cell diagonal joins its upper left and lower right.
+                    point[:] = ((1-max(u, v))*grid[k] + min(u, v)*grid[k+6]
+                                + abs(u-v)*grid[k+(1 if u >= v else 5)])
             local -= [layer["px"], layer["py"]]
             local *= [layer["sx"], layer["sy"]]
             # OpenCV positive angles are counterclockwise.
