@@ -9723,5 +9723,64 @@
     "sha256": "6dbc451236532f55865a6c9139889974ab285c227a12619ed08bdff0b11b14bb",
     "status": "draft",
     "notes": "Lark projected registration study. See reviews/lark-r3.md."
+  },
+  {
+    "id": "lark-s03-geometry",
+    "path": "assets/three-quarter/lark-stage03/geometry.json",
+    "origin": "derived",
+    "inputs": [
+      "lark3-projection",
+      "lark-doll"
+    ],
+    "sha256": "80e42db975475a364e43eb04781194485302de5bd003235ab422fe32d12eef88",
+    "status": "draft",
+    "notes": "Stage 03 construction diagnostics only. See reviews/lark-stage03.md."
+  },
+  {
+    "id": "lark-s03-construction",
+    "path": "assets/three-quarter/lark-stage03/construction.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-s03-geometry",
+      "lark-doll"
+    ],
+    "sha256": "af9cd5cb10aee983cfc2e94fda1f151ec5abd15dd3f6ad40662d4bb9c6d1aa42",
+    "status": "draft",
+    "notes": "Stage 03 construction diagnostics only. See reviews/lark-stage03.md."
+  },
+  {
+    "id": "lark-s03-contour",
+    "path": "assets/three-quarter/lark-stage03/contour.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-s03-geometry",
+      "lark-doll"
+    ],
+    "sha256": "f7ae1fe68b6be9e9964241a638021ceeb9f0e519f924ebe2f46f7352c2cfdad4",
+    "status": "draft",
+    "notes": "Stage 03 construction diagnostics only. See reviews/lark-stage03.md."
+  },
+  {
+    "id": "lark-s03-opening",
+    "path": "assets/three-quarter/lark-stage03/opening.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-s03-geometry",
+      "lark-doll"
+    ],
+    "sha256": "7f1e5ca1b650e3f6025957e4d0eb4675a66e06b04062619f96ce0c61383ee34f",
+    "status": "draft",
+    "notes": "Stage 03 construction diagnostics only. See reviews/lark-stage03.md."
+  },
+  {
+    "id": "lark-s03-depth",
+    "path": "assets/three-quarter/lark-stage03/depth.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-s03-geometry"
+    ],
+    "sha256": "8fab6f7df934873f1a8b6413194e2ee20105f855df53112178f9cf69c58ff237",
+    "status": "draft",
+    "notes": "Stage 03 construction diagnostics only. See reviews/lark-stage03.md."
   }
 ]
