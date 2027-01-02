@@ -45,6 +45,23 @@ for region in (slice(135, 209), slice(1040, 1075)):
     assert shirt[1244:, region].max() == 0
     assert shirt[1215, region].min() > 240
 
+# Check every row across the exposed arm, including the outer skin contour.
+# Center-only samples missed narrow strips of dyed fabric beside the lining.
+for y in range(1236, 1254):
+    left_end = round(np.interp(y, [1236, 1243, 1253], [218, 234, 255]))
+    right_start = round(np.interp(y, [1236, 1240, 1253], [1045, 1030, 1009]))
+    for start, end in [(109, left_end), (right_start, 1100)]:
+        arm = skin[y, start:end] > 230
+        assert arm.sum() >= end-start-14
+        assert shirt[y, start:end][arm].max() < 10, ("fabric on arm", y, start)
+
+# Keep the painted lower hem continuous across each opening.
+fabric = cv2.imread(str(ROOT / "ivory.png"), cv2.IMREAD_UNCHANGED)
+for start, end in [(116, 252), (1011, 1090)]:
+    for x in range(start, end):
+        first_clear = np.flatnonzero(shirt[1220:, x] < 10)[0] + 1220
+        assert fabric[first_clear-5:first_clear, x, 1].min() < 120, ("missing hem", x)
+
 # Noa's right sleeve comes in front of the knit at the underarm.
 # Follow the shirt seam through the outward corner of the rolled cuff.
 vest, backing = alpha("pine"), alpha("uncut")

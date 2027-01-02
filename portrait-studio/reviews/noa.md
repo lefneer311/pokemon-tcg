@@ -44,3 +44,7 @@ Run `python tools/noa_fit_check.py` in the batch environment for native contact 
 ## Right armhole revision
 
 Compare the [shirt](../assets/noa/shirt.png) and [vest](../assets/noa/knit.png) on the viewer's left. The [uncut knit](../assets/noa/uncut.png) carries the ribbing under the arm. The [visible layer](../assets/noa/pine.png) yields to the sleeve at its inner seam and follows the projecting corner of the cuff. At row 1222 the visible knit now starts at x 327, previously x 285. The native contact check tests the foreground sleeve, underlying knit and adjacent vest coverage separately. Refit the holdout for a new sleeve.
+
+## Lower arm revision
+
+The shirt openings now follow the painted lower hems to the doll's outer arm contours. The shirt lining remains behind each arm. Inspect both edges in [ivory](../assets/noa/shirt.png) and [Blue hour](../assets/noa/blue.png). The skin comes from the unchanged doll. The corrected knit and its underlap are unchanged. The native fit check now samples across the openings and checks for continuous hem ink.
