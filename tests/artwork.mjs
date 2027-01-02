@@ -256,6 +256,7 @@ const {entrance, leagueLineups} = await import('../public/entrance.js');
 const {eliteDecks} = await import('../public/kanto.js');
 const featuredBattles = route.filter(r=>r.badge || r.featured || r.name==='Champion Gary');
 assert.equal(featuredBattles.length,13);
+const portraits = new Set();
 for (const scene of [...route,...expeditions]) {
   const art = entrance(scene);
   if (!featuredBattles.includes(scene)) {
@@ -269,8 +270,16 @@ for (const scene of [...route,...expeditions]) {
     assert.ok(list[card.id]>0,scene.name+' / '+card.name);
   }
   assert.equal(art.background,environment(scene));
-  for (const src of [art.fans,art.trainer]) await access('public/'+src);
+  assert.ok(art.fans.length >= 3);
+  assert.equal(new Set(art.fans.map(f=>f.role)).size,art.fans.length);
+  for (const {url} of art.fans) {
+    assert.ok(!portraits.has(url),url);
+    portraits.add(url);
+    await access('public/'+url);
+  }
+  await access('public/'+art.trainer);
 }
+assert.equal(portraits.size,46);
 assert.equal(entrance(),undefined);
 console.log('All 13 league introductions have valid deck members and layers');
 

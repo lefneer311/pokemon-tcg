@@ -533,7 +533,7 @@ match settings.
 
 Gym leaders, the Elite Four and the Champion get a skippable 10-second entrance before the VS screen.
 The trainer opens alone against the venue. Three featured Pokémon slide in from
-opposite sides at 2, 3.6 and 5.2 seconds, then supporters fade in at 7 seconds with a venue-specific
+opposite sides at 2, 3.6 and 5.2 seconds, then individual supporters fade in 125 ms apart starting at 7 seconds with a venue-specific
 cheer. Reduced motion replaces the slides with fades. The sound effects toggle
 controls cheers independently of music. The supporter mixes use recorded cheers, applause and pool sounds from CC0 sources listed in `public/audio/LICENSE.txt`. Rebuild the clips with
 `python3 scripts/supporter-sounds.py` using NumPy and FFmpeg.
@@ -542,7 +542,8 @@ unavailable or text-only prints. To supply a transparent character painting, put
 a PNG or WebP named for its card ID in the optional `entrances` folder of
 `CARD_ASSETS` (for example `entrances/gym1-56.webp`). Use a centered subject with
 transparent margins. The same folder accepts individual trainer cutouts such as
-`misty.webp` and supporter pairs named `fans-0.webp` through `fans-5.webp`.
+`misty.webp` and separate supporter portraits such as `fans-misty-coach.webp`.
+See the [supporter roles](docs/artwork.md#league-battle-entrances) for all 13 venues.
 These cutouts are independent of the square portraits used in the VS screen.
 
 Creating a trainer account opens a short introduction to the starter deck,

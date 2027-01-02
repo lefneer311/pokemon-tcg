@@ -99,18 +99,18 @@
   .pewter[data-pool] .pw-middle {width:42%;height:24%;left:0;bottom:19%}
   .pewter[data-pool] .pw-front {width:50%;height:28%;bottom:17%}
 }
-.pewter[data-pool] .pw-rear:has(.pw-cutout) {top:2%;height:40%}
+.pewter[data-pool] .pw-rear:has(.pw-cutout) {top:1%;height:42%;left:-1%}
 .pewter[data-pool] .pw-middle:has(.pw-cutout)::before {
   bottom:-6%;left:2%;width:96%;height:19%;
   background:radial-gradient(ellipse,#103449b0 23%,#48e7ed69 49%,#b6fff0bd 51%,transparent 54% 61%,#78e7e6b0 63%,transparent 66%);
 }
 @container (max-aspect-ratio:1/1) {
-  .pewter[data-pool] .pw-rear:has(.pw-cutout) {height:26%}
+  .pewter[data-pool] .pw-rear:has(.pw-cutout) {height:29%;width:65%;left:1%}
   .pewter[data-pool] .pw-middle:has(.pw-cutout) {left:2%;bottom:20%}
 }
 
 /* Vermilion power hall */
-[data-electric] .pw-fans {transform:scaleX(-1)}
+
 [data-electric] .pw-cutout {transform:none}
 [data-electric] .pw-caption small,[data-electric] .pw-roster b {color:#ffe765}
 [data-electric] .pw-caption strong {font-size:5.2cqw}
@@ -179,4 +179,38 @@
 @container (aspect-ratio > 1/1) {
   .pewter[data-league="Lorelei"] .pw-front {height:42%;right:0}
   .pewter[data-league="Lance"] .pw-middle {height:40%;width:29%;left:32%}
+}
+
+/* Keep the masks on individual portraits so a higher row never clips a head. */
+.supporters { mask-image:none }
+.supporters img {
+  position:absolute; bottom:0; height:94%; width:43%; object-fit:contain;
+  object-position:center bottom; mask-image:linear-gradient(black 65%,transparent);
+}
+.supporters img:nth-child(1) {left:-4%}
+.supporters img:nth-child(2) {left:29%;bottom:4%;height:100%}
+.supporters img:nth-child(3) {left:60%;height:88%}
+.supporters[data-count="4"] img {width:34%}
+.supporters[data-count="4"] img:nth-child(2) {left:21%}
+.supporters[data-count="4"] img:nth-child(3) {left:45%}
+.supporters[data-count="4"] img:nth-child(4) {left:70%;height:85%}
+.supporters[data-count="5"] img {width:32%}
+.supporters[data-count="5"] img:nth-child(1) {left:12%;bottom:24%}
+.supporters[data-count="5"] img:nth-child(2) {left:54%;bottom:23%}
+.supporters[data-count="5"] img:nth-child(3) {left:0}
+.supporters[data-count="5"] img:nth-child(4) {left:33%}
+.supporters[data-count="5"] img:nth-child(5) {left:68%}
+[data-pool] .supporters {mask-image:linear-gradient(black 63%,transparent)}
+[data-pool] .supporters img {mask-image:none;width:auto}
+[data-pool] .supporters [data-role="captain"] {left:1%;bottom:0;height:93%}
+[data-pool] .supporters [data-role="coach"] {left:37%;bottom:-3%;height:100%}
+[data-pool] .supporters [data-role="swimmer"] {left:65%;height:84%}
+@container (max-aspect-ratio:1/1) {
+  .pewter .supporters {left:1%;width:43%;height:10%;bottom:59%}
+}
+@container (aspect-ratio > 1/1) {
+  .pewter:not([data-pool]) .supporters {left:1%;width:36%;bottom:27%}
+  [data-electric] .supporters [data-role="officer"] {width:40%;left:16%;bottom:8%}
+  [data-electric] .supporters [data-role="sergeant"] {width:37%;left:-3%}
+  [data-electric] .supporters [data-role="mechanic"] {width:38%;left:65%;bottom:4%}
 }

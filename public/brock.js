@@ -44,6 +44,24 @@ export function brockSources(cards, paintings, members=cast) {
   });
 }
 
+export const pewterSupporters = ['scout', 'hiker', 'climber'];
+
+export function supporterLayers(panel, cls, fans) {
+  const group = document.createElement('div');
+  group.className = cls + ' supporters';
+  group.dataset.count = fans.length;
+  for (const [index, {role, url}] of fans.entries()) {
+    const portrait = new Image();
+    portrait.alt = '';
+    portrait.dataset.role = role;
+    portrait.style.setProperty('--reveal-delay', index * 125 + 'ms');
+    portrait.onerror = () => { portrait.style.visibility = 'hidden'; };
+    portrait.src = url;
+    group.append(portrait);
+  }
+  panel.append(group);
+}
+
 export function pewterScene(art, sources, failed, members=cast) {
   const pool = members === ceruleanCast;
   const electric = members === vermilionCast;
@@ -68,7 +86,7 @@ export function pewterScene(art, sources, failed, members=cast) {
     parent.append(img);
   }
   image(panel,'pw-venue',art.background);
-  image(panel,'pw-fans',art.fans);
+  supporterLayers(panel, 'pw-fans', art.fans);
   image(panel,'pw-leader',art.trainer);
   if (members === cast && sources.some(s=>s?.painting)) image(panel,'pw-ledge','art/entrances/pewter-rock.webp');
   if (art.billing) {
@@ -77,7 +95,6 @@ export function pewterScene(art, sources, failed, members=cast) {
     panel.style.setProperty('--accent', accent);
     panel.querySelector('small').textContent = venue;
     panel.querySelector('strong').textContent = art.title.replace(/^Champion /,'');
-    if (art.flip) panel.querySelector('.pw-fans').style.transform = 'scaleX(-1)';
   }
   if (art.badge) image(panel.querySelector('.pw-caption'),'pw-badge',art.badge);
   members.forEach(({name,role},i)=>{

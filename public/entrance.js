@@ -1,23 +1,32 @@
-import { cast, ceruleanPaintings, ceruleanCast, celadonCast, celadonPaintings, vermilionCast, vermilionPaintings, brockSources, pewterScene, pewterPaintings } from './brock.js';
+import { pewterSupporters, cast, ceruleanPaintings, ceruleanCast, celadonCast, celadonPaintings, vermilionCast, vermilionPaintings, brockSources, supporterLayers, pewterScene, pewterPaintings } from './brock.js';
 import { CARDS, DECKS, TYPES, storyImages } from './cards.js';
 import { gameArt, slug } from './artwork.js';
 import { environment } from './story-art.js';
 
-// Supporter pairs face the trainer on the right. Mirror the two left-facing pairs.
-const supporters = new Map([
-  ['Brock',0], ['Misty',1], ['Lt. Surge',2], ['Erika',3],
-  ['Koga',4], ['Sabrina',4], ['Blaine',0], ['Giovanni',5],
-  ['Lorelei',1], ['Bruno',2], ['Agatha',4], ['Lance',5], ['Champion Gary',5],
-]);
+// Each portrait has its own mount key and independently positioned layer.
+const supporters = {
+  'brock': pewterSupporters,
+  'lt-surge': ['sergeant', 'officer', 'sailor', 'mechanic'],
+  'erika': ['gardener', 'attendant', 'teacher', 'florist'],
+  'koga': ['scout', 'master', 'apprentice'],
+  'sabrina': ['spoon', 'mentor', 'student'],
+  'blaine': ['scientist', 'volcanologist', 'quizmaster', 'researcher'],
+  'giovanni': ['guard', 'executive', 'administrator', 'sentry'],
+  'lorelei': ['skater', 'explorer', 'dancer'],
+  'bruno': ['student', 'master', 'boxer', 'disciple'],
+  'agatha': ['medium', 'channeler', 'elder'],
+  'lance': ['knight', 'captain', 'guardian'],
+  'champion-gary': ['photographer', 'academic', 'fan', 'official', 'spectator'],
+  'misty': ['coach', 'captain', 'swimmer'],
+};
 
 export function entrance(scene) {
-  const pair = supporters.get(scene?.name);
-  if (pair === undefined) return;
+  if (!cinematic.has(scene?.name)) return;
+  const venue = slug(scene.name);
   return {
     background: environment(scene),
-    trainer: gameArt('entrances', slug(scene.name)),
-    fans: gameArt('entrances', 'fans-' + pair),
-    flip: pair === 2 || pair === 5,
+    trainer: gameArt('entrances', venue),
+    fans: supporters[venue].map(role => ({role, url:gameArt('entrances', 'fans-' + venue + '-' + role)})),
     cards: (scene.featured || DECKS[scene.deck].featured).map(id => CARDS[id]),
   };
 }
@@ -91,7 +100,7 @@ export function showEntrance(dialog, scene, art) {
 function standardEntrance(panel, scene, art, cardsOnly=false) {
   panel.className = 'league-entry';
   panel.style.backgroundImage = 'url("' + art.background + '")';
-  layer(panel, 'entry-fans' + (art.flip ? ' flipped' : ''), art.fans);
+  supporterLayers(panel, 'entry-fans', art.fans);
   layer(panel, 'entry-hero', art.trainer);
   const title = add(panel, 'div', 'entry-title');
   if (scene.badge) layer(title, 'entry-badge', gameArt('badges', slug(scene.badge)));

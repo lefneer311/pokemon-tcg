@@ -2013,7 +2013,7 @@ dialog.cup-zoom {width:96vw;max-width:96vw;max-height:96dvh;box-sizing:border-bo
 .entry-hero,.entry-fans { position:absolute; bottom:0; object-fit:contain; object-position:bottom }
 .entry-hero { width:55%; height:96%; right:1%; filter:drop-shadow(-8px 4px 16px #0a0f214d) }
 .entry-fans { left:2%; width:45%; height:auto; bottom:16%; mask-image:linear-gradient(black 56%,transparent 99%) }
-.entry-fans.flipped { transform:scaleX(-1) }
+.entry-fans.supporters { aspect-ratio:2/1 }
 .entry-title { position:absolute; top:10%; left:5%; text-shadow:0 .12em .45em #16111a; font-size:calc(1.4 * var(--unit)); }
 .entry-badge { float:left; width:5.7em; margin-right:1em; filter:drop-shadow(0 4px 4px #17101bb3) }
 .entry-place { font:bold 1em/1.6 sans-serif; letter-spacing:.22em; text-transform:uppercase; color:#ffdc90; white-space:nowrap }
@@ -2040,8 +2040,11 @@ dialog.cup-zoom {width:96vw;max-width:96vw;max-height:96dvh;box-sizing:border-bo
   .entry-team { width:92%; bottom:9%; gap:2vw }
 }
 /* Only the live intro is staged. Gallery compositions stay fully visible. */
-.introducing :is(.pw-fans,.entry-fans) { opacity:0; transition:opacity 1s ease-out }
-.introducing.supporting :is(.pw-fans,.entry-fans) { opacity:1 }
+.introducing .supporters > img { opacity:0 }
+.introducing.supporting .supporters > img {
+  opacity:1;
+  animation:venue-fade .72s var(--reveal-delay, 0ms) ease-out both;
+}
 .introducing :is(.pw-ledge,.entry-title) { animation:venue-fade .42s 1s both }
 .introducing .pw-roster { animation:venue-fade .5s 6.2s both }
 .introducing :is(.pw-member,.entry-member) {
@@ -2055,7 +2058,7 @@ dialog.cup-zoom {width:96vw;max-width:96vw;max-height:96dvh;box-sizing:border-bo
 @media (prefers-reduced-motion:reduce) {
   .introducing :is(.pw-member,.entry-member) { animation-name:venue-fade; animation-duration:.18s }
   .introducing .pw-caption { animation:venue-fade .18s 1s both }
-  .introducing :is(.pw-fans,.entry-fans) { transition-duration:.18s }
+  .introducing.supporting .supporters > img { animation-duration:.18s; animation-delay:0s }
 }
 
 @media (max-aspect-ratio: 2/3) {

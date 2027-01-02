@@ -30,14 +30,17 @@ p,small{color:#d4c5b8}nav{justify-content:start}
 <div id="list"></div>
 </main>
 <script type="module">
-import {cast,pewterScene,brockSources,pewterPaintings} from './brock.js';
-const artwork = {background:'art/gyms/brock.webp', trainer:'art/entrances/brock.webp', fans:'art/entrances/fans-0.webp', badge:'art/badges/boulder.webp'};
+import {pewterSupporters,cast,pewterScene,brockSources,pewterPaintings} from './brock.js';
+const artwork = {background:'art/gyms/brock.webp', trainer:'art/entrances/brock.webp', badge:'art/badges/boulder.webp'};
 const get = id=>document.getElementById(id);
 const stage=get('stage'), status=get('status');
 const index = location.protocol.startsWith('http') ? await fetch('/api/card-art').then(r=>r.ok?r.json():{}).catch(()=>({})) : {};
-for(const [key,id] of Object.entries({trainer:'entrances-brock',fans:'entrances-fans-0',badge:'badges-boulder',background:'gyms-brock'})){
+for(const [key,id] of Object.entries({trainer:'entrances-brock',badge:'badges-boulder',background:'gyms-brock'})){
   artwork[key]=index[id]?.small||artwork[key];
 }
+artwork.fans=pewterSupporters.map(role=>({
+  role, url:index['entrances-fans-brock-'+role]?.small || 'art/entrances/fans-brock-'+role+'.webp'
+}));
 const cards=cast.map(({id})=>({id,img:index[id]?.small,imgLarge:index[id]?.large}));
 const paintings=Object.fromEntries(cast.map(({id})=>['entrances-'+id,index['entrances-'+id]?.small || pewterPaintings['entrances-'+id]]));
 const initial=brockSources(cards,paintings);
