@@ -44,4 +44,17 @@ for region in (slice(135, 209), slice(1040, 1075)):
     assert skin[1244:, region].min() > 240
     assert shirt[1244:, region].max() == 0
     assert shirt[1215, region].min() > 240
+
+# Noa's right sleeve comes in front of the knit at the underarm.
+# Follow the shirt seam through the outward corner of the rolled cuff.
+vest, backing = alpha("pine"), alpha("uncut")
+seam = [(1115, 346), (1132, 350), (1160, 338), (1175, 333),
+        (1190, 327), (1209, 318), (1222, 327), (1240, 321), (1253, 317)]
+rows, edges = zip(*seam)
+for y in range(rows[0], rows[-1] + 1):
+    x = round(np.interp(y, rows, edges))
+    assert shirt[y, x-5] > 240, ("missing sleeve", y)
+    assert vest[y, 150:x-2].max() < 10, ("knit over sleeve", y)
+    assert vest[y, x+3] > 230, ("gap beside sleeve", y)
+    assert backing[y, x-5] > 220, ("missing underlap", y)
 print("Noa contact checks passed")

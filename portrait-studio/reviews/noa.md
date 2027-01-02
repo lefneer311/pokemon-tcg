@@ -40,3 +40,7 @@ The closed smile moved left and up five pixels with a slight tilt. The open smil
 The [new sheet](../assets/noa/silk-source.png) replaces both the original ribbon and necklace. The [light fit](../assets/noa/trail.png) and [coat fit](../assets/noa/study.png) use separate knot placements with shadows clipped to the corresponding braid. The chain starts at the high neck contacts, drapes asymmetrically and suspends a rigid drop. Inspect the clearance above the placket in [jewelry](../assets/noa/jewelry.png). Both cuff openings follow the rolled edge into the original skin. Compare the six temple arms at the superior ear roots against the [overlay](../assets/noa/overlay.png).
 
 Run `python tools/noa_fit_check.py` in the batch environment for native contact probes. These probes cover placement and continuity. Weight, perspective and contact shadows remain for artistic review.
+
+## Right armhole revision
+
+Compare the [shirt](../assets/noa/shirt.png) and [vest](../assets/noa/knit.png) on the viewer's left. The [uncut knit](../assets/noa/uncut.png) carries the ribbing under the arm. The [visible layer](../assets/noa/pine.png) yields to the sleeve at its inner seam and follows the projecting corner of the cuff. At row 1222 the visible knit now starts at x 327, previously x 285. The native contact check tests the foreground sleeve, underlying knit and adjacent vest coverage separately. Refit the holdout for a new sleeve.
