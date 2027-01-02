@@ -9789,6 +9789,17 @@
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
   {
+    "id": "noa-silk-source",
+    "path": "assets/noa/silk-source.png",
+    "origin": "derived",
+    "inputs": [
+      "noa-doll"
+    ],
+    "sha256": "a44586ddb363bc2d8053a0cfabceeb1137a31a5c9510391479dcc20024e67137",
+    "status": "draft",
+    "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
+  },
+  {
     "id": "noa-coat-source",
     "path": "assets/noa/coat-source.png",
     "origin": "derived",
@@ -9832,7 +9843,7 @@
       "noa-features",
       "noa-locks-source"
     ],
-    "sha256": "0f4de28ac9b06579a12f91f34d9cc093d859bd8dcd98781cb514f7aff16d62bb",
+    "sha256": "3818a429bd5f3b4aa0f5fa14b574a2c3ac1bf20c571836a6d9b27c237c8be32d",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -9844,7 +9855,7 @@
       "noa-map",
       "noa-doll"
     ],
-    "sha256": "fed7291d5d488e5992a7f42a0969c425505ad09627d31a65f15051c73013da41",
+    "sha256": "0750c0173804088cfdf82eaeacca35e948502f2c585a5ac2262812ffcdbb0d96",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -9952,7 +9963,7 @@
       "noa-shirt-source",
       "noa-map"
     ],
-    "sha256": "a5530de36fe670f47f2c7baf7630697b5e17996bc832cec4122403ec9f33f0a9",
+    "sha256": "6ed28179cd166a8c626865217df9900d89ad3af4bc1d59d07e9ce786cb2766cc",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -9976,7 +9987,7 @@
       "noa-kit-source",
       "noa-map"
     ],
-    "sha256": "808bf236fa403678bed305d8cdb3e8d628a34e1ad5f13e1f68176e7452b751fc",
+    "sha256": "5f9547ab5efef1ecd7ef7ac063e88d8bf3f51e80125eefdc71b2742f047b5352",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -9988,7 +9999,7 @@
       "noa-kit-source",
       "noa-map"
     ],
-    "sha256": "d2ecbfc759bbdb40d1d12a14b726debd07d2b92d6e5f5c1cdff12c342a6450a0",
+    "sha256": "8b7f837206418dcb29a36d03d17f893ebcb50f4147c193ee58ce9fca7f2f6b36",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10000,7 +10011,7 @@
       "noa-kit-source",
       "noa-map"
     ],
-    "sha256": "572aa559e94d7626422a007b0b57da79f3fe865f4bd0e65aeffcb4a66b0fd29c",
+    "sha256": "95946a53b961ec27331efe119f8319c2321f10d5f3c15392d7889e0210d4d4a4",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10012,7 +10023,7 @@
       "noa-kit-source",
       "noa-map"
     ],
-    "sha256": "009f7f747a634a56a0dd3004ceee9b3c9e8a9fb033747e18909e158221ac55b9",
+    "sha256": "49f8d66a1857b5fec847a3f539f920fee1768fee51768cecdf4e19297520b65b",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10024,7 +10035,7 @@
       "noa-kit-source",
       "noa-map"
     ],
-    "sha256": "6cac5cc66dda18ce90faa19fddcc684466c9ebd9088cd926a9eff90b5e82c95e",
+    "sha256": "2d64f87060d792e0fc13a9aaf54764786183af313b1ea931b414f05ce69e88c7",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10036,19 +10047,7 @@
       "noa-kit-source",
       "noa-map"
     ],
-    "sha256": "805ed133ca4a042a1b4a30d435122649703e1b1c475580f87fdbd5984c8499a5",
-    "status": "draft",
-    "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
-  },
-  {
-    "id": "noa-chain",
-    "path": "assets/noa/chain.png",
-    "origin": "derived",
-    "inputs": [
-      "noa-kit-source",
-      "noa-map"
-    ],
-    "sha256": "26147958299024bc44065e31c288f2fbc0694cad6377e68a54357e0ad36ef14a",
+    "sha256": "0648066ddd0e65e4f0c0d7de3cd7064c1362888bb295a28e8ca0e4e19f601f3c",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10125,14 +10124,26 @@
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
   {
+    "id": "noa-chain",
+    "path": "assets/noa/chain.png",
+    "origin": "derived",
+    "inputs": [
+      "noa-silk-source",
+      "noa-map"
+    ],
+    "sha256": "298f30d8e0b89095031195498d6592baef12cc5bdced930c89efd2640c0b3a5b",
+    "status": "draft",
+    "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
+  },
+  {
     "id": "noa-bow",
     "path": "assets/noa/bow.png",
     "origin": "derived",
     "inputs": [
-      "noa-tie-source",
+      "noa-silk-source",
       "noa-map"
     ],
-    "sha256": "c0f36fcc755e0f1e0fc12bfa158258f000ee79fdfc417dd87679afdb45a227ca",
+    "sha256": "21c7fb246b2e54d407c0fe3395f9738010e093782acce1a0a37288e9180c5cd9",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10141,10 +10152,10 @@
     "path": "assets/noa/bow-light.png",
     "origin": "derived",
     "inputs": [
-      "noa-tie-source",
+      "noa-silk-source",
       "noa-map"
     ],
-    "sha256": "c3ece5da32eff049dae521ecf18cc25ac2cf79a2ab1bedfffb196350aee0cd7c",
+    "sha256": "631e4aba8d34525ccc41842fcf62ba959f9598f059a08fc3a4d243b82ab923e3",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10196,18 +10207,18 @@
       "noa-glasses-soft-90",
       "noa-glasses-soft-100",
       "noa-glasses-soft-110",
-      "noa-chain",
       "noa-left",
       "noa-right",
       "noa-back",
       "noa-braid",
       "noa-braid-light",
       "noa-fringe",
+      "noa-chain",
       "noa-bow",
       "noa-bow-light",
       "noa-pine"
     ],
-    "sha256": "5cd9a01e159a4aa553341bf9b82107c7da548d0fbef66e41ffc70c57fdd2074c",
+    "sha256": "bdaa18b2df02bac09b04c71928f320621dd02690d6f1c9ee703177532ac03c05",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10218,7 +10229,7 @@
     "inputs": [
       "noa-project"
     ],
-    "sha256": "ac1d46edf209856dbb6136c583b8d6a9371025d34d9eb4bb4d0f9869c79b3c6a",
+    "sha256": "79b2183aa21c1f7d17264bffcc5d827b346400746018baec5e822621ee4add10",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10251,7 +10262,7 @@
     "inputs": [
       "noa-project"
     ],
-    "sha256": "ec77b44c47f272d8380414290c6314cc4ae72d02c201b863e71770c796db054b",
+    "sha256": "12b7088ebd79a4406dbe437d86a1657554cf924e5b17ad3c3a9f88e3545e3695",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10262,7 +10273,7 @@
     "inputs": [
       "noa-project"
     ],
-    "sha256": "040ba24d08d69a0b3da341ea87b318efb5edef5d843ac441fb1f10c8b3a02bd8",
+    "sha256": "00e21f9e4ca9ab988c8ca6c6cc502efd19a3bef52a7abb3520907c521dcc15bb",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10273,7 +10284,7 @@
     "inputs": [
       "noa-project"
     ],
-    "sha256": "d405e017ac533ce74dd8eada21806d3b1a8cf67f807ba138fc90678250d02314",
+    "sha256": "7ff713298a099cb819525a52d3c40a5f3990dd88f4c74843ba8619a351162fe4",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10284,7 +10295,7 @@
     "inputs": [
       "noa-project"
     ],
-    "sha256": "8d928ef6ce0b4718220aa7f45a36ca9f8608f28f3f1a2f7cc35981e92308a71f",
+    "sha256": "225301a720b877fcbf2057cc5963ba1ed14940072305d3508ee33f503252449e",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10295,7 +10306,7 @@
     "inputs": [
       "noa-project"
     ],
-    "sha256": "c8d408ba4ea100baea60dd24f134f1aa37939edfa537262285df27803a44b08c",
+    "sha256": "06bb779fc6488446a297d589bfbbf7f8e3f298d9df61a8508255daefae610451",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10306,7 +10317,7 @@
     "inputs": [
       "noa-project"
     ],
-    "sha256": "7eb21384ab9a421337833314d1c3f69b5c09e64ffa655cfdbcadc57eaa10e3f5",
+    "sha256": "d8309b0fe11b4cb410199ea5527db02ccffd5f8ccabf1085dc3e9b43dcfd5c76",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10328,7 +10339,7 @@
     "inputs": [
       "noa-project"
     ],
-    "sha256": "17c439d8728fc4956811b15ef6cfa41bccefc798f48dd02c835bf55793b80524",
+    "sha256": "6fcdc9b0332b8f46af44aca8c780d9194da45aab88d01da769212b87057eb7b9",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10339,7 +10350,7 @@
     "inputs": [
       "noa-project"
     ],
-    "sha256": "54b4bdeb9f8123e066678477d8ef3b50ce80965f0a68af4e38898a5f26a1202b",
+    "sha256": "52a73127fa764d8a59b816be2023c949cb04f5055a533975580f3db2e663bdc5",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10350,7 +10361,7 @@
     "inputs": [
       "noa-project"
     ],
-    "sha256": "12f6ebabc73b049473a14865f33b4b28eaae04eeefe04d2eda5efb471e9c3dce",
+    "sha256": "c3de2535f4b901509204dca902c113255d6a5680d819bd456d3d2434783b9270",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10361,7 +10372,7 @@
     "inputs": [
       "noa-project"
     ],
-    "sha256": "e9f1ed0aced6a7656e28120c4fa0447686b1f5f48f486cca889a05b5964ed86c",
+    "sha256": "6107096df5cbb61d91c6a9d81a48b5f646a354467e596355979e9be5ac91a2cd",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10372,7 +10383,7 @@
     "inputs": [
       "noa-project"
     ],
-    "sha256": "733872c00b0cb500d448402cabcf5a920a569548215141c5a7c1e452f52f75fe",
+    "sha256": "861f5d4f32d1850ed9912c5287bf324b216632880249566058c905d692e8ad34",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10383,7 +10394,7 @@
     "inputs": [
       "noa-project"
     ],
-    "sha256": "0913818868e70f358c8d38e656357430fa35aa58d55a49a159c2fa53e9dd617f",
+    "sha256": "ad49d03da9f320f12f2eab85cc3a961c1effcd414ea146676db5ac6f85b899fd",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10395,7 +10406,7 @@
       "noa-project",
       "preview11-harbour-art"
     ],
-    "sha256": "740d98be291745e57bfb02ab6db77291681bd1e749f3e283200a3a342e32e09d",
+    "sha256": "e774a8f663aeeadd42fa3f2f806aeb918bb72db4679c55f4af6d0e082c68247d",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10419,7 +10430,7 @@
       "noa-choices",
       "preview11-woodland-art"
     ],
-    "sha256": "78daf6d77f39fb74cae6451e0df8e93a77ce47aa0ad0bfac417eddb223599767",
+    "sha256": "23e43b0dd869fe62db0b6f85610cc28b96c04d9af0796255c24ec489ab52cb23",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10430,7 +10441,7 @@
     "inputs": [
       "noa-woodland"
     ],
-    "sha256": "ff014ce4b36df581c5c00e81099dc2f0cca22dc288d9b23a12980fd912027366",
+    "sha256": "bbd492840dbbb7264c74272d82426c1f8953f3cebb4479021d0dd1701f95cf0f",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10441,7 +10452,7 @@
     "inputs": [
       "noa-harbour"
     ],
-    "sha256": "cf2466b38e397d47f825b5c4b7c99e19d491bb562491ff11d5de5918e95479b1",
+    "sha256": "5b7cc6c6c925e95cfcb4b9a9499e6b2419557505844929dfcda97b131e5e4be5",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   },
@@ -10453,7 +10464,7 @@
       "noa-project",
       "noa-transparent"
     ],
-    "sha256": "c282023f88983e9a3f08eae4aa4bc8a96812d4614ffa2642996ef09e35744fd4",
+    "sha256": "6252ef7f3a2a9b7321727f2e772d2f898734fcd1648b18b847dfb707f71c18d1",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
   }

@@ -51,9 +51,9 @@
   },
   {
     "doll": "noa-r1",
-    "registration": "5118ab2d1f35f88bb9fe5cce25299bff9ca3532ed31b86117245c320d94a3410",
+    "registration": "45c9b17e33fb6f05ee58e47889e0276c4353b2cda1f5ea4118aa4a0cfd79dcb5",
     "project": "noa-project",
-    "sha256": "5cd9a01e159a4aa553341bf9b82107c7da548d0fbef66e41ffc70c57fdd2074c",
+    "sha256": "bdaa18b2df02bac09b04c71928f320621dd02690d6f1c9ee703177532ac03c05",
     "sessions": [],
     "defects": [
       [

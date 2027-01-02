@@ -6,6 +6,7 @@ Record doll ID, revision, source digest, native width and height, light, view an
 
 - Face axis, crown, temples, hairline, scalp overlap bands, jaw and chin.
 - Near and far eye corners, pupils, brow arcs, nose bridge, tip, mouth corners and ear piercings.
+- Before painting eyewear, mark each superior ear root where the ear joins the skull, plus both lens centers and the bridge seat. Check the roots with hair hidden. Terminate the temple arms at those contacts in every size and style.
 - Neck edges and base, clavicles, sternum, garment centerline, shoulder points, sleeve and collar contours.
 - Hair roots, nape, extension sockets, gravity, eyewear temples and accessory anchors.
 
@@ -118,6 +119,6 @@ Follow [construction and proof](WORKFLOW.md#construction-and-proof). Record the 
 ### Wearable fit checks from Noa
 
 - Record two lens centers, a bridge seat and two ear rests for each doll. For every frame style and size fit the rims around those centers, span the bridge and route each hinge back to the ear. Inspect the actual rim joins at native scale, especially at the extremes. Compare over all eye settings and with hair on and off.
-- Place studs on soft lobes. Route each chain from behind the neck over the trapezius and clavicle, with the pendant resting on the chest below the hollow. Preserve the rigid pendant shape. Check for floating chain ends and collar clipping with every outfit.
+- Place studs on soft lobes. Mark the high junction of neck and trapezius on each side before painting. Bring the chain around those contacts, then down across the clavicle, with the pendant resting on the chest below the hollow. Preserve the rigid pendant shape. Check the continuous chain on the bare doll first, then check for floating ends and collar clipping with every outfit.
 - Inspect the rear collar turn against the bare neck silhouette. Verify exposed arms below the rolled cuffs still show doll skin after a high-contrast shirt dye change.
 - Compare the width of the gathered plait with the volume above the tie. Orient the knot across the local strand tangent and inspect loop foreshortening, contact and tail clearance on each support.
