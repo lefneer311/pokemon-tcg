@@ -3,7 +3,7 @@ import {restrictions,challengeReward} from './public/battle-challenges.js';
 import {poster,preview,standings} from './public/cup-art.js';
 import {capacities,eliminated} from './public/cup-format.js';
 import * as cup from './public/tournaments.js';
-import { advance, milestones, trainerName } from './public/progression.js';
+import { advance, milestones, trainerName, priorRoute, migrateJourney, clearStop } from './public/progression.js';
 import { season, award, skins, tokens, accessories, rematchLimit, premium, premiumCost } from './public/league.js';
 import { defaultReserve, available, surplus, price, trades, expeditions } from './public/exchanges.js';
 import { covers, boxNameLimit } from './public/deck-covers.js';
@@ -82,7 +82,7 @@ function read(name) {
   const p = JSON.parse(db.prepare('SELECT profile FROM users WHERE name=?').get(name).profile);
   if (!p.routeVersion) {
     if (p.progress) {
-      const last = route.findIndex(r => r.name === originalRoute[p.progress - 1]);
+      const last = priorRoute.indexOf(originalRoute[p.progress - 1]);
       check(last >= 0, 'Unknown campaign progress.');
       p.progress = last + 1;
     }
@@ -91,7 +91,11 @@ function read(name) {
     if (p.progress===31) p.progress=route.length;
     if (p.regions?.kanto?.hardProgress===31) p.regions.kanto.hardProgress=route.length;
   }
-  p.routeVersion=3;
+  if (!p.routeVersion || p.routeVersion < 4) {
+    migrateJourney(p, 'progress');
+    if (p.regions?.kanto) migrateJourney(p.regions.kanto, 'hardProgress');
+    p.routeVersion = 4;
+  }
   season(p);
   p.promos ??= [];
   if (!p.promoInventory) {
@@ -287,8 +291,7 @@ export function victory({ name, id, index, deck, hard, challenges=[] }, prizesTa
   const state=p.regions.kanto;
   const first = index === (hard ? state.hardProgress : p.progress);
   if (first) {
-    if (hard) state.hardProgress++;
-    else p.progress++;
+    clearStop(hard ? state : p, hard ? 'hardProgress' : 'progress');
   }
   const reward=challengeReward(winCoins(r,!first,hard),challenges.length);
   recordWin(p,rematchRules(),r.badge || r.name,r.badge?'gym':'trainer',first,reward,Date.now());
@@ -662,7 +665,7 @@ async function authenticate(req, data, res) {
   try { hash = await promisify(scrypt)(data.password, salt, 64); }
   finally { hashing--; }
   if (data.op === 'register') {
-    const p = { trainerName:data.name, routeVersion: 3, coins: 0, progress: 0, owned: {}, decks: [], custom: [] };
+    const p = { trainerName:data.name, routeVersion: 4, coins: 0, progress: 0, owned: {}, decks: [], custom: [] };
     grant(p, 'ash');
     check(db.prepare('INSERT OR IGNORE INTO users VALUES(?,?,?,?)').run(name, salt, hash, JSON.stringify(p)).changes, 'Trainer name taken.');
   } else {

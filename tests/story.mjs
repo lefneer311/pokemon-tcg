@@ -247,10 +247,29 @@ try {
   assert.equal(victory(latest), null);
   if (!initial.daily) assert.deepEqual(victory(await challenge(0)),{coins:135,daily:50});
   assert.deepEqual(victory(await challenge(0)), { coins: 85 });
+  assert.deepEqual(route.slice(21,31).map(r=>r.name), [
+    'Swimmer Jan','Explorer Sol','Scientist Ada','Blaine','Swimmer Kai',
+    'Giovanni','Tamer Vic','Ace Trainer Lee','Black Belt Jin','Lorelei'
+  ]);
+  const {priorRoute,migrateJourney,clearStop} = await import('../public/progression.js');
+  for (const key of ['progress','hardProgress']) {
+    for (let count=0; count<=route.length; count++) {
+      const state = {[key]:count};
+      migrateJourney(state,key);
+      const remaining = route.filter(r=>!priorRoute.slice(0,count).includes(r.name));
+      for (const trainer of remaining) {
+        assert.equal(route[state[key]].name,trainer.name);
+        clearStop(state,key);
+      }
+      assert.equal(state[key],route.length);
+      assert.equal(state.routeCredits,undefined);
+    }
+  }
   let trainers = 0;
   for (const r of route) {
     if (r.badge) {
-      assert.ok(trainers >= 2 && trainers <= 4);
+      if (r.name === 'Giovanni') assert.equal(trainers, 1);
+      else assert.ok(trainers >= 2 && trainers <= 4);
       trainers = 0;
     } else trainers++;
   }

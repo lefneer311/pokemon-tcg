@@ -74,3 +74,24 @@ export function trainerName(p,name) {
   const base=p.trainerName || name[0].toUpperCase()+name.slice(1);
   return title ? base+' '+title : base;
 }
+
+// The old route had Kai before Ada and Lee and Vic before Giovanni.
+// Keep those wins as credits until the player reaches the relocated battles.
+export const priorRoute = route.map(r => r.name);
+priorRoute.splice(23, 6, 'Swimmer Kai', 'Scientist Ada', 'Blaine', 'Ace Trainer Lee', 'Tamer Vic', 'Giovanni');
+export function migrateJourney(state, key) {
+  const won = new Set(priorRoute.slice(0, state[key] || 0));
+  state[key] = 0;
+  while (won.delete(route[state[key]]?.name)) state[key]++;
+  if (won.size) state.routeCredits = [...won];
+}
+
+export function clearStop(journey, key) {
+  journey[key]++;
+  const credits = journey.routeCredits;
+  while (credits?.includes(route[journey[key]]?.name)) {
+    credits.splice(credits.indexOf(route[journey[key]].name), 1);
+    journey[key]++;
+  }
+  if (!credits?.length) delete journey.routeCredits;
+}

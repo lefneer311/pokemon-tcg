@@ -360,9 +360,10 @@ another story battle on the same account supersedes the previous battle.
   the Elite Four without losing their completion or Hard Mode unlocks.
   Use the dark bar
   directly below the tabs to switch between **Map** and **Battle List**.
-  Pick a cleared stop for a rematch. There are two to four trainers between gyms. Saves from
-  the 19-battle route resume after the last trainer defeated. Earlier additions
-  are available as rematches. First wins give 120 coins and a booster, or 350 coins,
+  Pick a cleared stop for a rematch. After Seafoam, visit Cinnabar Lab and face Blaine.
+  Follow Route 21 north to Viridian for Giovanni, then face Vic, Lee and Jin
+  on the way to the Elite Four. Existing saves keep credit for relocated wins
+  in both difficulties. First wins give 120 coins and a booster, or 350 coins,
   a badge and the leader’s deck at a gym. Rematches pay 85 coins for trainers or
   245 for gym leaders, without another pack or deck. Hard Mode adds 25% to
   these amounts, rounded to the nearest 5 coins. First wins pay 150 or 440 coins
