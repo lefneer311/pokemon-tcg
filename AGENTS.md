@@ -24,3 +24,7 @@ Keep named design references separate from each doll's fitted versions. Use only
 ## Assembled portrait review
 
 Use [the finishing protocol](portrait-studio/REVIEW.md#independent-artistic-review) before proposing catalog expansion. Map far and near lids, pupil anchors, orbits and cheek response per pose. Fit expressions as coordinated sets. Keep contact shadows on named receivers and material corrections reversible. Supply guide-free native A/B frames and a blind review before disclosing generation history, defects, timing or test scores. An author’s self-assessment cannot substitute for an independent decision. Keep the submitted source revision reproducible.
+
+## Autonomous portrait production
+
+Follow [the 22-stage protocol](portrait-studio/WORKFLOW.md) within the existing gates. One request can cover multiple authorized steps. Inspect each rendered stage separately, retain failed attempts and stop at missing evidence or approval. Never promote a retrospective audit, a self-review or a passing test to independent artistic approval. A failed gaze or mouth turn reopens construction before any redraw. Preserve historical fits as separate drafts.

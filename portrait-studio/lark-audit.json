@@ -1,0 +1,125 @@
+{
+  "mode": "audit",
+  "doll": "lark-doll",
+  "author": "studio retrospective",
+  "events": [
+    {
+      "stage": 1,
+      "revision": "bd1a244",
+      "change": "Retrospective inspection only",
+      "minutes": null,
+      "attempts": 0,
+      "evidence": {
+        "brief": {
+          "id": "note-lark",
+          "sha256": "056b2e6b96d223252c7cb455df118f3010bbd9b840ecbe1fe0d92cde31aba138"
+        }
+      },
+      "answers": [
+        "Youthful, slender cartographer inferred from the doll. Exact age unspecified.",
+        "Bright, curious laugh and quieter smile.",
+        "Three-quarter left, viewer right near, looking toward the light.",
+        "Warm light from upper left. Native square bust."
+      ],
+      "technical": {
+        "by": "studio retrospective",
+        "pass": true,
+        "finding": "Original study identifies pose and grid. These are reconstructed intentions."
+      },
+      "art": {
+        "by": "studio retrospective",
+        "blind": false,
+        "pass": true,
+        "finding": "The contrast between a laugh and quiet interest is readable."
+      },
+      "defects": []
+    },
+    {
+      "stage": 2,
+      "revision": "bd1a244",
+      "change": "Retrospective inspection only",
+      "minutes": null,
+      "attempts": 0,
+      "evidence": {
+        "bare": {
+          "id": "lark-doll",
+          "sha256": "9683c6b771392c846088ad07dc63f24864dec22870e6572db890587a6308ae32"
+        }
+      },
+      "answers": [
+        "Continuous scalp and visible ear, jaw turns into shadow.",
+        "Warm under-chin shadow with uninterrupted neck.",
+        "Raised far shoulder and broader near side.",
+        "Clavicles descend toward the hollow without a second chest contour."
+      ],
+      "technical": {
+        "by": "studio retrospective",
+        "pass": true,
+        "finding": "Native doll retained at 1254 square."
+      },
+      "art": {
+        "by": "studio retrospective",
+        "blind": false,
+        "pass": true,
+        "finding": "Turn reads clearly without a costume. No anatomical change requested in this audit."
+      },
+      "defects": []
+    },
+    {
+      "stage": 3,
+      "revision": "bd1a244",
+      "change": "Retrospective inspection only",
+      "minutes": null,
+      "attempts": 0,
+      "evidence": {
+        "bare": {
+          "id": "lark-doll",
+          "sha256": "9683c6b771392c846088ad07dc63f24864dec22870e6572db890587a6308ae32"
+        },
+        "construction": {
+          "id": "lark3-construction",
+          "sha256": "8a7d799a5c94e6fff45202add998c822ffffeb07e08d325ad9e6a5a5f61a580a"
+        },
+        "projection": {
+          "id": "lark3-projection",
+          "sha256": "228f2490490eeebb075ecb18ebba51f66bbeb185b123ea62562e6fc380b9bf89"
+        },
+        "open": {
+          "id": "lark3-face",
+          "sha256": "e81b33dda890498534fb177bb12cc6705f9f069c039221f6c68cfc7d2f136755"
+        },
+        "closed": {
+          "id": "lark3-closed",
+          "sha256": "017151d5c755fb95d0ad0a90e40302cbd9c5b8c64c47643c9664fd6ecb35262b"
+        }
+      },
+      "answers": [
+        "Euler XYZ −9, −42, +6 degrees. Near ear and chin broadly follow the silhouette.",
+        "Chin projection near (423,679). Surface midline alone cannot establish lip depth.",
+        "Far iris pinched. No common fixation point or eyeball centers in the projection.",
+        "Nasal relief exists. Lip pins do not define a dental arch."
+      ],
+      "technical": {
+        "by": "studio retrospective",
+        "pass": false,
+        "finding": "Independent pupil contacts and mouth corners reproduce the fit without testing shared gaze or mouth volume."
+      },
+      "art": {
+        "by": "studio retrospective",
+        "blind": false,
+        "pass": false,
+        "finding": "The far eye reads more frontal than the near eye. Both smiles appear pasted across the turn."
+      },
+      "defects": [
+        {
+          "kind": "gaze",
+          "reason": "Common fixation unproven in both expressions."
+        },
+        {
+          "kind": "arch",
+          "reason": "Neither expression convincingly wraps around the muzzle."
+        }
+      ]
+    }
+  ]
+}

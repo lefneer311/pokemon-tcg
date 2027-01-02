@@ -53,3 +53,7 @@ Start a fresh review with a person who did not produce the portrait. Use the loc
 First record what the character appears to be looking at and feeling, the first visual distraction, whether weight and light read naturally, and whether the surfaces appear painted together. Compare the full frame and native face, then actual game-size crops. Allow both or neither to pass. Download the judgment before discussing the process. Keep independent notes separate from the producer’s assessment and the technical report. Do not commit private feedback without authorization.
 
 After reveal, inspect named issue crops, the overlay and effect switches. Score the guide's eight criteria with reasons and link the exact hashes. Report missing evidence and disagreements. An automated workflow test never counts as a reviewer. Record the user's final decision separately.
+
+## Staged production review
+
+Apply the [workflow](WORKFLOW.md) even during single-request runs. Obtain the art director’s observations before disclosing the technical findings. Retain a decision reference with any authorized human feedback. Report disagreement explicitly. A high average cannot clear a failed contact, missing proof or rejected anatomy.

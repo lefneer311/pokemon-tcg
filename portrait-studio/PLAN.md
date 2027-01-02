@@ -1,6 +1,8 @@
 # Doll-first milestones
 
-Build and test software independently of art gates. The relaxed forward doll passed Gate 01. Its approved Gate 02 registration is frozen as relaxed-r1. Gate 03 passed review. Gate 04 passed review. Gate 05 passed review. Gate 06 passed review. Gate 07 approved. Review every eye style at three sizes and four angles (−5°, original, +10°, +15°). Gate 08 approved. Gate 09 approved with separate light and coat braid fits. Gate 10 approved. Gate 11 approved. Gate 12 Lark autonomous draft pending human review. The user authorized internal checkpoints for this run only. For artwork stop after each row for explicit review. Changes of pose, anatomy or camera start a new doll revision and invalidate dependent fits until reviewed.
+The [22 production stages](WORKFLOW.md) subdivide these gates. Run `node portrait-studio/workflow.mjs --plan` from the repository root for the ordered evidence and inspection list. Prior approvals retain their original scope.
+
+Build and test software independently of art gates. The relaxed forward doll passed Gate 01. Its approved Gate 02 registration is frozen as relaxed-r1. Gate 03 passed review. Gate 04 passed review. Gate 05 passed review. Gate 06 passed review. Gate 07 approved. Review every eye style at three sizes and four angles (−5°, original, +10°, +15°). Gate 08 approved. Gate 09 approved with separate light and coat braid fits. Gate 10 approved. Gate 11 approved. Gate 12 Lark draft returned to stage 3 for construction review. The user authorized internal checkpoints for this run only. For artwork stop after each row for explicit review. Changes of pose, anatomy or camera start a new doll revision and invalidate dependent fits until reviewed.
 
 | Gate | Deliverable | Evidence |
 |---|---|---|

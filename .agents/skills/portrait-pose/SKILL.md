@@ -13,3 +13,5 @@ Every new Gate 02 map must include the bilateral support points and connected
 clavicle curves specified in FIT.md, including dolls with no planned braid.
 Review the full-size bare overlay and inferred depth before template freeze.
 Keep garment and accessory paths separate from the anatomical map.
+
+Apply portrait-studio/WORKFLOW.md stages 1–6. Inspect silhouette and midline before pin placement. Demonstrate both pupils tracking one explicit target, lids wrapping each socket, and both lip contours following a common dental arch. Show the clean doll, construction, bilateral overlay and stripped expressions separately. Reopen stage 3 for inconsistent turn. Require explicit overlay and proof decisions before freezing.

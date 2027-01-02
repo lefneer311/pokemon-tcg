@@ -1,3 +1,4 @@
+import {replay,registry} from "./workflow.mjs";
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync, readdirSync} from 'node:fs';
@@ -119,6 +120,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   assert.deepEqual(catalog.choicesPerView, {min:5, max:10});
   assert.equal(pilotCases().length, 108);
   const count = checkRegistry(here, json('assets.json'));
+  const audit=replay(json("lark-audit.json"),registry());
+  console.log("Lark audit next stage",audit.next?.name);
   console.log('Studio registry:', count, 'file(s). Pilot:', pilotCases().length, 'planned states.');
   console.log('No rendering or artistic approval performed.');
 }

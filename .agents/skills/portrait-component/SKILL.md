@@ -13,3 +13,5 @@ For braids, scarves, straps and other pieces lying on the body, follow
 “Hair and accessories resting on the body” in FIT.md. Establish the path
 over anatomical supports before fitting decoration. Show the uncovered
 route and each wardrobe crossing. Freeze approved neighbours independently.
+
+Use portrait-studio/WORKFLOW.md stages 7–19. Require the current frozen registration and prior stage evidence. Compare each item alone, with its neighbors and with optional neighbors removed. Record every rejected fit. Trace relational defects to their earliest responsible stage before revising any paint.

@@ -1,6 +1,6 @@
 # Portrait Studio
 
-**Gate 12 · [Lark projected registration](reviews/lark-r3.md)** awaits facial fit review. The [expression study](reviews/lark-r2.md), [first Lark](reviews/lark.md) and relaxed pilot remain available.
+**Gate 12 · [Lark retrospective](WORKFLOW.md#lark-replay)** returned to stage 3. Registration remains open. Read the [production protocol](WORKFLOW.md) before beginning any run.
 
 Read [milestones](PLAN.md), [fitting](FIT.md), [review](REVIEW.md) and the [Academy guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written direction. See [local editor](AUTHORING.md) for launch, controls and limitations. See [Krita and batch validation](KRITA.md) for export conventions, fit profiles and combination review sheets.
 
@@ -10,6 +10,7 @@ Run from the repository root with Node 22+ and Python with Playwright and Chromi
 
 ```sh
 node portrait-studio/check.mjs
+node portrait-studio/workflow.mjs
 node portrait-studio/expansion.mjs
 node --test portrait-studio/*.test.mjs
 python3 -m venv /tmp/portrait-fit
