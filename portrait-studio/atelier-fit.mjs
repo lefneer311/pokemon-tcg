@@ -1,6 +1,7 @@
+import {solOption,solMap} from "./sol.mjs";
 // Native source rectangles and local pivots for the two independent catalogs.
 import {applyMask} from "./effects.mjs";
-export function paintOption(ctx,sheets,role,s,colors,skin,paint){
+export function paintOption(ctx,sheets,role,s,colors,skin,paint,sol=false){
   const side=role.endsWith("-r")||role==="right"?1:0;
   function stamp(sheet,rect,pivot,target,scale,channel,angle=0,vertical=scale,cut=null){
     const [x,y,w,h]=rect, tile=document.createElement("canvas");
@@ -10,6 +11,11 @@ export function paintOption(ctx,sheets,role,s,colors,skin,paint){
     const pixels=g.getImageData(0,0,w,h),a=pixels.data,mask=new Uint8ClampedArray(a.length);
     for(let i=0;i<a.length;i+=4){
       if(cut?.(x+i/4%w,y+Math.floor(i/4/w))||(sheet!==6&&a[i+3]<50))a[i+3]=0;
+      if(sol&&channel===4)a[i+3]*=Math.min(1,Math.max(0,(Math.floor(i/4/w)-25)/70));
+      if(sol&&sheet===12&&y===683){
+        const dx=Math.abs(i/4%w-318),v=Math.floor(i/4/w);
+        a[i+3]*=Math.max(0,Math.min(1,(dx-160)/18,(v-204)/30,(346-v)/12));
+      }
       const [r,b,c]=[a[i],a[i+1],a[i+2]];
       if(sheet===8&&y===836){
         const dx=Math.abs(i/4%w-300),v=Math.floor(i/4/w);
@@ -25,15 +31,16 @@ export function paintOption(ctx,sheets,role,s,colors,skin,paint){
     }
     if(colors[channel])applyMask(a,mask,{color:colors[channel]},[68,63,94,130,150,0,0,0,150,98,130,150][channel]);
     g.putImageData(pixels,0,0);
-    if(sheet===8&&y===836){
+    if((sheet===8&&y===836)||(sheet===12&&y===683)){
       g.globalCompositeOperation="destination-in";
-      g.setTransform(1/scale,0,0,1/vertical,pivot[0]-x-target[0]/scale,-target[1]/vertical);
+      g.setTransform(1/scale,0,0,1/vertical,pivot[0]-x-target[0]/scale,pivot[1]-y-target[1]/vertical);
       g.drawImage(skin,0,0);
     }
     ctx.save();ctx.translate(...target);ctx.rotate(angle*Math.PI/180);
     ctx.scale(scale,vertical);ctx.drawImage(tile,x-pivot[0],y-pivot[1]);ctx.restore();
   }
   if(paint){
+    if(sol&&solOption(ctx,role,s,side,stamp))return true;
     const pupil=renPupils[side];
     const sign=side?-1:1;
     const zoom=s.size/100;
@@ -93,10 +100,11 @@ export function paintOption(ctx,sheets,role,s,colors,skin,paint){
       ctx.save();ctx.beginPath();ctx.rect(0,0,1254,1096);ctx.clip();paint();ctx.restore();
       const x=[276,627,952][s.jewel];
       ctx.save();contact(ctx);
-      stamp(7,[x-140,523,280,401],[x,558],[600,1086],.19,s.jewel===2?9:8);
+      if(sol&&s.jewel===0)stamp(13,[100,630,470,600],[330,704],[600,1086],.155,8);
+      else stamp(7,[x-140,523,280,401],[x,558],[600,1086],.19,s.jewel===2?9:8);
       ctx.restore();
     }else if(role==="glasses"){
-      frames(ctx,s,paint,stamp);
+      frames(ctx,s,paint,stamp,sol);
     }else return false;
     return true;
   }
@@ -161,7 +169,7 @@ function contact(ctx){
 }
 
 // Hold the bridge and ear contacts while the lenses expand around the pupils.
-function frames(ctx,s,paint,stamp){
+function frames(ctx,s,paint,stamp,sol){
   const scale=s.frameSize/100;
   if(s.frame==="round"){
     // Discard the painted return arms that would lie behind the temples.
@@ -176,9 +184,10 @@ function frames(ctx,s,paint,stamp){
     stamp(5,[15,27,602,249],[319,159],[608,462],sx,11,0,sx,cut);
     for(const side of [-1,1]){
       const hinge=608+side*Math.round(234*sx);
-      const span=Math.abs((side<0?350:864)-hinge);
+      const root=sol?solMap.roots[side<0?0:1]:[side<0?350:864,side<0?400:398];
+      const span=Math.abs(root[0]-hinge);
       ctx.save();ctx.translate(hinge,462);ctx.scale(side,1);
-      const rise=side<0?62:64;
+      const rise=462-root[1];
       ctx.rotate(-Math.atan2(rise,span));
       stamp(5,[64,146,17,18],[65,155],[0,0],Math.hypot(span,rise)/16,11,0,.51);
       stamp(5,[64,146,17,18],[65,155],[0,0],1,11,0,.87);
@@ -192,7 +201,7 @@ function frames(ctx,s,paint,stamp){
   for(const side of [-1,1]){
     ctx.save();ctx.translate(608,462);ctx.scale(side,1);
     // Side coordinates are measured outwards from the bridge.
-    const edges=[0,22,229,261],targets=[0,22,229+Math.round((scale-1)*136),261];
+    const edges=[0,22,229,261],targets=[0,22,229+Math.round((scale-1)*136),sol?249:261];
     for(let i=0;i<3;i++){
       const x=edges[i],w=edges[i+1]-x;
       ctx.save();ctx.translate(targets[i],0);ctx.scale(side,1);

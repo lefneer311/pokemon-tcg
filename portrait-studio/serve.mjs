@@ -18,6 +18,7 @@ const art = new Map([
 ]);
 const files = new Map([
   ["/Trainer-Studio.html","text/html"],
+  ["/sol.mjs","text/javascript"],
   ["/atelier-sheets.mjs","text/javascript"],
   ...sheetsById.map((_,i)=>[`/sheet${i}.png`,"image/png"]),
   ["/atelier.html","text/html"],["/atelier.css","text/css"],

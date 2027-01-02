@@ -11442,5 +11442,130 @@
     "sha256": "b34ae26f554092f3f0081e1d45b540db01f6b28eefeedb186e65e0ffd800fa32",
     "status": "draft",
     "notes": "Ren collection, see reviews/ren.md for registration and limitations."
+  },
+  {
+    "id": "sol-island-base",
+    "path": "assets/sol/base.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-doll"
+    ],
+    "sha256": "12094517546147731090c862edccdc8abc0451eacc05c6d717dc709cc9c88b45",
+    "status": "draft",
+    "notes": "Sol collection, see reviews/sol.md for registration and limitations."
+  },
+  {
+    "id": "sol-island-features",
+    "path": "assets/sol/features.png",
+    "origin": "derived",
+    "inputs": [
+      "sol-island-base"
+    ],
+    "sha256": "4315d3fcdf893fd63f714ef85a5478365da29a756792fdb7fd91c72470170101",
+    "status": "draft",
+    "notes": "Sol collection, see reviews/sol.md for registration and limitations."
+  },
+  {
+    "id": "sol-island-cuts",
+    "path": "assets/sol/cuts.png",
+    "origin": "derived",
+    "inputs": [
+      "sol-island-base"
+    ],
+    "sha256": "edfa733683fee9befe0c864bf77aac0e12fed34d786b593febba916ff22e9159",
+    "status": "draft",
+    "notes": "Sol collection, see reviews/sol.md for registration and limitations."
+  },
+  {
+    "id": "sol-island-orbit",
+    "path": "assets/sol/orbit.png",
+    "origin": "derived",
+    "inputs": [
+      "sol-island-cuts"
+    ],
+    "sha256": "7017cb7da9a06553b3d4a4edaa32c40fb2edbf826300b31ab898bb03b45a2314",
+    "status": "draft",
+    "notes": "Sol collection, see reviews/sol.md for registration and limitations."
+  },
+  {
+    "id": "sol-island-face",
+    "path": "assets/sol/face.png",
+    "origin": "derived",
+    "inputs": [
+      "sol-island-base",
+      "sol-island-features"
+    ],
+    "sha256": "db61d42c9c3db97556fbc020ad887e6aae388e4aff4be5a15f0401be5eed8405",
+    "status": "draft",
+    "notes": "Sol collection, see reviews/sol.md for registration and limitations."
+  },
+  {
+    "id": "sol-island-sun",
+    "path": "assets/sol/sun.png",
+    "origin": "derived",
+    "inputs": [
+      "sol-island-base",
+      "sol-island-features",
+      "sol-island-cuts",
+      "sol-island-orbit",
+      "ren-project",
+      "ren3-sheet7",
+      "preview11-harbour-art"
+    ],
+    "sha256": "bd56400b6cd53b47755a46e7f42ae27f8ef18c52d0ccd67c53a4c9c3c880d61f",
+    "status": "draft",
+    "notes": "Sol collection, see reviews/sol.md for registration and limitations."
+  },
+  {
+    "id": "sol-island-sky",
+    "path": "assets/sol/sky.png",
+    "origin": "derived",
+    "inputs": [
+      "sol-island-base",
+      "sol-island-features",
+      "sol-island-cuts",
+      "sol-island-orbit",
+      "ren-project",
+      "ren3-sheet7",
+      "preview11-woodland-art"
+    ],
+    "sha256": "5fef2fe84230861938232f09551ab4f3f15fef57fe2ff233eaefae1b5bb4a359",
+    "status": "draft",
+    "notes": "Sol collection, see reviews/sol.md for registration and limitations."
+  },
+  {
+    "id": "sol-island-night",
+    "path": "assets/sol/night.png",
+    "origin": "derived",
+    "inputs": [
+      "sol-island-base",
+      "sol-island-features",
+      "sol-island-cuts",
+      "sol-island-orbit",
+      "ren-project",
+      "ren3-sheet7",
+      "preview11-harbour-art"
+    ],
+    "sha256": "5cdd054c7951a4d569df6090affae5bf32b83ebfd1172ecb8b9f4d9250386cf9",
+    "status": "draft",
+    "notes": "Sol collection, see reviews/sol.md for registration and limitations."
+  },
+  {
+    "id": "sol-island-trail",
+    "path": "assets/sol/trail.png",
+    "origin": "derived",
+    "inputs": [
+      "sol-island-base",
+      "sol-island-features",
+      "sol-island-cuts",
+      "sol-island-orbit",
+      "ren-project",
+      "ren3-sheet7",
+      "preview11-woodland-art",
+      "ren2-sheet5"
+    ],
+    "sha256": "dbe6aadc4b0f62d3729105c507e3f9845b398b377cae9fe0c527079b01091196",
+    "status": "draft",
+    "notes": "Sol collection, see reviews/sol.md for registration and limitations."
   }
 ]

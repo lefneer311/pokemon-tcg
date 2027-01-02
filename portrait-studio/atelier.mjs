@@ -5,7 +5,7 @@ import {initial,equipped,renEquipped} from "./choices.mjs";
 import {applyEyes,sizes,tilts,sizeNames,tiltNames} from "./eyes.mjs";
 
 const $=id=>document.getElementById(id),ctx=$("portrait").getContext("2d");
-const names={noa:"Noa",ren:"Ren",pilot:"Relaxed",lark:"Lark"};
+const names={noa:"Noa",ren:"Ren",sol:"Sol",pilot:"Relaxed",lark:"Lark"};
 const art={},looks={},history={},photos={},sheets=[];
 const src=file=>window.packed?.[file]??file;
 async function picture(file){
@@ -15,27 +15,27 @@ let id="noa",tab="Face";
 const scene=["scene","Backdrop",["Harbour","Woodland","Clear"],["harbour","woodland","transparent"]];
 const toggle=(key,label)=>[key,label,["Off","On"],[false,true]];
 function catalog(){
- const ren=id==="ren",expanded=id==="noa"||ren;
+ const sol=id==="sol",ren=id==="ren"||sol,expanded=id==="noa"||ren;
  return {
   Face:[
-    ...(expanded?[["eyes","Eyes",ren?["Classic","Focused","Alert","Calm"]:["Classic","Focused","Bright","Dreamy"]],["brows","Brows",["Classic","Bold","Fine","Arch"]],["nose","Nose",ren?["Straight","Ridge","Defined","Broad"]:["Classic","Button","Slim","Broad"]],["lips","Expression",["Smile","Grin","Smirk",ren?"Steady":"Joy","Laugh"]]]:[]),
+    ...(expanded?[["eyes","Eyes",sol?["Scout","Bright","Intent","Easy"]:ren?["Classic","Focused","Alert","Calm"]:["Classic","Focused","Bright","Dreamy"]],["brows","Brows",["Classic","Bold","Fine","Arch"]],["nose","Nose",sol?["Classic","Slim","Broad","High bridge"]:ren?["Straight","Ridge","Defined","Broad"]:["Classic","Button","Slim","Broad"]],["lips","Expression",sol?["Smile","Laugh","Serious","Grin"]:["Smile","Grin","Smirk",ren?"Steady":"Joy","Laugh"]]]:[]),
     ["size","Eye size",sizes.map(n=>sizeNames[n]),sizes],["tilt","Eye tilt",tilts.map(n=>tiltNames[n]),tilts]],
-  Hair:ren?[["front","Cut",["Side part","Windswept","Crop"]],["back","Length",["Short","Shag","Ponytail","Cascade"]]]:[
+  Hair:sol?[["front","Cut",["Coils","Twists","Fade","Sweep"]],["back","Length",["Short","Halo","Locks"]]]:ren?[["front","Cut",["Side part","Windswept","Crop"]],["back","Length",["Short","Shag","Ponytail","Cascade"]]]:[
     ...(expanded?[["front","Front",["Curls","Side sweep","Bangs"]],["back","Back & length",["Crop","Bob","Long waves"]],["pin","Clip",["None","Daisy","Star","Heart"]]]:[]),
     ["hair","Extension",["None","Braid","Ribbon braid"],["waves","braid","bow"]],toggle("fringe","Loose curl")],
   Outfit:[["outfit","Layers",["Shirt","Vest","Coat","All layers"],["shirt","vest","coat","ensemble"]]],
-  Details:[toggle("glasses","Glasses"),...(expanded?[["frame","Shape",["Round","Soft square"],["round","soft"]],["frameSize","Frame size",sizes.map(n=>sizeNames[n]),sizes],["jewel","Pendant",ren?["Compass","Tag","Fang"]:["Drop","Sun","Moon"]],["ear","Earrings",ren?["Plug","Steel","Brass","Hoop"]:["Jade","Pearl","Star","Leaf"]]]:[]),
+  Details:[toggle("glasses","Glasses"),...(expanded?[["frame","Shape",["Round","Soft square"],["round","soft"]],["frameSize","Frame size",sizes.map(n=>sizeNames[n]),sizes],["jewel","Pendant",sol?["North star","Tag","Fang"]:ren?["Compass","Tag","Fang"]:["Drop","Sun","Moon"]],["ear","Earrings",sol?["Moon","Plug","Hoop"]:ren?["Plug","Steel","Brass","Hoop"]:["Jade","Pearl","Star","Leaf"]]]:[]),
     toggle("chain","Necklace"),toggle("left","Left earring"),toggle("right","Right earring")],
   Colors:[]
  };
 }
 function defaults(){
  const state=initial(art[id]);
- return {...state,colors:state.colors.slice(),eyes:0,brows:0,nose:0,lips:0,front:0,back:0,pin:0,...(id==="ren"?{scene:"woodland",outfit:"vest",glasses:false,left:false,right:false,frame:"soft",frameSize:100,hair:"waves",fringe:false}:{}),ear:0,jewel:0};
+ return {...state,colors:state.colors.slice(),eyes:0,brows:0,nose:0,lips:0,front:0,back:0,pin:0,...(id==="sol"?{catalog:"sol-r1",scene:"harbour",outfit:"coat",glasses:false,left:true,right:false,chain:true,frame:"round",frameSize:100,hair:"waves",fringe:false}:id==="ren"?{scene:"woodland",outfit:"vest",glasses:false,left:false,right:false,frame:"soft",frameSize:100,hair:"waves",fringe:false}:{}),ear:0,jewel:0};
 }
 function draw(){
  const p=art[id],s=looks[id],noa=id==="noa";
- const ids=id==="ren"?renEquipped({...s,lips:s.lips===4,pin:false}):equipped({...s,expression:s.lips===4?"laugh":"smile"});
+ const ids=(id==="ren"||id==="sol")?renEquipped({...s,lips:s.lips===4,pin:false}):equipped({...s,expression:s.lips===4?"laugh":"smile"});
  const layers=applyEyes(p,s.size,s.tilt).layers.filter((l,i)=>{
    images.set(l,images.get(p.layers[i]));
    return ids.has(l.name.split(".")[2]);
@@ -48,7 +48,7 @@ function draw(){
    const role=layer===p.doll?"skin":layer.name.split(".")[2];
    if(noa&&paintOption(ctx,sheets,role,s,s.colors,images.get(p.doll)))continue;
    const paint=(g=ctx)=>paintLayer(g,layer,p.doll,active,palette);
-   if(id==="ren"&&paintOption(ctx,sheets,role,s,s.colors,images.get(p.doll),paint))continue;
+   if((id==="ren"||id==="sol")&&paintOption(ctx,sheets,role,s,s.colors,images.get(p.doll),paint,id==="sol"))continue;
    paint();
  }
  if(noa)paintOption(ctx,sheets,"clip",s,s.colors);
@@ -82,8 +82,8 @@ function refresh(){
    }),s[key]===opts[i]));
  }
  if(tab==="Colors")art[id].palette.names.forEach((name,i)=>{
-    if(id==="ren"&&i===10)return;
-    if(id==="ren")name=({8:"Metal",9:"Jade fang"})[i]??name;
+    if((id==="ren"||id==="sol")&&i===10)return;
+    if(id==="ren"||id==="sol")name=({8:"Metal",9:"Jade fang"})[i]??name;
     const line=document.createElement("label"),input=document.createElement("input");
     line.textContent=name;input.type="color";input.value=s.colors[i]??"#885533";
     const change=v=>{const colors=s.colors.slice();colors[i]=v;edit({colors})};
@@ -98,9 +98,16 @@ async function start(){
  for(const k of ["harbour","woodland"])photos[k]=await picture(k);
  for(const key of Object.keys(names)){
    id=key;
-   const p=art[id]=window.packed?.[key+".json"]??await (await fetch(key+".json")).json();
-   for(const l of [p.doll,...p.layers,...p.palette.masks]){
-     await decode(l);for(const m of l.masks??[])if(m)await decode(m);
+   if(id==="sol"){
+     // Share registered tailoring and frame assets without duplicating packed PNGs.
+     const doll={name:"sol.png",width:1254,height:1254,src:sheets[10].src};
+     images.set(doll,sheets[10]);
+     art.sol={...art.ren,doll,template:{id:"sol-r1"}};
+   }else{
+     const p=art[id]=window.packed?.[key+".json"]??await (await fetch(key+".json")).json();
+     for(const l of [p.doll,...p.layers,...p.palette.masks]){
+       await decode(l);for(const m of l.masks??[])if(m)await decode(m);
+     }
    }
    history[id]=[];looks[id]=defaults();
    if(id==="noa")Object.assign(looks[id],{front:1,back:2,hair:"waves",pin:1,eyes:1,brows:2,lips:1,nose:1,ear:1,jewel:1,fringe:false,glasses:false});

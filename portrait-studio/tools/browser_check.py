@@ -511,6 +511,24 @@ def atelier_check(p, url):
                     });
                 }""")
                 assert all(c is not None and abs(c-x)<10 for c,x in zip(centers,[503,714])), (style,size,angle,centers)
+    hit("Sol")
+    check("../sol/sun")
+    hit("Woodland","Face","Bright","Bold","Slim","Laugh","Hair","Twists","Locks",
+        "Details","Soft square","Tag","Plug","Outfit","Vest")
+    check("../sol/sky")
+    hit("Save look","Harbour","Face","Intent","Fine","Broad","Serious","Hair","Fade","Short","Details")
+    page.get_by_role("button", name="Off", exact=True).first.click()
+    hit("Fang","Hoop","Outfit","Shirt")
+    check("../sol/night")
+    hit("Woodland","Face","Easy","Arch","High bridge","Grin","Hair","Sweep","Halo","Details",
+        "Round","North star","Moon","Outfit","All layers")
+    check("../sol/trail")
+    page.reload()
+    page.wait_for_selector("#dolls button")
+    hit("Sol")
+    check("../sol/sky")
+    hit("Reset")
+    check("../sol/sun")
     assert not errors, errors
     browser.close()
 

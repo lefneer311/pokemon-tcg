@@ -14,7 +14,7 @@ Select Ren and use Reset to see the approved Woodland look if a prior save is lo
 | [Dusk](../assets/ren5/dusk.png) | Cascade, calm eyes and grin behind large round glasses |
 | [Harbour](../assets/ren5/harbour.png) | Ponytail, steady mouth and medium soft square glasses |
 
-Review temple coverage, brow clearance and expression together. The eye check measures horizontal iris alignment across all 48 size, style and tilt combinations. It cannot judge expression or certify every hair and frame pairing. Only the original Woodland direction has artistic approval.
+Review temple coverage, brow clearance and expression together. The eye check measures horizontal iris alignment across all 48 size, style and tilt combinations. It cannot judge expression or certify every hair and frame pairing. The user approved the expanded collection at 7f0a161. This approval does not transfer to Sol.
 
 ## Woodland · single-look review · revision 4
 

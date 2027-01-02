@@ -15,3 +15,5 @@ over anatomical supports before fitting decoration. Show the uncovered
 route and each wardrobe crossing. Freeze approved neighbours independently.
 
 Use portrait-studio/WORKFLOW.md stages 7–19. Require the current frozen registration and prior stage evidence. Compare each item alone, with its neighbors and with optional neighbors removed. Record every rejected fit. Trace relational defects to their earliest responsible stage before revising any paint.
+
+Apply the [Ren collection checks](../../../portrait-studio/WORKFLOW.md#ren-lessons-for-every-new-collection). Match the complete portrait at native scale first. Inspect both temples on the shortest back and measure socket, lid, brow and pupil contacts again for each variant.

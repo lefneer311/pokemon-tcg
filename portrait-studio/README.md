@@ -2,6 +2,8 @@
 
 **[Trainer Studio showcase](reviews/atelier.md)** — download [Trainer-Studio.html](Trainer-Studio.html) or open `atelier.html` on the local studio server.
 
+**[Sol · island astronomer](reviews/sol.md)** is a Trainer Studio review draft. See [Ren lessons](WORKFLOW.md#ren-lessons-for-every-new-collection) before starting a collection.
+
 **[Ren · autonomous draft](reviews/ren.md)** is available in Trainer Studio. Choose Ren beside Noa.
 
 **[Noa · autonomous draft](reviews/noa.md)** is ready for visual review in `player.html#noa`. Independent review remains pending.
@@ -23,6 +25,7 @@ python3 -m venv /tmp/portrait-fit
 /tmp/portrait-fit/bin/pip install -r portrait-studio/tools/requirements.txt
 STUDIO_PYTHON=/tmp/portrait-fit/bin/python /tmp/portrait-fit/bin/python portrait-studio/tools/browser_check.py
 /tmp/portrait-fit/bin/python portrait-studio/tools/batch_check.py
+/tmp/portrait-fit/bin/python portrait-studio/tools/sol_check.py
 ```
 
 Registry checks cover historical files too. The catalog and its 108 pilot states are legacy test data, not current scope or a mandatory canvas size. No art generation, deployment or integration is part of these checks.

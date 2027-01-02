@@ -1,4 +1,6 @@
-# Trainer Studio · Noa collection
+# Trainer Studio · painted collections
+
+[Sol collection](sol.md) · [Sol studio portrait](../assets/sol/sun.png)
 
 [Ren collection](ren.md) · [Ren studio preview](../assets/ren/studio.png)
 
