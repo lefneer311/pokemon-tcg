@@ -173,7 +173,23 @@ try {
   await operator('startCup',{mode:'Draft',capacity:136},400);
   await operator('cupCapacity',{capacity:48});
   assert.equal((await operator('list')).cupCapacity,48);
-  await operator('startCup',{mode:'Draft',capacity:16});
+  await operator('startCup',{mode:'Draft',capacity:16,minutes:0},400);
+  await operator('startCup',{mode:'Draft',capacity:16,minutes:30});
+  const alerts=()=>a('notices',{stadium:true}).then(x=>x.stadium);
+  assert.equal((await alerts()).kind,'open');
+  await operator('cupDesk',{enabled:'yes'},400);
+  await operator('cupDesk',{enabled:false});
+  assert.equal(await alerts(),undefined);
+  assert.equal((await a('cupStatus')).calls[0].kind,'open');
+  await operator('cupDesk',{enabled:true});
+  for(const [minutes,kind] of [[15,'fifteen'],[5,'five']]) {
+    const end=Date.now()+minutes*60000;
+    db.prepare("UPDATE cup SET state=json_set(state,'$.end',?,'$.opened',?)").run(end,end-1800000);
+    await tickCup();
+    await tickCup();
+    assert.equal((await alerts()).kind,kind);
+  }
+  assert.deepEqual((await a('cupStatus')).calls.map(x=>x.kind),['five','fifteen','open']);
   assert.equal((await a('cupStatus')).capacity,16);
   assert.equal((await a('cupStatus')).next.capacity,48);
   await operator('cupCapacity',{capacity:16});
@@ -249,6 +265,11 @@ try {
   assert.ok(!JSON.stringify(monitor).includes('starter'));
   await client('story')('cupHistory',{},400);
   const archive=(await a('cupHistory')).items[0];
+  assert.equal(archive.calls[0].kind,'podium');
+  assert.equal(archive.calls.filter(x=>x.kind.startsWith('recap-')).length,state().rounds.length);
+  for(const k of ['rules','draft','build','round-1']) assert(archive.calls.some(x=>x.kind===k));
+  assert.equal(new Set(archive.calls.map(x=>x.kind)).size,archive.calls.length);
+  assert(!JSON.stringify(archive.calls).includes('base1-'));
   assert.deepEqual(archive.placements.map(p=>p.place),[1,2,3,4,5,5,7,7,9,9,9,9,13,13,13,13]);
   assert.match(archive.small,/Podium/);
   setPortraits({}); // The original mount is no longer available.

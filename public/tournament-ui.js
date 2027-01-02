@@ -17,6 +17,7 @@ function watchList(request,list,items) {
 }
 
 const time=stamp=>new Date(stamp).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+import {callLog} from './stadium.js';
 export function cupRecords(request) {
   const history=document.createElement('details');
   history.className='kt-stock cup-records';
@@ -51,6 +52,7 @@ export function cupRecords(request) {
           li.textContent=row.label+(row.bot?' · CPU':'')+' · '+row.wins+' wins · '+row.prizes+' prizes';
           result.querySelector('ol').append(li);
         }
+        if(item.calls?.length) result.append(callLog(item.calls).desk);
         const replays=document.createElement('button'), list=document.createElement('div');
         replays.textContent='Match replays';
         replays.onclick=async()=>{
@@ -105,6 +107,8 @@ export function showCup(root,p,{art,esc,send,confirm,status,play,history,request
     <details class="kt-stock"><summary>Watch casual multiplayer</summary>
       <p>Both players must opt in. Matches are delayed by at least 15 seconds.</p>
       <button class="watch-refresh">Refresh matches</button><div class="watch-list"></div></details>`;
+  const log=callLog(t.calls,true);
+  pane.querySelector('.cup-board').before(log.desk);
   const refreshChannels=async()=>{
     const list=pane.querySelector('.watch-list');
     try { watchList(request,list,await request('channels')); }
@@ -238,6 +242,7 @@ export function showCup(root,p,{art,esc,send,confirm,status,play,history,request
       const latest=await status();
       if(!pane.isConnected) return;
       find('.cup-sync').hidden=true;
+      log.update(latest.calls);
       const changed=latest.id===t.id && JSON.stringify(latest.rounds)!==JSON.stringify(t.rounds);
       if(changed && liveZoom?.id===latest.id) liveZoom.update(latest);
       if(key(latest)===key(t)) {

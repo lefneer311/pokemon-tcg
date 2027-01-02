@@ -1,3 +1,4 @@
+import {openingCall,registrationCall,commentary} from './public/cup-commentary.js';
 import { validAvatar } from './public/avatar.js';
 import {restrictions,challengeReward} from './public/battle-challenges.js';
 import {poster,preview,standings} from './public/cup-art.js';
@@ -38,6 +39,8 @@ async function connect() {
     CREATE INDEX IF NOT EXISTS recipients ON inbox(id);
     CREATE TABLE IF NOT EXISTS cup_archive(id TEXT PRIMARY KEY, mode TEXT, finished INTEGER,
       placements TEXT NOT NULL, small TEXT NOT NULL, hires TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS cup_desk(id INTEGER PRIMARY KEY CHECK(id=1), enabled INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS cup_calls(id INTEGER PRIMARY KEY, event TEXT, kind TEXT, title TEXT, body TEXT, posted INTEGER, UNIQUE(event,kind));
     CREATE TABLE IF NOT EXISTS cup(id INTEGER PRIMARY KEY,state TEXT);
     CREATE TABLE IF NOT EXISTS offers(id TEXT PRIMARY KEY, owner TEXT NOT NULL, expires INTEGER NOT NULL, cards TEXT NOT NULL, want TEXT NOT NULL);
     CREATE INDEX IF NOT EXISTS offers_expiry ON offers(expires);
@@ -772,7 +775,19 @@ export async function story(req, res) {
     }
     if(data.op==='notices') {
       heartbeat(req,name,data.presence);
-      return res.end(JSON.stringify(notices(name,data)));
+      const result=notices(name,data);
+      // Older clients and administrative notices keep their original contract.
+      if (data.stadium && !result.notice && deskEnabled()) {
+        const rows=db.prepare('SELECT id,event,kind,title,body,posted FROM cup_calls WHERE id IN (SELECT id FROM cup_calls ORDER BY id DESC LIMIT 2) AND posted>? ORDER BY id DESC').all(Date.now()-120000);
+        const latest=rows[0];
+        if (latest && (name || ['open','five','fifteen','full','cancel'].includes(latest.kind))) {
+          const previous=rows[1];
+          if (name && previous?.event===latest.event && previous.posted===latest.posted && /^(rules|recap-)/.test(previous.kind))
+            latest.body=previous.body+' '+latest.body;
+          result.stadium=latest;
+        }
+      }
+      return res.end(JSON.stringify(result));
     }
     if (name || data.op==='login') expireOffers();
     if(data.op==='cupHistory' || data.op==='cupImage') {
@@ -940,7 +955,13 @@ export async function admin(req,res) {
     } else if (data.op==='cupMonitor') {
       return res.end(JSON.stringify(monitorCup()));
     } else if (data.op==='startCup') {
-      startCup(data.mode,undefined,data.capacity);
+      const minutes=data.minutes??5;
+      check([5,10,15,20,30,45,60].includes(minutes),'Choose a registration duration.');
+      startCup(data.mode,Date.now()+minutes*60000,data.capacity,minutes);
+    } else if(data.op==='cupDesk') {
+      check(typeof data.enabled==='boolean','Invalid tournament alert setting.');
+      db.prepare('INSERT OR REPLACE INTO cup_desk VALUES(1,?)').run(Number(data.enabled));
+      return res.end(JSON.stringify({deskEnabled:deskEnabled()}));
     } else if(data.op==='cupCapacity') {
       check(capacities.includes(data.capacity),'Invalid tournament size.');
       db.prepare('INSERT OR REPLACE INTO cup_settings VALUES(1,?)').run(data.capacity);
@@ -1002,7 +1023,7 @@ export async function admin(req,res) {
       } catch (err) { db.exec('ROLLBACK'); throw err; }
     } else check(data.op === 'list');
     const users = db.prepare('SELECT name FROM users ORDER BY name').all().map(row=>summary(row.name));
-    res.end(JSON.stringify({users,cupCapacity:scheduledCapacity(),spectators:settings,rematchRules:rematchRules(),cup:bracket()?.phase,remaining:operator.until-Date.now()}));
+    res.end(JSON.stringify({users,deskEnabled:deskEnabled(),cupCapacity:scheduledCapacity(),spectators:settings,rematchRules:rematchRules(),cup:bracket()?.phase,remaining:operator.until-Date.now()}));
   } catch (err) {
     if (err instanceof RangeError || err instanceof SyntaxError) return fail(400,err instanceof RangeError ? err.message : 'Invalid JSON.');
     console.error(err);
@@ -1021,7 +1042,7 @@ function historyPage({before=Number.MAX_SAFE_INTEGER}) {
   const items=db.prepare('SELECT rowid AS seq,id,mode,finished,placements,small FROM cup_archive WHERE rowid<? ORDER BY rowid DESC LIMIT 5').all(before);
   const more=items.length>4;
   if(more) items.pop();
-  return {items:items.map(item=>({...item,placements:JSON.parse(item.placements)})),more};
+  return {items:items.map(item=>({...item,calls:cupCalls(item.id),placements:JSON.parse(item.placements)})),more};
 }
 function monitorCup() {
   const t=bracket(), summary=cupSummary(null,t);
@@ -1055,8 +1076,24 @@ function credit(player,event,coins,cards,place) {
   save(player.name,p);
   record(player.name,event,coins,p.coins,cards);
 }
+function deskEnabled() {
+  return db.prepare('SELECT enabled FROM cup_desk WHERE id=1').get()?.enabled!==0;
+}
+function cupCalls(event) {
+  return db.prepare('SELECT id,kind,title,body,posted FROM cup_calls WHERE event=? ORDER BY id DESC').all(event);
+}
+function postCall(t,line,now) {
+  if (!line) return;
+  const [kind,title,body]=line;
+  db.prepare('INSERT INTO cup_calls(event,kind,title,body,posted) VALUES(?,?,?,?,?) ON CONFLICT(event,kind) DO NOTHING')
+    .run(t.id,kind,title,body,now);
+}
 function updateCup(t) {
-  cup.advanceEvent(t,Date.now(),{pack,credit});
+  const phase=t.phase, roundCount=t.rounds.length, now=Date.now();
+  cup.advanceEvent(t,now,{pack,credit});
+  if (phase!==t.phase || roundCount!==t.rounds.length || (t.phase==='Battle' && t.rounds.at(-1).some(g=>g.winner!=null)))
+    for (const line of commentary(t,phase,roundCount)) postCall(t,line,now);
+  if (t.phase==='Registration') postCall(t,registrationCall(t,now),now);
   archiveCup(t);
   storeCup(t);
 }
@@ -1066,11 +1103,17 @@ function scheduledCapacity() {
 function cupSummary(name,t=bracket()) {
   const summary=cup.view(t,name,Date.now());
   summary.next.capacity=scheduledCapacity();
+  if(t && name) summary.calls=cupCalls(t.id);
   return summary;
 }
-function startCup(mode,end=Date.now()+300000,capacity=scheduledCapacity()) {
+function startCup(mode,end,capacity=scheduledCapacity(),minutes=30) {
   check(!running(bracket()),'A tournament is already running.');
-  storeCup(cup.create(mode,end,capacity));
+  const t=cup.create(mode,end,capacity), now=Date.now();
+  t.opened=end-minutes*60000;
+  atomic(()=>{
+    storeCup(t);
+    postCall(t,registrationCall(t,now)||openingCall(t),now);
+  });
 }
 function participate(name,data) {
   const t=bracket();
@@ -1078,6 +1121,7 @@ function participate(name,data) {
   if(data.op==='enterCup') {
     const p=read(name), before=p.coins;
     cup.enter(t,name,p,data);
+    t.players.at(-1).champion=['Limited1','Unlimited1','Draft1'].some(id=>p.achievements.includes(id));
     save(name,p);
     record(name,t.mode+' entry · '+data.payment,p.coins-before,p.coins,{});
   } else cup.draftAction(t,t.players.find(p=>p.name===name),data);
@@ -1134,6 +1178,10 @@ export async function tickCup() {
     t=bracket();
   }
   if(running(t) && now>=t.end) atomic(()=>updateCup(t));
+  else if(t?.phase==='Registration') {
+    const call=registrationCall(t,now);
+    if (call && !db.prepare('SELECT 1 FROM cup_calls WHERE event=? AND kind=?').get(t.id,call[0])) postCall(t,call,now);
+  }
   if(t?.phase!=='Battle') return [];
   return t.rounds.at(-1).filter(g=>g.winner==null && g.seats.every(k=>t.players[k].bot))
     .map(g=>({id:g.id,event:t.id,stage:stageName(t,g),players:g.seats.map(k=>({label:t.players[k].label,bot:true})),order:g.seats,decks:g.seats.map(k=>t.players[k].deck)}));

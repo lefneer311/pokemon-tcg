@@ -49,10 +49,12 @@
 <label>Delay for new broadcasts (15–120 seconds)<input type="number" required min="15" max="120" name="delay"></label>
 <label>Live viewers per match (1–100)<input type="number" required min="1" max="100" name="limit"></label>
 <button>Save spectator settings</button></form></details>
+<div class="cup-tools"><label><input id="cup-alerts" type="checkbox"> Send tournament alerts to players</label>
+<button id="save-alerts" type="button">Save alerts</button><small>The League desk archive stays available.</small></div>
 <div class="cup-tools"><label>Friday players <select id="friday-size"></select></label>
 <button id="save-size" type="button">Save Friday size</button></div>
 <p>16 players use double elimination throughout. Larger events use single elimination until four players remain. Vacancies go to CPU trainers.</p>
-<div class="cup-tools"><label>Players <select id="cup-size"></select></label><select aria-label="Tournament format" id="format"><option>Limited</option><option>Unlimited</option><option>Draft</option></select><button id="start-cup" type="button">Start tournament</button><small id="cup-status"></small></div>
+<div class="cup-tools"><label>Players <select id="cup-size"></select></label><select aria-label="Tournament format" id="format"><option>Limited</option><option>Unlimited</option><option>Draft</option></select><label>Registration (minutes) <select id="cup-minutes"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option><option>45</option><option>60</option></select></label><button id="start-cup" type="button">Start tournament</button><small id="cup-status"></small></div>
 <div id="cup-live"></div>
 </div>
 <section hidden id="panel">

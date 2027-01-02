@@ -152,6 +152,8 @@ async function request(op, fields={}) {
       message(fields.recipient==='*' ? 'Notice sent to '+data.sent+' accounts and active arcade guests.' : 'Notice sent to '+fields.recipient+'.');
       return;
     }
+    if(typeof data.deskEnabled==='boolean') $('cup-alerts').checked=data.deskEnabled;
+    if(op==='cupDesk') return message('Tournament alerts '+(data.deskEnabled?'enabled.':'disabled.'));
     if(op==='cupCapacity') {
       message('Friday tournaments saved for '+data.capacity+' players.');
       return;
@@ -255,11 +257,13 @@ window.addEventListener('pageshow',e=>{if (e.persisted) { signOut(); request('li
 for(const id of ['friday-size','cup-size']) {
   for(const n of capacities) $(id).add(new Option(String(n),String(n)));
 }
+$('save-alerts').onclick=()=>request('cupDesk',{enabled:$('cup-alerts').checked});
 $('save-size').onclick=()=>request('cupCapacity',{capacity:Number($('friday-size').value)});
 $('start-cup').onclick=()=>{
   const mode=$('format').value;
   const capacity=Number($('cup-size').value);
-  if(confirm('Open '+mode+' registration for '+capacity+' players for five minutes?')) request('startCup',{mode,capacity});
+  const minutes=Number($('cup-minutes').value);
+  if(confirm('Open '+mode+' registration for '+capacity+' players for '+minutes+' minutes?')) request('startCup',{mode,capacity,minutes});
 };
 
 $('announcement').onsubmit=e=>{

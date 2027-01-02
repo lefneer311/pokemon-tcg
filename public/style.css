@@ -2145,3 +2145,26 @@ button.act-head:hover, #toggle-log:hover { background:#829ac822 }
   padding:4px 9px; border-radius:12px; font-size:12px; font-weight:800;
 }
 @media(max-width:900px){ aside.log-closed { grid-template-rows:auto auto } }
+
+.stadium-alert {
+  position:fixed; inset:auto 12px 12px auto; margin:0; z-index:10000;
+  width:min(455px,calc(100vw - 24px)); max-height:55dvh; overflow:auto;
+  box-sizing:border-box; color:#fff; background:linear-gradient(120deg,#202e54,#101932);
+  border:1px solid #647498; border-top:3px solid #ffd463; border-radius:15px;
+  box-shadow:0 10px 32px #070f2644; font:14px/1.4 system-ui; text-align:left;
+  padding:12px 10px 12px 0; grid-template-columns:22% 1fr auto; gap:9px; align-items:start;
+}
+.stadium-alert:not([popover]),.stadium-alert:popover-open {display:grid}
+.stadium-alert img {width:100%; align-self:end; margin-bottom:-12px}
+.stadium-alert small {color:#ffd563;font:bold 10px system-ui;letter-spacing:1px}
+.stadium-alert strong {display:block;color:white;font-size:17px;overflow-wrap:anywhere}
+.stadium-alert p {margin:4px 0;color:#e0e8ff}
+.stadium-alert button {min-height:32px; min-width:32px; cursor:pointer; background:#ffda70;color:#182544;border:0;border-radius:8px;font:bold 14px system-ui}
+.stadium-alert > button {font-size:20px;background:#ffffff18;color:white}
+.stadium-alert.compact {pointer-events:none;inset:5px auto auto 50%;transform:translateX(-50%);padding:4px 10px;grid-template-columns:1fr;max-width:66vw;text-align:center}
+.stadium-alert.compact :is(img,button,p,small) {display:none}
+.stadium-alert.compact strong {font-size:12px}
+.stadium-log ol {max-height:42vh;overflow:auto;padding:0;list-style:none}
+.stadium-log li {padding:9px 4px;border-bottom:1px solid #8899aa55;overflow-wrap:anywhere}
+.stadium-log summary {cursor:pointer;font-weight:700}
+.stadium-log label {display:block;margin-top:10px}

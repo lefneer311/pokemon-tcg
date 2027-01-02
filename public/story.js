@@ -92,7 +92,10 @@ export function openStory(explainCard, start, online) {
   const el = s => dialog.querySelector(s);
   const all = s => dialog.querySelectorAll(s);
   let hideBasic = false, editingDeck = false;
-  let p, page = 0, selected = 'ash', busy = false;
+  const launch=document.querySelector('#story-start');
+  let launchCup=launch?.dataset.cup==='yes';
+  let p, page = launchCup?10:0, selected = 'ash', busy = false;
+  if (launch) delete launch.dataset.cup;
   const choices = () => [...p.decks.map(id => ({ ...DECKS[id], id })), ...p.custom];
   const options = () => choices().map(d => `<option value="${d.id}" ${d.id === selected ? 'selected' : ''}>${esc(d.name)}${d.format ? '' : ' · Custom'}</option>`).join('');
   let rewardTimer, clockOffset=0;
@@ -166,6 +169,7 @@ export function openStory(explainCard, start, online) {
       p = await storyRequest(op, { ...fields, cup:page===10, board:page===8, demand:page===2 });
       clockOffset=(p.serverTime ?? Date.now())-Date.now();
       setArcadeAvatar(p.avatar);
+      if (p.name) launchCup=false;
       if (['register','login','logout'].includes(op)) window.dispatchEvent(new Event('trainer-session'));
       if (op === 'delete' || op === 'logout') editingDeck = false;
       if (op === 'save') {
@@ -266,7 +270,7 @@ export function openStory(explainCard, start, online) {
     dialog.scrollTop = 0;
     if (!p) return;
     if (!p.name) {
-      page = 0;
+      if (page!==10 || !launchCup) page = 0;
       el('section').innerHTML = `<div class="kt-login"><div>
         <small>Classic • Story Mode</small><h2>From Pallet Town to the League</h2>
         <p>Start with Ash’s deck. Earn eight badges, open boosters and build a team to challenge Gary.</p>

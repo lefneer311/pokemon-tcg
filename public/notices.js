@@ -1,3 +1,4 @@
+import {stadiumAlert,dismissCall} from './stadium.js';
 // A manual popover stays above the playmat without stopping timed turns.
 // Attach it inside the active modal so its button remains interactive.
 export function watchNotices(activity) {
@@ -33,11 +34,13 @@ export function watchNotices(activity) {
     button.disabled=true;
     try {
       const response=await fetch('/api/story',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({op:'notices',after:cursor,ack,
+        body:JSON.stringify({op:'notices',stadium:true,after:cursor,ack,
           presence:{tab,mode:activity(),hidden:document.hidden,idle:Date.now()-lastInput>=120000}}),signal:AbortSignal.timeout(8000)});
       if(!response.ok) throw Error('Notice service unavailable');
-      const {account,notice,cursor:latest}=await response.json();
+      const {account,notice,stadium,cursor:latest}=await response.json();
       if(dirty) return;
+      if (notice) dismissCall();
+      else stadiumAlert(stadium,activity());
       if(account) cursor=undefined;
       else if(!notice) cursor=latest;
       if(!notice) clear();
@@ -64,7 +67,7 @@ export function watchNotices(activity) {
     clear();
     poll();
   };
-  window.addEventListener('trainer-session',()=>{ clear(); cursor=undefined; poll(); });
+  window.addEventListener('trainer-session',()=>{ dismissCall(); clear(); cursor=undefined; poll(); });
   window.addEventListener('pageshow',e=>{if(e.persisted) poll();});
   poll();
 }
