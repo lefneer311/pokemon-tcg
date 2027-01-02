@@ -9,7 +9,7 @@ export function paintOption(ctx,sheets,role,s,colors,skin,paint){
     g.drawImage(sheets[sheet],-x,-y);
     const pixels=g.getImageData(0,0,w,h),a=pixels.data,mask=new Uint8ClampedArray(a.length);
     for(let i=0;i<a.length;i+=4){
-      if(cut?.(x+i/4%w,y+Math.floor(i/4/w))||a[i+3]<50)a[i+3]=0;
+      if(cut?.(x+i/4%w,y+Math.floor(i/4/w))||(sheet!==6&&a[i+3]<50))a[i+3]=0;
       const [r,b,c]=[a[i],a[i+1],a[i+2]];
       if(sheet===8&&y===836){
         const dx=Math.abs(i/4%w-300),v=Math.floor(i/4/w);
@@ -19,23 +19,8 @@ export function paintOption(ctx,sheets,role,s,colors,skin,paint){
         a[i+3]*=Math.max(0,Math.min(1,(helix-target[1]-v*vertical)/6));
         a[i+3]*=Math.max(0,Math.min(1,(349-v-0.21*(dx-208))/8,(dx-151)/34,(v-94)/28));
       }
-      if(sheet===6){
-        const dx=x+i/4%w-pivot[0],dy=y+Math.floor(i/4/w)-pivot[1];
-        // Retain the painted lids and whites. Feather the orbital wash into Ren's warm skin.
-        const edge=Math.min(i/4%w,w-1-i/4%w);
-        const fade=Math.max(0,Math.min(1,Math.max((Math.abs(dy)-23)/16,(Math.abs(dx)-54)/18),(r-c)/48));
-        a[i+3]*=Math.min(1,edge/17)*Math.max(0,Math.min(1,(82-Math.abs(dy))/31));
-        a[i+3]*=1-fade*Math.min(1,Math.max(0,(b-103)/70));
-        a[i+1]-=13*fade;a[i+2]-=32*fade;
-        if(Math.hypot(dx,dy)>33||b<c+6||b<r-15)continue;
-        a[i+1]+=16;
-      }
-      if(sheet===7&&channel===4){
-        const u=Math.abs(x+i/4%w-pivot[0]),v=y+Math.floor(i/4/w);
-        a[i+3]*=Math.min(1,v/145)*Math.min(1,Math.max(0,(v+80-u*1.9)/80));
-      }
-      if(sheet!==6 && channel===2 && !(b>r+4&&b>c&&b>38))continue;
-      if(channel===3 && !(r>b*1.45&&r>100))continue;
+      if(channel===2 && !(b>r+4&&b>c&&b>38))continue;
+      if(!paint && channel===3 && !(r>b*1.45&&r>100))continue;
       mask.fill(255,i,i+4);
     }
     if(colors[channel])applyMask(a,mask,{color:colors[channel]},[68,63,94,130,150,0,0,0,150,98,130,150][channel]);
@@ -52,37 +37,52 @@ export function paintOption(ctx,sheets,role,s,colors,skin,paint){
     const pupil=renPupils[side];
     const sign=side?-1:1;
     const zoom=s.size/100;
+    // Sheet 6 is the approved native overlay. Preserve the original texels
+    // at neutral settings and pivot the two eyes about their own pupils.
     if(role.startsWith("eye-")){
-      const [left,right,y,scale]=[[573,761,270,.83],[141,320,270,.76],[135,325,685,.85],[573,762,685,.87]][s.eyes];
-      const x=side?right:left;
-      const start=(left>400?444:0)+(side?223:0);
-      stamp(6,[start,y-105,220,185],[x,y],[pupil,459],scale*zoom,2,sign*s.tilt);
+      if(!s.eyes){
+        stamp(6,[side?631:390,415,side?189:198,84],[pupil,459],[pupil,459],zoom,2,sign*s.tilt);
+      }else{
+        const [left,right,y,scale]=[[137,302,495,.86],[545,712,494,.94],[954,1132,497,.94]][s.eyes-1];
+        const x=side?right:left;
+        const start=[[15,223],[435,637],[852,1055]][s.eyes-1][side];
+        stamp(3,[start,420,196,140],[x,y],[pupil,459],scale*zoom,2,sign*s.tilt);
+      }
     }else if(role.startsWith("brow-")){
-      const x=[[112,338],[112,338],[534,737],[930,1147]][s.brows][side];
-      // Track upper lid height and outer corner rise while keeping the inner brow stable.
-      const lift=([68,63,69,65][s.eyes]*zoom)+s.tilt*.32-(s.brows===2?7:0);
-      const arc=s.brows===3;
-      const width=[.78,.89,.9,.82][s.brows]*(1+(zoom-1)*.45);
-      stamp(3,[x-102,107,204,130],[x,arc?168:184],[pupil-sign*5,459-lift],
-        width,1,sign*(s.tilt*.62+(s.brows===1?6:0)),[.59,.79,.72,.55][s.brows]);
+      const lift=([69,64,75,67][s.eyes]*zoom)+s.tilt*.32;
+      const angle=sign*s.tilt*.62;
+      const width=1+(zoom-1)*.45;
+      if(!s.brows){
+        stamp(6,[side?608:390,355,side?212:218,59],[pupil,390],[pupil,459-lift],width,1,angle,1);
+      }else{
+        const x=[[121,325],[537,727],[949,1146]][s.brows-1][side];
+        stamp(3,[x-96,172,192,91],[x,217],[pupil-sign*5,459-lift],
+          width*[.88,1,.91][s.brows-1],1,angle,[.83,1,.71][s.brows-1]);
+      }
     }else if(role==="nose"){
-      const x=[190,493,785,1089][s.nose];
-      stamp(7,[x-135,0,270,320],[x,298],[608,589],[.52,.51,.5,.44][s.nose],4,0,.47);
+      if(!s.nose)stamp(6,[562,475,92,124],[608,583],[608,583],1,4,0,1,(x,y)=>y<500&&(x<590||x>626));
+      else{
+        const x=[1017,622,231][s.nose-1];
+        stamp(3,[x-68,671,136,190],[x,s.nose===1?839:831],[608,584],[.86,.81,.96][s.nose-1],4,0,[.67,.8,.68][s.nose-1]);
+      }
     }else if(role==="mouth"||role==="laugh"){
-      const x=[143,396,635,873,1112][s.lips];
-      stamp(7,[x-118,355,236,156],[x,[421,406,430,424,394][s.lips]],[608,638],.78,3);
+      if(!s.lips)stamp(6,[490,610,240,80],[608,638],[608,638],1,3);
+      else{
+        const x=[187,494,792,1082][s.lips-1];
+        stamp(3,[x-135,982,270,184],[x,[1046,1057,1060,1026][s.lips-1]],[608,638],[.78,.77,.76,.84][s.lips-1],3);
+      }
     }else if(role==="crown"||role==="crest"){
-      const [top,h,mid,width]=[[0,405,621,1.21],[405,429,619,1.09],[824,430,623,1.23]][s.front];
-      // A cropped undercut is shared across cuts. Keep it inside the painted
-      // head, fading towards each ear rather than covering the upper helix.
+      // Shared taper inside the doll silhouette, beneath every front.
       stamp(8,[322,836,600,414],[623,836],[606,38],1.07,0,0,1.14);
       stamp(8,[322,836,600,414],[623,836],[606,38],1.27,0,0,1.14);
-      ctx.save();contact(ctx);
-      stamp(8,[252,top,746,h],[mid,top],[608,15],width,0,0,1,
-        (u,v)=>s.front===1?v>823&&u>500&&u<752:s.front===2&&v<835&&(u<500||u>752));
-      ctx.restore();
-    }else if(role==="back"&&s.back===3){
-      stamp(4,[670,0,584,635],[939,27],[605,104],1.31,0,0,1.51);
+      if(!s.front)stamp(6,[180,0,870,424],[608,0],[608,0],1,0,0,1,(x,y)=>y>=355&&x>=390&&x<820);
+      if(s.front===1)stamp(9,[90,0,840,551],[510,0],[607,12],1.02,0,0,.79);
+      if(s.front===2)stamp(4,[673,0,581,509],[946,62],[607,22],1.25,0,0,1.02);
+    }else if(role==="back"){
+      if(s.back===3)stamp(9,[0,580,1024,956],[512,620],[607,155],.98,0,0,1.03);
+      else stamp(4,[0,543,633,688],[319,580],[606,142],1.22,0,0,1.05);
+    }else if(role==="tail"){
+      stamp(4,[635,630,619,624],[811,754],[803,394],.88,0,-11);
     }else if(role==="left"||role==="right"){
       const [x,y,w,h]=[[164,1076,190,202],[447,1076,129,170],[748,1076,124,142],[1076,1007,210,222]][s.ear];
       const scale=[.15,.17,.17,.23][s.ear];

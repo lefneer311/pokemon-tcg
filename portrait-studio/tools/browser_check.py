@@ -443,7 +443,6 @@ def atelier_check(p, url):
         page.locator("#export").click()
     assert export.value.path().read_bytes() == (ROOT / "assets/atelier/dawn.png").read_bytes()
     hit("Ren")
-    check("../ren3/harbour")
     def check_temples():
         # Test on Short so rear hair cannot hide a missing front edge.
         for x in [349, 842]:
@@ -456,30 +455,37 @@ def atelier_check(p, url):
             }""", x)
             assert exposed < 74, (x, exposed)
 
+    check("../ren5/woodland")
+    import cv2
+    approved = cv2.imread(str(ROOT / "assets/ren4/woodland.png"))
+    exported = cv2.imread(str(ROOT / "assets/ren5/woodland.png"))
+    assert cv2.norm(approved, exported, cv2.NORM_INF) <= 2, "Ren changed beyond canvas rounding"
     hit("Woodland","Hair","Short")
     assert "Braid" not in page.locator("#options").inner_text()
     assert "Clip" not in page.locator("#options").inner_text()
     hit("Details")
     page.get_by_role("button", name="Off", exact=True).first.click()
     hit("Outfit","Vest")
-    check("../ren3/woodland")
+    check("../ren5/woodland")
     check_temples()
     hit("Face","Alert","Fine","Ridge","Laugh","Hair","Crop","Details","Tag","Steel")
-    check("../ren3/trail")
+    check("../ren5/trail")
     check_temples()
     hit("Save look")
     page.reload()
     page.wait_for_selector("#dolls button")
     hit("Ren")
-    check("../ren3/trail")
+    check("../ren5/trail")
     check_temples()
     hit("Face","Focused","Arch","Defined","Smirk","Hair","Windswept",
         "Details","Fang","Brass","Outfit","Shirt","Harbour")
-    check("../ren3/port")
+    check("../ren5/port")
     check_temples()
     hit("Face","Calm","Bold","Broad","Grin","Hair","Side part","Cascade","Details","Round",
         "Large","Hoop","Outfit","Coat")
-    check("../ren3/dusk")
+    check("../ren5/dusk")
+    hit("Face","Steady","Hair","Ponytail","Details","Soft square","Medium","Outfit","All layers")
+    check("../ren5/harbour")
     hit("Reset","Details")
     page.get_by_role("button", name="Off", exact=True).first.click()
     hit("Face")

@@ -1,3 +1,4 @@
+import {sheetsById} from "./atelier-sheets.mjs";
 import {paintOption} from "./atelier-fit.mjs";
 import {decode,images,paintLayer} from "./layer-paint.mjs";
 import {initial,equipped,renEquipped} from "./choices.mjs";
@@ -30,7 +31,7 @@ function catalog(){
 }
 function defaults(){
  const state=initial(art[id]);
- return {...state,colors:state.colors.slice(),eyes:0,brows:0,nose:0,lips:0,front:0,back:id==="ren"?1:0,pin:0,...(id==="ren"?{left:false,right:false,frame:"soft",frameSize:100,hair:"waves",fringe:false}:{}),ear:0,jewel:0};
+ return {...state,colors:state.colors.slice(),eyes:0,brows:0,nose:0,lips:0,front:0,back:0,pin:0,...(id==="ren"?{scene:"woodland",outfit:"vest",glasses:false,left:false,right:false,frame:"soft",frameSize:100,hair:"waves",fringe:false}:{}),ear:0,jewel:0};
 }
 function draw(){
  const p=art[id],s=looks[id],noa=id==="noa";
@@ -93,7 +94,7 @@ function refresh(){
  $("status").textContent=names[id]+"  ·  1254 × 1254  ·  "+(s.scene==="transparent"?"Transparent":s.scene);
 }
 async function start(){
- await Promise.all([0,1,2,3,4,5,6,7,8].map(async i=>sheets[i]=await picture("sheet"+i)));
+ await Promise.all(sheetsById.map(async (_,i)=>sheets[i]=await picture("sheet"+i)));
  for(const k of ["harbour","woodland"])photos[k]=await picture(k);
  for(const key of Object.keys(names)){
    id=key;

@@ -1,3 +1,4 @@
+import {sheetsById} from "./atelier-sheets.mjs";
 // Build a self-contained local review copy. No external URLs or CDN.
 import {build} from "esbuild";
 import {readFileSync as read,writeFileSync} from "node:fs";
@@ -7,9 +8,8 @@ const projects={ren:"ren/project",noa:"noa/project",pilot:"front/relaxed/dye-r3/
 const data={};
 for(const [id,path] of Object.entries(projects))
   data[id+".json"]=JSON.parse(read("assets/"+path+".json"));
-for(const id of ["sheet0","sheet1","sheet2","sheet3","sheet4","sheet5","sheet6","sheet7","sheet8","harbour","woodland"]){
-  const dir=/^sheet[678]$/.test(id)?"ren3":/^sheet[345]$/.test(id)?"ren2":id.startsWith("sheet")?"atelier":"shared/scenes-r1";
-  data[id+".png"]="data:image/png;base64,"+read("assets/"+dir+"/"+id+".png").toString("base64");
+for(const [id,path] of [...sheetsById.map((p,i)=>["sheet"+i,p]),...["harbour","woodland"].map(k=>[k,"shared/scenes-r1/"+k])]){
+  data[id+".png"]="data:image/png;base64,"+read("assets/"+path+".png").toString("base64");
 }
 const bundle=await build({entryPoints:["atelier.mjs"],bundle:true,format:"iife",write:false,minify:true});
 const page=read("atelier.html","utf8")

@@ -2,6 +2,20 @@
 
 Autonomous review draft for Trainer Studio. Choose Ren in the [standalone build](../Trainer-Studio.html). Noa remains the opening example. Ren has a separate save slot. No game changes, independent sign-off or production promotion.
 
+## Revision 5 · collection for review
+
+Select Ren and use Reset to see the approved Woodland look if a prior save is loaded. Reset replaces the current selections. The doll, wardrobe and scenes are unchanged. The new [face](../assets/ren5/face.png), [crop](../assets/ren5/hair.png) and [windswept](../assets/ren5/wind.png) sheets were image-generated using the approved direction. The studio isolates the approved overlay by feature at native registration so individual controls can replace one region at a time. The default Chromium export differs from the approved reference by at most two channel levels from compositing.
+
+| Full-size export | Inspect |
+| --- | --- |
+| [Woodland](../assets/ren5/woodland.png) | Approved side part, classic gaze and smile |
+| [Trail](../assets/ren5/trail.png) | Crop, alert eyes and laugh |
+| [Port](../assets/ren5/port.png) | Windswept crown, focused eyes and smirk |
+| [Dusk](../assets/ren5/dusk.png) | Cascade, calm eyes and grin behind large round glasses |
+| [Harbour](../assets/ren5/harbour.png) | Ponytail, steady mouth and medium soft square glasses |
+
+Review temple coverage, brow clearance and expression together. The eye check measures horizontal iris alignment across all 48 size, style and tilt combinations. It cannot judge expression or certify every hair and frame pairing. Only the original Woodland direction has artistic approval.
+
 ## Woodland · single-look review · revision 4
 
 [Full-size candidate](../assets/ren4/woodland.png) · [Previous Ren, candidate and Noa at 1:1](../assets/ren4/compare.png) · [Transparent fitted overlay](../assets/ren4/overlay.png)
@@ -18,7 +32,7 @@ For the base, render revision 3 Woodland with the short back, compass, vest and 
 | Nose | 621,999 | 608,583 | .56/.56 |
 | Mouth | 623,1058 | 609,639 | .53/.49 |
 
-The nose highlight tapers in opacity. The smile rises three degrees toward viewer right. The initial export retained a shadow from hiding the previous cut. After restoring the drawing state, the last differing row against revision 3 was 673 (zero-based). No pixels below it changed. Artistic approval pending.
+The nose highlight tapers in opacity. The smile rises three degrees toward viewer right. The initial export retained a shadow from hiding the previous cut. After restoring the drawing state, the last differing row against revision 3 was 673 (zero-based). No pixels below it changed. This single look received artistic approval.
 
 ## Trainer Studio collection · revision 3
 
