@@ -74,7 +74,7 @@
         <div id="coach-msg"></div>
       </div>
       <div class="panel" id="log-panel">
-        <h2 data-i18n="ui.log"></h2>
+        <h2><button id="toggle-log" aria-expanded="true" aria-controls="log" data-i18n="ui.log"></button></h2>
         <div id="log"></div>
       </div>
     </aside>
@@ -93,6 +93,7 @@
       </section>
       <section class="set-sec">
         <h3 data-i18n="ui.coach"></h3>
+        <label class="set-row"><span data-i18n="ui.directAttack"></span><input type="checkbox" role="switch" id="opt-direct" checked></label>
         <label class="set-row"><span data-i18n="ui.rateMoves"></span><input type="checkbox" role="switch" id="opt-coach" checked></label>
         <label class="set-row"><span data-i18n="ui.showHints"></span><input type="checkbox" role="switch" id="opt-hints" checked></label>
       </section>

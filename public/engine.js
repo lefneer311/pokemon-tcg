@@ -1032,7 +1032,17 @@ export class Game {
         // Pay the retreat cost in Energy units (a Double Colorless Energy pays 2).
         const paid = [];
         for (let units = 0, cost = this.retreatCost(p, a); units < cost && a.energy.length;) {
-          const en = a.energy.pop();
+          // A single followed by a double must not waste the single. With
+          // one- and two-unit cards, singles must match the cost's parity.
+          const remaining = cost - units;
+          const singles = a.energy.filter(e => (e.provides || 1) === 1);
+          const pool = a.energy.filter(e => {
+            const value = e.provides || 1;
+            if (value === 1 && remaining % 2 === 0 && singles.length === 1) return false;
+            return value <= remaining || !paid.some(x => (x.provides || 1) === 1);
+          });
+          const en = await this.chooseEnergy(p, a, pool, 'prompt.retreatEnergy', 'Choose Energy to retreat.', { n: remaining });
+          a.energy.splice(a.energy.indexOf(en), 1);
           paid.push(en);
           units += en.provides || 1;
         }
@@ -1077,7 +1087,7 @@ export class Game {
         break;
       }
       case 'superPotion': {
-        p.discard.push(m.energy.pop());
+        await this.discardEnergyOfType(p, m, null, 1);
         const h = Math.min(40, m.damage);
         m.damage -= h;
         L('superPotion', { m: m.name, n: h });
@@ -1102,10 +1112,15 @@ export class Game {
         const mine = this.allMons(p).filter((x) => x.energy.length);
         const id = await this.ask(p, { kind: 'ser', title: 'prompt.ser.title', text: 'prompt.ser.text', options: mine.map((x) => ({ id: String(x.id), mon: x })) });
         const src = mine.find((x) => String(x.id) === id) || mine[0];
-        p.discard.push(src.energy.pop());
-        const removed = m.energy.splice(-2, 2);
-        o.discard.push(...removed);
-        L('superEnergyRemoval', { src: src.name, m: m.name, n: removed.length });
+        await this.discardEnergyOfType(p, src, null, 1);
+        let n = 0;
+        while (n < 2 && m.energy.length) {
+          if (n && !await this.yesNo(p, 'prompt.secondEnergy', { m: m.name }, 'Remove a second Energy?')) break;
+          const en = await this.chooseEnergy(p, m, m.energy, 'prompt.q.removeWhichEnergy', 'Choose an opposing Energy.');
+          o.discard.push(...m.energy.splice(m.energy.indexOf(en), 1));
+          n++;
+        }
+        L('superEnergyRemoval', { src: src.name, m: m.name, n });
         break;
       }
       case 'plusPower':
@@ -1458,7 +1473,7 @@ export class Game {
         if (await this.flip('attack',{atk:s.name})) this.draw(p,1);
         break;
       case 'celadon':
-        p.discard.push(m.energy.pop());
+        await this.discardEnergyOfType(p, m, null, 1);
         m.status = {};
         this.plog(p, 'log.s.celadon', { m: m.name, c: C(s) });
         break;
@@ -1516,19 +1531,30 @@ export class Game {
 
   // The player picks which of these Energy cards (asked only when they differ). For their own Pokémon the AI keeps the
   // Energy its attacks need; for the opponent's it takes Special Energy first.
-  async chooseEnergy(p, m, pool, text, en) {
+  async chooseEnergy(p, m, pool, text, en, params = {}) {
     if (!pool.length) return null;
     if (uniqueByName(pool).length === 1) return pool.at(-1);
     const mine = this.ownerOf(m) === p;
     const need = new Set((m.card.attacks || []).flatMap((x) => x.cost).filter((t) => t !== 'Colorless'));
     const ai = (x) => (mine ? (need.has(x.energyType) ? 0 : 2) - (x.special ? 1 : 0) : (x.special ? 3 : 1) + (need.has(x.energyType) ? 1 : 0));
-    return (await this.pickCard(p, 'discard', pool, text, { m: m.name }, en, { ai })) || pool.at(-1);
+    return (await this.pickCard(p, 'discard', pool, text, { m: m.name, ...params }, en, { ai })) || pool.at(-1);
   }
 
   // "Discard N [type] Energy from this Pokémon" (no type: any Energy; the player chooses which when they differ).
   async discardEnergyOfType(p, m, type, n, strict = false) {
     for (let k = 0; k < n && m.energy.length; k++) {
-      const of = m.energy.filter((e) => (strict && type ? isType(e.energyType, type) : e.energyType === type));
+      if (!type && n - k >= m.energy.length) {
+        p.discard.push(...m.energy.splice(0));
+        break;
+      }
+      // A multi-type card or an active conversion power can satisfy a typed cost.
+      const types = m.payTypes;
+      let unit = 0;
+      const of = type ? m.energy.filter(e => {
+        const matches = isType(strict ? e.energyType : types[unit], type);
+        unit += e.provides || 1;
+        return matches;
+      }) : m.energy;
       if (strict && type && !of.length) break; // a copied attack: only the Energy it names
       const en = await this.chooseEnergy(p, m, of.length ? of : m.energy, 'prompt.q.discardWhichEnergy', 'Which Energy do you discard from this Pokémon?');
       p.discard.push(...m.energy.splice(m.energy.indexOf(en), 1));

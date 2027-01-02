@@ -667,7 +667,7 @@ export function installSwshV(Game, { Mon, shuffle, C, isBasic, isType, MAX_BENCH
       }
       if (fx.discardSelfBonus && a.energy.length) {
         const n = await this.pickNumber(p, 'drawN', Math.min(fx.discardSelfBonus.max, a.energy.length), 'prompt.q.discardSelfHowMany', { c: atk.name, n: fx.discardSelfBonus.n }, `How many Energy do you discard from this Pokémon (${fx.discardSelfBonus.n} more damage each)?`, (k) => k);
-        p.discard.push(...a.energy.splice(-n || a.energy.length, n));
+        await this.discardEnergyOfType(p, a, null, n);
         bonus += fx.discardSelfBonus.n * n;
       }
       if (fx.discardTypeTimes) {

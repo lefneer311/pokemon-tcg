@@ -2119,3 +2119,26 @@ dialog.cup-zoom {width:96vw;max-width:96vw;max-height:96dvh;box-sizing:border-bo
   .watch-hand img { width:17px; margin-right:-11px; }
   .watch-match footer { font-size:12px; padding:6px 0; }
 }
+
+/* Match controls */
+.drop-menu { max-height:100dvh; max-width:100vw; overflow-y:auto }
+aside.log-closed { grid-template-rows: minmax(0,1fr) auto }
+.log-closed #log, .act-head[aria-expanded="false"] ~ * { display:none }
+.log-closed #log-panel h2 { margin:0 }
+#toggle-log, button.act-head {
+  display:flex; align-items:center; justify-content:space-between; width:100%;
+  background:transparent; box-shadow:none; border:0; text-align:left; padding:5px 8px;
+}
+#toggle-log { font:inherit; color:inherit; padding:0 }
+#toggle-log::after, button.act-head::after { content:'▾'; margin-left:auto }
+#toggle-log[aria-expanded="false"]::after, button.act-head[aria-expanded="false"]::after { content:'▸' }
+button.act-head:hover, #toggle-log:hover { background:#829ac822 }
+.act-group { flex:none }
+.act-group .act-group { margin-left:6px; border-left:2px solid var(--line) }
+.act-group .act-group .act-head { color:var(--navy); text-transform:none; font-size:12px; letter-spacing:normal }
+#you-active { position:relative }
+#direct-attack {
+  position:absolute; top:4px; z-index:15; background:var(--yellow); color:var(--navy);
+  padding:4px 9px; border-radius:12px; font-size:12px; font-weight:800;
+}
+@media(max-width:900px){ aside.log-closed { grid-template-rows:auto auto } }

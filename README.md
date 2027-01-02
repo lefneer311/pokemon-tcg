@@ -692,6 +692,8 @@ have no recording. Include the database in backups as recordings accumulate.
 
 - **Real decks, real rules.** 26 classic decks from 1999–2000 are played with the rules of that era. 83 modern decks, up to the newest Mega Evolution decks, are played with today's rules. Every card works as printed.
 - **Gary, your opponent.** Gary plays every move against you, with the decision engine you choose.
+- **Match controls.** Select Game log to fold or reopen it. In Your move, select a category or a card such as Switch to fold its targets. The Attack button on your Active Pokémon opens its legal attacks. You can turn this shortcut off in Settings.
+- **Energy payments.** When a discard cost offers different choices, select the attached Energy to spend. Double Colorless pays two retreat units. Super Energy Removal lets you choose your payment and the opposing Energy cards, with the option to stop after one.
 - **The Professor, your coach.** The Professor rates your options while you play and marks the best one. After each move you get a comment, and the Professor tracks your chances of winning.
 - **Learn as you go.**
   - Hover over any card to see what it does in plain words.

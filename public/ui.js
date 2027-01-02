@@ -1034,17 +1034,30 @@ function endDrag(cancel = false) {
   else chooseFromMenu(acts, d.lastX, d.lastY); // e.g. Energy Removal on a Pokémon with two Energy types
 }
 
+let closeActionMenu;
 function chooseFromMenu(actions, x, y) {
+  closeActionMenu?.();
+  const current = decision;
   const m = document.createElement('div');
   m.className = 'drop-menu';
   m.innerHTML = `<div class="dm-title">${esc(t('drag.choose'))}</div>` +
     actions.map((a, i) => `<button data-i="${i}">${esc(t(a.label.key, a.label.params))}</button>`).join('');
-  Object.assign(m.style, { left: `${Math.min(x, innerWidth - 280)}px`, top: `${Math.min(y, innerHeight - 60 - 40 * actions.length)}px` });
   document.body.append(m);
-  const close = () => { m.remove(); document.removeEventListener('pointerdown', outside, true); };
-  const outside = (ev) => { if (!m.contains(ev.target)) close(); };
-  setTimeout(() => document.addEventListener('pointerdown', outside, true));
-  m.querySelectorAll('button').forEach((b) => (b.onclick = () => { close(); decision?.pick(actions[Number(b.dataset.i)]); }));
+  m.style.left = Math.max(0, Math.min(x, innerWidth - m.offsetWidth)) + 'px';
+  m.style.top = Math.max(0, Math.min(y, innerHeight - m.offsetHeight)) + 'px';
+  const close = () => {
+    m.remove();
+    document.removeEventListener('pointerdown', outside, true);
+    document.removeEventListener('keydown', escape);
+    closeActionMenu = null;
+  };
+  const outside = ev => { if (!m.contains(ev.target)) close(); };
+  const escape = ev => { if (ev.key === 'Escape') close(); };
+  closeActionMenu = close;
+  document.addEventListener('pointerdown', outside, true);
+  document.addEventListener('keydown', escape);
+  m.querySelector('button')?.focus({ preventScroll: true });
+  m.querySelectorAll('button').forEach((b) => (b.onclick = () => { close(); if (decision === current) current?.pick(actions[Number(b.dataset.i)]); }));
 }
 
 document.addEventListener('pointerdown', (e) => {
@@ -1983,6 +1996,19 @@ function whyNot(c, p) {
 
 // Dim hand cards that have no legal play in the current decision.
 function markPlayable() {
+  if (!decision) closeActionMenu?.();
+  $('#direct-attack')?.remove();
+  const attacks = decision?.actions.filter(a => a.kind === 'attack');
+  if (attacks?.length && $('#opt-direct').checked) {
+    const b = document.createElement('button');
+    b.id = 'direct-attack';
+    b.textContent = t('group.attack');
+    b.onclick = () => {
+      const rect = b.getBoundingClientRect();
+      chooseFromMenu(attacks, rect.left, rect.bottom);
+    };
+    $('#you-active').append(b);
+  }
   const playable = new Set(decision ? decision.actions.filter((a) => a.card).map((a) => a.card.uid) : []);
   document.querySelectorAll('#hand .hcard').forEach((el) => el.classList.toggle('unplayable', !!decision && !playable.has(Number(el.dataset.card))));
   document.querySelector('#end-slot .k-end')?.classList.toggle('go', !!decision && onlyEndLeft(decision.actions));
@@ -1997,6 +2023,30 @@ function highlight(act, on) {
 }
 
 let tipsOpen = false;
+$('#opt-direct').onchange = markPlayable;
+$('#toggle-log').onclick = e => {
+  const collapsed = $('#log-panel').parentElement.classList.toggle('log-closed');
+  e.currentTarget.setAttribute('aria-expanded', String(!collapsed));
+  if (!collapsed) $('#log').scrollTop = $('#log').scrollHeight;
+};
+
+const folded = new Set();
+function actionGroup(key, label, count) {
+  const group = document.createElement('div');
+  group.className = 'act-group';
+  const head = document.createElement('button');
+  head.className = 'act-head';
+  head.textContent = label + ' (' + count + ')';
+  head.setAttribute('aria-expanded', String(!folded.has(key)));
+  head.onclick = () => {
+    if (folded.has(key)) folded.delete(key);
+    else folded.add(key);
+    head.setAttribute('aria-expanded', String(!folded.has(key)));
+  };
+  group.append(head);
+  return group;
+}
+
 function renderDecision() {
   if (!decision) return;
   const { actions, ranking, p } = decision;
@@ -2035,10 +2085,21 @@ function renderDecision() {
   for (const kind of KIND_ORDER) {
     const group = actions.filter((a) => a.kind === kind);
     if (!group.length) continue;
-    const g = document.createElement('div');
-    g.className = 'act-group';
-    g.innerHTML = `<div class="act-head">${esc(t(kind === 'power' && game.modern ? 'group.ability' : 'group.' + kind))}</div>`;
-    group.forEach((a) => g.append(button(a)));
+    const g = actionGroup(kind, t(kind === 'power' && game.modern ? 'group.ability' : 'group.' + kind), group.length);
+    const byCard = new Map();
+    for (const a of group) {
+      const name = a.card?.name;
+      if (!byCard.has(name)) byCard.set(name, []);
+      byCard.get(name).push(a);
+    }
+    for (const [name, choices] of byCard) {
+      let parent = g;
+      if (name && choices.length > 1) {
+        parent = actionGroup(kind + ':' + name, name + ' – ' + t('ui.actionOptions'), choices.length);
+        g.append(parent);
+      }
+      choices.forEach(a => parent.append(button(a)));
+    }
     box.append(g);
   }
   const end = actions.find((a) => a.kind === 'end');
@@ -2979,7 +3040,7 @@ $('#settings-close').onclick = closeSettings;
 $('#settings').onclick = (e) => { if (e.target.id === 'settings') closeSettings(); };
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#settings').hidden) closeSettings(); });
 // Remember the settings between visits.
-for (const id of ['opt-coach', 'opt-hints', 'opt-anim']) {
+for (const id of ['opt-coach', 'opt-hints', 'opt-anim', 'opt-direct']) {
   try { const v = localStorage.getItem(id); if (v != null) $('#' + id).checked = v === '1'; } catch { /* storage unavailable */ }
   $('#' + id).addEventListener('change', (e) => { try { localStorage.setItem(id, e.target.checked ? '1' : '0'); } catch { /* ignore */ } });
 }

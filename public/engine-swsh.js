@@ -199,7 +199,7 @@ export function installSwsh(Game, { Mon, shuffle, C, isBasic, MAX_BENCH }) {
       }
       if (fx.optionalDiscardReduce && a.energy.length >= fx.optionalDiscardReduce.n &&
         (await this.yesNo(p, 'prompt.q.discardForShield', { c: atk.name, n: fx.optionalDiscardReduce.n, r: fx.optionalDiscardReduce.reduce }, `Discard ${fx.optionalDiscardReduce.n} Energy so this Pokémon takes ${fx.optionalDiscardReduce.reduce} less damage next turn?`, a.hpLeft <= 150 ? 1 : -1))) {
-        p.discard.push(...a.energy.splice(-fx.optionalDiscardReduce.n));
+        await this.discardEnergyOfType(p, a, null, fx.optionalDiscardReduce.n);
         a.effects.reduce = { n: fx.optionalDiscardReduce.reduce, expires: this.turn + 1 };
         this.log('log.reduce', { m: a.name, n: fx.optionalDiscardReduce.reduce }, 'status');
       }
@@ -261,9 +261,9 @@ export function installSwsh(Game, { Mon, shuffle, C, isBasic, MAX_BENCH }) {
         this.plog(o, 'log.randomDiscard', { c: C(x) });
       }
       if (fx.tailsDiscard && a.energy.length && !(await this.flip('attack', { atk: atk.name }, [{ key: 'coin.o.nothing', params: {} }, { key: 'coin.o.discardN', params: { n: fx.tailsDiscard } }]))) {
-        const out = a.energy.splice(-fx.tailsDiscard);
-        p.discard.push(...out);
-        this.log('log.discardedN', { m: a.name, n: out.length }, 'status');
+        const n = Math.min(a.energy.length, fx.tailsDiscard);
+        await this.discardEnergyOfType(p, a, null, n);
+        this.log('log.discardedN', { m: a.name, n }, 'status');
       }
       if (fx.returnTypeToHand) {
         const out = a.energy.filter((en) => en.energyType === fx.returnTypeToHand.type).slice(0, fx.returnTypeToHand.n);

@@ -2,6 +2,11 @@
 // Card names stay as printed on the (English) cards.
 
 export const STRINGS = {
+  'ui.directAttack': "Show attacks on my Active Pokémon",
+  'ui.actionOptions': "options",
+  'prompt.retreatEnergy': "Retreat {m} · {n} Energy left to pay. Choose a card to discard.",
+  'prompt.secondEnergy': "Discard a second Energy from {m}?",
+  'prompt.benchCost': "Which Benched Pokémon will discard Energy?",
   'ui.myDiscard': "Your discard pile",
   'ui.theirDiscard': "Opponent’s discard pile",
   'ui.newestFirst': "Newest first",

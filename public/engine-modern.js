@@ -654,7 +654,7 @@ export function installModern(Game, { Mon, shuffle, C, PL, isBasic, MAX_BENCH, e
         const id = await this.pick(p, 'yesno', 'prompt.gen.title', 'prompt.q.discardForBonus', [
           { id: 'yes', label: { key: 'opt.yes' }, en: `Discard ${fx.optionalDiscardBonus.n} Energy for +${fx.optionalDiscardBonus.bonus} damage.`, ai: 1 },
           { id: 'no', label: { key: 'opt.no' }, en: 'Keep the Energy.', ai: 0 }], { params: { c: atk.name, n: fx.optionalDiscardBonus.n, b: fx.optionalDiscardBonus.bonus }, en: 'Discard Energy for more damage?' });
-        if (id === 'yes') { p.discard.push(...a.energy.splice(-fx.optionalDiscardBonus.n)); bonus += fx.optionalDiscardBonus.bonus; }
+        if (id === 'yes') { await this.discardEnergyOfType(p, a, null, fx.optionalDiscardBonus.n); bonus += fx.optionalDiscardBonus.bonus; }
       }
       if (fx.hailBlade) {
         const all = this.allMons(p).flatMap((m) => m.energy.filter((en) => en.energyType === fx.hailBlade.type).map((en) => [m, en]));
@@ -672,7 +672,10 @@ export function installModern(Game, { Mon, shuffle, C, PL, isBasic, MAX_BENCH, e
       if (fx.discardBenchEnergyBonus) {
         const all = p.bench.flatMap((m) => m.energy.map((en) => [m, en]));
         const n = await this.pickNumber(p, 'drawN', Math.min(fx.discardBenchEnergyBonus.max, all.length), 'prompt.q.discardHowManyBench', { c: atk.name }, `How many Energy from your Benched Pokémon do you discard (+${fx.discardBenchEnergyBonus.n} damage each)?`, (k) => k);
-        for (const [m, en] of all.slice(0, n)) p.discard.push(...m.energy.splice(m.energy.indexOf(en), 1));
+        for (let i = 0; i < n; i++) {
+          const m = await this.pickMon(p, 'discardFrom', p.bench.filter(x => x.energy.length), 'prompt.benchCost', {}, 'Choose a Benched Pokémon.');
+          await this.discardEnergyOfType(p, m, null, 1);
+        }
         bonus += fx.discardBenchEnergyBonus.n * n;
       }
       if (fx.flipUntilTailsBonus) {

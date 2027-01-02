@@ -1,6 +1,11 @@
 // Turkish strings (Türkçe). Same keys as en.js; Energy names and game terms are translated, card names are not.
 
 export const STRINGS = {
+  'ui.directAttack': "Aktif Pokémon üzerinde saldırıları göster",
+  'ui.actionOptions': "seçenekler",
+  'prompt.retreatEnergy': "{m} geri çekilmek için {n} Enerji daha istiyor. Atılacak kartı seç.",
+  'prompt.secondEnergy': "{m} üzerinden ikinci Enerji atılsın mı?",
+  'prompt.benchCost': "Hangi Yedek Pokémon Enerji atacak?",
   'ui.myDiscard': "Iskarta yığın",
   'ui.theirDiscard': "Rakibin ıskarta yığını",
   'ui.newestFirst': "Önce en yeni",

@@ -34,6 +34,44 @@ const check = (name, ok, extra = '') => { if (ok) passed++; else { failed++; con
 const withCoin = async (h, fn) => { const r = Math.random; Math.random = () => (h ? 0.1 : 0.9); try { return await fn(); } finally { Math.random = r; } };
 const attackBy = async (g, p, name) => { const i = g.attacksOf(p.active).findIndex((a) => a.name === name); if (i < 0) throw new Error('no attack ' + name); await g.attack(p, i); };
 
+// Choose actual attached cards, preserving the other Pokémon's Energy and the order of survivors.
+const chooseType = type => prompt => prompt.options.find(x => x.card.energyType === type).id;
+for (const [cost, types, left] of [[1, ['Fire'], 'Water,Colorless'], [2, ['Colorless'], 'Fire,Water'], [2, ['Water'], 'Colorless'], [0, [], 'Fire,Water,Colorless']]) {
+  const g = newGame(['lockdown','brushfire'], { answers0: types.map(chooseType) });
+  const [p,o] = g.players;
+  const a = p.active = mon(g,'Vaporeon',{energy:['Fire','Water']});
+  a.energy.push(card('Double Colorless Energy'));
+  o.active = mon(g,'Snorlax');
+  p.bench = [mon(g,'Snorlax')];
+  g.retreatCost = () => cost;
+  await g.perform(p,{kind:'retreat',target:p.bench[0]});
+  check('Retreat payment '+cost+' '+types, p.bench[0] === a && a.energy.map(e=>e.energyType).join() === left);
+}
+for (const second of [true,false]) {
+  const g = newGame(['lockdown','brushfire'], { answers0: [undefined,chooseType('Fire'),chooseType('Grass'),second?'yes':'no',chooseType('Water')] });
+  const [p,o] = g.players;
+  p.active = mon(g,'Vaporeon',{energy:['Fire','Water']});
+  o.active = mon(g,'Snorlax',{energy:['Grass','Fire','Water']});
+  await g.playTrainer(p,{card:card('Super Energy Removal'),tkind:'superEnergyRemoval',target:o.active});
+  check('Super Energy Removal cost and targets '+second, p.discard[0].energyType==='Fire' && o.discard.map(e=>e.energyType).join()===(second?'Grass,Water':'Grass'));
+}
+{
+  const g = newGame(['lockdown','brushfire'], { answers0:[chooseType('Fire')] });
+  const [p] = g.players;
+  p.active = mon(g,'Vaporeon',{energy:['Fire','Water'],damage:50});
+  await g.playTrainer(p,{card:card('Super Potion'),tkind:'superPotion',target:p.active});
+  check('Super Potion selects cost', p.active.damage===10 && p.discard[0].energyType==='Fire');
+}
+
+{
+  const g = newGame(['lockdown','brushfire'], { answers0:[chooseType('Fire|Water')] });
+  const [p] = g.players;
+  p.active = mon(g,'Vaporeon',{energy:['Fire','Water','Grass']});
+  p.active.energy[1].energyType = 'Fire|Water';
+  await g.discardEnergyOfType(p, p.active, 'Fire', 1);
+  check('Typed discard offers matching multi-type Energy', p.discard[0].energyType === 'Fire|Water');
+}
+
 // ---------------- Classic ----------------
 for (const [water, other, expected] of [[3,0,30],[4,0,40],[5,0,50],[6,0,50],[4,1,50],[2,3,30]]) {
   const g=newGame(['lockdown','brushfire']);

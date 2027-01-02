@@ -3,6 +3,11 @@
 // Japanese Pokémon TCG terms (バトル場, ベンチ, サイド, きぜつ, トラッシュ, 特性, ワザ, サポート, グッズ, スタジアム…).
 
 export const STRINGS = {
+  'ui.directAttack': "バトルポケモンにワザを表示",
+  'ui.actionOptions': "選択肢",
+  'prompt.retreatEnergy': "{m}がにげるにはあと{n}個のエネルギーが必要です。トラッシュするカードを選んでください。",
+  'prompt.secondEnergy': "{m}のエネルギーをもう1枚トラッシュしますか？",
+  'prompt.benchCost': "どのベンチポケモンのエネルギーをトラッシュしますか？",
   'ui.myDiscard': "自分のトラッシュ",
   'ui.theirDiscard': "相手のトラッシュ",
   'ui.newestFirst': "新しい順",

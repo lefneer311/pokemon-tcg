@@ -538,7 +538,7 @@ export function installMega(Game, { Mon, shuffle, C, isBasic, MAX_BENCH }) {
       let bonus = 0;
       if (fx.discardSelfTimes) {
         const n = await this.pickNumber(p, 'drawN', Math.min(fx.discardSelfTimes.max, a.energy.length), 'prompt.q.discardSelfHowMany', { c: atk.name, n: fx.discardSelfTimes.n }, `How many Energy do you discard from this Pokémon (${fx.discardSelfTimes.n} damage each)?`, (k) => k);
-        p.discard.push(...a.energy.splice(-n || a.energy.length, n));
+        await this.discardEnergyOfType(p, a, null, n);
         bonus += fx.discardSelfTimes.n * n;
       }
       if (fx.returnEnergyBonus) {
