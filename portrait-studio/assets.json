@@ -11057,5 +11057,107 @@
     "sha256": "88ce49e349d870b4ab9e89cfda52385b4aaff59383ca7b43f056863e4d4a3b86",
     "status": "draft",
     "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren2-sheet3",
+    "path": "assets/ren2/sheet3.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-woodland"
+    ],
+    "sha256": "6768def184170c9769527fc7b2ded7fdaec42cd93d1d38279bdf3b4756d728d8",
+    "status": "draft",
+    "notes": "Ren collection, see reviews/ren.md for registration and limitations."
+  },
+  {
+    "id": "ren2-sheet4",
+    "path": "assets/ren2/sheet4.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-woodland"
+    ],
+    "sha256": "73c6a0ef2fa6211458bffd4655b61a38d42aab10b1c714757b7f4a0124fe0d1d",
+    "status": "draft",
+    "notes": "Ren collection, see reviews/ren.md for registration and limitations."
+  },
+  {
+    "id": "ren2-sheet5",
+    "path": "assets/ren2/sheet5.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-woodland"
+    ],
+    "sha256": "fa28465e16ae78cc82839ea56db1a7adeabdaf4fbcd240b0f8bcb347accfca3a",
+    "status": "draft",
+    "notes": "Ren collection, see reviews/ren.md for registration and limitations."
+  },
+  {
+    "id": "ren2-harbour",
+    "path": "assets/ren2/harbour.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-project",
+      "preview11-harbour-art"
+    ],
+    "sha256": "9a0558847c6ce1391fee680cbbfb26cb79007e693fe3db1a6dba05652aeaccf2",
+    "status": "draft",
+    "notes": "Ren collection, see reviews/ren.md for registration and limitations."
+  },
+  {
+    "id": "ren2-woodland",
+    "path": "assets/ren2/woodland.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-project",
+      "preview11-woodland-art"
+    ],
+    "sha256": "870d1a884712352243849a994aefca05a5468b518fa075db95f36b6dda8941d9",
+    "status": "draft",
+    "notes": "Ren collection, see reviews/ren.md for registration and limitations."
+  },
+  {
+    "id": "ren2-trail",
+    "path": "assets/ren2/trail.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-project",
+      "preview11-woodland-art",
+      "ren2-sheet3",
+      "ren2-sheet4",
+      "ren2-sheet5"
+    ],
+    "sha256": "efeb80be3d5fa9d26452192f14a2fed14a2c280da88a3689713e7943ac21afdc",
+    "status": "draft",
+    "notes": "Ren collection, see reviews/ren.md for registration and limitations."
+  },
+  {
+    "id": "ren2-port",
+    "path": "assets/ren2/port.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-project",
+      "preview11-harbour-art",
+      "ren2-sheet3",
+      "ren2-sheet4",
+      "ren2-sheet5"
+    ],
+    "sha256": "9a9e962028f8b7b069f47e3133ad0551f8ea9873d77d9240377ef9d4755e2c07",
+    "status": "draft",
+    "notes": "Ren collection, see reviews/ren.md for registration and limitations."
+  },
+  {
+    "id": "ren2-dusk",
+    "path": "assets/ren2/dusk.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-project",
+      "preview11-harbour-art",
+      "ren2-sheet3",
+      "ren2-sheet4",
+      "ren2-sheet5"
+    ],
+    "sha256": "20cb7a31f1e4684d6f585f2428d20ef8f349a2c55e92ea469dc4ae55eacbb2a6",
+    "status": "draft",
+    "notes": "Ren collection, see reviews/ren.md for registration and limitations."
   }
 ]

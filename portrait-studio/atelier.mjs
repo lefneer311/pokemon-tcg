@@ -1,4 +1,4 @@
-import {paintOption} from "./atelier-fit.mjs";
+import {paintOption,renPupils} from "./atelier-fit.mjs";
 import {decode,images,paintLayer} from "./layer-paint.mjs";
 import {initial,equipped,renEquipped} from "./choices.mjs";
 import {applyEyes,sizes,tilts,sizeNames,tiltNames} from "./eyes.mjs";
@@ -14,29 +14,29 @@ let id="noa",tab="Face";
 const scene=["scene","Backdrop",["Harbour","Woodland","Clear"],["harbour","woodland","transparent"]];
 const toggle=(key,label)=>[key,label,["Off","On"],[false,true]];
 function catalog(){
- const noa=id==="noa";
+ const ren=id==="ren",expanded=id==="noa"||ren;
  return {
   Face:[
-    ...(id==="ren"?[["lips","Expression",["Smile","Laugh"]]]:[]),
-    ...(noa?[["eyes","Eyes",["Classic","Focused","Bright","Dreamy"]],["brows","Brows",["Classic","Bold","Fine","Arch"]],["nose","Nose",["Classic","Button","Slim","Broad"]],["lips","Expression",["Smile","Grin","Smirk","Joy","Laugh"]]]:[]),
+    ...(expanded?[["eyes","Eyes",["Classic","Focused","Bright","Dreamy"]],["brows","Brows",["Classic","Bold","Fine","Arch"]],["nose","Nose",["Classic","Button","Slim","Broad"]],["lips","Expression",["Smile","Grin","Smirk","Joy","Laugh"]]]:[]),
     ["size","Eye size",sizes.map(n=>sizeNames[n]),sizes],["tilt","Eye tilt",tilts.map(n=>tiltNames[n]),tilts]],
-  Hair:id==="ren"?[["front","Front",["Waves","Windswept"]],["back","Length",["Short","Shag","Ponytail"]],toggle("pin","Feather pin")]:[
-    ...(noa?[["front","Front",["Curls","Side sweep","Bangs"]],["back","Back & length",["Crop","Bob","Long waves"]],["pin","Clip",["None","Daisy","Star","Heart"]]]:[]),
+  Hair:[
+    ...(ren?[["front","Front",["Waves","Windswept","Quiff"]],["back","Length",["Short","Shag","Ponytail","Cascade"]],["pin","Clip",["None","Feather","Compass","Laurel"]]]:expanded?[["front","Front",["Curls","Side sweep","Bangs"]],["back","Back & length",["Crop","Bob","Long waves"]],["pin","Clip",["None","Daisy","Star","Heart"]]]:[]),
     ["hair","Extension",["None","Braid","Ribbon braid"],["waves","braid","bow"]],toggle("fringe","Loose curl")],
   Outfit:[["outfit","Layers",["Shirt","Vest","Coat","All layers"],["shirt","vest","coat","ensemble"]]],
-  Details:[toggle("glasses","Glasses"),...(noa?[["frame","Shape",["Round","Soft square"],["round","soft"]],["frameSize","Frame size",sizes.map(n=>sizeNames[n]),sizes],["jewel","Pendant",["Drop","Sun","Moon"]],["ear","Earrings",["Jade","Pearl","Star","Leaf"]]]:[]),
+  Details:[toggle("glasses","Glasses"),...(expanded?[["frame","Shape",["Round","Soft square"],["round","soft"]],["frameSize","Frame size",sizes.map(n=>sizeNames[n]),sizes],["jewel","Pendant",["Drop","Sun","Moon"]],["ear","Earrings",[ren?"Hoop":"Jade",ren?"Turquoise":"Pearl","Star","Leaf"]]]:[]),
     toggle("chain","Necklace"),toggle("left","Left earring"),toggle("right","Right earring")],
   Colors:[]
  };
 }
 function defaults(){
  const state=initial(art[id]);
- return {...state,colors:state.colors.slice(),eyes:0,brows:0,nose:0,lips:0,front:0,back:id==="ren"?1:0,pin:id==="ren"?true:0,ear:0,jewel:0};
+ return {...state,colors:state.colors.slice(),eyes:0,brows:0,nose:0,lips:0,front:0,back:id==="ren"?1:0,pin:0,...(id==="ren"?{pin:1,frame:"soft",frameSize:100,hair:"waves",fringe:false}:{}),ear:0,jewel:0};
 }
 function draw(){
  const p=art[id],s=looks[id],noa=id==="noa";
- const ids=id==="ren"?renEquipped(s):equipped({...s,expression:s.lips===4?"laugh":"smile"});
+ const ids=id==="ren"?renEquipped({...s,lips:s.lips===4,pin:s.pin===1}):equipped({...s,expression:s.lips===4?"laugh":"smile"});
  const layers=applyEyes(p,s.size,s.tilt).layers.filter((l,i)=>{
+   if(id==="ren"&&l.name.includes(".eye-"))l.x=renPupils[Number(l.name.endsWith("-r.png"))];
    images.set(l,images.get(p.layers[i]));
    return ids.has(l.name.split(".")[2]);
  });
@@ -46,10 +46,20 @@ function draw(){
  const active=new Set(layers.map(l=>l.approval?.sha256).filter(Boolean));
  for(const layer of [...layers.filter(l=>l.behind),p.doll,...layers.filter(l=>!l.behind)]){
    const role=layer===p.doll?"skin":layer.name.split(".")[2];
+   if(id==="ren"&&role==="nose"&&s.hair!=="waves"){
+     const plait=document.createElement("canvas");
+     plait.width=plait.height=1254;
+     paintOption(plait.getContext("2d"),sheets,"plait",s,s.colors,images.get(p.doll),()=>{});
+     ctx.save();ctx.shadowColor="#33130788";ctx.shadowBlur=6;ctx.shadowOffsetY=5;
+     ctx.drawImage(plait,0,0);ctx.restore();
+   }
    if(noa&&paintOption(ctx,sheets,role,s,s.colors,images.get(p.doll)))continue;
-   paintLayer(ctx,layer,p.doll,active,palette);
+   const paint=(g=ctx)=>paintLayer(g,layer,p.doll,active,palette);
+   if(id==="ren"&&paintOption(ctx,sheets,role,s,s.colors,images.get(p.doll),paint))continue;
+   paint();
  }
  if(noa)paintOption(ctx,sheets,"clip",s,s.colors);
+ if(id==="ren")paintOption(ctx,sheets,"extras",s,s.colors,null,()=>{});
 }
 function button(parent,text,fn,on){
  const b=document.createElement("button");b.textContent=text;b.onclick=fn;
@@ -90,7 +100,7 @@ function refresh(){
  $("status").textContent=names[id]+"  ·  1254 × 1254  ·  "+(s.scene==="transparent"?"Transparent":s.scene);
 }
 async function start(){
- await Promise.all([0,1,2].map(async i=>sheets[i]=await picture("sheet"+i)));
+ await Promise.all([0,1,2,3,4,5].map(async i=>sheets[i]=await picture("sheet"+i)));
  for(const k of ["harbour","woodland"])photos[k]=await picture(k);
  for(const key of Object.keys(names)){
    id=key;
@@ -102,6 +112,10 @@ async function start(){
    if(id==="noa")Object.assign(looks[id],{front:1,back:2,hair:"waves",pin:1,eyes:1,brows:2,lips:1,nose:1,ear:1,jewel:1,fringe:false,glasses:false});
    try{
      const saved=JSON.parse(localStorage.getItem("academy.look.1."+id));
+     if(id==="ren"&&typeof saved?.pin==="boolean"){
+       saved.pin=Number(saved.pin);saved.lips=saved.lips?4:0;
+       saved.fringe=false;saved.hair="waves";
+     }
      if(saved){
        const s=defaults();
        for(const group of [scene,...Object.values(catalog()).flat()]){

@@ -443,11 +443,51 @@ def atelier_check(p, url):
         page.locator("#export").click()
     assert export.value.path().read_bytes() == (ROOT / "assets/atelier/dawn.png").read_bytes()
     hit("Ren")
-    check("../ren/harbour")
-    hit("Woodland","Laugh","Hair","Ponytail","Windswept","Off","Details")
+    check("../ren2/harbour")
+    hit("Woodland","Laugh","Hair","Ponytail","Windswept")
+    page.get_by_role("button", name="None", exact=True).first.click()
+    hit("Details")
     page.get_by_role("button", name="Off", exact=True).first.click()
     hit("Outfit","Vest")
-    check("../ren/woodland")
+    check("../ren2/woodland")
+    hit("Face","Bright","Fine","Button","Joy","Hair","Quiff","Cascade","Laurel","Ribbon braid","On","Details","Round","Sun","Leaf")
+    check("../ren2/trail")
+    hit("Save look")
+    page.reload()
+    page.wait_for_selector("#dolls button")
+    hit("Ren")
+    check("../ren2/trail")
+    hit("Face","Focused","Arch","Slim","Smirk","Hair","Waves","Shag","Compass","Braid","Off",
+        "Details","Soft square","Small","Moon","Star","Outfit","Shirt","Harbour")
+    check("../ren2/port")
+    hit("Face","Dreamy","Bold","Broad","Grin","Hair","Windswept","Short","Details","Round",
+        "Large","Turquoise","Outfit","Coat")
+    check("../ren2/dusk")
+    hit("Reset","Details")
+    page.get_by_role("button", name="Off", exact=True).first.click()
+    hit("Face")
+    # Measure the rendered green irises, independent of the fitted source pivots.
+    for style in ["Classic","Focused","Bright","Dreamy"]:
+        page.get_by_role("button", name=style, exact=True).first.click()
+        for size in ["Small","Medium","Large"]:
+            hit(size)
+            for angle in ["Lowered","Natural","Raised","High"]:
+                hit(angle)
+                centers = page.locator("#portrait").evaluate("""canvas => {
+                    const ctx = canvas.getContext("2d");
+                    return [503,714].map(x => {
+                        const a = ctx.getImageData(x-60,420,120,80).data;
+                        let sum=0, count=0;
+                        for(let i=0;i<a.length;i+=4){
+                            if(a[i+1]>a[i]+5 && a[i+1]>a[i+2]+8 && a[i+1]>40){
+                                sum+=x-60+(i/4)%120;
+                                count++;
+                            }
+                        }
+                        return count>120 ? sum/count : null;
+                    });
+                }""")
+                assert all(c is not None and abs(c-x)<10 for c,x in zip(centers,[503,714])), (style,size,angle,centers)
     assert not errors, errors
     browser.close()
 

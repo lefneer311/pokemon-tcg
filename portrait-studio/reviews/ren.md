@@ -2,6 +2,20 @@
 
 Autonomous review draft for Trainer Studio. Choose Ren in the [standalone build](../Trainer-Studio.html). Noa remains the opening example. Ren has a separate save slot. No game changes, independent sign-off or production promotion.
 
+## Trainer Studio collection · revision 2
+
+Compare [original eyes](../assets/ren/woodland.png) with [revised eyes](../assets/ren2/woodland.png) or compare the [original](../assets/ren/harbour.png) and [revised](../assets/ren2/harbour.png) frames. The native eye pivots move from 483 and 734 to 503 and 714 at y 459. The original pixels still rotate and scale about their own pupils. The new front-facing pairs use the same output contacts. This is a studio fit override only. The r1 project, its landmark file, source doll and garments are unchanged.
+
+| Full-size look | Selection |
+| --- | --- |
+| [Trail](../assets/ren2/trail.png) | Bright eyes, fine brows, button nose, joy, quiff, cascade, curl, ribbon braid, laurel, round frames, sun and leaves |
+| [Port](../assets/ren2/port.png) | Focused eyes, arch, slim nose, smirk, waves, shag, compass, braid, small soft squares, moon and stars |
+| [Dusk](../assets/ren2/dusk.png) | Dreamy eyes, bold brows, broad nose, grin, windswept crop, braid, large rounds and turquoise |
+
+Three transparent source sheets generated for Ren use the r1 woodland view as reference. See [face](../assets/ren2/sheet3.png), [hair](../assets/ren2/sheet4.png) and [metalwork](../assets/ren2/sheet5.png). Fitting is in atelier-fit.mjs. The first round frames had clipped rims and the plait covered an earring. Revised the rim mask, attached separate temples and occluded the root behind the jaw before painting the earrings. Inspect the braid transition and clip depth across fringes. The browser check compares five full renders and samples iris position for four styles at three sizes and four angles. These checks do not cover every outfit and accessory permutation. The matrix below belongs only to the earlier draft.
+
+## Original draft · revision 1
+
 | Native portrait | What to inspect |
 | --- | --- |
 | [Harbour](../assets/ren/harbour.png) | Smile, glasses at the temples, feather against the swept hair, raised collar and knit |
