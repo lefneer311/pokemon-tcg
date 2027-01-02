@@ -10467,5 +10467,98 @@
     "sha256": "8cb7c9e321899ebfefb0f863d7f9f1066804a2ae04af02b4d821ab0bbc4d0637",
     "status": "draft",
     "notes": "Noa autonomous draft 01. See reviews/noa.md for sources and outstanding inspection."
+  },
+  {
+    "id": "atelier-sheet0",
+    "path": "assets/atelier/sheet0.png",
+    "origin": "derived",
+    "inputs": [
+      "noa-woodland"
+    ],
+    "sha256": "78df1d87959d975ee4ef1f2d36904863099e752453485dcd5e4cf74f716effaf",
+    "status": "draft",
+    "notes": "New painted Noa options with Noa’s woodland portrait as style reference. See reviews/atelier.md."
+  },
+  {
+    "id": "atelier-sheet1",
+    "path": "assets/atelier/sheet1.png",
+    "origin": "derived",
+    "inputs": [
+      "noa-woodland"
+    ],
+    "sha256": "fc211eeed45646c284080dcf0f93e788117bc8dec3c65e3e2637b08f87fd9095",
+    "status": "draft",
+    "notes": "New painted Noa options with Noa’s woodland portrait as style reference. See reviews/atelier.md."
+  },
+  {
+    "id": "atelier-sheet2",
+    "path": "assets/atelier/sheet2.png",
+    "origin": "derived",
+    "inputs": [
+      "noa-woodland"
+    ],
+    "sha256": "f96420e067a54f86f3a21cf1f7dbddaf767d8830661e885699dd313339d292d5",
+    "status": "draft",
+    "notes": "New painted Noa options with Noa’s woodland portrait as style reference. See reviews/atelier.md."
+  },
+  {
+    "id": "atelier-sunrise",
+    "path": "assets/atelier/sunrise.png",
+    "origin": "derived",
+    "inputs": [
+      "noa-project",
+      "atelier-sheet0",
+      "atelier-sheet1",
+      "atelier-sheet2",
+      "preview11-harbour-art"
+    ],
+    "sha256": "85b7c0d51fddbe2af2e27b0452f7389c36855633928f37ea6d0fc90cd32d4161",
+    "status": "draft",
+    "notes": "Trainer Studio browser render. See reviews/atelier.md."
+  },
+  {
+    "id": "atelier-moonrise",
+    "path": "assets/atelier/moonrise.png",
+    "origin": "derived",
+    "inputs": [
+      "noa-project",
+      "atelier-sheet0",
+      "atelier-sheet1",
+      "atelier-sheet2",
+      "preview11-woodland-art"
+    ],
+    "sha256": "a857b39dbf0ee654211d92192b9de0f64d5000bc7efb66195f4f63439f06bfcc",
+    "status": "draft",
+    "notes": "Trainer Studio browser render. See reviews/atelier.md."
+  },
+  {
+    "id": "atelier-dawn",
+    "path": "assets/atelier/dawn.png",
+    "origin": "derived",
+    "inputs": [
+      "noa-project",
+      "atelier-sheet0",
+      "atelier-sheet1",
+      "atelier-sheet2",
+      "preview11-woodland-art"
+    ],
+    "sha256": "489df35bafacdd34e3f956b154cda74ae9d2364f40bdbf9fe4aa449818ff04b5",
+    "status": "draft",
+    "notes": "Trainer Studio browser render. See reviews/atelier.md."
+  },
+  {
+    "id": "atelier-look",
+    "path": "assets/atelier/look.png",
+    "origin": "derived",
+    "inputs": [
+      "noa-project",
+      "atelier-sheet0",
+      "atelier-sheet1",
+      "atelier-sheet2",
+      "preview11-harbour-art"
+    ],
+    "sha256": "53b0963b9f736cd0e489a04a7e299c941c279878b78ba7616809262face57db1",
+    "status": "draft",
+    "notes": "Trainer Studio browser render. See reviews/atelier.md."
   }
 ]

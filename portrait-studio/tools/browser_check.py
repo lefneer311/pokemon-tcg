@@ -405,6 +405,47 @@ def study_check(p, url):
     browser.close()
 
 
+def atelier_check(p, url):
+    browser = p.chromium.launch(executable_path=shutil.which("chromium"))
+    page = browser.new_page(viewport={"width": 1320, "height": 910})
+    page.set_default_timeout(120000)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(url + "atelier.html")
+    page.wait_for_selector("#dolls button")
+
+    def hit(*labels):
+        for label in labels:
+            page.get_by_role("button", name=label, exact=True).click()
+
+    def check(name):
+        encoded = page.locator("#portrait").evaluate("c=>c.toDataURL().split(',')[1]")
+        assert base64.b64decode(encoded) == (ROOT / "assets/atelier" / (name + ".png")).read_bytes(), name
+
+    check("sunrise")
+    hit("Bright", "Arch", "Slim", "Joy", "Hair", "Bangs", "Bob", "Star",
+        "Details", "Moon", "Leaf", "Outfit", "Vest", "Woodland")
+    check("moonrise")
+    hit("Face", "Dreamy", "Bold", "Broad", "Smirk", "Hair", "Curls", "Crop",
+        "Heart", "Details", "Star")
+    check("dawn")
+    hit("Lark", "Relaxed", "Noa", "Save look", "Reset", "Undo")
+    check("dawn")
+    hit("Face", "Bright")
+    for size in ["Small", "Medium", "Large"]:
+        hit(size)
+        for tilt in ["Lowered", "Natural", "Raised", "High"]:
+            hit(tilt)
+    page.reload()
+    page.wait_for_selector("#dolls button")
+    check("dawn")
+    with page.expect_download() as export:
+        page.locator("#export").click()
+    assert export.value.path().read_bytes() == (ROOT / "assets/atelier/dawn.png").read_bytes()
+    assert not errors, errors
+    browser.close()
+
+
 if __name__ == "__main__":
     server=subprocess.Popen(["node", "serve.mjs", "0"],cwd=ROOT,stdout=subprocess.PIPE,text=True)
     try:
@@ -413,6 +454,7 @@ if __name__ == "__main__":
             run(playwright, url)
             player_check(playwright, url)
             study_check(playwright, url)
+            atelier_check(playwright, url)
         print("Browser checks passed")
     finally:
         server.terminate()
