@@ -303,7 +303,9 @@ export async function activate(g,p,m,k) {
       await g.handleKOs(p);
       if (p.discard.includes(electrode)) {
         take(p.discard,electrode);
-        dst.energy.push({...electrode,buzz:type,kind:'energy',energyType:type,provides:2,special:'buzz'});
+        const energy={...electrode,buzz:type,kind:'energy',energyType:type,provides:2,special:'buzz'};
+        await g.hooks.onAttach?.({p:p.idx,mon:dst.id,card:energy});
+        dst.energy.push(energy);
       }
       break;
     }

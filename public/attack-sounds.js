@@ -19,3 +19,12 @@ export function hitSound({n, notes}, type, name='', move='') {
   if (type === 'Colorless' && /wing|gust|wind|fly/i.test(move)) return 'gust';
   return sounds[type] || 'hit';
 }
+
+// Multiplayer attachment events carry a public card reference. Buzzap's
+// chosen Energy type belongs to the instance, not the printed Electrode.
+const energyTypes = new Set(['Grass','Fire','Water','Lightning','Psychic','Fighting','Colorless','Darkness','Metal']);
+export function attachmentSound(card, definitions) {
+  const type = card.buzz || card.energyType || definitions[card.id]?.energyType;
+  if (energyTypes.has(type)) return 'energy-' + type.toLowerCase();
+  return type?.includes('|') ? 'energy-multi' : 'card';
+}

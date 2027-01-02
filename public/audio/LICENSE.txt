@@ -3,7 +3,7 @@ Rocket Relay, Hidden Grove, Turning Tide, Final Round, Fernlight Café, Island F
 Voltage Rush, Sparring Partners, Prism Pursuit, Faultline March, Racing Ripples, Circuit Breaker,
 Petal Dance, Smoke and Shadows, Parallax, Caldera Run, Bedrock Crown, Thunderhead, Whiteout,
 Sunfall, Singularity, Glacier Palace, Iron Resolve, Willow Lanterns, Wings of Valor,
-Laurel Summit, thirteen league introductions, sixteen combat effects, Arena, Card, Coin, Evolve, Hit, Prize, Victory and Finish
+Laurel Summit, thirteen league introductions, ten Energy attachment effects, sixteen combat effects, Arena, Card, Coin, Evolve, Hit, Prize, Victory and Finish
 are original synthesized audio files created for this project. No samples or
 third-party recordings were used.
 

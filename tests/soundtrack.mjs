@@ -134,3 +134,19 @@ await introTrack.play();
 assert.equal(source.offset,0);
 assert.notEqual(openingSource,source);
 console.log('Gym cues and type-specific combat sounds passed');
+
+const {attachmentSound}=await import('../public/attack-sounds.js');
+const {CARDS,DECKS,loadDeck}=await import('../public/cards.js');
+for(const id of Object.keys(DECKS)) await loadDeck(id);
+const attachments=new Set();
+for(const card of Object.values(CARDS).filter(c=>c.kind==='energy')) {
+  const sound='energy-'+(card.energyType.includes('|')?'multi':card.energyType.toLowerCase());
+  assert.equal(attachmentSound(card,CARDS),sound);
+  assert.equal(attachmentSound({id:card.id,uid:1},CARDS),sound);
+  attachments.add(sound);
+}
+assert.equal(attachments.size,10);
+for(const sound of attachments) await access('public/audio/'+sound+'.mp3');
+assert.equal(attachmentSound({id:'base1-21',buzz:'Water'},CARDS),'energy-water');
+assert.equal(attachmentSound({id:'base1-80'},CARDS),'card');
+console.log('Energy attachment sounds passed for local and network card references');

@@ -1,4 +1,4 @@
-import { hitSound } from './attack-sounds.js';
+import { hitSound, attachmentSound } from './attack-sounds.js';
 import { entrance, showEntrance } from './entrance.js';
 import { watchNotices } from './notices.js';
 import { equipment, trainerKit } from './playmat.js';
@@ -2503,7 +2503,11 @@ function gameHooks(myGame) {
       attack = info;
       return arenaOpen(info);
     },
-    onAttach: withCue('card', onAttach),
+    onAttach: info => {
+      if (myGame !== gameId) return stale();
+      cue(attachmentSound(info.card, CARDS));
+      return onAttach(info);
+    },
     onEvolve: withCue('evolve', onEvolve),
     onBench: (info) => {
       if (myGame !== gameId) return;

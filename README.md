@@ -514,7 +514,9 @@ only to your opponent, with a three-second cooldown and no chat history.
 Select **Mute opponent stickers** in the picker to hide them for this match.
 
 Select **Audio** on the Arcade or Story Mode screen to control menu music,
-match music and sound effects independently. Arcade and Story Mode have
+match music and sound effects independently. Energy attachments have a short
+sound for each type, with a layered sound for multi-type cards. These cues
+follow the sound effects setting even when animations are disabled. Arcade and Story Mode have
 separate looping themes. Browsers may require a click or keypress before
 playing audio. Menu music initially follows your saved match music preference. Turning match music on in the Audio
 panel previews the track until the panel closes. Saved browser preferences,
