@@ -142,7 +142,7 @@ export const STRINGS = {
   'fx.healAll': 'Removes all damage from this Pokémon.',
   'fx.healIfDamage': 'If it does any damage, remove 10 damage from this Pokémon.',
   'fx.shieldAll': 'During the opponent’s next turn, their attacks do nothing at all to it: no damage and no effects.',
-  'fx.harden': 'During the opponent’s next turn, any attack that would do 30 damage or less to it does nothing.',
+  'fx.harden': 'During the opponent’s next turn, prevent damage of 30 or less after Weakness and Resistance. Higher damage and other attack effects still apply.',
   'fx.flipShield': 'Flip a coin. Heads: it takes no damage during the opponent’s next turn.',
   'fx.benchAll': 'It also does {n} damage to every Benched Pokémon on both sides, including your own.',
   'fx.oncePerPlay': 'You can use it only once while this Pokémon stays in play.',

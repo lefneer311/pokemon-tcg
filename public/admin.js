@@ -1,4 +1,4 @@
-import {loadPortraits,poster,roundButtons,stages,svgUrl,zoomPoster} from './cup-art.js';
+import {loadPortraits,poster,roundButtons,stageNames,svgUrl,zoomPoster} from './cup-art.js';
 const $ = id => document.getElementById(id);
 import {fields,defaults} from './rematches.js';
 function showRules(rules) {
@@ -15,6 +15,12 @@ $('rematch-rules').onsubmit=e=>{
   const rules=Object.fromEntries([...new FormData(e.target)].map(([k,v])=>[k,Number(v)]));
   request('rematchRules',{rules});
 };
+const spectatorForm=$('spectator-settings');
+spectatorForm.onsubmit=e=>{
+  e.preventDefault();
+  const {enabled,delay,limit}=spectatorForm.elements;
+  request('spectators',{settings:{enabled:enabled.checked,delay:delay.valueAsNumber,limit:limit.valueAsNumber}});
+};
 const balances = [...document.querySelectorAll('#tickets input')];
 const setup = $('setup');
 const editor = $('editor'), login = $('login');
@@ -23,7 +29,50 @@ function message(text, error=false) {
   $('status').textContent = text;
   $('status').classList.toggle('error',error);
 }
+let activityVersion=0, activityTimer;
+function stopActivity() {
+  ++activityVersion;
+  clearTimeout(activityTimer);
+  $('activity').hidden=true;
+  $('activity-list').replaceChildren();
+  $('activity-updated').textContent='';
+  $('activity-summary').textContent='Checking activity…';
+}
+async function refreshActivity(version) {
+  try {
+    const res=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json','X-TCG-Admin':'1'},
+      body:JSON.stringify({op:'activity'}),signal:AbortSignal.timeout(8000)});
+    const data=await res.json();
+    if(version!==activityVersion) return;
+    if(res.status===401) { signOut(); message('Session expired. Sign in again.',true); return; }
+    if(!res.ok || !Array.isArray(data.players)) throw Error();
+    const labels={menu:'In menu',match:'In match',multiplayer:'In multiplayer match'};
+    const busy=data.players.filter(player=>player.mode!=='menu').length;
+    $('activity-list').replaceChildren(...data.players.map(player=>{
+      const row=document.createElement('div');
+      row.className=player.mode;
+      for(const value of [player.name,labels[player.mode],player.seconds>=15?'Last seen':player.attention,player.seconds+'s ago']) {
+        const cell=document.createElement('span');
+        cell.textContent=value;
+        row.append(cell);
+      }
+      return row;
+    }));
+    $('activity-updated').textContent='Checked '+new Date().toLocaleTimeString();
+    $('activity-summary').classList.toggle('error',busy>0);
+    $('activity-summary').textContent=busy
+      ? 'Hold updates · '+busy+' of '+data.players.length+' in matches'
+      : data.players.length ? data.players.length+' in menu · No matches reported' : 'No recent players reported';
+  } catch {
+    if(version!==activityVersion) return;
+    $('activity-summary').classList.add('error');
+    $('activity-summary').textContent='Activity unavailable · Match status unknown. Retrying…';
+    $('activity-list').replaceChildren();
+  }
+  if(version===activityVersion) activityTimer=setTimeout(()=>refreshActivity(version),5000);
+}
 function signOut() {
+  stopActivity();
   viewAdmin(false);
   $('admin-views').hidden=true;
   setup.reset();
@@ -102,6 +151,13 @@ async function request(op, fields={}) {
       message(fields.recipient==='*' ? 'Notice sent to '+data.sent+' accounts and active arcade guests.' : 'Notice sent to '+fields.recipient+'.');
       return;
     }
+    if(op==='spectators') return message('Spectator settings saved.');
+    if(data.spectators && ['login','list'].includes(op)) {
+      const {enabled,delay,limit}=spectatorForm.elements;
+      enabled.checked=data.spectators.enabled;
+      delay.value=data.spectators.delay;
+      limit.value=data.spectators.limit;
+    }
     if (op==='bugReports') {
       const list=$('report-list');
       if (!fields.before) list.replaceChildren();
@@ -140,6 +196,10 @@ async function request(op, fields={}) {
     if (op==='rematchRules') {
       message('Saved gym cooldowns and daily bonuses.');
       return;
+    }
+    if ($('activity').hidden) {
+      $('activity').hidden=false;
+      refreshActivity(activityVersion);
     }
     players = data.users;
     const target=$('recipient').value;
@@ -243,7 +303,7 @@ async function watchTournament(version) {
     if(!t.id) live.textContent='No tournament in progress.';
     else {
       const games=t.rounds.at(-1)||[];
-      const phase=t.phase==='Battle'?stages[t.rounds.length-1]:t.phase;
+      const phase=t.phase==='Battle'?stageNames(t)[t.rounds.length-1]:t.phase;
       const progress=t.phase==='Draft'?`Pack ${1+Math.floor(t.step/11)} of 4 · Pick ${1+t.step%11} of 11 · ${t.confirmed}/${t.humans} confirmed`:
         t.phase==='Build'?`${t.confirmed}/${t.humans} decks locked`:
         games.length?`${games.filter(g=>g.winner!=null).length}/${games.length} matches decided`:
@@ -253,7 +313,7 @@ async function watchTournament(version) {
         ${games.length?'<button id="view-bracket" aria-label="Enlarge tournament bracket"></button>':''}
         <h2>${t.podium?'Final placements':'Live standings'}</h2>
         <p>Active players are ordered by wins, then prizes taken. Places are awarded by elimination round.</p>
-        <table><thead><tr><th>Place</th><th>Trainer</th><th>Wins</th><th>Prizes</th><th>Status</th></tr></thead><tbody></tbody></table>`;
+        <table><thead><tr><th>Place</th><th>Trainer</th><th>Wins</th><th>Losses</th><th>Prizes</th><th>Status</th></tr></thead><tbody></tbody></table>`;
       if(games.length) {
         const img=new Image();
         loadPortraits().then(()=>{ if(img.isConnected) img.src=svgUrl(poster(t)); });
@@ -264,11 +324,11 @@ async function watchTournament(version) {
       }
       for(const row of t.standings) {
         const game=games.find(g=>g.seats.includes(row.seat));
-        const state=row.place?row.place===1?'Champion':'Placed':!game?phase:
-          game.winner!=null?game.winner===row.seat?'Advanced':'Bronze playoff':
+        const state=row.place?row.place===1?'Champion':'Placed':!game?(t.doubleElimination && games.length?'Waiting':phase):
+          game.winner!=null?game.winner===row.seat?'Advanced':t.doubleElimination?'One loss':'Bronze playoff':
           game.joined.length===2?'Playing':game.joined.includes(row.seat)?'Ready':'Awaiting player';
         const tr=live.querySelector('tbody').insertRow();
-        for(const value of [row.place||'—',row.label+(row.bot?' · CPU':''),row.wins,row.prizes,state]) tr.insertCell().textContent=value;
+        for(const value of [row.place||'—',row.label+(row.bot?' · CPU':''),row.wins,row.losses,row.prizes,state]) tr.insertCell().textContent=value;
       }
       if(active) {
         const deadline=Date.now()+t.end-t.now;

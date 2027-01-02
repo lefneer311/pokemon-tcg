@@ -1,6 +1,12 @@
 // A manual popover stays above the playmat without stopping timed turns.
 // Attach it inside the active modal so its button remains interactive.
-export function watchNotices() {
+export function watchNotices(activity) {
+  // One opaque ID per page, including on LAN origins without randomUUID.
+  const tab=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+  let lastInput=Date.now();
+  const touch=()=>{ lastInput=Date.now(); };
+  for (const event of ['pointerdown','keydown','wheel']) window.addEventListener(event,touch,{passive:true});
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) touch(); });
   const box=document.createElement('aside');
   box.id='academy-notice';
   box.setAttribute('aria-label','Administrator notice');
@@ -27,7 +33,8 @@ export function watchNotices() {
     button.disabled=true;
     try {
       const response=await fetch('/api/story',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({op:'notices',after:cursor,ack}),signal:AbortSignal.timeout(8000)});
+        body:JSON.stringify({op:'notices',after:cursor,ack,
+          presence:{tab,mode:activity(),hidden:document.hidden,idle:Date.now()-lastInput>=120000}}),signal:AbortSignal.timeout(8000)});
       if(!response.ok) throw Error('Notice service unavailable');
       const {account,notice,cursor:latest}=await response.json();
       if(dirty) return;

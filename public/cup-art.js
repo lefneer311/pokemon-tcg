@@ -21,12 +21,39 @@ const gold='#ffda68';
 const white='#f5f8ff';
 export const stages=['Round 1','Round 2','Semifinals','Finals'];
 
+export function stageNames(t) {
+  if(!t.doubleElimination) return stages;
+  const names=['Upper 1','Upper 2 + Lower 1','Lower 2','Upper SF + Lower 3','Lower 4','Upper final + Lower 5','Lower final','Grand final'];
+  if(t.rounds.length===9) names.push('Reset final');
+  return names;
+}
+
+export function matchStatus(game) {
+  if(game.winner!=null) return game.reason || 'Complete';
+  if(game.joined.length===2) return 'Playing';
+  return game.joined.length ? 'Waiting for opponent' : 'Waiting for players';
+}
+
+export function roundProgress(games) {
+  if(!games?.length) return 'Upcoming';
+  const done=games.filter(g=>g.winner!=null).length;
+  if(done===games.length) return 'Complete';
+  return done+' of '+games.length+' complete';
+}
+
 export function standings(t) {
-  const rows=t.roster.map(({label,bot},seat)=>({seat,label,bot,wins:0,prizes:0,place:null}));
+  const rows=t.roster.map(({label,bot},seat)=>({seat,label,bot,wins:0,losses:0,prizes:0,place:null}));
   t.rounds.forEach((games,n)=>games.forEach(g=>{
     g.seats.forEach((seat,i)=>rows[seat].prizes+=g.score[i]);
     if(g.winner==null) return;
     rows[g.winner].wins++;
+    const loser=rows[g.loser];
+    loser.losses++;
+    if(t.doubleElimination) {
+      if(loser.losses===2) loser.place=[null,13,9,7,5,4,3,2,2][n];
+      if(t.podium?.[0]===g.winner) rows[g.winner].place=1;
+      return;
+    }
     if(n<2) rows[g.loser].place=n===0?9:5;
     if(n===3) {
       const place=games[0]===g?1:3;
@@ -85,14 +112,15 @@ export function poster(t,scale=1) {
   let body=text(30,44,mark+'   TCG ACADEMY     /     '+t.mode.toUpperCase(),28,accent)+
     text(30,75,day+'     •     Scores show prizes taken     •     Highlighted trainers advanced or won',17);
   let paths='', previous=new Map();
-  stages.forEach((stage,n)=>{
+  const names=stageNames(t);
+  names.forEach((stage,n)=>{
     const x=30+375*n, games=t.rounds[n]||[], outputs=new Map();
-    body+=text(x,119,stage.toUpperCase(),20,accent);
+    body+=text(x,119,stage.toUpperCase(),20,accent,330);
     if(!games.length) body+=text(x,166,'Awaiting results',17,'#96a9cf');
     games.forEach((g,j)=>{
-      const y=140+(n===3?j*220:((j+.5)*2**n-.5)*120);
-      const status=g.reason || (g.joined.length===2?'Playing':g.joined.length?'Waiting for opponent':'Waiting');
-      const title=n===3?(j?'BRONZE':'CHAMPIONSHIP'):'MATCH '+(j+1);
+      const y=140+(t.doubleElimination?j*120:n===3?j*220:((j+.5)*2**n-.5)*120);
+      const status=matchStatus(g);
+      const title=t.doubleElimination?g.stage.toUpperCase()+' · '+(j+1):n===3?(j?'BRONZE':'CHAMPIONSHIP'):'MATCH '+(j+1);
       body+=rect(x,y,330,110,'#0a1831')+text(x+12,y+19,title+'   /   '+status,13,accent);
       g.seats.forEach((seat,k)=>{
         const p=t.roster[seat], top=y+26+41*k, won=g.winner===seat;
@@ -107,19 +135,20 @@ export function poster(t,scale=1) {
     });
     previous=outputs;
   });
-  if(t.podium) body+=text(1155,581,'★  PODIUM',21,gold)+podium(t,1155,603);
-  return sheet(t,1520,1120,paths+body,scale);
+  const last=30+375*(names.length-1);
+  if(t.podium) body+=text(last,581,'★  PODIUM',21,gold)+podium(t,last,603);
+  return sheet(t,375*names.length+20,1120,paths+body,scale);
 }
 
 // Round scorecards use larger trainer portraits than the full bracket.
 export function roundPoster(t,n) {
   const games=t.rounds[n];
   const [,accent,mark]=themes[t.mode];
-  let content=text(28,48,mark+'   '+t.mode.toUpperCase()+'     /     '+stages[n].toUpperCase(),29,accent);
+  let content=text(28,48,mark+'   '+t.mode.toUpperCase()+'     /     '+stageNames(t)[n].toUpperCase(),29,accent);
   games.forEach((game,i)=>{
     const y=80+i*132;
-    const title=n===3?(i?'BRONZE PLAYOFF':'CHAMPIONSHIP'):'MATCH '+(i+1);
-    content+=rect(20,y,920,120,'#0c1c38')+text(42,y+26,title+'     •     '+(game.reason||'In progress'),15,accent);
+    const title=game.stage?game.stage.toUpperCase():n===3?(i?'BRONZE PLAYOFF':'CHAMPIONSHIP'):'MATCH '+(i+1);
+    content+=rect(20,y,920,120,'#0c1c38')+text(42,y+26,title+'     •     '+matchStatus(game),15,accent);
     game.seats.forEach((seat,k)=>{
       const x=34+459*k,p=t.roster[seat],won=game.winner===seat;
       content+=rect(x,y+36,432,74,won?gold:'#243c62')+portrait(p,seat,x+4,y+39,68)+
@@ -136,7 +165,7 @@ export function roundButtons(t) {
   bar.className='cup-rounds';
   t.rounds.forEach((_,n)=>{
     const b=document.createElement('button');
-    b.textContent=stages[n];
+    b.textContent=stageNames(t)[n];
     b.onclick=()=>zoomPoster(roundPoster(t,n));
     bar.append(b);
   });
@@ -157,4 +186,5 @@ export function zoomPoster(svg) {
   dialog.onclose=()=>dialog.remove();
   document.body.append(dialog);
   dialog.showModal();
+  return image;
 }

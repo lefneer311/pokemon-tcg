@@ -1,6 +1,19 @@
-import {loadPortraits,poster,roundButtons,svgUrl,zoomPoster,stages as rounds} from './cup-art.js';
+import {loadPortraits,poster,roundPoster,roundProgress,matchStatus,svgUrl,zoomPoster,stageNames} from './cup-art.js';
 import {CARDS,DECKS} from './cards.js';
 import {stock,deckError} from './kanto.js';
+
+import {spectate} from './spectator.js';
+
+function watchList(request,list,items) {
+  list.replaceChildren();
+  if(!items.length) list.textContent='No matches available yet.';
+  for(const item of items) {
+    const button=document.createElement('button');
+    button.textContent=item.title?'Replay · '+item.title:item.labels.join(' vs ')+' · '+item.viewers+' watching';
+    button.onclick=()=>spectate(request,item.id,!!item.title);
+    list.append(button);
+  }
+}
 
 const time=stamp=>new Date(stamp).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 export function cupRecords(request) {
@@ -37,6 +50,13 @@ export function cupRecords(request) {
           li.textContent=row.label+(row.bot?' · CPU':'')+' · '+row.wins+' wins · '+row.prizes+' prizes';
           result.querySelector('ol').append(li);
         }
+        const replays=document.createElement('button'), list=document.createElement('div');
+        replays.textContent='Match replays';
+        replays.onclick=async()=>{
+          try { watchList(request,list,await request('replays',{event:item.id})); }
+          catch(e) { list.textContent=e.message; }
+        };
+        result.querySelector('details').append(replays,list);
         history.querySelector('div').append(result);
         before=item.seq;
       }
@@ -54,8 +74,11 @@ export function cupRecords(request) {
 
 const compact=ids=>Object.entries(ids.reduce((a,id)=>{a[id]=(a[id]||0)+1;return a;},{}));
 
-export function showCup(root,p,{art,esc,send,confirm,status,play,history}) {
+// The zoom dialog lives outside the tournament pane, which is replaced between rounds.
+let liveZoom;
+export function showCup(root,p,{art,esc,send,confirm,status,play,history,request}) {
   const t=p.tournament;
+  const rounds=stageNames(t);
   const find=s=>root.querySelector(s);
   const started=Date.now();
   const joined=t.seat>=0;
@@ -69,25 +92,76 @@ export function showCup(root,p,{art,esc,send,confirm,status,play,history}) {
     ${t.phase?`<b>${t.phase} ${t.phase==='Battle'?'· '+rounds[t.rounds.length-1]:''}</b>`:''}
     <strong class="cup-clock"></strong></div>
     <p>Fridays at 5:30 pm server time · Registration opens 30 minutes early. Next scheduled event in your time zone · ${t.next.mode} · ${time(t.next.start)}</p>
-    <p>16 players · Two rounds, semifinals and simultaneous gold and bronze matches. CPU trainers fill empty spots. After 12 minutes the prize leader wins. A tied score goes to the only player present or a coin toss.</p>
+    <p>${t.spectatingLocked?'Watching and replays unlock after your last match in this tournament. You can still follow round scores.':'Tournament matches have delayed public boards and replays. Hands stay private.'}</p><p>16 players · ${!t.id||t.doubleElimination?'Double elimination. A first loss sends you to the lower bracket. A second loss eliminates you. The lower finalist must win twice in the grand final.':'Two rounds, semifinals and simultaneous gold and bronze matches.'} CPU trainers fill empty spots. After 12 minutes the prize leader wins. A tied score goes to the only player present or a coin toss.</p>
     <p>Challenger tokens · ${p.tickets.challenger||0}</p>
     ${t.id?`<div class="kt-stock"><b>1st · ${t.prizes[0]} &nbsp; 2nd · ${t.prizes[1]} &nbsp; 3rd · ${t.prizes[2]} coins</b>
       ${t.podium?t.podium.map((i,n)=>`<h3>${n+1} · ${label(i)}</h3>`).join(''):''}
       ${joined && active?`<p>✓ Registered · ${esc(t.deck||'Draft pool')}</p>`:''}
       <div class="cup-action"></div></div>`:''}
-    <div class="cup-grid">${t.rounds?.map((games,n)=>`<div><h3>${rounds[n]}</h3>${games.map((g,j)=>`
-      <article class="kt-stock">${n===3?`<b>${j?'Third place':'Championship'}</b>`:''}
-        ${g.seats.map((i,k)=>`<p class="${g.winner===i?'cup-won':''}">${g.winner===i?'✓ ':''}${label(i)} <b>${g.score[k]}</b></p>`).join('')}
-        <small>${g.reason || 'In progress'}</small></article>`).join('')}</div>`).join('')||''}</div>`;
+    <p class="cup-sync" role="status" hidden></p>
+    <div class="cup-board"></div>
+    <details class="kt-stock"><summary>Watch casual multiplayer</summary>
+      <p>Both players must opt in. Matches are delayed by at least 15 seconds.</p>
+      <button class="watch-refresh">Refresh matches</button><div class="watch-list"></div></details>`;
+  const refreshChannels=async()=>{
+    const list=pane.querySelector('.watch-list');
+    try { watchList(request,list,await request('channels')); }
+    catch(e) { list.textContent=e.message; }
+  };
+  const channels=find('.watch-refresh');
+  channels.onclick=refreshChannels;
+  channels.parentElement.ontoggle=()=>{if(channels.parentElement.open) refreshChannels();};
+  let refreshBoard;
   if(t.rounds?.length) {
-    const button=document.createElement('button');
-    button.className='cup-poster';
-    const img=new Image();
-    loadPortraits().then(()=>{ if(img.isConnected) img.src=svgUrl(poster(t)); });
-    img.alt='View '+t.mode+' tournament bracket · Zoom in';
-    button.append(img);
-    button.onclick=()=>zoomPoster(poster(t,2));
-    find('.cup-grid').before(button,roundButtons(t));
+    const board=find('.cup-board');
+    board.innerHTML=`<div class="cup-stages" role="group" aria-label="Tournament rounds">
+      ${rounds.map((name,n)=>`<button type="button" ${t.rounds[n]?'':'disabled'}><b>${name}</b><small></small></button>`).join('')}
+      </div>
+      <div class="kt-controls"><h3></h3><button type="button">Enlarge round</button></div>
+      <div class="cup-grid"></div>
+      <button class="cup-poster" type="button"><img alt="Enlarge tournament bracket"></button>`;
+    const buttons=[...board.querySelectorAll('.cup-stages button')];
+    let selected=t.rounds.length-1;
+    function renderRound() {
+      buttons.forEach((button,n)=>{
+        button.setAttribute('aria-pressed',n===selected);
+        button.querySelector('small').textContent=roundProgress(t.rounds[n]);
+      });
+      board.querySelector('h3').textContent=rounds[selected]+' · Prizes taken';
+      find('.cup-grid').innerHTML=t.rounds[selected].map((g,j)=>{
+        const title=g.stage?g.stage+' · Match '+(j+1):selected===3?(j?'Third place':'Championship'):'Match '+(j+1);
+        return `<article class="kt-stock">
+          <b>${title}</b> · <small>${esc(matchStatus(g))}</small>
+          ${g.seats.map((i,k)=>`<p class="${g.winner===i?'cup-won':''}">
+            <span>${g.winner===i?'✓ ':''}${label(i)}${g.winner==null && g.joined.length===1 && g.joined.includes(i)?' · Ready':''}</span>
+            <b>${g.score[k]}</b></p>`).join('')}
+          ${g.broadcast==='replay'?'<button data-replay data-game="'+j+'">Replay</button>':
+            g.broadcast==='pending'?'<small>Replay available after broadcast delay</small>':
+            g.broadcast==='live' && !g.seats.includes(t.seat) && !g.seats.every(i=>t.roster[i].bot)
+              ? '<button data-game="'+j+'">Watch match</button>':''}</article>`;
+      }).join('');
+    }
+    find('.cup-grid').onclick=e=>{
+      const b=e.target.closest('button[data-game]');
+      if(b) spectate(request,t.rounds[selected][Number(b.dataset.game)].id,b.hasAttribute('data-replay'));
+    };
+    buttons.forEach((button,n)=>button.onclick=()=>{ selected=n; renderRound(); });
+    const img=board.querySelector('img');
+    const updatePoster=()=>{ if(img.isConnected) img.src=svgUrl(poster(t)); };
+    loadPortraits().then(updatePoster);
+    function enlarge(draw) {
+      const image=zoomPoster(draw(t));
+      liveZoom={id:t.id,update:latest=>{ image.src=svgUrl(draw(latest)); }};
+      image.closest('dialog').addEventListener('close',()=>{ liveZoom=undefined; },{once:true});
+    }
+    board.querySelector('.kt-controls button').onclick=()=>enlarge(v=>roundPoster(v,selected));
+    board.querySelector('.cup-poster').onclick=()=>enlarge(v=>poster(v,2));
+    renderRound();
+    refreshBoard=latest=>{
+      t.rounds=latest.rounds;
+      renderRound();
+      updatePoster();
+    };
   }
   root.append(history);
   const box=find('.cup-action');
@@ -134,8 +208,12 @@ export function showCup(root,p,{art,esc,send,confirm,status,play,history}) {
   if(joined && t.phase==='Battle') {
     const game=t.rounds.at(-1).find(g=>g.seats.includes(t.seat));
     let note='Eliminated · You can follow the rest of the bracket here.';
-    if(game) {
-      if(t.game) note='Your opponent · '+label(game.seats.find(i=>i!==t.seat))+' · Leaving an active match forfeits it.';
+    if(t.doubleElimination && !t.game) {
+      const losses=t.rounds.flat().filter(g=>g.loser===t.seat).length;
+      if(losses<2) note=(losses?'One loss':'Undefeated')+' · Waiting for the next round.';
+      else if(t.rounds.length>=7 && game) note='Match complete · Waiting for final standings.';
+    } else if(game) {
+      if(t.game) note=(game.stage?game.stage+' · ':'')+'Your opponent · '+label(game.seats.find(i=>i!==t.seat))+' · Leaving an active match forfeits it.';
       else if(t.rounds.length===4) note='Match complete · Waiting for final standings.';
       else if(game.winner===t.seat) note='You advanced! The next round starts when all matches finish.';
       else if(t.rounds.length===3) note='Your next match is the third-place playoff.';
@@ -146,9 +224,8 @@ export function showCup(root,p,{art,esc,send,confirm,status,play,history}) {
     box.innerHTML+='<button class="primary">Play tournament match</button>';
     box.querySelector('button').onclick=()=>play(t.game,started+t.end-t.now);
   }
-  const grid=find('.cup-grid');
-  if(t.rounds?.length) grid.scrollLeft=grid.scrollWidth-grid.clientWidth;
-  const key=v=>JSON.stringify([v.id,v.phase,v.step,v.ready,v.chosen,v.roster,v.rounds]);
+  // Keep the selected round and keyboard focus through score and check-in updates.
+  const key=v=>JSON.stringify([v.id,v.phase,v.step,v.ready,v.chosen,v.roster,v.rounds?.length,v.game,v.spectatingLocked]);
   const tick=async()=>{
     if(!pane.isConnected) return;
     const secs=Math.max(0,Math.ceil((t.end-t.now-Date.now()+started)/1000));
@@ -156,14 +233,23 @@ export function showCup(root,p,{art,esc,send,confirm,status,play,history}) {
     try {
       const latest=await status();
       if(!pane.isConnected) return;
-      if(key(latest)!==key(t) && !root.parentElement.querySelector('.kt-confirm')) {
+      find('.cup-sync').hidden=true;
+      const changed=latest.id===t.id && JSON.stringify(latest.rounds)!==JSON.stringify(t.rounds);
+      if(changed && liveZoom?.id===latest.id) liveZoom.update(latest);
+      if(key(latest)===key(t)) {
+        if(changed) refreshBoard?.(latest);
+      } else if(!root.parentElement.querySelector('.kt-confirm')) {
         const deck=find('.cup-action select')?.value;
         await send('profile');
         const select=find('.cup-action select');
         if(deck && select && latest.id===t.id) select.value=deck;
         if(!pane.isConnected) return;
       }
-    } catch { /* retry transient network errors */ }
+    } catch {
+      if(!pane.isConnected) return;
+      find('.cup-sync').textContent='Tournament updates paused. Showing the last results while reconnecting…';
+      find('.cup-sync').hidden=false;
+    }
     setTimeout(tick,active?1000:10000);
   };
   tick();

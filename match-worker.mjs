@@ -11,12 +11,22 @@ const decks = workerData.decks.map((deck, i) => {
   return key;
 });
 await Promise.all(decks.map(loadDeck));
+import {publicFrame} from './broadcasts.mjs';
+const attacks=[];
 if(workerData.simulate) {
   const score=[0,0];
-  const match=new Game({decks,controllers:[new AIController(),new AIController()],
-    hooks:{onPrize:p=>{score[p.idx]++;}}});
+  const boards=[];
+  class ReplayCPU extends AIController {
+    async chooseAction(g,p,actions) {
+      if(workerData.broadcast && boards.length<599) boards.push(publicFrame(g,score,attacks));
+      return super.chooseAction(g,p,actions);
+    }
+  }
+  const match=new Game({decks,controllers:[new ReplayCPU(),new ReplayCPU()],
+    hooks:{onAttack:e=>{attacks.push(e);},onPrize:p=>{score[p.idx]++;}}});
   await match.run();
-  parentPort.postMessage({score,result:match.winner==='draw'?'draw':match.winner.idx===0?'win':'loss'});
+  if(workerData.broadcast) boards.push(publicFrame(match,score,attacks));
+  parentPort.postMessage({score,boards,result:match.winner==='draw'?'draw':match.winner.idx===0?'win':'loss'});
   parentPort.close();
 } else {
 // Engine UIDs are assigned in deck-list order. Replace them with stable
@@ -79,7 +89,7 @@ function publish(player, prompt) {
     result: !game.winner ? null : game.winner === 'draw' ? 'draw' : game.winner === p ? 'win' : 'loss',
   }));
   views.forEach((view, i) => { view.cards = definitions(view, i); });
-  parentPort.postMessage({ views, player });
+  parentPort.postMessage({ views, player, board:workerData.broadcast ? publicFrame(game,prizeCounts,attacks) : undefined });
   events.length = 0;
 }
 function ask(p, prompt) {
@@ -148,7 +158,7 @@ class CampaignCPU extends AIController {
 }
 const prizeCounts = [0, 0];
 const game = new Game({ decks, hard:workerData.hard, challenges:workerData.challenges, controllers: [controller, workerData.cpu ? new CampaignCPU() : controller], hooks: {
-  onAttack: record('onAttack'), onHit: record('onHit'), onAttackEnd: record('onAttackEnd'),
+  onAttack: data=>{ if(workerData.broadcast) attacks.push(data); record('onAttack')(data); }, onHit: record('onHit'), onAttackEnd: record('onAttackEnd'),
   onCoin: record('onCoin'), onRps: record('onRps'),
   onAttach: ({ p, mon, card: c }) => record('onAttach')({ p, mon, card: card(c) }),
   onBench: ({ p, card: c }) => record('onBench')({ p, card: card(c) }),

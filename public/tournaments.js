@@ -70,7 +70,7 @@ export function schedule(now) {
 }
 export function create(mode,end) {
   check(modes.includes(mode),'Select a tournament format.');
-  return {id:randomUUID(),mode,end,phase:'Registration',players:[],rounds:[],step:0,
+  return {id:randomUUID(),mode,end,doubleElimination:true,phase:'Registration',players:[],rounds:[],step:0,
     fee:mode==='Draft'?800:500,prizes:mode==='Draft'?[1200,500,300]:[4000,2400,1600]};
 }
 export function enter(t,name,p,data) {
@@ -101,9 +101,8 @@ function deal(t,pack) {
   for(const p of t.players) p.hand=booster(sets[Math.floor(t.step/11)],pack);
 }
 function round(t,ids,now) {
-  // Reseed each elimination round without changing roster IDs or draft order.
-  // The last round is fixed: semifinal winners play for gold, losers for bronze.
-  if(t.rounds.length<3) {
+  // Only legacy events reseed after the opening round.
+  if(!t.rounds.length || (!t.doubleElimination && t.rounds.length<3)) {
     // Start with the shuffled roster or previous winners in bracket order.
     // Each exchange converts a human pair and a CPU pair into two mixed games.
     const humanPairs=[],cpuPairs=[];
@@ -125,8 +124,37 @@ function round(t,ids,now) {
     const seats=ids.slice(i,i+2);
     games.push({id:randomUUID(),seats,score:[0,0],joined:seats.filter(k=>t.players[k].bot)});
   }
+  if(t.doubleElimination) {
+    const n=t.rounds.length;
+    const upperCount=[8,4,0,2,0,1,0];
+    games.forEach((g,i)=>g.stage=n===8?'Reset final':n===7?'Grand final':
+      i<upperCount[n]?['Upper 1','Upper 2','','Upper semifinal','','Upper final'][n]:
+      ['','Lower 1','Lower 2','Lower 3','Lower 4','Lower 5','Lower final'][n]);
+  }
   t.rounds.push(games);
 }
+// Each wave is a barrier. Cross upper drops into the opposite lower
+// half to keep recent opponents apart. Resting players retain their seat.
+function nextDouble(r) {
+  const wins=games=>games.map(g=>g.winner);
+  const losses=games=>games.map(g=>g.loser);
+  const cross=(lower,drops)=>lower.flatMap((g,i)=>[g.winner,drops[i^1].loser]);
+  switch(r.length) {
+    case 1: return [...wins(r[0]),...losses(r[0])];
+    case 2: return cross(r[1].slice(4),r[1]);
+    case 3: return [...wins(r[1].slice(0,4)),...wins(r[2])];
+    case 4: return cross(r[3].slice(2),r[3]);
+    case 5: return [...wins(r[3].slice(0,2)),...wins(r[4])];
+    case 6: return [r[5][1].winner,r[5][0].loser];
+    case 7: return [r[5][0].winner,r[6][0].winner];
+    case 8: {
+      const final=r[7][0];
+      if(final.winner===final.seats[1]) return final.seats;
+      break;
+    }
+  }
+}
+
 export function decide(game,winner,reason) {
   if(game.winner!=null) return;
   check(game.seats.includes(winner));
@@ -188,8 +216,14 @@ export function advanceEvent(t,now,{pack,credit}) {
     const games=t.rounds.at(-1);
     if(due) for(const game of games) if(game.winner==null) breakTie(game,'Prizes');
     if(games.some(g=>g.winner==null)) return;
-    if(t.rounds.length===4) {
+    if(t.doubleElimination) {
+      const next=nextDouble(t.rounds);
+      if(next) return round(t,next,now);
+      t.podium=[games[0].winner,games[0].loser,t.rounds[6][0].loser];
+    } else if(t.rounds.length===4) {
       t.podium=[games[0].winner,games[0].loser,games[1].winner];
+    }
+    if(t.podium) {
       t.phase='Finished';
       t.finished=now;
       t.podium.forEach((id,i)=>{
@@ -226,7 +260,7 @@ export function view(t,name,now) {
   const p=t.players[i];
   const game=activeGame(t,i);
   const draft=p && ['Study','Draft','Build'].includes(phase);
-  return {next,now,id,phase,mode,fee,prizes,end,step,rounds,podium,finished:t.finished,
+  return {next,now,id,phase,doubleElimination:t.doubleElimination,mode,fee,prizes,end,step,rounds,podium,finished:t.finished,
     roster:t.players.map(p=>({label:p.label,bot:p.bot,avatar:p.avatar})),seat:i,
     game:game?.id,deck:typeof p?.deck==='string'?DECKS[p.deck].name:p?.deck?.name,
     ...(draft && {starter:p.starter,picks:p.picks,hand:p.hand,chosen:p.choice,

@@ -136,7 +136,7 @@ export const STRINGS = {
   'fx.healAll': 'Bu Pokémon’daki tüm hasarı kaldırır.',
   'fx.healIfDamage': 'Hasar verirse bu Pokémon’dan 10 hasar kaldırılır.',
   'fx.shieldAll': 'Rakibin bir sonraki turunda saldırıları ona hiçbir şey yapamaz: ne hasar ne de etki.',
-  'fx.harden': 'Rakibin bir sonraki turunda ona 30 veya daha az hasar verecek her saldırı hiçbir şey yapmaz.',
+  'fx.harden': 'Rakibin bir sonraki turunda Zayıflık ve Direnç uygulandıktan sonra 30 veya daha az hasarı engelle. Daha yüksek hasar ve diğer saldırı etkileri geçerlidir.',
   'fx.flipShield': 'Yazı tura at. Tura gelirse rakibin bir sonraki turunda hiç hasar almaz.',
   'fx.benchAll': 'Ayrıca iki taraftaki, senin taraf dahil, tüm Yedek Pokémon’lara {n} hasar verir.',
   'fx.oncePerPlay': 'Bu Pokémon oyunda kaldığı sürece yalnızca bir kez kullanılabilir.',

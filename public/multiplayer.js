@@ -83,6 +83,7 @@ export function findMatch(deck, format, table, campaign, story) {
         <label>Your deck · Private<select class="mp-deck" aria-label="Match deck"><option value=""></option></select></label>
         <small hidden>Save a custom deck in Story Mode to use it here.</small>
       </div>
+      <label class="mp-share" hidden><input type="checkbox"> Allow delayed spectators if both players agree</label>
       <p role="status"></p>
       <div class="mp-players"></div>
       <button class="mp-quick primary" hidden></button>
@@ -189,6 +190,8 @@ export function findMatch(deck, format, table, campaign, story) {
     dismissOffer();
     el('.mp-me span').textContent=formatLabel(lobby.format,lobby.allow);
     rules.hidden = format !== 'classic';
+    el('.mp-share').hidden=false;
+    el('.mp-share input').disabled=!!lobby.choice;
     el('.mp-me strong').textContent = myId;
     const quick = lobby.choice === '*';
     if (story) {
@@ -220,12 +223,13 @@ export function findMatch(deck, format, table, campaign, story) {
   let background=false;
   function select(target) {
     background=target==='*';
-    request({ op: 'select', token, target }).catch(fail);
+    request({ op: 'select', token, target, share:el('.mp-share input').checked }).catch(fail);
   }
   let playback = Promise.resolve(), chat;
-  let countdown;
+  let countdown, audience;
   function close() {
     clearInterval(countdown);
+    audience?.remove();
     if (closed) return;
     closed = true;
     dismissOffer();
@@ -277,6 +281,11 @@ export function findMatch(deck, format, table, campaign, story) {
         update();
         countdown=setInterval(update,1000);
       }
+      if (view.viewers!=null) {
+        audience=document.createElement('small');
+        audience.textContent=' · '+view.viewers+' watching';
+        document.querySelector('#match-ids').after(audience);
+      }
       if (!campaign) chat = stickerChat(id=>request({op:'sticker',token,id}),getLang,myId,view.opponent);
       if (view.sticker) chat?.receive(view.sticker);
     }
@@ -316,6 +325,7 @@ export function findMatch(deck, format, table, campaign, story) {
       if (view.result === 'left' || view.result === 'error') return fail(view.result);
       if (view.removed) { token=null; return close(); }
       if (view.lobby) roster(view.lobby);
+      if(audience && view.viewers!=null) audience.textContent=' · '+view.viewers+' watching';
       if (view.sticker) chat?.receive(view.sticker);
       if (view.seq) {
         seq = view.seq;

@@ -1,5 +1,6 @@
-import {setPortraits} from '../public/cup-art.js';
+import {matchStatus,roundProgress,roundPoster,setPortraits} from '../public/cup-art.js';
 const mountedGary='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVQI12P8z/CfgYGBiYGBgYGBAQAYEgICZji7GAAAAABJRU5ErkJggg==';
+import {openFeed,finishFeed,recordFrame,stillCompeting} from '../broadcasts.mjs';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {once} from 'node:events';
@@ -18,12 +19,29 @@ for(const s of starters) {
   assert.equal(s.length,30);
   assert.equal(s.filter(k=>CARDS[k].stage===2).length,1);
 }
+const waiting={seats:[0,1],joined:[],score:[0,0]};
+const ready={...waiting,joined:[1]};
+const playing={...waiting,joined:[0,1],score:[2,3]};
+const won={...playing,winner:0,reason:'Forfeit'};
+assert.deepEqual([waiting,ready,playing,won].map(matchStatus),
+  ['Waiting for players','Waiting for opponent','Playing','Forfeit']);
+assert.equal(roundProgress(undefined),'Upcoming');
+assert.equal(roundProgress([playing,won]),'1 of 2 complete');
+assert.equal(roundProgress([won]),'Complete');
+for(const round of [1,2,3,4]) {
+  const t={phase:'Battle',rounds:Array.from({length:round},()=>[{seats:[0,1],winner:0}])};
+  assert.equal(stillCompeting(t,0),round<4);
+  assert.equal(stillCompeting(t,1),round===3);
+}
+const sample={mode:'Limited',roster:[{label:'Gary',bot:true},{label:'Brock',bot:true}],rounds:[[ready]]};
+assert.match(roundPoster(sample,0),/Waiting for opponent/);
 const friday=new Date(2026,0,2,17,30);
 assert.equal(schedule(+friday-60000).start,+friday);
 assert.equal(new Set([0,1,2].map(n=>schedule(+friday+7*n*86400000).mode)).size,3);
-// Check maximal human/CPU pairing even after an upset changes the field.
+// Legacy events created before the update retain maximal human/CPU pairing even after an upset changes the field.
 for(let count=1;count<=16;count++) {
   const t=create('Limited',10);
+  delete t.doubleElimination;
   for(let i=0;i<count;i++) enter(t,'player'+i,{custom:[],decks:['ash'],coins:500},{deck:'ash',payment:'coins'});
   for(let n=0;n<3;n++) {
     advanceEvent(t,11,{});
@@ -43,13 +61,26 @@ for(const mode of ['Limited','Unlimited']) {
   const awards=[];
   const run=()=>advanceEvent(t,11,{credit:(p,e,n,c,a)=>awards.push([n,a])});
   run();
-  for(let n=0;n<4;n++) {
+  const reset=mode==='Unlimited';
+  for(let n=0;n<(reset?9:8);n++) {
     const games=t.rounds[n];
-    assert.equal(games.length,[8,4,2,2][n]);
-    for(const g of games) decide(g,g.seats[0],'Victory');
+    assert.equal(games.length,[8,8,4,4,2,2,1,1,1][n]);
+    assert.equal(new Set(games.flatMap(g=>g.seats)).size,2*games.length);
+    for(const g of games) {
+      for(const seat of g.seats) assert.ok(stillCompeting(t,seat));
+      decide(g,g.seats[reset && n===7?1:0],'Victory');
+    }
+    if(n===7 && reset) {
+      for(const seat of games[0].seats) assert.ok(stillCompeting(t,seat));
+    }
+    if(n===2) assert.ok(stillCompeting(t,t.rounds[1][0].winner));
+    assert.equal(awards.length,0);
     run();
   }
   run();
+  assert.equal(t.phase,'Finished');
+  for(let i=0;i<16;i++) assert.equal(t.rounds.flat().filter(g=>g.loser===i).length,i===t.podium[0]?Number(reset):2);
+  assert.equal(t.podium[2],t.rounds[6][0].loser);
   assert.deepEqual(awards,[[4000,mode+'1'],[2400,mode+'2'],[1600,mode+'3']]);
 }
 const dir=mkdtempSync(tmpdir()+'/cup-');
@@ -120,16 +151,32 @@ try {
   const want={kind:'coins',count:10};
   await a('postOffer',{deckId:deck.id,want},400);
   const bracket=state(), game=bracket.rounds[0].find(g=>g.seats.includes(me.seat));
+  assert.equal((await a('cupStatus')).spectatingLocked,true);
+  const feed=openFeed('test-watch',[{label:'A'},{label:'B'}],bracket.id,'Round 1');
+  await a('watch',{id:feed.id},400);
+  await b('watch',{id:feed.id},400);
+  const spectator=client('story');
+  await spectator('register',{name:'Casey',password:'test-password'});
+  await spectator('watch',{id:feed.id});
+  recordFrame(feed,{attacks:[]});
+  finishFeed(feed,'win');
+  db.exec("UPDATE replays SET available=0 WHERE id='test-watch'");
+  await a('replays',{event:bracket.id},400);
+  await a('replay',{id:feed.id},400);
+  await spectator('replay',{id:feed.id});
   const order=[me.seat,game.seats.find(i=>i!==me.seat)];
   const worker=new Worker(new URL('../match-worker.mjs',import.meta.url),{workerData:{simulate:true,decks:order.map(i=>bracket.players[i].deck)}});
   const [result]=await once(worker,'message');
   assert.ok(result.result);
   reportGame(game.id,order,[3,1],null);
+  const live=(await a('cupStatus')).rounds[0].find(g=>g.id===game.id);
+  assert.equal(live.score[live.seats.indexOf(me.seat)],3);
+  assert.equal(live.winner,undefined);
   await expire();
   assert.equal(state().rounds[0].find(g=>g.id===game.id).winner,me.seat);
-  for(let i=1;i<4;i++) {
+  for(let i=1;i<8;i++) {
     const g=state().rounds[i].find(g=>g.seats.includes(me.seat));
-    reportGame(g.id,g.seats,[0,0],g.seats[0]===me.seat?'win':'loss');
+    if(g) reportGame(g.id,g.seats,[0,0],g.seats[0]===me.seat?'win':'loss');
     if(state().phase==='Battle' && state().rounds.length===i+1) await expire();
   }
   assert.equal((await a('profile')).coins,2200);
@@ -142,13 +189,13 @@ try {
   assert.ok(!JSON.stringify(monitor).includes('starter'));
   await client('story')('cupHistory',{},400);
   const archive=(await a('cupHistory')).items[0];
-  assert.deepEqual(archive.placements.map(p=>p.place),[1,2,3,4,5,5,5,5,9,9,9,9,9,9,9,9]);
+  assert.deepEqual(archive.placements.map(p=>p.place),[1,2,3,4,5,5,7,7,9,9,9,9,13,13,13,13]);
   assert.match(archive.small,/Podium/);
   setPortraits({}); // The original mount is no longer available.
   const {hires}=await a('cupImage',{id:event});
-  assert.match(hires,/width="3040"/);
-  assert.match(hires,/CHAMPIONSHIP/);
-  assert.match(hires,/BRONZE/);
+  assert.match(hires,/width="6040"/);
+  assert.match(hires,/GRAND FINAL/);
+  assert.match(hires,/LOWER FINAL/);
   assert.ok(hires.includes(mountedGary));
   await a('postOffer',{deckId:deck.id,want});
   const listing=async()=> (await a('profile',{board:true})).board.offers[0];
@@ -166,6 +213,13 @@ try {
   assert.equal(view.prompt.kind,'call');
   await a('leave',{token,path:'match'});
   assert.ok(state().rounds[0].some(g=>g.reason==='Forfeit'));
+  assert.ok((await a('cupStatus')).spectatingLocked);
+  if(state().rounds.length===1) await expire();
+  const lower=state().rounds[1].find(g=>g.seats.some(i=>!state().players[i].bot));
+  const human=lower.seats.find(i=>!state().players[i].bot);
+  reportGame(lower.id,lower.seats,[0,0],lower.seats[0]===human?'loss':'win');
+  assert.ok(!(await a('cupStatus')).spectatingLocked);
+  await a('replays',{event:state().id});
   // Seed two adjacent seats to verify that private tournament games never
   // enter the public queue, and that both sides use their registered lists.
   while(state().phase==='Battle') await expire();

@@ -22,6 +22,7 @@ function rematchRules() {
   const row=db.prepare('SELECT rules FROM rematch_settings WHERE id=1').get();
   return row ? JSON.parse(row.rules) : defaults;
 }
+import {initBroadcasts, broadcasts, stillCompeting, withBroadcasts, settings, configure} from './broadcasts.mjs';
 async function connect() {
   if (db) return;
   const { DatabaseSync } = await import('node:sqlite');
@@ -45,6 +46,7 @@ async function connect() {
     CREATE TABLE IF NOT EXISTS rematch_settings(id INTEGER PRIMARY KEY CHECK(id=1), rules TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS administrator(id INTEGER PRIMARY KEY CHECK(id=1), verifier TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, name TEXT, expires INTEGER);`);
+  initBroadcasts(conn);
   db = conn;
   archiveCup(bracket());
 }
@@ -686,6 +688,40 @@ function announce({recipient,message}) {
     return db.prepare("INSERT INTO inbox(name,id) SELECT name,? FROM users WHERE ?='*' OR name=?").run(lastInsertRowid,recipient,recipient).changes;
   });
 }
+// Ephemeral browser heartbeats. Never trust a client-supplied account name.
+const activityTabs = new Map();
+const modes = ['menu','match','multiplayer'];
+function expireTabs(now) {
+  for (const [id,row] of activityTabs) if (now-row.seen >= 90000) activityTabs.delete(id);
+}
+function heartbeat(req,name,info) {
+  if (!info || typeof info.tab!=='string' || !/^[a-f0-9]{32}$/.test(info.tab) || !modes.includes(info.mode)) return;
+  const now=Date.now();
+  expireTabs(now);
+  if (activityTabs.size>=2048 && !activityTabs.has(info.tab)) return;
+  activityTabs.set(info.tab,{name,token:name ? cookie(req) : undefined,mode:info.mode,
+    attention:info.hidden?'Background':info.idle?'Idle':'Active',seen:now});
+}
+function livePlayers() {
+  const now=Date.now(), players=new Map();
+  expireTabs(now);
+  const valid=db.prepare('SELECT 1 FROM sessions WHERE token=? AND name=? AND expires>?');
+  for (const [id,row] of activityTabs) {
+    if (row.name && !valid.get(row.token,row.name,now)) {
+      activityTabs.delete(id);
+      continue;
+    }
+    // A second tab in the menu must never hide a running match.
+    const key=row.name ? 'account:'+row.name : id, prev=players.get(key);
+    const rank=modes.indexOf(row.mode);
+    if (prev && (prev.rank>rank || (prev.rank===rank && prev.seen>row.seen))) continue;
+    players.set(key,{rank,seen:row.seen,name:row.name || 'Guest · '+id.slice(0,6),
+      mode:row.mode,attention:row.attention,seconds:Math.floor((now-row.seen)/1000)});
+  }
+  return [...players.values()].sort((a,b)=>b.rank-a.rank || a.name.localeCompare(b.name))
+    .map(({rank,seen,...player})=>player);
+}
+
 function notices(name,{ack,after}) {
   if(ack!==undefined) {
     check(name && Number.isSafeInteger(ack));
@@ -712,6 +748,14 @@ export async function story(req, res) {
     check(data && typeof data.op === 'string');
     await connect();
     let name = current(req), reward;
+    if (['watch','unwatch','channels','replay','replays'].includes(data.op)) {
+      check(name,'Sign in to watch matches.');
+      return res.end(JSON.stringify(broadcasts(name,data,event=>{
+        const t=bracket();
+        if(t?.id===event) check(!stillCompeting(t,t.players.findIndex(p=>p.name===name)),
+          'Watching and replays unlock after your last match in this tournament.');
+      })));
+    }
     if (data.op==='appearance') return res.end(JSON.stringify({avatar:name ? read(name).avatar : undefined}));
     if (data.op==='reportBug') {
       const body=typeof data.body==='string' ? data.body.trim() : '';
@@ -722,7 +766,10 @@ export async function story(req, res) {
       db.prepare('INSERT INTO bug_reports(name,body,stamp) VALUES(?,?,?)').run(name??null,body,now);
       return res.end('{"reported":true}');
     }
-    if(data.op==='notices') return res.end(JSON.stringify(notices(name,data)));
+    if(data.op==='notices') {
+      heartbeat(req,name,data.presence);
+      return res.end(JSON.stringify(notices(name,data)));
+    }
     if (name || data.op==='login') expireOffers();
     if(data.op==='cupHistory' || data.op==='cupImage') {
       check(name);
@@ -734,7 +781,7 @@ export async function story(req, res) {
     }
     if(data.op==='cupStatus') {
       check(name);
-      return res.end(JSON.stringify(cup.view(bracket(),name,Date.now())));
+      return res.end(JSON.stringify(withBroadcasts(cup.view(bracket(),name,Date.now()))));
     }
     if (['enterCup','pickCard','buildCup'].includes(data.op)) {
       check(name);
@@ -767,7 +814,7 @@ export async function story(req, res) {
     }
     if (!name) return res.end('{}');
     const { active, ...profile } = read(name);
-    res.end(JSON.stringify({ name, ...profile, rematchRules:rematchRules(),serverTime:Date.now(), reward, tournament:data.cup ? cup.view(bracket(),name,Date.now()) : undefined, demand:data.demand===true ? wishlistCounts(name) : undefined, board:data.board===true ? tradeBoard(name) : undefined }));
+    res.end(JSON.stringify({ name, ...profile, rematchRules:rematchRules(),serverTime:Date.now(), reward, tournament:data.cup ? withBroadcasts(cup.view(bracket(),name,Date.now())) : undefined, demand:data.demand===true ? wishlistCounts(name) : undefined, board:data.board===true ? tradeBoard(name) : undefined }));
   } catch (err) {
     const userError = err instanceof RangeError || err instanceof SyntaxError;
     if (!userError) console.error(err);
@@ -875,6 +922,12 @@ export async function admin(req,res) {
       operator = null;
       setSession(req,res,'admin','',0);
       return res.end('{}');
+    } else if (data.op==='spectators') {
+      check(data.settings);
+      configure(data.settings);
+      return res.end(JSON.stringify({settings}));
+    } else if (data.op==='activity') {
+      return res.end(JSON.stringify({players:livePlayers()}));
     } else if (data.op==='rematchRules') {
       check(validRules(data.rules),'Invalid cooldown or daily bonus.');
       db.prepare('INSERT OR REPLACE INTO rematch_settings VALUES(1,?)').run(JSON.stringify(data.rules));
@@ -941,7 +994,7 @@ export async function admin(req,res) {
       } catch (err) { db.exec('ROLLBACK'); throw err; }
     } else check(data.op === 'list');
     const users = db.prepare('SELECT name FROM users ORDER BY name').all().map(row=>summary(row.name));
-    res.end(JSON.stringify({users,rematchRules:rematchRules(),cup:bracket()?.phase,remaining:operator.until-Date.now()}));
+    res.end(JSON.stringify({users,spectators:settings,rematchRules:rematchRules(),cup:bracket()?.phase,remaining:operator.until-Date.now()}));
   } catch (err) {
     if (err instanceof RangeError || err instanceof SyntaxError) return fail(400,err instanceof RangeError ? err.message : 'Invalid JSON.');
     console.error(err);
@@ -1025,7 +1078,7 @@ export async function cupSeat(req,id) {
     game.joined.push(i);
     storeCup(t);
   }
-  return {id,i,end:t.end,ids:game.seats,players:game.seats.map(k=>{
+  return {id,i,event:t.id,stage:stageName(t,game),end:t.end,ids:game.seats,players:game.seats.map(k=>{
     const player=t.players[k];
     if (player.bot) return player;
     const profile=read(player.name);
@@ -1053,6 +1106,9 @@ export function reportGame(id,order,score,result) {
     updateCup(t);
   });
 }
+function stageName(t,game) {
+  return game.stage || ['Round 1','Round 2','Semifinals',t.rounds[3]?.[0]===game?'Championship':'Bronze'][t.rounds.length-1];
+}
 export async function tickCup() {
   await connect();
   const now=Date.now(), next=cup.schedule(now);
@@ -1064,5 +1120,5 @@ export async function tickCup() {
   if(running(t) && now>=t.end) atomic(()=>updateCup(t));
   if(t?.phase!=='Battle') return [];
   return t.rounds.at(-1).filter(g=>g.winner==null && g.seats.every(k=>t.players[k].bot))
-    .map(g=>({id:g.id,order:g.seats,decks:g.seats.map(k=>t.players[k].deck)}));
+    .map(g=>({id:g.id,event:t.id,stage:stageName(t,g),players:g.seats.map(k=>({label:t.players[k].label,bot:true})),order:g.seats,decks:g.seats.map(k=>t.players[k].deck)}));
 }

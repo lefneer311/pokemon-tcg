@@ -188,6 +188,19 @@ docker compose -f compose.local.yaml down
 
 ### Account administration
 
+Before restarting the TrueNAS app, check **Live players** in the admin console.
+Match rows appear first. Local, Story and bot games show as **In match**.
+Human opponents show as **In multiplayer match**. Waiting in a lobby counts
+as **In menu**. Each signed-in account appears once, with multiplayer taking
+priority. Each unsigned browser tab has its own temporary guest label.
+
+This is a live estimate from the web game's notice check-ins. Allow about
+10 seconds for changes. Idle and background matches still count. Closed or
+disconnected tabs expire after 90 seconds. Suspended browsers, older clients
+that have not reloaded since installation and offline games can be missing.
+Activity is held in memory and starts empty after a server restart.
+
+
 Open `/admin` on the game server. The single administrator username is
 `admin`. Registering a trainer with this name grants no administration rights.
 On a new installation, open `/admin` over HTTPS. Read the latest **Admin setup
@@ -269,14 +282,19 @@ when no other event is active. Edit Challenger balances in the account form.
 
 The tournament dashboard shows the current phase, countdown, draft readiness,
 match results and standings. Choose a round for its scorecard, or select the
-bracket to zoom. Each elimination round pairs as many players with CPU
-trainers as possible. Winners of the semifinals face each other for the title
-and the two losing semifinalists play for bronze.
+bracket to zoom. New Limited, Unlimited and Draft tournaments use double
+elimination. Opening pairings maximize human versus CPU matches. After
+that, results determine pairings. Existing events keep their original rules.
+
+Players can follow the current event in **Story Mode → Tournaments**, even
+after elimination. Each round shows how many matches have finished. Choose
+a round to see check-ins, prizes taken, winners and how each match ended.
+The scorecards and enlarged bracket refresh automatically during play.
 
 In **Story Mode → Tournaments → Past tournaments**, select the podium
 thumbnail for a zoomable final bracket. Expand the event to see all
-placements, wins and prizes taken. Second-round losses share fifth place
-and opening-round losses share ninth. Each completed event saves a
+placements, wins and prizes taken. Players eliminated at the same lower
+bracket stage share fifth, seventh, ninth or thirteenth place. Each completed event saves a
 thumbnail, high-resolution graphic and results in the account database.
 The latest completed bracket from before this upgrade is imported if still
 available. Private deck lists and draft pools are excluded from the archive.
@@ -284,8 +302,11 @@ available. Private deck lists and draft pools are excluded from the archive.
 The bracket has 16 spots. Gary and other CPU trainers fill vacancies if at
 least one person registers. Entry is final. Your trainer name and equipped
 title appear on the bracket. Select **Play tournament match** at the start
-of each round. Two elimination rounds lead to semifinals, then the final
-and third-place match run together. The 12-minute clock starts for the
+of each round in which you play. Your first loss moves you to the lower
+bracket. Your second eliminates you. The lower final awards third place to
+its loser. Its winner must defeat the undefeated finalist twice, triggering
+a reset match if they win the grand final. The 30 or 31 matches run across
+eight or nine rounds, with some players sitting out between matches. The 12-minute clock starts for the
 whole round. At timeout, more prizes taken wins. Ties go to the sole
 attendee or a coin toss. Leaving an active match forfeits it. Bracket and
 draft progress persist in SQLite. Live battles run in memory, so avoid
@@ -622,6 +643,37 @@ npm install
 npm run images   # downloads the card images and makes the WebP copies the game uses
 npm start        # → http://localhost:8787
 ```
+
+### Spectating and tournament replays
+
+Sign in and open the tournament bracket. Select **Watch match** on a live
+pairing or **Replay** after the broadcast delay. Use Back or Escape to leave
+and choose another pairing. Tournament history also lists saved replays.
+Competitors can follow round scores, but live viewing and replays of their
+own tournament unlock only after elimination or their final placement match.
+One loss or a round off does not unlock spectating.
+CPU-only pairings run quickly and are available as replays.
+
+For casual games, both players must check **Allow delayed spectators** in
+the multiplayer lobby before matchmaking. Viewers can find these games under
+**Watch casual multiplayer** in the tournament panel. Casual games are never
+archived. Ordinary solo story battles are private.
+
+The server sends a separate read-only board with public Pokémon, HP, Energy
+counts, conditions, attacks and zone counts. It withholds setup, private
+prompts, hand contents, deck order and face-down identities. The tournament
+bracket tracks results independently and may reveal a winner before playback
+ends.
+
+In the admin tournament settings, enable or disable viewing, set the delay
+for new matches (15–120 seconds, default 15) and set the live audience limit
+per match (1–100 accounts, default 20). Disabling viewing closes current feeds
+and hides saved recordings without deleting them.
+
+Tournament replays store up to 600 public snapshots per match in the story
+database. Playback compresses thinking time. Very long matches retain the
+opening and latest 599 snapshots. Matches ending before a public board appears
+have no recording. Include the database in backups as recordings accumulate.
 
 ## Features
 

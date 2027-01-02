@@ -28,6 +28,12 @@
 <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
 <button>Sign in</button>
 </form>
+<aside hidden id="activity">
+<div class="activity-heading"><h2>Live players</h2><small id="activity-updated"></small></div>
+<strong id="activity-summary" role="status">Checking activity…</strong>
+<div id="activity-list"></div>
+<small>Checks every 5 seconds. Idle after 2 minutes without input. Tabs drop off after 90 seconds without a check-in. Guests are counted per tab.</small>
+</aside>
 <nav hidden id="admin-views"><button id="accounts" aria-pressed="true">Accounts</button>
 <button id="tournaments" aria-pressed="false">Tournaments</button>
 <button id="reports" aria-pressed="false">Bug reports</button></nav>
@@ -37,6 +43,12 @@
 <button hidden id="older-reports">Older reports</button>
 </div>
 <div hidden id="tournament-admin">
+<details><summary>Spectator settings</summary>
+<form id="spectator-settings">
+<label><input type="checkbox" name="enabled"> Enable live spectating and tournament replays</label>
+<label>Delay for new broadcasts (15–120 seconds)<input type="number" required min="15" max="120" name="delay"></label>
+<label>Live viewers per match (1–100)<input type="number" required min="1" max="100" name="limit"></label>
+<button>Save spectator settings</button></form></details>
 <div class="cup-tools"><select aria-label="Tournament format" id="format"><option>Limited</option><option>Unlimited</option><option>Draft</option></select><button id="start-cup" type="button">Start tournament</button><small id="cup-status"></small></div>
 <div id="cup-live"></div>
 </div>

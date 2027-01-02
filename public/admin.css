@@ -57,3 +57,18 @@ dialog.cup-zoom {width:96vw;max-width:96vw;max-height:96dvh;box-sizing:border-bo
 #rule-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 20px}
 #rule-fields label {margin:8px 0}
 #rematch-rules button {margin-top:12px}
+
+#activity {margin-bottom:20px;padding:18px 22px}
+.activity-heading {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+#activity small {color:#526580}
+#activity-summary {display:block;margin:6px 0;color:#2456ad}
+#activity-summary.error {color:#a43c16}
+#activity-list {max-height:32vh;overflow:auto;margin-bottom:8px}
+#activity-list div {display:grid;grid-template-columns:2fr 2fr 1fr 1fr;gap:8px;padding:8px;border-top:1px solid #dce4ef;overflow-wrap:anywhere}
+#activity-list span:first-child {font-weight:650}
+#activity-list span:last-child {text-align:right}
+#activity-list .match,#activity-list .multiplayer {background:#fff5e5}
+@media(max-width:650px){
+  #activity-list div {grid-template-columns:1fr 1.3fr;font-size:14px;gap:3px}
+  #activity-list span:nth-child(even) {text-align:right}
+}

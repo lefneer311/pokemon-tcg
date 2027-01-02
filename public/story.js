@@ -323,7 +323,7 @@ export function openStory(explainCard, start, online) {
           historyKey=key;
           history=cupRecords(storyRequest);
         }
-        showCup(el('section'),p,{history,art,esc,send:refresh,confirm:confirmExchange,status:()=>storyRequest('cupStatus'),
+        showCup(el('section'),p,{history,art,esc,request:storyRequest,send:refresh,confirm:confirmExchange,status:()=>storyRequest('cupStatus'),
         play:(cup,until)=>{
           queue?.close();
           dialog.close();

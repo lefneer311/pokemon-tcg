@@ -8,6 +8,7 @@ public/img/*
 !public/img/sources.json
 !server.js
 !matchmaking.mjs
+!broadcasts.mjs
 !match-worker.mjs
 !package.json
 !story.mjs

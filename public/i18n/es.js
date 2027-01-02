@@ -219,7 +219,7 @@ export const STRINGS = {
   "fx.healAll": "Cura todo el daño de este Pokémon.",
   "fx.healIfDamage": "Si hace daño, cura 10 puntos de daño a este Pokémon.",
   "fx.shieldAll": "Durante el próximo turno del rival, sus ataques no le hacen absolutamente nada: ni daño ni efectos.",
-  "fx.harden": "Durante el próximo turno del rival, cualquier ataque que le fuera a hacer 30 de daño o menos no tiene ningún efecto.",
+  "fx.harden": "Durante el próximo turno del rival, evita daños de 30 o menos tras aplicar Debilidad y Resistencia. Los daños mayores y los demás efectos se aplican normalmente.",
   "fx.flipShield": "Lanza una moneda. Si sale cara, no recibe daño durante el próximo turno del rival.",
   "fx.benchAll": "También hace {n} de daño a cada Pokémon en Banca de ambos lados, incluidos los tuyos.",
   "fx.oncePerPlay": "Solo puedes usarlo una vez mientras este Pokémon siga en juego.",

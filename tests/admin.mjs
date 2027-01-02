@@ -46,6 +46,29 @@ try {
   await call('admin',{...credentials,password:player.password},'',401);
   const old = await call('admin',credentials);
   const {cookie,data} = await call('admin',credentials);
+  const activity={op:'activity'};
+  const live=async()=> (await call('admin',activity,cookie)).data.players;
+  const beat=(session,id,mode,flags={})=>call('story',{op:'notices',
+    presence:{tab:id.repeat(32),mode,name:'spoofed',...flags}},session);
+  await call('admin',activity,existing.cookie,401);
+  await call('admin',activity,cookie,403,false);
+  await beat(existing.cookie,'a','match',{hidden:true});
+  await beat(existing.cookie,'b','menu');
+  await beat('','c','menu',{idle:true});
+  await beat('','d','invalid');
+  assert.deepEqual((await live()).map(({seconds,...row})=>row),[
+    {name:'admin',mode:'match',attention:'Background'},
+    {name:'Guest · cccccc',mode:'menu',attention:'Idle'}
+  ]);
+  await beat(existing.cookie,'a','multiplayer');
+  assert.equal((await live())[0].mode,'multiplayer');
+  await beat(existing.cookie,'a','menu');
+  assert.ok((await live()).every(p=>p.mode==='menu'));
+  const clock=Date.now;
+  try {
+    Date.now=()=>clock()+90001;
+    assert.deepEqual(await live(),[]);
+  } finally { Date.now=clock; }
   const rules={...data.rematchRules,gymMinutes:12,trainer:15};
   assert.equal(data.rematchRules.gymMinutes,60);
   await call('admin',{op:'rematchRules',rules},existing.cookie,401);

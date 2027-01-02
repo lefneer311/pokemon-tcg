@@ -45,6 +45,30 @@ function inventory(g) {
   return g.players.flatMap(p=>[...p.hand,...p.deck,...p.prizes,...p.discard,...p.lost,...(p.until.hiddenHand||[]),
     ...g.allMons(p).flatMap(m=>m.allCards())]).concat(g.stadium?[g.stadium.card]:[]).map(c=>c.uid).sort((a,b)=>a-b);
 }
+// Base Set Onix checks the final damage, without blocking attack effects.
+for (const [id,index,damage] of [
+  ['base1-63',0,0],  // Bubble still paralyzes
+  ['base1-58',1,0],  // Thunder Jolt hits the threshold
+  ['base1-7',1,40],  // Special Punch exceeds it
+  ['base1-44',0,40], // Leech Seed doubles through Grass weakness
+]) {
+  const g=table('base1-56',true);
+  const [p,q]=g.players;
+  p.active.energy=['base1-97','base1-97'].map(copy);
+  q.active=mon(id);
+  q.active.energy=['base1-97','base1-97','base1-99','base1-99','base1-100','base1-102'].map(copy);
+  await g.attack(p,1);
+  await g.checkup(p);
+  g.turn++;
+  g.current=q;
+  g.phase='main';
+  await g.attack(q,index);
+  assert.equal(p.active.damage,damage,'Harden against '+q.active.name);
+  if(id==='base1-63') assert.ok(p.active.status.paralyzed);
+  await g.checkup(q);
+  assert.equal(p.active.effects.shield,undefined);
+}
+
 let moves=0;
 for (const c of cards.filter(c=>c.kind==='pokemon')) {
   for (const heads of [true,false]) {

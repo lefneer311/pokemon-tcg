@@ -27,6 +27,7 @@ const stale = () => new Promise(() => {}); // an abandoned game just stops here
 let game = null;
 let gameId = 0;
 let leaveMatch = null;
+let activity = 'menu';
 let inspectables = new Map(); // element key → card, for the inspector panel
 let logEntries = [];
 let decision = null;          // current human decision: {actions, ranking, p, pick}
@@ -2461,7 +2462,9 @@ function loadSave() {
   try { return JSON.parse(localStorage.getItem(SAVE_KEY)); } catch { return null; }
 }
 
-function resetTable(scene, splash=false) {
+function resetTable(scene, splash=false, mode='match') {
+  window.dispatchEvent(new Event('enter-match'));
+  activity = mode;
   const bg=scene && environment(scene);
   $('#board').classList.toggle('with-art',!!bg);
   $('#board').style.setProperty('--scene',bg?`url("${bg}")`:'none');
@@ -2643,6 +2646,7 @@ function undoButton() {
 }
 
 function gameOver(g) {
+  activity = 'menu';
   discardViewer?.close();
   decision = null;
   clearActions();
@@ -2803,7 +2807,7 @@ if (!inApp) {
         button.onclick = openBugReport;
       }
       $('#story-start').hidden = $('#find-match').hidden = false;
-      watchNotices();
+      watchNotices(() => activity);
       storyRequest('appearance').then(data=>setArcadeAvatar(data.avatar)).catch(()=>{});
     }
   }).catch(() => {});
@@ -2833,7 +2837,8 @@ const networkTable = {
     renderLog();
     clearActions();
     $('#tips').innerHTML = '';
-    resetTable(scene, Boolean(intro && entrance(scene)));
+    // Tournament bots also have an NPC intro, but no Story scene.
+    resetTable(scene, Boolean(intro && entrance(scene)), scene || intro?.[1]?.npc ? 'match' : 'multiplayer');
     animateDraws = true;
     const ready=intro && versus([myId,opponent],intro,scene);
     return { ready, human: new HumanController(id), hooks: gameHooks(id) };
@@ -2910,6 +2915,7 @@ $('#btn-new').onclick = () => {
 
 // Cancel the current game: its async turn loop goes stale, overlays close and the saved state is deleted.
 function abandonGame(reason) {
+  activity = 'menu';
   document.querySelector('.versus')?.close();
   battleStyle();
   if (leaveMatch) {

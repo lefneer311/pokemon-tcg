@@ -6,6 +6,7 @@ import { DECKS } from './public/cards.js';
 import { withdrawCheckIn, cupSeat, reportGame, tickCup, battle, victory, entrant, settleMatch } from './story.mjs';
 
 const compatible = (a, b) => a.format === b.format && a.allow === b.allow;
+import {openFeed,recordFrame,finishFeed,viewers} from './broadcasts.mjs';
 const sessions = new Map();
 const ttl = 60000;
 let revision = 0;
@@ -104,6 +105,7 @@ function waitForChange(seat, res) {
 
 function stop(room, result) {
   if (!room.worker) return;
+  finishFeed(room.feed,result || room.seats[0].view?.result);
   room.worker.terminate();
   room.worker = null;
   for (const seat of room.seats) {
@@ -133,8 +135,12 @@ setInterval(() => {
 function pair(a, b, campaign) {
   if (a === b || !compatible(a, b) || (!a.cup && (!waiting(a) || !waiting(b)))) return false;
   const seats = campaign ? [a] : [a, b];
-  const worker = new Worker(new URL('./match-worker.mjs', import.meta.url), { workerData: { decks: [a.deck, b.deck], cpu: !!campaign, hard: !!campaign?.hard, challenges:campaign?.challenges } });
-  const room = { seats, worker };
+  const feed=a.cup || (!campaign && a.share && b.share)
+    ? openFeed(a.cup?.id || randomUUID(),[a,b].map(s=>({label:s.entry?.display || s.id,
+        avatar:s.style?.avatar,bot:!!s.bot})),a.cup?.event,a.cup?.stage || 'Multiplayer')
+    : undefined;
+  const worker = new Worker(new URL('./match-worker.mjs', import.meta.url), { workerData: { broadcast:!!feed, decks: [a.deck, b.deck], cpu: !!campaign, hard: !!campaign?.hard, challenges:campaign?.challenges } });
+  const room = { seats, worker, feed };
   a.room = b.room = room;
   if(a.cup) {
     const timer=setTimeout(()=>stop(room,'timeout'),Math.max(0,a.cup.end-Date.now()));
@@ -143,8 +149,9 @@ function pair(a, b, campaign) {
   a.opponent = b.entry?.display || b.id;
   b.opponent = a.entry?.display || a.id;
   changed();
-  worker.on('message', ({ views, player }) => {
+  worker.on('message', ({ views, player, board }) => {
     if (!room.worker) return;
+    recordFrame(feed,board);
     if (seats.some(s=>s.frames.length>=96)) return stop(room,'error');
     if(a.cup) {
       const c=a.cup, v=views[0];
@@ -314,6 +321,7 @@ export async function matchmaking(req, res) {
     const candidates = [...sessions.values()].filter(s => s !== seat && waiting(s) && compatible(s, seat));
     const other = target === '*' ? candidates.find(s => s.choice === seat.id) || candidates.find(s => s.choice === '*') : candidates.find(s => s.id === target);
     if (!other && target !== '*' && target !== null) return reply(409);
+    seat.share = data.share===true && !!target;
     seat.choice = target;
     if (other && !seat.skip.has(other.token) && (target === '*' || other.choice === '*' || other.choice === seat.id)) {
       if (!propose(other, seat)) return reply(409);
@@ -331,7 +339,8 @@ export async function matchmaking(req, res) {
     if (seat.declined) return reply(200,{removed:true});
     if (!sessions.has(token)) return reply(404);
     if (seat.offer || waiting(seat)) return reply(200, { lobby: lobby(seat) });
-    const frame = seat.view?.seq ? seat.frames[0] : seat.view;
+    const next = seat.view?.seq ? seat.frames[0] : seat.view;
+    const frame = seat.room?.feed ? {...next, viewers:viewers(seat.room.feed)} : next;
     // Stickers wake the existing poll without consuming a turn or replaying a prompt.
     const pending = seat.sticker;
     delete seat.sticker;
@@ -356,14 +365,17 @@ export async function tournamentClock() {
   try {
     for(const g of await tickCup()) {
       if(simulating.size>=2 || simulating.has(g.id)) continue;
-      const worker=new Worker(new URL('./match-worker.mjs',import.meta.url),{workerData:{simulate:true,decks:g.decks}});
+      const feed=openFeed(g.id,g.players,g.event,g.stage);
+      const worker=new Worker(new URL('./match-worker.mjs',import.meta.url),{workerData:{simulate:true,broadcast:!!feed,decks:g.decks}});
       simulating.add(g.id);
       const timeout=setTimeout(()=>worker.terminate(),60000);
-      worker.on('message',({score,result})=>{
+      worker.on('message',({score,result,boards})=>{
+        for(const board of boards) recordFrame(feed,board);
+        finishFeed(feed,result);
         try { reportGame(g.id,g.order,score,result); } catch(e) { console.error(e); }
       });
       worker.on('error',e=>console.error(e));
-      worker.on('exit',()=>{clearTimeout(timeout);simulating.delete(g.id);});
+      worker.on('exit',()=>{clearTimeout(timeout);finishFeed(feed,'error');simulating.delete(g.id);});
     }
   } catch(e) { console.error(e); }
 }
