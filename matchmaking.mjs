@@ -6,7 +6,7 @@ import { DECKS } from './public/cards.js';
 import { withdrawCheckIn, cupSeat, reportGame, tickCup, battle, victory, entrant, settleMatch } from './story.mjs';
 
 const compatible = (a, b) => a.format === b.format && a.allow === b.allow;
-import {openFeed,recordFrame,finishFeed,viewers} from './broadcasts.mjs';
+import {openFeed,recordFrame,finishFeed,viewers} from './story.mjs';
 const sessions = new Map();
 const ttl = 60000;
 let revision = 0;

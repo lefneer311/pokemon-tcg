@@ -4,7 +4,8 @@ import {createServer} from 'node:http';
 import {Worker} from 'node:worker_threads';
 import {story,admin} from '../story.mjs';
 import {matchmaking} from '../matchmaking.mjs';
-import {publicFrame,openFeed,recordFrame,finishFeed,viewers} from '../broadcasts.mjs';
+import {publicFrame} from '../public/spectator-frame.js';
+import {openFeed,recordFrame,finishFeed,viewers} from '../story.mjs';
 
 process.env.STORY_DB=':memory:';
 process.env.TCG_ADMIN_PASSWORD='spectator-test-password';

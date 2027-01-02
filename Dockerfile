@@ -7,7 +7,7 @@ RUN node scripts/build-web.mjs --game-only
 FROM node:24-alpine
 WORKDIR /app
 COPY --chown=568:568 --from=build /app/dist/standalone/play/ public/
-COPY --chmod=644 server.js broadcasts.mjs matchmaking.mjs match-worker.mjs story.mjs package.json ./
+COPY --chmod=644 server.js matchmaking.mjs match-worker.mjs story.mjs package.json ./
 ENV PORT=8080 TCG_STANDALONE=1
 RUN mkdir /data && chown 568:568 /data
 ENV STORY_DB=/data/story.sqlite

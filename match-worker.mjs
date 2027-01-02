@@ -11,7 +11,7 @@ const decks = workerData.decks.map((deck, i) => {
   return key;
 });
 await Promise.all(decks.map(loadDeck));
-import {publicFrame} from './broadcasts.mjs';
+import {publicFrame} from './public/spectator-frame.js';
 const attacks=[];
 if(workerData.simulate) {
   const score=[0,0];

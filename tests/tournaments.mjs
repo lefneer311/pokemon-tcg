@@ -1,6 +1,6 @@
 import {matchStatus,roundProgress,roundPoster,setPortraits} from '../public/cup-art.js';
 const mountedGary='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVQI12P8z/CfgYGBiYGBgYGBAQAYEgICZji7GAAAAABJRU5ErkJggg==';
-import {openFeed,finishFeed,recordFrame,stillCompeting} from '../broadcasts.mjs';
+import {openFeed,finishFeed,recordFrame,stillCompeting} from '../story.mjs';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {once} from 'node:events';

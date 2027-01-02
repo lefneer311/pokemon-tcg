@@ -67,6 +67,8 @@ services:
             for (const file of ['server.js', 'matchmaking.mjs', 'match-worker.mjs', 'story.mjs', 'package.json'])
               fs.copyFileSync('/tmp/source/' + file, 'staging/' + file);
             execFileSync('node', ['--check', 'staging/server.js']);
+            // Resolve the packaged server dependencies before promoting this release.
+            execFileSync('node', ['--input-type=module', '-e', "import './staging/matchmaking.mjs'"]);
             fs.renameSync('staging', id);
           }
           if (id !== current) {
