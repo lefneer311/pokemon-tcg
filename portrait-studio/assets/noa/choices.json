@@ -1,4 +1,6 @@
 {
+  "frame": "round",
+  "frameSize": 100,
   "version": 1,
   "catalog": "noa-r1/dye-r1",
   "scene": "woodland",

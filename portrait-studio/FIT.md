@@ -114,3 +114,10 @@ Use one native facial rig per registered doll. [Lark](expression.mjs) is a study
 ## Before freezing facial contacts
 
 Follow [construction and proof](WORKFLOW.md#construction-and-proof). Record the head basis, gaze target, left and right socket depth, lid arcs, brow ridges, nasal relief and dental arch in the same view. Retain the construction apart from projected image contacts. A changing expression may move cheeks and lids. Check fixation and face turn again after each change.
+
+### Wearable fit checks from Noa
+
+- Record two lens centers, a bridge seat and two ear rests for each doll. For every frame style and size fit the rims around those centers, span the bridge and route each hinge back to the ear. Inspect the actual rim joins at native scale, especially at the extremes. Compare over all eye settings and with hair on and off.
+- Place studs on soft lobes. Route each chain from behind the neck over the trapezius and clavicle, with the pendant resting on the chest below the hollow. Preserve the rigid pendant shape. Check for floating chain ends and collar clipping with every outfit.
+- Inspect the rear collar turn against the bare neck silhouette. Verify exposed arms below the rolled cuffs still show doll skin after a high-contrast shirt dye change.
+- Compare the width of the gathered plait with the volume above the tie. Orient the knot across the local strand tangent and inspect loop foreshortening, contact and tail clearance on each support.

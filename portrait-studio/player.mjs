@@ -1,6 +1,6 @@
 import {guides} from "./projection.mjs";
 import {loadFace,renderFinish,drawMap} from "./finish.mjs";
-import {storageKey as relaxedKey, scenes, outfits, styles, toggles, initial, choices, equipped} from "./choices.mjs";
+import {storageKey as relaxedKey, scenes, frames, outfits, styles, toggles, initial, choices, equipped} from "./choices.mjs";
 import {validate} from "./geometry.mjs";
 import {verify} from "./production.mjs";
 import {decode, images, paintLayer} from "./layer-paint.mjs";
@@ -87,6 +87,11 @@ async function start() {
     const palette = {...base.palette,colors:state.colors,detached:state.detached};
     const ids = equipped(state);
     if(noa)el("expression").value=state.expression;
+    if(noa) {
+      el("frames").hidden = !state.glasses;
+      el("frame").value = state.frame;
+      el("frameSize").value = state.frameSize;
+    }
     const fitted = applyEyes(base,state.size,state.tilt);
     const visible = fitted.layers.filter((layer,i) => {
       images.set(layer,images.get(base.layers[i]));
@@ -130,6 +135,10 @@ async function start() {
   select("hair",styles,["Short waves","Braid","Braid with bow"]);
   select("size",sizes,sizes.map(n=>sizeNames[n]));
   select("tilt",tilts,tilts.map(n=>tiltNames[n]));
+  if(noa){
+    select("frame",frames,["Round","Soft square"]);
+    select("frameSize",sizes,sizes.map(n=>sizeNames[n]));
+  }
   toggles.forEach((key,i)=>{
     const label = document.createElement("label"), input = document.createElement("input");
     input.type = "checkbox";
