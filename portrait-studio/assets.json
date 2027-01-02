@@ -11274,5 +11274,58 @@
     "sha256": "e8075a39a1cd9df673396f87d5c71b53894dd5cfd862c59639111c218b4b2dcf",
     "status": "draft",
     "notes": "Ren collection, see reviews/ren.md for registration and limitations."
+  },
+  {
+    "id": "ren4-paint",
+    "path": "assets/ren4/paint.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-doll",
+      "ren3-woodland"
+    ],
+    "sha256": "58235406c70c5eb4e2046824b2419111638c4ff43122778dfd51261fda31c470",
+    "status": "draft",
+    "notes": "Ren collection, see reviews/ren.md for registration and limitations."
+  },
+  {
+    "id": "ren4-overlay",
+    "path": "assets/ren4/overlay.png",
+    "origin": "derived",
+    "inputs": [
+      "ren4-paint",
+      "ren-map"
+    ],
+    "sha256": "5e60e92cd14a9db881ab01b9876dcfbd15738abb29b397cec11490f9304f05e6",
+    "status": "draft",
+    "notes": "Ren collection, see reviews/ren.md for registration and limitations."
+  },
+  {
+    "id": "ren4-woodland",
+    "path": "assets/ren4/woodland.png",
+    "origin": "derived",
+    "inputs": [
+      "ren4-overlay",
+      "ren3-woodland",
+      "ren3-sheet8",
+      "ren3-sheet7",
+      "ren-project",
+      "preview11-woodland-art"
+    ],
+    "sha256": "3fac1f1a105ccbff70d09d05fd5a31c0f5767cd370188451f4db27381d87e8d8",
+    "status": "draft",
+    "notes": "Ren collection, see reviews/ren.md for registration and limitations."
+  },
+  {
+    "id": "ren4-compare",
+    "path": "assets/ren4/compare.png",
+    "origin": "derived",
+    "inputs": [
+      "ren3-woodland",
+      "ren4-woodland",
+      "noa-woodland"
+    ],
+    "sha256": "1e421d581c6d0ba91c1855ad1c27e676c199be79bf12ab22b51a115095c1bcc2",
+    "status": "draft",
+    "notes": "Ren collection, see reviews/ren.md for registration and limitations."
   }
 ]

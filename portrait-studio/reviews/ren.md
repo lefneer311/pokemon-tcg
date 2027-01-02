@@ -2,6 +2,24 @@
 
 Autonomous review draft for Trainer Studio. Choose Ren in the [standalone build](../Trainer-Studio.html). Noa remains the opening example. Ren has a separate save slot. No game changes, independent sign-off or production promotion.
 
+## Woodland · single-look review · revision 4
+
+[Full-size candidate](../assets/ren4/woodland.png) · [Previous Ren, candidate and Noa at 1:1](../assets/ren4/compare.png) · [Transparent fitted overlay](../assets/ren4/overlay.png)
+
+This is a single art-direction proof on feature/painted-avatars. No new catalog choices. The original doll and wardrobe remain unchanged. The woodland vest view from revision 3 supplies the comparison. Noa supplies a style reference only. The source sheet was image-generated against Ren's blank doll and previous Woodland face. The design uses grouped chestnut locks, simplified green eyes with a shaped lid shadow, a short russet nose plane and an uneven closed smile. Compare the eye depth, the temple join and the degree of simplification against the reference. Crown clearance remains tight on this fixed doll.
+
+For the base, render revision 3 Woodland with the short back, compass, vest and no frames. Omit the old eyes, brows, nose, mouth and upper hair while retaining the cropped undercut and restoring the canvas state. Place overlay.png at the native origin. Source registration is recorded below in pixels. The face and hair are one review overlay, not independently released controls.
+
+| Source region | Source pivot | Destination | Scale X/Y |
+| --- | --- | --- | --- |
+| Hair | 620,0 | 606,11 | .665/.542 |
+| Eyes | 622,754 | 608,459 | .638/.66 |
+| Brows | 622,654 | 608,390 | .62/.53 |
+| Nose | 621,999 | 608,583 | .56/.56 |
+| Mouth | 623,1058 | 609,639 | .53/.49 |
+
+The nose highlight tapers in opacity. The smile rises three degrees toward viewer right. The initial export retained a shadow from hiding the previous cut. After restoring the drawing state, the last differing row against revision 3 was 673 (zero-based). No pixels below it changed. Artistic approval pending.
+
 ## Trainer Studio collection · revision 3
 
 [Side part without frames](../assets/ren3/woodland.png) · [Crop](../assets/ren3/trail.png) · [Windswept](../assets/ren3/port.png) · [Soft squares](../assets/ren3/harbour.png) · [Round frames](../assets/ren3/dusk.png)
