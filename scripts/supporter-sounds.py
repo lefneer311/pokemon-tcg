@@ -67,6 +67,13 @@ def render(theme, accents):
     layer(second,delay,1.03-speed*.11,.53,-side,.03,.16)
     for i,pan in enumerate([-.92,.92]):
         layer('hall.flac',i*.055,1,claps*.66,pan,(idx*.77+i*4.1)%10,.05)
+    # Distinct dynamics for the stands, from hushed rooms to a stadium swell.
+    if theme in ('smoke','willow','parallax'):
+        mix *= (.32 + .68*np.exp(-((t-.71)/.38)**2))[:,None]
+    elif theme in ('iron','bedrock','breaker'):
+        mix *= (.36 + .64*np.maximum(0,np.cos((t-.12)*2*np.pi/.31)))[:,None]
+    elif theme in ('laurel','wyrm','faultline'):
+        mix *= np.clip(.38+t*.85,0,1)[:,None]
     crowd = mix.copy()
     mix.fill(0)
     for i,(name,onset,pitch,gain) in enumerate(accents):
@@ -82,11 +89,109 @@ def render(theme, accents):
         wet *= np.clip((1.88-t[:,None])/.58,0,1)**1.35
         return wet / np.sqrt(np.mean(wet**2))
 
-    mix = room_mix(mix) + 10**(-6/20)*room_mix(crowd)
+    mix = room_mix(mix) + 10**((-11 if theme in ('smoke','willow','parallax') else -6)/20)*room_mix(crowd)
     mix = np.tanh(mix*.19)
     mix *= min(.87/np.max(abs(mix)),.14/np.sqrt(np.mean(mix**2)))
     subprocess.run(['ffmpeg','-loglevel','error','-y','-f','f32le','-ar',str(rate),'-ac','2',
         '-i','-','-b:a','160k',audio/(theme+'-crowd.mp3')],input=mix.astype('<f4').tobytes(),check=True)
 
-for key, effects in scenes.items():
-    render(key,effects)
+
+# Air turbulence bandwidth, room resonance, passing textures, arrival accents,
+# and the supporters' response. Offsets in the last column start at the reveal.
+venues = {
+    'faultline': (130, 72, 'rock', 'rock thud rock', 'gear gear thud'),
+    'ripples': (850, 215, 'dive.wav', 'splash bubbles splash', 'whistle dive.wav'),
+    'breaker': (410, 60, 'sizzle', 'jolt whap jolt', 'relay relay gear'),
+    'petals': (1900, 340, 'leaves', 'gust leaves leaves', 'glass leaves glass'),
+    'smoke': (590, 143, 'gust', 'miss gust miss', 'wood wood miss'),
+    'parallax': (240, 277, 'psyche', 'psyche shadow psyche', 'spoon spoon'),
+    'caldera': (185, 53, 'blaze', 'gust blaze sizzle', 'buzzer relay sizzle'),
+    'bedrock': (95, 89, 'rock', 'thud rock whap', 'boot boot bolt'),
+    'glacier': (1350, 472, 'gust', 'gust splash glass', 'skate skate glass'),
+    'iron': (330, 108, 'whap', 'whap thud whap', 'wood boot boot'),
+    'willow': (360, 182, 'shadow', 'gust shadow shadow', 'chain bell'),
+    'wyrm': (510, 83, 'gust', 'splash roar gust', 'shield shield roar'),
+    'laurel': (630, 155, 'hall.flac', 'gust splash psyche', 'shutter shutter shutter'),
+}
+
+def unit(x):
+    return x / max(1e-9, np.sqrt(np.mean(x*x)))
+
+# Inharmonic impacts, air bursts and short mechanical double clicks.
+def prop(name, rng):
+    if name in ('boot','relay','bolt','skate','shutter','chain'):
+        duration, width, spacing = {
+            'boot': (.28,220,.036), 'relay': (.09,2900,.037),
+            'bolt': (.34,920,.17), 'skate': (.48,4200,.21),
+            'shutter': (.18,3300,.083), 'chain': (.27,6500,.075)
+        }[name]
+        t = np.arange(round(rate*duration))/rate
+        x = np.zeros_like(t)
+        for i in range(4 if name=='chain' else 2):
+            u = np.maximum(0,t-spacing*i)
+            noise = rng.normal(size=len(t))
+            wave = np.convolve(noise,np.ones(int(rate/width)),mode='same')
+            decay = duration/(3 if name=='skate' else 11)
+            x += unit(wave)*np.exp(-u/decay)*np.minimum(u*1300,1)
+        return unit(x*np.minimum(1,(duration-t)*100))
+    freq, decay = {
+        'gear': (1540,.09), 'wood': (455,.045), 'glass': (2114,.29),
+        'spoon': (934,.41), 'bell': (540,.52), 'shield': (319,.17),
+        'whistle': (1970,.12), 'buzzer': (390,.11)
+    }[name]
+    t = np.arange(int(6*decay*rate))/rate
+    phase = 2*np.pi*freq*t
+    if name=='whistle':
+        x = np.sin(phase+2*np.sin(95*t)+13*np.sin(27*t))
+    elif name=='buzzer':
+        x = np.tanh(4*np.sin(phase))
+    else:
+        x = sum(np.sin(phase*r)*np.exp(-i*t/decay)/(i+1)
+                for i,r in enumerate([1,1.53,2.71,4.18,5.31]))
+    return unit(x*np.minimum(1,t*400)*np.exp(-t/decay))
+
+def venue(theme, spec, seed):
+    width, resonance, texture, entries, response = spec
+    rng = np.random.default_rng(seed)
+    t = np.arange(rate*10)/rate
+    mix = np.zeros((len(t),2))
+    for side in range(2):
+        def air(hz):
+            grid = np.arange(10*hz+1)/hz
+            return unit(np.interp(t,grid,rng.normal(size=len(grid))))
+        bed = air(width)*.68 + air(85)*.32
+        bed += .28*np.sin(2*np.pi*resonance*t + .5*air(2))
+        mix[:,side] = bed*(.24+.075*np.sin(2.4*t+side)+.035*air(3))
+
+    def emit(sound, start, speed, volume, pan):
+        src = read(sound) if sound in ('hall.flac','dive.wav') or (audio/(sound+'.mp3')).exists() else prop(sound,rng)
+        start = round(start*rate)
+        n = min(round(len(src)/speed),len(t)-start,int(rate*1.65))
+        u = np.arange(n)/rate
+        x = np.interp(np.arange(n)*speed,np.arange(len(src)),src)
+        x *= np.clip(np.minimum(u/.006,(n/rate-u)/.09),0,1)
+        mix[start:start+n] += x[:,None]*volume*np.sqrt([1-pan,1+pan])
+
+    for i,start in enumerate([.18,1.24,3.12,4.85,6.24,8.52]):
+        emit(texture,start,rng.uniform(.48,.87),.39 if i in (0,5) else .21,(-1)**i*.56)
+    for i,sound in enumerate(entries.split()):
+        start = 2 + i*1.6
+        side = [-.5,.5,-.22][i]
+        emit('miss',start, .8+i*.13,.35,side)
+        emit(sound,start+.39,[.78,1.06,.94][i],.84,side)
+    for i,sound in enumerate(response.split()):
+        emit(sound,7.06+i*.31,1+i*.047,1.04,-.55+i*.32)
+    dry = mix.copy()
+    for lag,amount in [(.045,.23),(.121,.14),(.229,.085)]:
+        n = int(rate*lag)
+        mix[n:] += dry[:-n,::-1]*amount
+    mix *= np.clip(np.minimum(t/.32,(9.85-t)/.72),0,1)[:,None]
+    mix = .86*np.tanh(unit(mix)*.135)
+    subprocess.run(['ffmpeg','-loglevel','error','-y','-f','f32le','-ar',str(rate),'-ac','2',
+        '-i','-','-b:a','128k',audio/(theme+'-venue.mp3')],input=mix.astype('<f4').tobytes(),check=True)
+
+if __name__ == '__main__':
+    assert venues.keys() == scenes.keys() == crowds.keys()
+    for i,(key, effects) in enumerate(scenes.items()):
+        render(key,effects)
+        venue(key,venues[key],i+100)

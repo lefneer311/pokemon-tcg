@@ -16,8 +16,7 @@ let current, opening;
 export const splashMs = 10000;
 
 export function endSplash() {
-  if (crowd) clips.get(crowd)?.pause();
-  crowd = null;
+  stopVenue();
   if (!opening) return;
   const early = performance.now() < opening.until;
   opening = null;
@@ -84,9 +83,21 @@ export function matchAudio(active, scene, splash=false) {
   syncMusic();
 }
 
-let crowd;
+let crowd, venue;
+function stopVenue() {
+  for (const name of [crowd, venue]) clips.get(name)?.pause();
+  crowd = venue = null;
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopVenue();
+});
 export function prepareCrowd(scene) {
-  crowd = battleTheme(scene) + '-crowd';
+  stopVenue();
+  if (document.hidden) return;
+  const theme = battleTheme(scene);
+  venue = theme + '-venue';
+  crowd = theme + '-crowd';
+  cue(venue);
   if (effects.checked && !clips.has(crowd)) clips.set(crowd, new Audio('audio/' + crowd + '.mp3'));
 }
 export function cheer() {
@@ -96,7 +107,7 @@ export function cue(name) {
   if (!effects.checked || document.hidden) return;
   if (!clips.has(name)) clips.set(name, new Audio('audio/' + name + '.mp3'));
   const clip = clips.get(name);
-  clip.volume = name===crowd ? .31 : .52;
+  clip.volume = name===crowd ? .31 : name===venue ? .11 : .52;
   clip.currentTime = 0;
   clip.play().catch(() => {});
 }

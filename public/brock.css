@@ -214,3 +214,34 @@
   [data-electric] .supporters [data-role="sergeant"] {width:37%;left:-3%}
   [data-electric] .supporters [data-role="mechanic"] {width:38%;left:65%;bottom:4%}
 }
+
+/* A soft wash at each arrival, then over the stands.
+   Leave the opening and settled frames unchanged. */
+@media (prefers-reduced-motion:no-preference) {
+  .introducing .pewter { --venue-glow:var(--accent,#ffb15e) }
+  .introducing [data-pool] { --venue-glow:#52efff }
+  .introducing [data-electric] { --venue-glow:#fff384 }
+  .introducing [data-garden] { --venue-glow:#ffadd3 }
+  .introducing .pw-fans::before {
+    content:"";position:absolute;inset:-45% -16%;pointer-events:none;
+    background:radial-gradient(ellipse,var(--venue-glow),transparent 70%);
+    animation:stands-light 10s both;
+  }
+  .introducing .pw-light::before {
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse 33% 42%,var(--venue-glow),transparent);
+    animation:arrival-light 10s both;
+  }
+}
+@keyframes stands-light {
+  0%,70%,95%,100% {opacity:0}
+  78% {opacity:.34}
+}
+@keyframes arrival-light {
+  0%,20%,30% {translate:-30% -24%;opacity:0}
+  24% {opacity:.24}
+  31%,36%,46% {translate:33% 18%;opacity:0}
+  40% {opacity:.24}
+  47%,52%,62%,100% {translate:-8% 19%;opacity:0}
+  56% {opacity:.24}
+}

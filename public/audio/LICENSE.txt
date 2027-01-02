@@ -7,7 +7,7 @@ Laurel Summit, thirteen league introductions, ten Energy attachment effects, six
 are original synthesized audio files created for this project. No samples or
 third-party recordings were used.
 
-The thirteen *-crowd.mp3 files combine project effects with the following
+The *-crowd.mp3 and *-venue.mp3 mixes use original effects and the following
 CC0 recordings. Source excerpts in scripts/supporters are also CC0.
 
 736924.wav — 100 STUDENTS CHEERING by Robo9418

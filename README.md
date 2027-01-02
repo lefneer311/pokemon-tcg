@@ -535,7 +535,7 @@ Gym leaders, the Elite Four and the Champion get a skippable 10-second entrance 
 The trainer opens alone against the venue. Three featured Pokémon slide in from
 opposite sides at 2, 3.6 and 5.2 seconds, then individual supporters fade in 125 ms apart starting at 7 seconds with a venue-specific
 cheer. Reduced motion replaces the slides with fades. The sound effects toggle
-controls cheers independently of music. The supporter mixes use recorded cheers, applause and pool sounds from CC0 sources listed in `public/audio/LICENSE.txt`. Rebuild the clips with
+controls the venue and cheers independently of music. Each ten-second venue track starts with the trainer, accents the three arrivals and fades before the match. See the [venue cue sheet](docs/league-sound.md). The supporter mixes use recorded cheers, applause and pool sounds from CC0 sources listed in `public/audio/LICENSE.txt`. Rebuild the clips with
 `python3 scripts/supporter-sounds.py` using NumPy and FFmpeg.
 The game uses the illustration window of each card, falling back to type and HP for
 unavailable or text-only prints. To supply a transparent character painting, put

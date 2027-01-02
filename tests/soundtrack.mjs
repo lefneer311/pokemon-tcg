@@ -125,6 +125,7 @@ await access('public/audio/miss.mp3');
 for (const scene of leaders) {
   await access('public/audio/'+battleTheme(scene)+'-intro.mp3');
   await access('public/audio/'+battleTheme(scene)+'-crowd.mp3');
+  await access('public/audio/'+battleTheme(scene)+'-venue.mp3');
 }
 const introTrack=musicTrack('petals',()=>{});
 await introTrack.play({theme:'petals',seconds:10});
