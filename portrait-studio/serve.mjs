@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 
 const art = new Map([
+  ["/projection.json","assets/three-quarter/lark-r3/projection.json"],
   ["/review-original.png","assets/three-quarter/lark/harbour.png"],
   ["/review-study.png","assets/three-quarter/lark-r2/harbour.png"],
   ["/expression.png","assets/three-quarter/lark-r2/face.png"],
@@ -12,6 +13,8 @@ const art = new Map([
   ["/woodland.png","assets/shared/scenes-r1/woodland.png"],
 ]);
 const files = new Map([
+  ["/projection.json","application/json"],
+  ["/projection.mjs","text/javascript"],
   ["/critique.html","text/html"],
   ["/critique.mjs","text/javascript"],
   ["/critique.css","text/css"],

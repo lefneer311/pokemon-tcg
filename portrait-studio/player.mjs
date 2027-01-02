@@ -1,3 +1,4 @@
+import {guides} from "./projection.mjs";
 import {loadFace,renderFinish,drawMap} from "./finish.mjs";
 import {storageKey as relaxedKey, scenes, outfits, styles, toggles, initial, choices, equipped} from "./choices.mjs";
 import {validate} from "./geometry.mjs";
@@ -25,10 +26,11 @@ function download(blob,name) {
 }
 
 async function start() {
-  const study = location.hash==="#lark-r2";
+  const projected = location.hash==="#lark-r3";
+  const study = projected || location.hash==="#lark-r2";
   const lark = study || location.hash==="#lark";
-  const storageKey = study ? "portrait-studio/player/lark-r2" : lark ? "portrait-studio/player/lark-r1" : relaxedKey;
-  el("pose").value = study ? "lark-r2" : lark ? "lark" : "relaxed";
+  const storageKey = projected ? "portrait-studio/player/lark-r3" : study ? "portrait-studio/player/lark-r2" : lark ? "portrait-studio/player/lark-r1" : relaxedKey;
+  el("pose").value = projected ? "lark-r3" : study ? "lark-r2" : lark ? "lark" : "relaxed";
   el("pose").onchange = () => { location.hash = el("pose").value; };
   window.onhashchange = () => location.reload();
   const response = await fetch(lark ? "/lark.json" : "/pilot.json");
@@ -50,6 +52,7 @@ async function start() {
   const sheet = study ? await loadFace(base) : null;
   if(study){
     base.study=true;
+    if(projected)base.projection=await (await fetch("/projection.json")).json();
     el("finish").hidden=false;
     el("expression").onchange=e=>edit({expression:e.target.value});
     for(const key of ["shadows","materials"])el(key).onchange=e=>edit({[key]:e.target.checked});
@@ -61,7 +64,10 @@ async function start() {
     ctx.clearRect(0,0,1254,1254);
     if (state.scene!=="transparent") ctx.drawImage(backgrounds.get(state.scene),0,0);
     ctx.drawImage(subject,0,0);
-    if(study && el("guides").checked)drawMap(ctx,state);
+    if(study && el("guides").checked){
+      if(projected)guides(ctx,base.projection,state);
+      else drawMap(ctx,state);
+    }
     for (const canvas of document.querySelectorAll("#previews canvas")) {
       const g = canvas.getContext("2d");
       g.clearRect(0,0,canvas.width,canvas.height);
@@ -163,7 +169,7 @@ async function start() {
   el("png").onclick = ()=>full.toBlob(b=>download(b,"portrait.png"));
   el("clear").onclick = ()=>subject.toBlob(b=>download(b,"subject.png"));
   refresh();
-  notify(study ? "Lark · Expression study" : lark ? "Lark · Three-quarter draft" : "Relaxed portrait · Original fit");
+  notify(projected ? "Lark · Projected fit" : study ? "Lark · Expression study" : lark ? "Lark · Three-quarter draft" : "Relaxed portrait · Original fit");
   try {
     const saved = localStorage.getItem(storageKey);
     if (saved) restore(saved);

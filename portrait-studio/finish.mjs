@@ -1,3 +1,4 @@
+import {targets,fitFeature} from "./projection.mjs";
 import {expressions, orbits, eyeGeometry, irisWeight, normalize, contactPairs, registration} from "./expression.mjs";
 import {paintLayer} from "./layer-paint.mjs";
 import {pigment} from "./colors.mjs";
@@ -60,18 +61,20 @@ function wash(ctx,[x,y],[w,h],ink,alpha) {
   ctx.restore();
 }
 
-function planes(ctx,state,ids) {
+function planes(ctx,state,ids,pins) {
   const e=expressions[state.expression];
   ctx.globalCompositeOperation="source-atop";
   for(const o of orbits) {
     if(!ids.has("eye-"+o.side)) continue;
-    const g=eyeGeometry(o,state);
+    const g=pins?{cheek:pins[o.side+"cheek"]}:eyeGeometry(o,state);
+    const center=pins?pins[o.side+"pupil"]:o.center;
     wash(ctx,g.cheek,o.radius,"#c34836",e.flush);
     wash(ctx,[g.cheek[0],g.cheek[1]-11],[o.radius[0]*.66,10],"#ffde9e",e.flush*.8);
-    wash(ctx,[o.center[0],o.center[1]-26],o.radius,"#783925",.18);
+    wash(ctx,[center[0],center[1]-26],o.radius,"#783925",.18);
   }
   if(ids.has("mouth")){
-    const [x,y,w,h]=e.mouth;
+    const [x,y,w,h]=pins?[pins.llip[0],pins.lip[1],pins.rlip[0]-pins.llip[0],
+      pins[state.expression==="laugh"?"open":"closed"][1]-pins.lip[1]]:e.mouth;
     wash(ctx,[x+w*.46,y+h+8],[27,8],"#833821",.38);
     wash(ctx,[x+w-6,y+4],[18,12],"#a84928",e.flush);
     wash(ctx,[x+4,y+10],[15,12],"#a84928",e.flush);
@@ -130,6 +133,7 @@ function cast(ctx,source,{caster,offset,blur,opacity}) {
 const cache = new WeakMap();
 export function renderFinish(target,base,ordered,palette,state,sheet) {
   const expression=expressions[state.expression];
+  const pins=base.projection && targets(base.projection,state);
   const stack=new Map(), keys=new Map(), changed=new Set();
   const previous=cache.get(base);
   const role=l=>l===base.doll?"skin":l.name.split(".")[2];
@@ -152,9 +156,14 @@ export function renderFinish(target,base,ordered,palette,state,sheet) {
     const ctx=canvas();
     const tint=()=>pigment(palette,palette.masks.find(m=>m.name===l.name));
     if(key.startsWith("eye-")) {
-      eye(ctx,sheet,orbits[key==="eye-l"?0:1],state,tint());
+      const orbit=orbits[key==="eye-l"?0:1];
+      if(pins)fitFeature(ctx,key,state,pins,decal(sheet,orbit.crop,tint(),true),orbit.crop);
+      else eye(ctx,sheet,orbit,state,tint());
     } else if(key==="mouth"&&state.expression==="smile"){
-      ctx.drawImage(decal(sheet,[323,870,548,212],tint(),false),...expression.mouth);
+      const box=[323,870,548,212];
+      const lips=decal(sheet,box,tint(),false);
+      if(pins)fitFeature(ctx,key,state,pins,lips,box);
+      else ctx.drawImage(lips,...expression.mouth);
     } else {
       const src=canvas();
       paintLayer(src,l,base.doll,new Set(),palette);
@@ -162,7 +171,14 @@ export function renderFinish(target,base,ordered,palette,state,sheet) {
       if(key==="fringe") ctx.globalAlpha=.78;
       if(key.startsWith("brow"))ctx.translate(0,expression.brow);
       if(key==="mouth")ctx.setTransform(.95,0,0,.93,22,39);
-      if(key==="glasses") {
+      if(pins && ["nose","brow-l","brow-r","mouth","glasses"].includes(key)){
+        if(key==="glasses"){
+          src.globalCompositeOperation="destination-out";
+          wash(src,[416,434],[19,23],"#000000",.94);
+        }
+        ctx.resetTransform();
+        fitFeature(ctx,key,state,pins,src.canvas);
+      } else if(key==="glasses") {
         // Keep the bridge centered. Extend the near rim and shorten the temple
         // to end just beneath the lock of hair above the ear.
         src.globalCompositeOperation="destination-out";
@@ -191,7 +207,7 @@ export function renderFinish(target,base,ordered,palette,state,sheet) {
     far.drawImage(stack.get("skin").canvas,0,0);
     far.globalCompositeOperation="source-over";
   }
-  if(changed.has("skin"))planes(stack.get("skin"),state,ids);
+  if(changed.has("skin"))planes(stack.get("skin"),state,ids,pins);
   for(const pair of contacts)if(changed.has(pair.receiver))
     cast(stack.get(pair.receiver),stack.get(pair.caster).canvas,pair);
   cache.set(base,{keys,stack});

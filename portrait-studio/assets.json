@@ -9531,5 +9531,197 @@
     "sha256": "cbd9885207504f51147773a2111a310024507438f7866ff08eafafbd81c47d7e",
     "status": "draft",
     "notes": "Lark expression and finishing study. See reviews/lark-r2.md."
+  },
+  {
+    "id": "lark3-head",
+    "path": "assets/three-quarter/lark-r3/head.blend",
+    "origin": "derived",
+    "inputs": [
+      "lark-doll"
+    ],
+    "sha256": "4bcff2b4130a98a8b34df485e0b978929ff80ab47985077f5a66c6befd844adf",
+    "status": "draft",
+    "notes": "Lark projected registration study. See reviews/lark-r3.md."
+  },
+  {
+    "id": "lark3-projection",
+    "path": "assets/three-quarter/lark-r3/projection.json",
+    "origin": "derived",
+    "inputs": [
+      "lark3-head"
+    ],
+    "sha256": "228f2490490eeebb075ecb18ebba51f66bbeb185b123ea62562e6fc380b9bf89",
+    "status": "draft",
+    "notes": "Lark projected registration study. See reviews/lark-r3.md."
+  },
+  {
+    "id": "lark3-construction",
+    "path": "assets/three-quarter/lark-r3/construction.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-doll",
+      "lark3-projection"
+    ],
+    "sha256": "8a7d799a5c94e6fff45202add998c822ffffeb07e08d325ad9e6a5a5f61a580a",
+    "status": "draft",
+    "notes": "Lark projected registration study. See reviews/lark-r3.md."
+  },
+  {
+    "id": "lark3-landmarks",
+    "path": "assets/three-quarter/lark-r3/landmarks.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-doll",
+      "lark3-projection"
+    ],
+    "sha256": "102e0ffde4fe7bab1497b550e8928611ee13b49cf8d1a133e6957d25703101ae",
+    "status": "draft",
+    "notes": "Lark projected registration study. See reviews/lark-r3.md."
+  },
+  {
+    "id": "lark3-face",
+    "path": "assets/three-quarter/lark-r3/face.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark2-face",
+      "lark3-projection"
+    ],
+    "sha256": "e81b33dda890498534fb177bb12cc6705f9f069c039221f6c68cfc7d2f136755",
+    "status": "draft",
+    "notes": "Lark projected registration study. See reviews/lark-r3.md."
+  },
+  {
+    "id": "lark3-closed",
+    "path": "assets/three-quarter/lark-r3/closed.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark2-face",
+      "lark3-projection"
+    ],
+    "sha256": "017151d5c755fb95d0ad0a90e40302cbd9c5b8c64c47643c9664fd6ecb35262b",
+    "status": "draft",
+    "notes": "Lark projected registration study. See reviews/lark-r3.md."
+  },
+  {
+    "id": "lark3-clear",
+    "path": "assets/three-quarter/lark-r3/clear.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark2-face",
+      "lark3-projection"
+    ],
+    "sha256": "7bebaaeeb919ca5066d864d25daf6702e3c0034e33c2548a92f07abc3ee76e04",
+    "status": "draft",
+    "notes": "Lark projected registration study. See reviews/lark-r3.md."
+  },
+  {
+    "id": "lark3-quiet",
+    "path": "assets/three-quarter/lark-r3/quiet.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark2-face",
+      "lark3-projection"
+    ],
+    "sha256": "151d2860fc06124ee6c9c5c01bae6570cbc43b831c907a66dd04e68a7a50f87c",
+    "status": "draft",
+    "notes": "Lark projected registration study. See reviews/lark-r3.md."
+  },
+  {
+    "id": "lark3-laugh",
+    "path": "assets/three-quarter/lark-r3/laugh.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark2-face",
+      "lark3-projection",
+      "preview11-harbour-art"
+    ],
+    "sha256": "f3d86e741ff7e97cf2edf5ebdce87e2adc0aad475088680212cb0402fe929695",
+    "status": "draft",
+    "notes": "Lark projected registration study. See reviews/lark-r3.md."
+  },
+  {
+    "id": "lark3-map",
+    "path": "assets/three-quarter/lark-r3/map.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark2-face",
+      "lark3-projection",
+      "preview11-harbour-art"
+    ],
+    "sha256": "209fb272faab6bb276789d060b278cac04fa50c3f97d2b626c7315da834e5014",
+    "status": "draft",
+    "notes": "Lark projected registration study. See reviews/lark-r3.md."
+  },
+  {
+    "id": "lark3-smile",
+    "path": "assets/three-quarter/lark-r3/smile.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark2-face",
+      "lark3-projection",
+      "preview11-harbour-art"
+    ],
+    "sha256": "ef9dba08ddbfa0f8bfb572cc312b138c75217ede828570e69ab92a4ae6c60058",
+    "status": "draft",
+    "notes": "Lark projected registration study. See reviews/lark-r3.md."
+  },
+  {
+    "id": "lark3-laugh-grid",
+    "path": "assets/three-quarter/lark-r3/laugh-grid.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark2-face",
+      "lark3-projection",
+      "preview11-harbour-art"
+    ],
+    "sha256": "35d7f140bb5f1ea326649a0e134f6183f62850fcf88957291e82a0bae23be16b",
+    "status": "draft",
+    "notes": "Lark projected registration study. See reviews/lark-r3.md."
+  },
+  {
+    "id": "lark3-smile-grid",
+    "path": "assets/three-quarter/lark-r3/smile-grid.png",
+    "origin": "derived",
+    "inputs": [
+      "lark-project",
+      "lark2-face",
+      "lark3-projection",
+      "preview11-harbour-art"
+    ],
+    "sha256": "a7bd4e7989fc608122f17054d09dbdedd45131bb4bd4e94d201c3b6dc5fcf79c",
+    "status": "draft",
+    "notes": "Lark projected registration study. See reviews/lark-r3.md."
+  },
+  {
+    "id": "lark3-laugh-pair",
+    "path": "assets/three-quarter/lark-r3/laugh-pair.png",
+    "origin": "derived",
+    "inputs": [
+      "lark2-harbour",
+      "lark3-laugh"
+    ],
+    "sha256": "77676b5955b81298e217d66513e1ae762969622bc3a6ce45a58e1433d24a50db",
+    "status": "draft",
+    "notes": "Lark projected registration study. See reviews/lark-r3.md."
+  },
+  {
+    "id": "lark3-smile-pair",
+    "path": "assets/three-quarter/lark-r3/smile-pair.png",
+    "origin": "derived",
+    "inputs": [
+      "lark2-smile",
+      "lark3-smile"
+    ],
+    "sha256": "6dbc451236532f55865a6c9139889974ab285c227a12619ed08bdff0b11b14bb",
+    "status": "draft",
+    "notes": "Lark projected registration study. See reviews/lark-r3.md."
   }
 ]

@@ -1,6 +1,6 @@
 # Portrait Studio
 
-**Gate 12 · [Lark expression and finishing study](reviews/lark-r2.md)** is pending independent review. The [first Lark](reviews/lark.md) and relaxed pilot remain available.
+**Gate 12 · [Lark projected registration](reviews/lark-r3.md)** awaits facial fit review. The [expression study](reviews/lark-r2.md), [first Lark](reviews/lark.md) and relaxed pilot remain available.
 
 Read [milestones](PLAN.md), [fitting](FIT.md), [review](REVIEW.md) and the [Academy guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written direction. See [local editor](AUTHORING.md) for launch, controls and limitations. See [Krita and batch validation](KRITA.md) for export conventions, fit profiles and combination review sheets.
 

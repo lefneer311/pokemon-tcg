@@ -113,3 +113,16 @@ Start the local server as above. Open http://127.0.0.1:4173/critique.html first 
 Open http://127.0.0.1:4173/player.html#lark-r2 to inspect the study. Select Laugh or Smile, then compare Contact shadows and Match materials separately. Show facial map draws on the scene canvas and the scene PNG for diagnostics. Turn it off before exporting artwork. Transparent PNG always omits guides. The overlay switch is temporary. The other controls have a dedicated saved slot and JSON catalog. The original Lark slot remains separate.
 
 The study renders the original registered project through [the finishing pass](finish.mjs). Its additional sheet and [rig](expression.mjs) are required. Opening the original project in the fitting desk or Krita reproduces the earlier source layers only. Revisions to this study need their own scene exports, choices and review evidence.
+
+### Lark projected registration
+
+Open `player.html#lark-r3` on the studio server. Toggle guides over the full portrait and switch expressions. The R3 choice catalog and saves are isolated from both earlier fits. Blender is only needed to regenerate the construction. Run from portrait-studio into an empty scratch directory.
+
+```sh
+out=$(mktemp -d)
+blender -b --factory-startup -t 1 --python-exit-code 1 --python tools/project_head.py -- "$out"
+diff assets/three-quarter/lark-r3/projection.json "$out/projection.json"
+node --test projection.test.mjs
+```
+
+Edit the sections and contact definitions in the Python source before rebuilding. The blend file is an inspection snapshot. Changes made there do not propagate back to the script. Compare projected coordinates on the same Blender build (4.3.2). Follow the [review sequence](reviews/lark-r3.md) before promoting any replacement.

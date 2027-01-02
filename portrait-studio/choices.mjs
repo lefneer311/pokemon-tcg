@@ -9,7 +9,7 @@ export const toggles = ["fringe","glasses","chain","left","right"];
 
 export function initial(p) {
   return {
-    version:1, catalog:p.study?"lark-r1/expression-r2":p.template?.id==="lark-r1"?"lark-r1/paint-r1":"relaxed-r1/dye-r3", scene:"harbour",
+    version:1, catalog:p.projection?"lark-r1/projection-r3":p.study?"lark-r1/expression-r2":p.template?.id==="lark-r1"?"lark-r1/paint-r1":"relaxed-r1/dye-r3", scene:"harbour",
     ...(p.study ? {expression:"laugh",shadows:true,materials:true} : {}),
     outfit:"ensemble", hair:"bow", size:100, tilt:0,
     fringe:true, glasses:true, chain:true, left:true, right:true,

@@ -368,6 +368,16 @@ def study_check(p, url):
     page.set_input_files("#file", folder / "choices.json")
     page.locator("#notice").filter(has_text="restored").wait_for()
     check("knit.png")
+    folder = ROOT / "assets/three-quarter/lark-r3"
+    page.goto("about:blank")
+    page.goto(url + "player.html#lark-r3")
+    page.wait_for_selector("main:not([hidden])")
+    check("laugh.png")
+    page.check("#guides")
+    check("map.png")
+    page.uncheck("#guides")
+    page.select_option("#expression", "smile")
+    check("smile.png")
     page.goto(url + "critique.html")
     page.wait_for_selector("form button:enabled")
     assert page.locator("figure").count() == 2
