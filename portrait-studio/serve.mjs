@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 
 const art = new Map([
   ...[0,1,2].map(i=>[`/sheet${i}.png`,`assets/atelier/sheet${i}.png`]),
+  ["/ren.json","assets/ren/project.json"],
   ["/noa.json","assets/noa/project.json"],
   ["/projection.json","assets/three-quarter/lark-r3/projection.json"],
   ["/review-original.png","assets/three-quarter/lark/harbour.png"],
@@ -19,6 +20,7 @@ const files = new Map([
   ...[0,1,2].map(i=>[`/sheet${i}.png`,"image/png"]),
   ["/atelier.html","text/html"],["/atelier.css","text/css"],
   ["/atelier.mjs","text/javascript"],["/atelier-fit.mjs","text/javascript"],
+  ["/ren.json","application/json"],
   ["/noa.json","application/json"],
   ["/projection.json","application/json"],
   ["/projection.mjs","text/javascript"],

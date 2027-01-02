@@ -2,6 +2,8 @@
 
 **[Trainer Studio showcase](reviews/atelier.md)** — download [Trainer-Studio.html](Trainer-Studio.html) or open `atelier.html` on the local studio server.
 
+**[Ren · autonomous draft](reviews/ren.md)** is available in Trainer Studio. Choose Ren beside Noa.
+
 **[Noa · autonomous draft](reviews/noa.md)** is ready for visual review in `player.html#noa`. Independent review remains pending.
 
 **Gate 12 · [Lark retrospective](WORKFLOW.md#lark-replay)** returned to stage 3. The Stage 03 construction was rejected and removed. Registration remains open. Read the [production protocol](WORKFLOW.md) before beginning any run.

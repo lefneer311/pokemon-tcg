@@ -1,10 +1,10 @@
 import {paintOption} from "./atelier-fit.mjs";
 import {decode,images,paintLayer} from "./layer-paint.mjs";
-import {initial,equipped} from "./choices.mjs";
+import {initial,equipped,renEquipped} from "./choices.mjs";
 import {applyEyes,sizes,tilts,sizeNames,tiltNames} from "./eyes.mjs";
 
 const $=id=>document.getElementById(id),ctx=$("portrait").getContext("2d");
-const names={noa:"Noa",pilot:"Relaxed",lark:"Lark"};
+const names={noa:"Noa",ren:"Ren",pilot:"Relaxed",lark:"Lark"};
 const art={},looks={},history={},photos={},sheets=[];
 const src=file=>window.packed?.[file]??file;
 async function picture(file){
@@ -17,9 +17,10 @@ function catalog(){
  const noa=id==="noa";
  return {
   Face:[
+    ...(id==="ren"?[["lips","Expression",["Smile","Laugh"]]]:[]),
     ...(noa?[["eyes","Eyes",["Classic","Focused","Bright","Dreamy"]],["brows","Brows",["Classic","Bold","Fine","Arch"]],["nose","Nose",["Classic","Button","Slim","Broad"]],["lips","Expression",["Smile","Grin","Smirk","Joy","Laugh"]]]:[]),
     ["size","Eye size",sizes.map(n=>sizeNames[n]),sizes],["tilt","Eye tilt",tilts.map(n=>tiltNames[n]),tilts]],
-  Hair:[
+  Hair:id==="ren"?[["front","Front",["Waves","Windswept"]],["back","Length",["Short","Shag","Ponytail"]],toggle("pin","Feather pin")]:[
     ...(noa?[["front","Front",["Curls","Side sweep","Bangs"]],["back","Back & length",["Crop","Bob","Long waves"]],["pin","Clip",["None","Daisy","Star","Heart"]]]:[]),
     ["hair","Extension",["None","Braid","Ribbon braid"],["waves","braid","bow"]],toggle("fringe","Loose curl")],
   Outfit:[["outfit","Layers",["Shirt","Vest","Coat","All layers"],["shirt","vest","coat","ensemble"]]],
@@ -30,11 +31,11 @@ function catalog(){
 }
 function defaults(){
  const state=initial(art[id]);
- return {...state,colors:state.colors.slice(),eyes:0,brows:0,nose:0,lips:0,front:0,back:0,pin:0,ear:0,jewel:0};
+ return {...state,colors:state.colors.slice(),eyes:0,brows:0,nose:0,lips:0,front:0,back:id==="ren"?1:0,pin:id==="ren"?true:0,ear:0,jewel:0};
 }
 function draw(){
  const p=art[id],s=looks[id],noa=id==="noa";
- const ids=equipped({...s,expression:s.lips===4?"laugh":"smile"});
+ const ids=id==="ren"?renEquipped(s):equipped({...s,expression:s.lips===4?"laugh":"smile"});
  const layers=applyEyes(p,s.size,s.tilt).layers.filter((l,i)=>{
    images.set(l,images.get(p.layers[i]));
    return ids.has(l.name.split(".")[2]);

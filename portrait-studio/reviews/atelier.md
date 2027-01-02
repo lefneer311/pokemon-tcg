@@ -1,5 +1,7 @@
 # Trainer Studio · Noa collection
 
+[Ren collection](ren.md) · [Ren studio preview](../assets/ren/studio.png)
+
 [Studio preview](../assets/atelier/look.png) · [Sunrise](../assets/atelier/sunrise.png) · [Moonrise](../assets/atelier/moonrise.png) · [Dawn](../assets/atelier/dawn.png)
 
 Download the raw [single HTML file](../Trainer-Studio.html) and open the saved file in a current browser. The GitHub source viewer cannot run it. Alternatively run `node portrait-studio/serve.mjs` and follow Trainer Studio from the fitting desk. Run `node portrait-studio/package-atelier.mjs` after changing the showcase to regenerate the offline file using the repository's esbuild dependency.

@@ -13,7 +13,7 @@ export const frameFits = frames.flatMap(frame=>sizes.map(frameSize=>({frame,fram
 
 export function initial(p) {
   return {
-    version:1, catalog:p.template?.id==="noa-r1"?noaCatalog:p.projection?"lark-r1/projection-r3":p.study?"lark-r1/expression-r2":p.template?.id==="lark-r1"?"lark-r1/paint-r1":"relaxed-r1/dye-r3", scene:"harbour",
+    version:1, catalog:p.template?.id==="ren-r1"?"ren-r1/dye-r1":p.template?.id==="noa-r1"?noaCatalog:p.projection?"lark-r1/projection-r3":p.study?"lark-r1/expression-r2":p.template?.id==="lark-r1"?"lark-r1/paint-r1":"relaxed-r1/dye-r3", scene:"harbour",
     ...(p.template?.id==="noa-r1"?{expression:"smile",frame:"round",frameSize:100}:{}),
     ...(p.study ? {expression:"laugh",shadows:true,materials:true} : {}),
     outfit:"ensemble", hair:"bow", size:100, tilt:0,
@@ -64,4 +64,14 @@ export function equipped(c) {
     selected.add(`glasses-${c.frame}-${c.frameSize}`);
   }
   return selected;
+}
+
+export function renEquipped(s) {
+  const ids = new Set(["eye-l","eye-r","brow-l","brow-r","nose",s.lips?"laugh":"mouth","ivory",s.front?"crest":"crown"]);
+  if (s.back) ids.add("back");
+  if (s.back===2) ids.add("tail");
+  if (["vest","ensemble"].includes(s.outfit)) ids.add("pine");
+  if (["coat","ensemble"].includes(s.outfit)) ids.add("plum");
+  for (const key of ["pin","left","right","chain","glasses"]) if (s[key]) ids.add(key);
+  return ids;
 }

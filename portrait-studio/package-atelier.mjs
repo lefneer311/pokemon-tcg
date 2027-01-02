@@ -3,7 +3,7 @@ import {build} from "esbuild";
 import {readFileSync as read,writeFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 process.chdir(fileURLToPath(new URL(".",import.meta.url)));
-const projects={noa:"noa/project",pilot:"front/relaxed/dye-r3/custom",lark:"three-quarter/lark/project"};
+const projects={ren:"ren/project",noa:"noa/project",pilot:"front/relaxed/dye-r3/custom",lark:"three-quarter/lark/project"};
 const data={};
 for(const [id,path] of Object.entries(projects))
   data[id+".json"]=JSON.parse(read("assets/"+path+".json"));

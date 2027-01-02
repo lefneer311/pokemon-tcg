@@ -442,6 +442,12 @@ def atelier_check(p, url):
     with page.expect_download() as export:
         page.locator("#export").click()
     assert export.value.path().read_bytes() == (ROOT / "assets/atelier/dawn.png").read_bytes()
+    hit("Ren")
+    check("../ren/harbour")
+    hit("Woodland","Laugh","Hair","Ponytail","Windswept","Off","Details")
+    page.get_by_role("button", name="Off", exact=True).first.click()
+    hit("Outfit","Vest")
+    check("../ren/woodland")
     assert not errors, errors
     browser.close()
 

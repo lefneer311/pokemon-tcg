@@ -10560,5 +10560,502 @@
     "sha256": "53b0963b9f736cd0e489a04a7e299c941c279878b78ba7616809262face57db1",
     "status": "draft",
     "notes": "Trainer Studio browser render. See reviews/atelier.md."
+  },
+  {
+    "id": "ren-doll",
+    "path": "assets/ren/doll.png",
+    "origin": "new",
+    "inputs": [],
+    "sha256": "209c2fbf230d52dabfb0437a4d833536f66bd2dfc976ae284ba8c2dc5658646f",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-features",
+    "path": "assets/ren/features.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-doll"
+    ],
+    "sha256": "da2c7aef64973151ea0f1cf6ea0683d94e3ac595f94c2058128a0de9d9e6b2a5",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-gear",
+    "path": "assets/ren/gear.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-doll"
+    ],
+    "sha256": "71f0ab0dbcb4e473ee2152c73e7b52284a71244ea87737f598638400880a6102",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-shirt",
+    "path": "assets/ren/shirt.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-doll"
+    ],
+    "sha256": "d00abd5490753107302bea51afd8d096766cd9d8fb543b14234843f83bd6cbca",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-locks",
+    "path": "assets/ren/locks.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-doll"
+    ],
+    "sha256": "63329fab2ca906822c621051bf1bfdc3b83b7a7861d4518b713143e2b924fd47",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-outer",
+    "path": "assets/ren/outer.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-shirt",
+      "ren-doll"
+    ],
+    "sha256": "8092799cc29280b327aaec1f3aecdad51c751d2a13a0f475889b8ce69f367457",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-map",
+    "path": "assets/ren/map.json",
+    "origin": "derived",
+    "inputs": [
+      "ren-doll"
+    ],
+    "sha256": "07dbbe811fb8f5c050b19f6b2d1857c44d2c789f668666ecc42c01665e15eedd",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-overlay",
+    "path": "assets/ren/overlay.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-map",
+      "ren-doll"
+    ],
+    "sha256": "30d265e04b6ad97aa7013435c48891d2116feb1fc048d78337692edce4cf8d7f",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-eye-l",
+    "path": "assets/ren/eye-l.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-features",
+      "ren-map"
+    ],
+    "sha256": "61b1924565f56f119592ef557966256154e126100061f58b2d12a61a9791d9ed",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-eye-r",
+    "path": "assets/ren/eye-r.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-features",
+      "ren-map"
+    ],
+    "sha256": "bfdf2ca42fba4c3f69c34cd50df79717095f9583e8133b985c3949ea18a32b11",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-brow-l",
+    "path": "assets/ren/brow-l.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-features",
+      "ren-map"
+    ],
+    "sha256": "5bf6942fde41c6aee57b4880491b81d4498713752c628dbbc752300ef629eb41",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-brow-r",
+    "path": "assets/ren/brow-r.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-features",
+      "ren-map"
+    ],
+    "sha256": "1b8b42b5a3588deb7809cc3adb7d340c1655e3d94e32f41e88a80a26dd2b3b64",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-nose",
+    "path": "assets/ren/nose.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-features",
+      "ren-map"
+    ],
+    "sha256": "14c9f42397231fd7ef2342b8c93cbfd8ee5a2439b81b9d858c54bd9fef3d2a56",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-laugh",
+    "path": "assets/ren/laugh.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-features",
+      "ren-map"
+    ],
+    "sha256": "67935d53cfedf47ea9b414f68f9af2c98d0dd09c1ad24270a4c11a6fd10179b5",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-mouth",
+    "path": "assets/ren/mouth.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-features",
+      "ren-map"
+    ],
+    "sha256": "32b6022192abca0737e36e9eea24b6731972330d0153ecedb750f76ac574ca18",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-chain",
+    "path": "assets/ren/chain.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-gear",
+      "ren-map"
+    ],
+    "sha256": "266e35e1dec205b5dc9d342e9f8ff966517ee7603f2d6a314813a7d327087af6",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-glasses",
+    "path": "assets/ren/glasses.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-gear",
+      "ren-map"
+    ],
+    "sha256": "0ac09bcb2059a43616575ee0f668949d7d9cd992b7296a2a16832385184a0036",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-left",
+    "path": "assets/ren/left.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-gear",
+      "ren-map"
+    ],
+    "sha256": "6bd1450075c18104ebc7d47d9cc6ee61c592e7b6d2e8bcd41fc5077c90ce00c0",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-right",
+    "path": "assets/ren/right.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-gear",
+      "ren-map"
+    ],
+    "sha256": "1aaa734a8ab2b2dc0259de86c32d3f3ef2c7a8f7e6f9beab761ca7933fbfda31",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-pin",
+    "path": "assets/ren/pin.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-gear",
+      "ren-map",
+      "ren-crown"
+    ],
+    "sha256": "ad35e71cff9f551a092d3aff9a6d0252fa54f93c9ab360c30a9dbfd759d34d3f",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-crown",
+    "path": "assets/ren/crown.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-locks",
+      "ren-map"
+    ],
+    "sha256": "df36cf1f281600618929eeeb0e5f2a0b0d81fcf81074ed880931459f25282a19",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-crest",
+    "path": "assets/ren/crest.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-locks",
+      "ren-map"
+    ],
+    "sha256": "90103394077685c1f3a8d6acbe249e9bc864963fad5f687adf6d1b3c5dc5e4d3",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-back",
+    "path": "assets/ren/back.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-locks",
+      "ren-map"
+    ],
+    "sha256": "87e2d3842a743a8b840b7058e55e71976336ef1f9ec78fb94182094c03153779",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-tail",
+    "path": "assets/ren/tail.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-locks",
+      "ren-map"
+    ],
+    "sha256": "5ac225206176512a11ce37c05b6842b26a8da19d37a80d128de2edc37789f3ee",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-ivory",
+    "path": "assets/ren/ivory.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-shirt",
+      "ren-map"
+    ],
+    "sha256": "09a347bccaea83643248391a19357a4cbd6b7cd1b604237d916969c4df46ab79",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-pine",
+    "path": "assets/ren/pine.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-outer",
+      "ren-map",
+      "ren-ivory"
+    ],
+    "sha256": "028d760d5a8d774d7e1b29ecf7653259b235cc128ccc2263e7dea87aeaecc00c",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-plum",
+    "path": "assets/ren/plum.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-outer",
+      "ren-map",
+      "ren-ivory"
+    ],
+    "sha256": "202faad49709636a5b1bd4f085e6bcbe4d133ad04ee8fc65e0d045dc7ecbac0e",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-project",
+    "path": "assets/ren/project.json",
+    "origin": "derived",
+    "inputs": [
+      "ren-doll",
+      "ren-map",
+      "ren-eye-l",
+      "ren-eye-r",
+      "ren-brow-l",
+      "ren-brow-r",
+      "ren-nose",
+      "ren-laugh",
+      "ren-mouth",
+      "ren-chain",
+      "ren-glasses",
+      "ren-left",
+      "ren-right",
+      "ren-pin",
+      "ren-crown",
+      "ren-crest",
+      "ren-back",
+      "ren-tail",
+      "ren-ivory",
+      "ren-pine",
+      "ren-plum"
+    ],
+    "sha256": "3922f7523e09a313bd707c1676fffe297d2a057f23a281c3169671d0d0c287dd",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-transparent",
+    "path": "assets/ren/transparent.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-project"
+    ],
+    "sha256": "928761bff37ba194481f9b37327a95636585e458b19808dcf581fe6af8e08901",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-eyes",
+    "path": "assets/ren/eyes.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-project"
+    ],
+    "sha256": "ef3f6b7ff4f16895877da78d74110df61cc508064fbe4d844fd79781335b658f",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-matrix",
+    "path": "assets/ren/matrix.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-project"
+    ],
+    "sha256": "921025479b55e9b52373120ec080d5c765cdcef121131acb10ee1922c3e3aab9",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-face",
+    "path": "assets/ren/face.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-project"
+    ],
+    "sha256": "4b4541e070276dc2dcdd93be4f61b1536df92ea61780c99637abea1b052009fc",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-summer",
+    "path": "assets/ren/summer.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-project"
+    ],
+    "sha256": "c0aa93c2e49cd3d898dca38f1c18657c7f691be9c085cb3c3bba8bb9dd049ddf",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-hike",
+    "path": "assets/ren/hike.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-project"
+    ],
+    "sha256": "4a151e74c573615b58ff2020208d8e2a27a8c6c5812cc64c401d91598046e964",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-test",
+    "path": "assets/ren/test.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-project"
+    ],
+    "sha256": "34035e5c37313730b4ef481183a499c48774ce16a36e301a7826bb3cd3a60942",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-hashes",
+    "path": "assets/ren/matrix.json",
+    "origin": "derived",
+    "inputs": [
+      "ren-project"
+    ],
+    "sha256": "c0f9f84792bb54b73c595d76905f1fb16a7b1190d85a41d5a7c5567973d08398",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-harbour",
+    "path": "assets/ren/harbour.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-project",
+      "preview11-harbour-art"
+    ],
+    "sha256": "5dc8bbc5c252735a9167b42e8af764276b6680dc4d0b4e2f4c724f4593b5720d",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-woodland",
+    "path": "assets/ren/woodland.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-project",
+      "preview11-woodland-art"
+    ],
+    "sha256": "c084cf3e0d579f8a6217fc2967b63043aefbe18fa2437caa4f484f42637fe537",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-coast",
+    "path": "assets/ren/coast.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-project",
+      "preview11-harbour-art"
+    ],
+    "sha256": "608a92a22fbf1c903fbfe0716038bde3564bc35d991a45ad4268a0a706bf9c01",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-studio",
+    "path": "assets/ren/studio.png",
+    "origin": "derived",
+    "inputs": [
+      "ren-harbour"
+    ],
+    "sha256": "d192dab826603534deb2eb34602bf1786369c3b6949c92f51376d618c3d837b9",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
+  },
+  {
+    "id": "ren-ren",
+    "path": "assets/ren/ren.ora",
+    "origin": "derived",
+    "inputs": [
+      "ren-project",
+      "ren-transparent"
+    ],
+    "sha256": "88ce49e349d870b4ab9e89cfda52385b4aaff59383ca7b43f056863e4d4a3b86",
+    "status": "draft",
+    "notes": "Ren autonomous draft 01. See reviews/ren.md for sources and outstanding inspection."
   }
 ]
