@@ -6,17 +6,17 @@ import { environment } from './story-art.js';
 // Each portrait has its own mount key and independently positioned layer.
 const supporters = {
   'brock': pewterSupporters,
-  'lt-surge': ['sergeant', 'officer', 'sailor', 'mechanic'],
+  'lt-surge': ['officer', 'cadet', 'sergeant', 'sailor', 'mechanic'],
   'erika': ['gardener', 'attendant', 'teacher', 'florist'],
-  'koga': ['scout', 'master', 'apprentice'],
+  'koga': ['scout', 'shadow', 'master', 'apprentice'],
   'sabrina': ['spoon', 'mentor', 'student'],
-  'blaine': ['scientist', 'volcanologist', 'quizmaster', 'researcher'],
-  'giovanni': ['guard', 'executive', 'administrator', 'sentry'],
+  'blaine': ['volcanologist', 'scientist', 'chemist', 'quizmaster', 'researcher'],
+  'giovanni': ['guard', 'sentry', 'director', 'executive', 'administrator'],
   'lorelei': ['skater', 'explorer', 'dancer'],
-  'bruno': ['student', 'master', 'boxer', 'disciple'],
+  'bruno': ['master', 'disciple', 'student', 'karateka', 'boxer'],
   'agatha': ['medium', 'channeler', 'elder'],
   'lance': ['knight', 'captain', 'guardian'],
-  'champion-gary': ['photographer', 'academic', 'fan', 'official', 'spectator'],
+  'champion-gary': ['academic', 'marshal', 'fanclub', 'reporter', 'photographer', 'fan', 'official', 'spectator'],
   'misty': ['coach', 'captain', 'swimmer'],
 };
 

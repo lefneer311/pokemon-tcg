@@ -74,10 +74,27 @@ def render(theme, accents):
         mix *= (.36 + .64*np.maximum(0,np.cos((t-.12)*2*np.pi/.31)))[:,None]
     elif theme in ('laurel','wyrm','faultline'):
         mix *= np.clip(.38+t*.85,0,1)[:,None]
+    if theme in ('petals','bedrock'):
+        # A garden recital and a boardroom should have no stadium voices.
+        mix.fill(0)
+        layer('hall.flac',0,.94,.52,-.2,3,.08)
+        if theme=='bedrock':
+            mix *= np.maximum(0,np.cos(2*np.pi*(t-.13)/.61))[:,None]**5
+    if theme=='breaker':
+        # One short collective call, followed by the marching cadence.
+        mix *= np.exp(-((t-.31)/.24)**2)[:,None]
     crowd = mix.copy()
     mix.fill(0)
     for i,(name,onset,pitch,gain) in enumerate(accents):
         layer(name,onset,pitch,gain,(-1)**i*.36)
+    if theme=='parallax':
+        # Whisper-like filtered air circling a rising glass resonance.
+        rng = np.random.default_rng(137)
+        mix *= .18
+        for side in range(2):
+            breath = np.convolve(rng.normal(size=len(t)),np.ones(10),mode='same')
+            mix[:,side] += unit(breath)*np.exp(-((t-.35-side*.54)/.22)**2)*.35
+            mix[:,side] += .4*np.sin(2*np.pi*((285+side*3)*t+63*t*t))*np.minimum(1,t*3)
     # Balance the two stems after room reflections and the end fade.
     # Keep voices and applause 6 dB below each venue effect, including
     # short impacts that would otherwise get buried under longer cheers.
@@ -89,7 +106,10 @@ def render(theme, accents):
         wet *= np.clip((1.88-t[:,None])/.58,0,1)**1.35
         return wet / np.sqrt(np.mean(wet**2))
 
-    mix = room_mix(mix) + 10**((-11 if theme in ('smoke','willow','parallax') else -6)/20)*room_mix(crowd)
+    mix = room_mix(mix)
+    if theme!='parallax':
+        db = {'smoke':-12, 'willow':-14, 'petals':-10, 'bedrock':-9}.get(theme,-6)
+        mix += 10**(db/20)*room_mix(crowd)
     mix = np.tanh(mix*.19)
     mix *= min(.87/np.max(abs(mix)),.14/np.sqrt(np.mean(mix**2)))
     subprocess.run(['ffmpeg','-loglevel','error','-y','-f','f32le','-ar',str(rate),'-ac','2',
@@ -119,6 +139,10 @@ def unit(x):
 
 # Inharmonic impacts, air bursts and short mechanical double clicks.
 def prop(name, rng):
+    if name=='bird':
+        t = np.arange(round(rate*.32))/rate
+        return unit(np.sin(2*np.pi*(2100*t+1100*t*t)+5*np.sin(44*t))*
+                    np.sin(np.pi*t/.32)**2)
     if name in ('boot','relay','bolt','skate','shutter','chain'):
         duration, width, spacing = {
             'boot': (.28,220,.036), 'relay': (.09,2900,.037),
@@ -181,6 +205,16 @@ def venue(theme, spec, seed):
         emit(sound,start+.39,[.78,1.06,.94][i],.84,side)
     for i,sound in enumerate(response.split()):
         emit(sound,7.06+i*.31,1+i*.047,1.04,-.55+i*.32)
+    extras = {
+        'petals': [('bird',.45,1),('bird',.82,1.14),('bird',5.04,.84)],
+        'breaker': [('boot',7.28,1),('boot',7.59,1),('boot',7.9,1)],
+        'caldera': [('bubbles',.65,.52),('bubbles',4.9,.42)],
+        'bedrock': [('gust',6.68,.65),('metal',7.73,.52)],
+        'smoke': [('sizzle',7,.71),('whap',7.45,1.23),('sizzle',7.93,.85)],
+        'faultline': [('boot',7.36,.91),('boot',7.66,.94)]
+    }
+    for sound,start,speed in extras.get(theme,[]):
+        emit(sound,start,speed,.4 if sound=='bird' else .72,.24)
     dry = mix.copy()
     for lag,amount in [(.045,.23),(.121,.14),(.229,.085)]:
         n = int(rate*lag)

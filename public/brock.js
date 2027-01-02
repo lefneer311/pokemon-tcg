@@ -44,7 +44,7 @@ export function brockSources(cards, paintings, members=cast) {
   });
 }
 
-export const pewterSupporters = ['scout', 'hiker', 'climber'];
+export const pewterSupporters = ['hiker', 'climber', 'scout', 'junior', 'sibling'];
 
 export function supporterLayers(panel, cls, fans) {
   const group = document.createElement('div');

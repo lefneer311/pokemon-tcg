@@ -279,7 +279,7 @@ for (const scene of [...route,...expeditions]) {
   }
   await access('public/'+art.trainer);
 }
-assert.equal(portraits.size,46);
+assert.equal(portraits.size,56);
 assert.equal(entrance(),undefined);
 console.log('All 13 league introductions have valid deck members and layers');
 

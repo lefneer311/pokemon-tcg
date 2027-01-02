@@ -150,19 +150,19 @@ the full composition at 16:9 and 9:16, including readability above the Skip butt
 
 | Opponent | Trainer ID | Supporter roles | Deck member IDs |
 | --- | --- | --- | --- |
-| Brock | brock | scout, hiker, climber | Brock's Rhydon (gym1-2), Brock's Graveler (gym1-40), Brock's Onix (gym1-69) |
+| Brock | brock | hiker, climber, scout, junior, sibling | Brock's Rhydon (gym1-2), Brock's Graveler (gym1-40), Brock's Onix (gym1-69) |
 | Misty | misty | coach, captain, swimmer | Misty's Starmie (gym1-56), Misty's Poliwhirl (gym1-53), Misty's Tentacruel (gym1-10) |
-| Lt. Surge | lt-surge | sergeant, officer, sailor, mechanic | Lt. Surge's Magneton (gym1-8), Lt. Surge's Raticate (gym1-51), Lt. Surge's Pikachu (gym1-81) |
+| Lt. Surge | lt-surge | officer, cadet, sergeant, sailor, mechanic | Lt. Surge's Magneton (gym1-8), Lt. Surge's Raticate (gym1-51), Lt. Surge's Pikachu (gym1-81) |
 | Erika | erika | gardener, attendant, teacher, florist | Erika's Vileplume (gym1-5), Erika's Exeggutor (gym1-44), Erika's Gloom (gym1-46) |
-| Koga | koga | scout, master, apprentice | Koga's Beedrill (gym2-9), Koga's Weezing (gym2-50), Koga's Kakuna (gym2-47) |
+| Koga | koga | scout, shadow, master, apprentice | Koga's Beedrill (gym2-9), Koga's Weezing (gym2-50), Koga's Kakuna (gym2-47) |
 | Sabrina | sabrina | spoon, mentor, student | Sabrina's Alakazam (gym2-16), Sabrina's Haunter (gym2-55), Sabrina's Kadabra (gym2-58) |
-| Blaine | blaine | scientist, volcanologist, quizmaster, researcher | Blaine's Arcanine (gym2-1), Blaine's Charmeleon (gym2-31), Blaine's Dodrio (gym2-32) |
-| Giovanni | giovanni | guard, executive, administrator, sentry | Giovanni's Machoke (gym2-42), Giovanni's Nidorina (gym2-44), Giovanni's Nidorino (gym2-45) |
+| Blaine | blaine | volcanologist, scientist, chemist, quizmaster, researcher | Blaine's Arcanine (gym2-1), Blaine's Charmeleon (gym2-31), Blaine's Dodrio (gym2-32) |
+| Giovanni | giovanni | guard, sentry, director, executive, administrator | Giovanni's Machoke (gym2-42), Giovanni's Nidorina (gym2-44), Giovanni's Nidorino (gym2-45) |
 | Lorelei | lorelei | skater, explorer, dancer | Articuno (base3-2), Dewgong (base1-25), Lapras (base3-10) |
-| Bruno | bruno | student, master, boxer, disciple | Hitmonchan (base1-7), Machamp (base1-8), Hitmonlee (base3-7) |
+| Bruno | bruno | master, disciple, student, karateka, boxer | Hitmonchan (base1-7), Machamp (base1-8), Hitmonlee (base3-7) |
 | Agatha | agatha | medium, channeler, elder | Haunter (base3-6), Gengar (base3-5), Golbat (base3-34) |
 | Lance | lance | knight, captain, guardian | Dragonair (base1-18), Dragonite (base3-4), Gyarados (base1-6) |
-| Champion Gary | champion-gary | photographer, academic, fan, official, spectator | Wigglytuff (base4-19), Wartortle (base4-63), Kadabra (base4-46) |
+| Champion Gary | champion-gary | academic, marshal, fanclub, reporter, photographer, fan, official, spectator | Wigglytuff (base4-19), Wartortle (base4-63), Kadabra (base4-46) |
 
 ### Pewter City composition study
 

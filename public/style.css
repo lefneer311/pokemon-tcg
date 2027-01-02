@@ -2043,7 +2043,7 @@ dialog.cup-zoom {width:96vw;max-width:96vw;max-height:96dvh;box-sizing:border-bo
 .introducing .supporters > img { opacity:0 }
 .introducing.supporting .supporters > img {
   opacity:1;
-  animation:venue-fade .72s var(--reveal-delay, 0ms) ease-out both;
+  animation:var(--entrance,venue-fade) var(--duration,.72s) var(--reveal-delay, 0ms) ease-out both;
 }
 .introducing :is(.pw-ledge,.entry-title) { animation:venue-fade .42s 1s both }
 .introducing .pw-roster { animation:venue-fade .5s 6.2s both }
@@ -2058,7 +2058,7 @@ dialog.cup-zoom {width:96vw;max-width:96vw;max-height:96dvh;box-sizing:border-bo
 @media (prefers-reduced-motion:reduce) {
   .introducing :is(.pw-member,.entry-member) { animation-name:venue-fade; animation-duration:.18s }
   .introducing .pw-caption { animation:venue-fade .18s 1s both }
-  .introducing.supporting .supporters > img { animation-duration:.18s; animation-delay:0s }
+  .introducing.supporting .supporters > img { animation-name:venue-fade; animation-duration:.18s; animation-delay:0s }
 }
 
 @media (max-aspect-ratio: 2/3) {

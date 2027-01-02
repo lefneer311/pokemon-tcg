@@ -6,18 +6,18 @@ The trainer appears at 0 seconds. The rear, front and middle team members enter 
 |---|---|---|
 | Brock | Low stone rumble and falling gravel | Climbing gear clinks and boot impacts |
 | Misty | Pool wash and bubbles | Coach whistle and diving splashes |
-| Lt. Surge | Transformer hum and electrical arcs | Relay clicks and metal gear |
-| Erika | Wind through foliage | Glass chimes and rustling leaves |
-| Koga | Gusts and quick swishes | Wooden clacks and a hushed reaction |
-| Sabrina | Resonant air and psychic swells | Ringing spoons and subdued applause |
-| Blaine | Volcanic roar and steam | Quiz buzzer, switch and hiss |
-| Giovanni | Low rumble and heavy impacts | Synchronized footsteps and a sliding bolt |
+| Lt. Surge | Transformer hum and electrical arcs | Short group call and marching boots |
+| Erika | Wind through foliage | Birdsong, chimes and light applause |
+| Koga | Gusts and quick swishes | Cloth snaps, wooden impacts and smoke bursts |
+| Sabrina | Resonant air and psychic swells | Ringing spoons, rising hum and breath sounds without cheering |
+| Blaine | Bubbling magma and steam | Quiz buzzer, switch and hiss |
+| Giovanni | Low rumble and heavy impacts | Heavy steps, closing metal door and slow applause |
 | Lorelei | Icy wind and water | Skate blades and ringing ice |
 | Bruno | Training hall and sparring strikes | Wooden knock and paired stomps |
 | Agatha | Low spectral echoes | Lantern chain and bell |
 | Lance | High wind and wing passes | Shield strikes and a roar |
 | Champion Gary | Stadium applause | Camera shutters over a rising crowd |
 
-The Effects switch controls both the ten-second venue layer and the short crowd layer. The music setting is independent. The crowd mix keeps voices and claps 6 dB below its foreground effects before limiting, or 11 dB below for Koga, Sabrina and Agatha. The groups share licensed recordings with different timing, dynamics and room reflections.
+The Effects switch controls both the ten-second venue layer and the short crowd layer. The music setting is independent. Sabrina has no audience recording. Erika and Giovanni use applause alone. Other voices and claps sit 6 to 14 dB below the foreground accents before limiting. Groups share licensed recordings with different timing, dynamics and room reflections.
 
 Run `python3 scripts/supporter-sounds.py` from the repository root with NumPy and FFmpeg installed to regenerate the two effects layers. The game server only needs the exported MP3s.
