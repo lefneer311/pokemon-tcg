@@ -127,7 +127,7 @@ for (const scene of leaders) {
   await access('public/audio/'+battleTheme(scene)+'-crowd.mp3');
 }
 const introTrack=musicTrack('petals',()=>{});
-await introTrack.play({theme:'petals',seconds:4.2});
+await introTrack.play({theme:'petals',seconds:10});
 const openingSource=source;
 introTrack.pause();
 await introTrack.play();

@@ -2571,7 +2571,7 @@ function versus(names, intro, encounter) {
         if (!scene.open || !panel.isConnected) return;
         scene.classList.add('supporting');
         cheer();
-      }, 2180);
+      }, 7000);
       timer = setTimeout(()=>{
         if (!scene.open) return;
         endSplash();

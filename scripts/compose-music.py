@@ -98,7 +98,8 @@ def render(name, score, intro=False):
     assert len(chords)==2*len(phrases) and sum(rhythm)==beats*8
     tick=15/bpm
     length=round(rate*len(chords)*beats*4*tick)
-    if intro: length=round(rate*4.2)
+    intro_seconds=10
+    if intro: length=round(rate*intro_seconds)
     bus=np.zeros((2,length))
     rng=np.random.default_rng(sum(map(ord,name)))
     fight=name in charts or voice in ('brass','pulse','glass')
@@ -149,7 +150,7 @@ def render(name, score, intro=False):
         bus[:,idx]+=np.array([[1-pan],[1+pan]])*y*env*vol
     if intro:
         root, count, call, answer = calls[name]
-        end=4.2/tick
+        end=intro_seconds/tick
         start=end-count*4
         # A low impact and a stereo wash over the reveal.
         play(0,0,2,'kick',.82)
@@ -158,7 +159,28 @@ def render(name, score, intro=False):
         time=np.arange(length)/rate
         for channel in bus:
             hiss=np.diff(rng.standard_normal(length),prepend=0)
-            channel+=hiss*(.052*np.exp(-time*6)+.046*(time/4.2)**6)
+            channel+=hiss*(.052*np.exp(-time*6)+.046*(time/intro_seconds)**6)
+        # Work backwards from the existing fanfare so the downbeat stays locked.
+        # Preview the leader's motif in alternating voices as the team arrives.
+        beats_in=int(start//4)
+        pickup=start-4*beats_in
+        for i in range(beats_in):
+            at=pickup+4*i
+            rise=i/beats_in
+            if i%4==0:
+                for interval in (0,7):
+                    play(at,root+12+interval,min(16,start-at),'pad',.16,interval/14)
+            if i%2==0 or rise>.55:
+                play(at,root,3,'bass',.24+.13*rise)
+                play(at,0,2,'kick',.25+.33*rise)
+            if i%2==0:
+                note=call[(i//2)%len(call)][1]
+                play(at,root+24+note,3.5,'bell' if rise<.5 else voice,.18+.12*rise,(-1)**(i//2)*.35)
+            if rise>.22:
+                for j in range(0,4,1 if rise>.72 else 2):
+                    play(at+j,root+12+[0,7,12,7][j],.85,'strings',.07+.09*rise,(-1)**(i+j)*.5)
+            if rise>.55 and i%2:
+                play(at,0,1,'snare',.23)
         for i in range(count):
             at=start+4*i
             bass=root if i<count-2 else root-5

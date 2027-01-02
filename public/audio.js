@@ -13,7 +13,7 @@ function loadList(key) {
 }
 const lists = { match: loadList('match-playlist'), menu: loadList('menu-playlist') };
 let current, opening;
-export const splashMs = 4200;
+export const splashMs = 10000;
 
 export function endSplash() {
   if (crowd) clips.get(crowd)?.pause();

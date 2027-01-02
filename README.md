@@ -530,9 +530,9 @@ a unique theme for each of the eight gym leaders, four Elite Four members, the K
 for each selector. Keep at least one song selected. Shuffle plays each song three times before drawing another. Each list resumes independently after interruptions and cycles through its selections before repeating. You can also change these choices in
 match settings.
 
-Gym leaders, the Elite Four and the Champion get a skippable entrance before the VS screen.
+Gym leaders, the Elite Four and the Champion get a skippable 10-second entrance before the VS screen.
 The trainer opens alone against the venue. Three featured Pokémon slide in from
-opposite sides, then supporters fade in at 2.18 seconds with a venue-specific
+opposite sides at 2, 3.6 and 5.2 seconds, then supporters fade in at 7 seconds with a venue-specific
 cheer. Reduced motion replaces the slides with fades. The sound effects toggle
 controls cheers independently of music. The supporter mixes use recorded cheers, applause and pool sounds from CC0 sources listed in `public/audio/LICENSE.txt`. Rebuild the clips with
 `python3 scripts/supporter-sounds.py` using NumPy and FFmpeg.

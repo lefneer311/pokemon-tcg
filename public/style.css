@@ -2040,21 +2040,21 @@ dialog.cup-zoom {width:96vw;max-width:96vw;max-height:96dvh;box-sizing:border-bo
   .entry-team { width:92%; bottom:9%; gap:2vw }
 }
 /* Only the live intro is staged. Gallery compositions stay fully visible. */
-.introducing :is(.pw-fans,.entry-fans) { opacity:0; transition:opacity .65s ease-out }
+.introducing :is(.pw-fans,.entry-fans) { opacity:0; transition:opacity 1s ease-out }
 .introducing.supporting :is(.pw-fans,.entry-fans) { opacity:1 }
-.introducing :is(.pw-ledge,.entry-title) { animation:venue-fade .42s .48s both }
-.introducing .pw-roster { animation:venue-fade .35s 1.88s both }
+.introducing :is(.pw-ledge,.entry-title) { animation:venue-fade .42s 1s both }
+.introducing .pw-roster { animation:venue-fade .5s 6.2s both }
 .introducing :is(.pw-member,.entry-member) {
   --arrival:-105vw;
-  animation:venue-arrive .64s .72s cubic-bezier(.22,.76,.25,1) both;
+  animation:venue-arrive .95s 2s cubic-bezier(.22,.76,.25,1) both;
 }
-.introducing :is(.pw-middle,.entry-member:nth-child(2)) { animation-delay:1.34s }
-.introducing :is(.pw-front,.entry-member:nth-child(3)) { --arrival:105vw; animation-delay:1.03s }
+.introducing :is(.pw-middle,.entry-member:nth-child(2)) { animation-delay:5.2s }
+.introducing :is(.pw-front,.entry-member:nth-child(3)) { --arrival:105vw; animation-delay:3.6s }
 @keyframes venue-fade { from {opacity:0} }
 @keyframes venue-arrive { from {translate:var(--arrival) 0} to {translate:0 0} }
 @media (prefers-reduced-motion:reduce) {
   .introducing :is(.pw-member,.entry-member) { animation-name:venue-fade; animation-duration:.18s }
-  .introducing .pw-caption { animation:venue-fade .18s .48s both }
+  .introducing .pw-caption { animation:venue-fade .18s 1s both }
   .introducing :is(.pw-fans,.entry-fans) { transition-duration:.18s }
 }
 
