@@ -16,7 +16,8 @@ let current, opening;
 export const splashMs = 4200;
 
 export function endSplash() {
-  clips.get('arena')?.pause();
+  if (crowd) clips.get(crowd)?.pause();
+  crowd = null;
   if (!opening) return;
   const early = performance.now() < opening.until;
   opening = null;
@@ -83,11 +84,19 @@ export function matchAudio(active, scene, splash=false) {
   syncMusic();
 }
 
+let crowd;
+export function prepareCrowd(scene) {
+  crowd = battleTheme(scene) + '-crowd';
+  if (effects.checked && !clips.has(crowd)) clips.set(crowd, new Audio('audio/' + crowd + '.mp3'));
+}
+export function cheer() {
+  if (crowd) cue(crowd);
+}
 export function cue(name) {
   if (!effects.checked || document.hidden) return;
   if (!clips.has(name)) clips.set(name, new Audio('audio/' + name + '.mp3'));
   const clip = clips.get(name);
-  clip.volume = name==='arena' ? .105 : .52;
+  clip.volume = name===crowd ? .31 : .52;
   clip.currentTime = 0;
   clip.play().catch(() => {});
 }

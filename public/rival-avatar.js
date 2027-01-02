@@ -161,5 +161,5 @@ function rivalAvatar(name) {
 }
 
 export function rivalHeadshot(name) {
-  return headshot(rivalAvatar(name));
+  return headshot(rivalAvatar(name.replace(/ \d+$/, '')));
 }

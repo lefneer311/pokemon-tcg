@@ -1,3 +1,4 @@
+import {capacities,qualifiers} from './cup-format.js';
 import {randomInt,randomUUID} from 'node:crypto';
 import {CARDS,DECKS} from './cards.js';
 import {deckError} from './kanto.js';
@@ -68,13 +69,14 @@ export function schedule(now) {
   const week=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/604800000);
   return {start:+d,mode:modes[week%3]};
 }
-export function create(mode,end) {
+export function create(mode,end,capacity=16) {
+  check(capacities.includes(capacity),'Choose 16 to 128 players in steps of eight.');
   check(modes.includes(mode),'Select a tournament format.');
-  return {id:randomUUID(),mode,end,doubleElimination:true,phase:'Registration',players:[],rounds:[],step:0,
+  return {id:randomUUID(),mode,end,capacity,doubleElimination:true,phase:'Registration',players:[],rounds:[],step:0,
     fee:mode==='Draft'?800:500,prizes:mode==='Draft'?[1200,500,300]:[4000,2400,1600]};
 }
 export function enter(t,name,p,data) {
-  check(t.phase==='Registration' && t.players.length<16 && !t.players.some(x=>x.name===name));
+  check(t.phase==='Registration' && t.players.length<(t.capacity??16) && !t.players.some(x=>x.name===name));
   const player={name,label:trainerName(p,name),avatar:p.avatar};
   if(t.mode!=='Draft') {
     const custom=p.custom.find(d=>d.id===data.deck);
@@ -101,6 +103,12 @@ function deal(t,pack) {
   for(const p of t.players) p.hand=booster(sets[Math.floor(t.step/11)],pack);
 }
 function round(t,ids,now) {
+  const early=t.capacity>16?qualifiers(t.capacity):[];
+  const qualifier=early[t.rounds.length];
+  if(qualifier && !t.rounds.length) {
+    // The roster was shuffled before drafting. Byes are not wins.
+    t.byes=ids.splice(2*(ids.length-qualifier.survivors));
+  }
   // Only legacy events reseed after the opening round.
   if(!t.rounds.length || (!t.doubleElimination && t.rounds.length<3)) {
     // Start with the shuffled roster or previous winners in bracket order.
@@ -124,7 +132,16 @@ function round(t,ids,now) {
     const seats=ids.slice(i,i+2);
     games.push({id:randomUUID(),seats,score:[0,0],joined:seats.filter(k=>t.players[k].bot)});
   }
-  if(t.doubleElimination) {
+  if(qualifier) {
+    for(const game of games) {
+      game.stage=qualifier.name;
+      game.knockoutPlace=qualifier.survivors+1;
+    }
+  } else if(early.length) {
+    const n=t.rounds.length-early.length;
+    games.forEach((g,i)=>g.stage=n===1 && i===1?'Lower semifinal':
+      ['Semifinals','Upper final','Lower final','Grand final','Reset final'][n]);
+  } else if(t.doubleElimination) {
     const n=t.rounds.length;
     const upperCount=[8,4,0,2,0,1,0];
     games.forEach((g,i)=>g.stage=n===8?'Reset final':n===7?'Grand final':
@@ -170,7 +187,11 @@ export function advanceEvent(t,now,{pack,credit}) {
   if(t.phase==='Registration' && due) {
     if(!t.players.length) { t.phase='Cancelled'; return; }
     let i=0;
-    while(t.players.length<16) t.players.push({bot:true,label:bots[i++],deck:pick(cpuDecks)});
+    while(t.players.length<(t.capacity??16)) {
+      const label=bots[i%bots.length]+(i<bots.length?'':' '+(1+Math.floor(i/bots.length)));
+      t.players.push({bot:true,label,deck:pick(cpuDecks)});
+      i++;
+    }
     shuffle(t.players);
     if(t.mode!=='Draft') return round(t,t.players.map((_,i)=>i),now);
     for(const p of t.players) {
@@ -198,7 +219,7 @@ export function advanceEvent(t,now,{pack,credit}) {
       for(const p of t.players) p.suggested=suggested(p);
     } else {
       if(t.step%11===0) deal(t,pack);
-      else t.players.forEach((p,i)=>p.hand=hands[(i+15)%16]);
+      else t.players.forEach((p,i)=>p.hand=hands[(i+hands.length-1)%hands.length]);
       t.end=now+minute;
     }
   } else if(t.phase==='Build' && (due || t.players.every(p=>p.bot || p.ready))) {
@@ -216,7 +237,22 @@ export function advanceEvent(t,now,{pack,credit}) {
     const games=t.rounds.at(-1);
     if(due) for(const game of games) if(game.winner==null) breakTie(game,'Prizes');
     if(games.some(g=>g.winner==null)) return;
-    if(t.doubleElimination) {
+    if(t.capacity>16) {
+      const cutoff=qualifiers(t.capacity).length;
+      if(t.rounds.length<=cutoff) {
+        const next=games.map(g=>g.winner);
+        if(t.rounds.length===1) next.push(...t.byes);
+        return round(t,next,now);
+      }
+      // The final four mirror the last waves of the 16-player bracket.
+      const finals=t.rounds.slice(cutoff);
+      if(finals.length===1) return round(t,[...games.map(g=>g.winner),...games.map(g=>g.loser)],now);
+      if(finals.length===2) return round(t,[games[1].winner,games[0].loser],now);
+      if(finals.length===3) return round(t,[finals[1][0].winner,games[0].winner],now);
+      const final=games[0];
+      if(finals.length===4 && final.winner===final.seats[1]) return round(t,final.seats,now);
+      t.podium=[final.winner,final.loser,finals[2][0].loser];
+    } else if(t.doubleElimination) {
       const next=nextDouble(t.rounds);
       if(next) return round(t,next,now);
       t.podium=[games[0].winner,games[0].loser,t.rounds[6][0].loser];
@@ -260,7 +296,7 @@ export function view(t,name,now) {
   const p=t.players[i];
   const game=activeGame(t,i);
   const draft=p && ['Study','Draft','Build'].includes(phase);
-  return {next,now,id,phase,doubleElimination:t.doubleElimination,mode,fee,prizes,end,step,rounds,podium,finished:t.finished,
+  return {next,now,id,phase,capacity:t.capacity??16,byes:t.byes,doubleElimination:t.doubleElimination,mode,fee,prizes,end,step,rounds,podium,finished:t.finished,
     roster:t.players.map(p=>({label:p.label,bot:p.bot,avatar:p.avatar})),seat:i,
     game:game?.id,deck:typeof p?.deck==='string'?DECKS[p.deck].name:p?.deck?.name,
     ...(draft && {starter:p.starter,picks:p.picks,hand:p.hand,chosen:p.choice,

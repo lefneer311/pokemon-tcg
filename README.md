@@ -282,9 +282,17 @@ when no other event is active. Edit Challenger balances in the account form.
 
 The tournament dashboard shows the current phase, countdown, draft readiness,
 match results and standings. Choose a round for its scorecard, or select the
-bracket to zoom. New Limited, Unlimited and Draft tournaments use double
-elimination. Opening pairings maximize human versus CPU matches. After
-that, results determine pairings. Existing events keep their original rules.
+bracket to zoom. In **Admin → Tournaments**, choose **Players** to size a
+one-off Limited, Unlimited or Draft event. Use **Friday players** and
+**Save Friday size** to set future weekly events independently. Sizes run
+from 16 (the default) to 128 in steps of eight. Registration locks the size.
+Entry fees, payouts and events already underway stay unchanged.
+
+At 16 players the whole event uses double elimination. Larger events use
+single elimination until four undefeated players remain. The semifinals
+start a four-player double-elimination bracket. The shuffled roster assigns
+opening byes when needed. For example, a 24-player field has eight initial
+matches and eight byes, leaving 16 players. A bye awards no win or prizes.
 
 Players can follow the current event in **Story Mode → Tournaments**, even
 after elimination. Each round shows how many matches have finished. Choose
@@ -299,14 +307,13 @@ thumbnail, high-resolution graphic and results in the account database.
 The latest completed bracket from before this upgrade is imported if still
 available. Private deck lists and draft pools are excluded from the archive.
 
-The bracket has 16 spots. Gary and other CPU trainers fill vacancies if at
+Gary and other CPU trainers fill vacancies if at
 least one person registers. Entry is final. Your trainer name and equipped
 title appear on the bracket. Select **Play tournament match** at the start
-of each round in which you play. Your first loss moves you to the lower
+of each round in which you play. During double elimination, your first loss moves you to the lower
 bracket. Your second eliminates you. The lower final awards third place to
 its loser. Its winner must defeat the undefeated finalist twice, triggering
-a reset match if they win the grand final. The 30 or 31 matches run across
-eight or nine rounds, with some players sitting out between matches. The 12-minute clock starts for the
+a reset match if they win the grand final. A 16-player field plays 30 or 31 matches. Larger fields play two or three more matches than the number of entrants. The 12-minute clock starts for the
 whole round. At timeout, more prizes taken wins. Ties go to the sole
 attendee or a coin toss. Leaving an active match forfeits it. Bracket and
 draft progress persist in SQLite. Live battles run in memory, so avoid
@@ -522,7 +529,11 @@ for each selector. Keep at least one song selected. Shuffle plays each song thre
 match settings.
 
 Gym leaders, the Elite Four and the Champion get a skippable entrance before the VS screen.
-Each scene layers the venue, cheering fans, trainer and three featured deck members.
+The trainer opens alone against the venue. Three featured Pokémon slide in from
+opposite sides, then supporters fade in at 2.18 seconds with a venue-specific
+cheer. Reduced motion replaces the slides with fades. The sound effects toggle
+controls cheers independently of music. Rebuild the clips with
+`python3 scripts/supporter-sounds.py` using NumPy and FFmpeg.
 The game uses the illustration window of each card, falling back to type and HP for
 unavailable or text-only prints. To supply a transparent character painting, put
 a PNG or WebP named for its card ID in the optional `entrances` folder of
@@ -651,7 +662,7 @@ pairing or **Replay** after the broadcast delay. Use Back or Escape to leave
 and choose another pairing. Tournament history also lists saved replays.
 Competitors can follow round scores, but live viewing and replays of their
 own tournament unlock only after elimination or their final placement match.
-One loss or a round off does not unlock spectating.
+A single-elimination loss unlocks viewing immediately. A bye or first loss during double elimination keeps viewing locked.
 CPU-only pairings run quickly and are available as replays.
 
 For casual games, both players must check **Allow delayed spectators** in

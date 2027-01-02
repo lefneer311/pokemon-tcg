@@ -1,4 +1,4 @@
-import {matchStatus,roundProgress,roundPoster,setPortraits} from '../public/cup-art.js';
+import {standings,stageNames,matchStatus,roundProgress,roundPoster,setPortraits} from '../public/cup-art.js';
 const mountedGary='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFklEQVQI12P8z/CfgYGBiYGBgYGBAQAYEgICZji7GAAAAABJRU5ErkJggg==';
 import {openFeed,finishFeed,recordFrame,stillCompeting} from '../story.mjs';
 import assert from 'node:assert/strict';
@@ -12,7 +12,7 @@ import {story,admin,tickCup,reportGame} from '../story.mjs';
 import {matchmaking} from '../matchmaking.mjs';
 import {CARDS} from '../public/cards.js';
 import {deckError} from '../public/kanto.js';
-import {starters,schedule,create,enter,advanceEvent,decide} from '../public/tournaments.js';
+import {view,starters,schedule,create,enter,advanceEvent,decide} from '../public/tournaments.js';
 
 assert.equal(starters.length,10);
 for(const s of starters) {
@@ -83,6 +83,59 @@ for(const mode of ['Limited','Unlimited']) {
   assert.equal(t.podium[2],t.rounds[6][0].loser);
   assert.deepEqual(awards,[[4000,mode+'1'],[2400,mode+'2'],[1600,mode+'3']]);
 }
+// Every supported large field, including non-power-of-two opening byes.
+for(let size=24;size<=128;size+=8) for(const reset of [false,true]) {
+  const t=create('Limited',10,size);
+  const join=i=>enter(t,'trainer'+i,{decks:['ash'],custom:[],coins:500},{deck:'ash',payment:'coins'});
+  for(let i=0;i<size;i++) join(i);
+  assert.throws(()=>join(size),RangeError);
+  const awards=[];
+  const advance=()=>advanceEvent(t,11,{credit:p=>awards.push(p.name)});
+  advance();
+  const alive=new Set(t.players.map((_,i)=>i));
+  assert.equal(t.byes.length,2**Math.ceil(Math.log2(size))-size);
+  assert.equal(new Set([...t.byes,...t.rounds[0].flatMap(g=>g.seats)]).size,size);
+  while(t.phase==='Battle') {
+    const games=t.rounds.at(-1);
+    assert.ok(t.rounds.length<=10);
+    const seats=games.flatMap(g=>g.seats);
+    assert.equal(new Set(seats).size,seats.length);
+    for(const g of games) {
+      for(const i of g.seats) assert.ok(alive.has(i));
+      const winner=g.stage==='Grand final'?Number(reset):g.seats[0]%2;
+      decide(g,g.seats[winner],'Victory');
+      if(g.knockoutPlace || t.rounds.flat().filter(other=>other.loser===g.loser).length===2) alive.delete(g.loser);
+      assert.equal(stillCompeting(t,g.loser),alive.has(g.loser));
+    }
+    if(games[0].knockoutPlace) assert.equal(alive.size,games[0].knockoutPlace-1);
+    assert.equal(awards.length,0);
+    advance();
+  }
+  assert.deepEqual([...alive],[t.podium[0]]);
+  assert.equal(t.rounds.flat().length,size+2+Number(reset));
+  assert.deepEqual(awards,t.podium.map(i=>t.players[i].name));
+  const summary=view(t,null,11);
+  assert.equal(stageNames(summary).length,t.rounds.length);
+  const ranks=standings(summary);
+  assert.deepEqual(ranks.slice(0,4).map(p=>p.place),[1,2,3,4]);
+  assert.equal(ranks.filter(p=>p.place===5).length,4);
+  assert.ok(ranks.every(p=>p.place));
+}
+{
+  const t=create('Draft',10,40);
+  enter(t,'drafter',{coins:800},{payment:'coins'});
+  const step=()=>advanceEvent(t,t.end,{pack:()=>Array(11).fill('base1-44'),credit:()=>{}});
+  step();
+  assert.equal(new Set(t.players.map(p=>p.label)).size,40);
+  step();
+  const hands=t.players.map(p=>p.hand);
+  step();
+  t.players.forEach((p,i)=>assert.equal(p.hand,hands[(i+39)%40]));
+  while(t.phase==='Draft') step();
+  step();
+  assert.equal(t.rounds[0].length,8);
+  assert.equal(t.byes.length,24);
+}
 const dir=mkdtempSync(tmpdir()+'/cup-');
 process.env.STORY_DB=dir+'/db';
 delete process.env.TCG_ADMIN_PASSWORD_HASH;
@@ -116,7 +169,14 @@ try {
   for(const original of users) await operator('update',{original,name:original.name,username:original.name,password:'',coins:1000,suspended:false,
     tickets:{single:0,five:0,ten:0,deck:0,challenger:1}});
   setPortraits({Gary:mountedGary});
-  await operator('startCup',{mode:'Draft'});
+  await operator('cupCapacity',{capacity:20},400);
+  await operator('startCup',{mode:'Draft',capacity:136},400);
+  await operator('cupCapacity',{capacity:48});
+  assert.equal((await operator('list')).cupCapacity,48);
+  await operator('startCup',{mode:'Draft',capacity:16});
+  assert.equal((await a('cupStatus')).capacity,16);
+  assert.equal((await a('cupStatus')).next.capacity,48);
+  await operator('cupCapacity',{capacity:16});
   await operator('startCup',{mode:'Limited'},400);
   const event=state().id;
   await a('enterCup',{event,payment:'challenger'});

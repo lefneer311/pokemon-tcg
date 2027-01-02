@@ -1,3 +1,4 @@
+import {qualifiers} from './cup-format.js';
 import {headshot} from './avatar.js';
 import {rivalHeadshot} from './rival-avatar.js';
 
@@ -23,6 +24,12 @@ export const stages=['Round 1','Round 2','Semifinals','Finals'];
 
 export function stageNames(t) {
   if(!t.doubleElimination) return stages;
+  if(t.capacity>16) {
+    const names=qualifiers(t.capacity).map(q=>q.name);
+    names.push('Semifinals','Upper final + Lower SF','Lower final','Grand final');
+    if(t.rounds.length>names.length) names.push('Reset final');
+    return names;
+  }
   const names=['Upper 1','Upper 2 + Lower 1','Lower 2','Upper SF + Lower 3','Lower 4','Upper final + Lower 5','Lower final','Grand final'];
   if(t.rounds.length===9) names.push('Reset final');
   return names;
@@ -42,6 +49,7 @@ export function roundProgress(games) {
 }
 
 export function standings(t) {
+  const cutoff=t.capacity>16?qualifiers(t.capacity).length:0;
   const rows=t.roster.map(({label,bot},seat)=>({seat,label,bot,wins:0,losses:0,prizes:0,place:null}));
   t.rounds.forEach((games,n)=>games.forEach(g=>{
     g.seats.forEach((seat,i)=>rows[seat].prizes+=g.score[i]);
@@ -50,7 +58,9 @@ export function standings(t) {
     const loser=rows[g.loser];
     loser.losses++;
     if(t.doubleElimination) {
-      if(loser.losses===2) loser.place=[null,13,9,7,5,4,3,2,2][n];
+      if(g.knockoutPlace) loser.place=g.knockoutPlace;
+      else if(cutoff && loser.losses===2) loser.place=[null,4,3,2,2][n-cutoff];
+      else if(loser.losses===2) loser.place=[null,13,9,7,5,4,3,2,2][n];
       if(t.podium?.[0]===g.winner) rows[g.winner].place=1;
       return;
     }
@@ -133,11 +143,20 @@ export function poster(t,scale=1) {
           text(x+295,top+26,g.score[k],20,won?'#132343':white);
       });
     });
+    if(n===0 && t.byes?.length) {
+      const y=140+120*games.length;
+      body+=text(x,y+20,'OPENING BYES',16,accent);
+      t.byes.forEach((seat,i)=>{
+        const top=y+32+i*32;
+        body+=text(x+10,top+20,t.roster[seat].label,15,white,310);
+        outputs.set(seat,top+15);
+      });
+    }
     previous=outputs;
   });
   const last=30+375*(names.length-1);
   if(t.podium) body+=text(last,581,'★  PODIUM',21,gold)+podium(t,last,603);
-  return sheet(t,375*names.length+20,1120,paths+body,scale);
+  return sheet(t,375*names.length+20,160+Math.max(960,...t.rounds.map(r=>120*r.length),120*(t.rounds[0]?.length||0)+32*(1+(t.byes?.length||0))),paths+body,scale);
 }
 
 // Round scorecards use larger trainer portraits than the full bracket.

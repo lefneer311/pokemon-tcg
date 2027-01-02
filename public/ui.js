@@ -8,7 +8,7 @@ import { route } from './kanto.js';
 import { expeditions } from './exchanges.js';
 import { deckBox, portrait, environment, matchupArt } from './story-art.js';
 import { findMatch } from './multiplayer.js';
-import { matchAudio, endSplash, splashMs, cue, openAudio, refreshMusicSettings } from './audio.js';
+import { matchAudio, endSplash, splashMs, prepareCrowd, cheer, cue, openAudio, refreshMusicSettings } from './audio.js';
 import { DECKS, CARDS, CARD_BACK, PRIZES, DECK_GROUPS, MODERN_GROUPS, loadDeck } from './cards.js';
 import { Game, isType } from './engine.js';
 import { AIController, rankActions, aiConfig } from './ai.js';
@@ -2557,21 +2557,27 @@ function versus(names, intro, encounter) {
   document.body.append(scene);
   return new Promise(resolve=>{
     const art = entrance(encounter);
-    let timer;
+    let timer, supportersTimer;
     const matchup = () => { timer = setTimeout(()=>scene.close(), 2800); };
     if (art) {
       scene.classList.add('introducing');
       const panel = showEntrance(scene, encounter, art);
-      cue('arena');
+      prepareCrowd(encounter);
+      supportersTimer = setTimeout(()=>{
+        if (!scene.open || !panel.isConnected) return;
+        scene.classList.add('supporting');
+        cheer();
+      }, 2180);
       timer = setTimeout(()=>{
         if (!scene.open) return;
         endSplash();
         panel.remove();
-        scene.classList.remove('introducing');
+        scene.classList.remove('introducing','supporting');
         matchup();
       }, splashMs);
     } else matchup();
     scene.onclose=()=>{
+      clearTimeout(supportersTimer);
       if (art) endSplash();
       clearTimeout(timer);
       scene.remove();

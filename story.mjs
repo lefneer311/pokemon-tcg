@@ -1,6 +1,7 @@
 import { validAvatar } from './public/avatar.js';
 import {restrictions,challengeReward} from './public/battle-challenges.js';
 import {poster,preview,standings} from './public/cup-art.js';
+import {capacities,eliminated} from './public/cup-format.js';
 import * as cup from './public/tournaments.js';
 import { advance, milestones, trainerName } from './public/progression.js';
 import { season, award, skins, tokens, accessories, rematchLimit, premium, premiumCost } from './public/league.js';
@@ -42,6 +43,7 @@ async function connect() {
     CREATE INDEX IF NOT EXISTS offers_expiry ON offers(expires);
     CREATE TABLE IF NOT EXISTS ledger(id INTEGER PRIMARY KEY, name TEXT, stamp INTEGER, event TEXT, delta INTEGER, balance INTEGER, cards TEXT);
     CREATE INDEX IF NOT EXISTS ledger_player ON ledger(name,id);
+    CREATE TABLE IF NOT EXISTS cup_settings(id INTEGER PRIMARY KEY CHECK(id=1), capacity INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS rematch_settings(id INTEGER PRIMARY KEY CHECK(id=1), rules TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS administrator(id INTEGER PRIMARY KEY CHECK(id=1), verifier TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, name TEXT, expires INTEGER);`);
@@ -780,7 +782,7 @@ export async function story(req, res) {
     }
     if(data.op==='cupStatus') {
       check(name);
-      return res.end(JSON.stringify(withBroadcasts(cup.view(bracket(),name,Date.now()))));
+      return res.end(JSON.stringify(withBroadcasts(cupSummary(name))));
     }
     if (['enterCup','pickCard','buildCup'].includes(data.op)) {
       check(name);
@@ -813,7 +815,7 @@ export async function story(req, res) {
     }
     if (!name) return res.end('{}');
     const { active, ...profile } = read(name);
-    res.end(JSON.stringify({ name, ...profile, rematchRules:rematchRules(),serverTime:Date.now(), reward, tournament:data.cup ? withBroadcasts(cup.view(bracket(),name,Date.now())) : undefined, demand:data.demand===true ? wishlistCounts(name) : undefined, board:data.board===true ? tradeBoard(name) : undefined }));
+    res.end(JSON.stringify({ name, ...profile, rematchRules:rematchRules(),serverTime:Date.now(), reward, tournament:data.cup ? withBroadcasts(cupSummary(name)) : undefined, demand:data.demand===true ? wishlistCounts(name) : undefined, board:data.board===true ? tradeBoard(name) : undefined }));
   } catch (err) {
     const userError = err instanceof RangeError || err instanceof SyntaxError;
     if (!userError) console.error(err);
@@ -935,7 +937,11 @@ export async function admin(req,res) {
     } else if (data.op==='cupMonitor') {
       return res.end(JSON.stringify(monitorCup()));
     } else if (data.op==='startCup') {
-      startCup(data.mode);
+      startCup(data.mode,undefined,data.capacity);
+    } else if(data.op==='cupCapacity') {
+      check(capacities.includes(data.capacity),'Invalid tournament size.');
+      db.prepare('INSERT OR REPLACE INTO cup_settings VALUES(1,?)').run(data.capacity);
+      return res.end(JSON.stringify({capacity:data.capacity}));
     } else if (data.op==='bugReports') {
       const before=data.before ?? Number.MAX_SAFE_INTEGER;
       check(Number.isSafeInteger(before) && before>0);
@@ -993,7 +999,7 @@ export async function admin(req,res) {
       } catch (err) { db.exec('ROLLBACK'); throw err; }
     } else check(data.op === 'list');
     const users = db.prepare('SELECT name FROM users ORDER BY name').all().map(row=>summary(row.name));
-    res.end(JSON.stringify({users,spectators:settings,rematchRules:rematchRules(),cup:bracket()?.phase,remaining:operator.until-Date.now()}));
+    res.end(JSON.stringify({users,cupCapacity:scheduledCapacity(),spectators:settings,rematchRules:rematchRules(),cup:bracket()?.phase,remaining:operator.until-Date.now()}));
   } catch (err) {
     if (err instanceof RangeError || err instanceof SyntaxError) return fail(400,err instanceof RangeError ? err.message : 'Invalid JSON.');
     console.error(err);
@@ -1015,7 +1021,7 @@ function historyPage({before=Number.MAX_SAFE_INTEGER}) {
   return {items:items.map(item=>({...item,placements:JSON.parse(item.placements)})),more};
 }
 function monitorCup() {
-  const t=bracket(), summary=cup.view(t,null,Date.now());
+  const t=bracket(), summary=cupSummary(null,t);
   if(!t) return summary;
   const humans=t.players.filter(p=>!p.bot);
   const count=humans.filter(p=>t.phase==='Draft'?p.choice!=null:p.ready).length;
@@ -1051,9 +1057,17 @@ function updateCup(t) {
   archiveCup(t);
   storeCup(t);
 }
-function startCup(mode,end=Date.now()+300000) {
+function scheduledCapacity() {
+  return db.prepare('SELECT capacity FROM cup_settings WHERE id=1').get()?.capacity??16;
+}
+function cupSummary(name,t=bracket()) {
+  const summary=cup.view(t,name,Date.now());
+  summary.next.capacity=scheduledCapacity();
+  return summary;
+}
+function startCup(mode,end=Date.now()+300000,capacity=scheduledCapacity()) {
   check(!running(bracket()),'A tournament is already running.');
-  storeCup(cup.create(mode,end));
+  storeCup(cup.create(mode,end,capacity));
 }
 function participate(name,data) {
   const t=bracket();
@@ -1173,7 +1187,7 @@ export function viewers(feed) {
 }
 export function stillCompeting(t,seat) {
   if(t?.phase!=='Battle' || seat<0) return false;
-  if(t.doubleElimination) return t.rounds.flat().filter(g=>g.loser===seat).length<2;
+  if(t.doubleElimination) return !eliminated(t,seat);
   const round=t.rounds.length;
   const game=t.rounds.at(-1)?.find(g=>g.seats.includes(seat));
   // Both semifinalists advance. Gold and bronze are each a player's last match.

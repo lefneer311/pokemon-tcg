@@ -1,4 +1,5 @@
 import {loadPortraits,poster,roundButtons,stageNames,svgUrl,zoomPoster} from './cup-art.js';
+import {capacities} from './cup-format.js';
 const $ = id => document.getElementById(id);
 import {fields,defaults} from './rematches.js';
 function showRules(rules) {
@@ -151,6 +152,13 @@ async function request(op, fields={}) {
       message(fields.recipient==='*' ? 'Notice sent to '+data.sent+' accounts and active arcade guests.' : 'Notice sent to '+fields.recipient+'.');
       return;
     }
+    if(op==='cupCapacity') {
+      message('Friday tournaments saved for '+data.capacity+' players.');
+      return;
+    }
+    if(data.cupCapacity && ['login','list'].includes(op)) {
+      $('friday-size').value=$('cup-size').value=data.cupCapacity;
+    }
     if(op==='spectators') return message('Spectator settings saved.');
     if(data.spectators && ['login','list'].includes(op)) {
       const {enabled,delay,limit}=spectatorForm.elements;
@@ -244,9 +252,14 @@ $('logout').onclick = () => request('logout');
 $('reload').onclick = () => request('list');
 $('search').oninput = drawList;
 window.addEventListener('pageshow',e=>{if (e.persisted) { signOut(); request('list'); }});
+for(const id of ['friday-size','cup-size']) {
+  for(const n of capacities) $(id).add(new Option(String(n),String(n)));
+}
+$('save-size').onclick=()=>request('cupCapacity',{capacity:Number($('friday-size').value)});
 $('start-cup').onclick=()=>{
   const mode=$('format').value;
-  if(confirm('Open '+mode+' registration for five minutes?')) request('startCup',{mode});
+  const capacity=Number($('cup-size').value);
+  if(confirm('Open '+mode+' registration for '+capacity+' players for five minutes?')) request('startCup',{mode,capacity});
 };
 
 $('announcement').onsubmit=e=>{
@@ -298,7 +311,7 @@ async function watchTournament(version) {
     const live=$('cup-live');
     const active=t.id && !['Finished','Cancelled'].includes(t.phase);
     $('start-cup').disabled=!!active;
-    $('cup-status').textContent='Next scheduled · '+t.next.mode+' · '+new Date(t.next.start).toLocaleString();
+    $('cup-status').textContent='Next scheduled · '+t.next.mode+' · '+t.next.capacity+' players · '+new Date(t.next.start).toLocaleString();
     clearInterval(clockTimer);
     if(!t.id) live.textContent='No tournament in progress.';
     else {
@@ -307,7 +320,7 @@ async function watchTournament(version) {
       const progress=t.phase==='Draft'?`Pack ${1+Math.floor(t.step/11)} of 4 · Pick ${1+t.step%11} of 11 · ${t.confirmed}/${t.humans} confirmed`:
         t.phase==='Build'?`${t.confirmed}/${t.humans} decks locked`:
         games.length?`${games.filter(g=>g.winner!=null).length}/${games.length} matches decided`:
-        t.phase==='Study'?'Reviewing starter decks':`${t.roster.length}/16 entrants`;
+        t.phase==='Study'?'Reviewing starter decks':`${t.roster.length}/${t.capacity} entrants`;
       live.innerHTML=`<div class="cup-summary"><div><h2>${t.mode} · ${phase}</h2>${progress}</div>
         <div>${t.humans} human · ${t.roster.length-t.humans} CPU<br>Prizes · ${t.prizes.join(' / ')}</div><strong id="remaining"></strong></div>
         ${games.length?'<button id="view-bracket" aria-label="Enlarge tournament bracket"></button>':''}
@@ -324,7 +337,7 @@ async function watchTournament(version) {
       }
       for(const row of t.standings) {
         const game=games.find(g=>g.seats.includes(row.seat));
-        const state=row.place?row.place===1?'Champion':'Placed':!game?(t.doubleElimination && games.length?'Waiting':phase):
+        const state=row.place?row.place===1?'Champion':'Placed':!game?(t.rounds.length===1 && t.byes?.includes(row.seat)?'Bye':t.doubleElimination && games.length?'Waiting':phase):
           game.winner!=null?game.winner===row.seat?'Advanced':t.doubleElimination?'One loss':'Bronze playoff':
           game.joined.length===2?'Playing':game.joined.includes(row.seat)?'Ready':'Awaiting player';
         const tr=live.querySelector('tbody').insertRow();

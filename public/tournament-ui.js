@@ -1,3 +1,4 @@
+import {eliminated} from './cup-format.js';
 import {loadPortraits,poster,roundPoster,roundProgress,matchStatus,svgUrl,zoomPoster,stageNames} from './cup-art.js';
 import {CARDS,DECKS} from './cards.js';
 import {stock,deckError} from './kanto.js';
@@ -79,6 +80,7 @@ let liveZoom;
 export function showCup(root,p,{art,esc,send,confirm,status,play,history,request}) {
   const t=p.tournament;
   const rounds=stageNames(t);
+  const capacity=t.capacity??t.next.capacity??16;
   const find=s=>root.querySelector(s);
   const started=Date.now();
   const joined=t.seat>=0;
@@ -91,8 +93,8 @@ export function showCup(root,p,{art,esc,send,confirm,status,play,history,request
   pane.innerHTML=`<div class="kt-controls"><h2>${t.mode || 'Friday'} Tournament</h2>
     ${t.phase?`<b>${t.phase} ${t.phase==='Battle'?'· '+rounds[t.rounds.length-1]:''}</b>`:''}
     <strong class="cup-clock"></strong></div>
-    <p>Fridays at 5:30 pm server time · Registration opens 30 minutes early. Next scheduled event in your time zone · ${t.next.mode} · ${time(t.next.start)}</p>
-    <p>${t.spectatingLocked?'Watching and replays unlock after your last match in this tournament. You can still follow round scores.':'Tournament matches have delayed public boards and replays. Hands stay private.'}</p><p>16 players · ${!t.id||t.doubleElimination?'Double elimination. A first loss sends you to the lower bracket. A second loss eliminates you. The lower finalist must win twice in the grand final.':'Two rounds, semifinals and simultaneous gold and bronze matches.'} CPU trainers fill empty spots. After 12 minutes the prize leader wins. A tied score goes to the only player present or a coin toss.</p>
+    <p>Fridays at 5:30 pm server time · Registration opens 30 minutes early. Next scheduled event in your time zone · ${t.next.mode} · ${t.next.capacity??16} players · ${time(t.next.start)}</p>
+    <p>${t.spectatingLocked?'Watching and replays unlock after your last match in this tournament. You can still follow round scores.':'Tournament matches have delayed public boards and replays. Hands stay private.'}</p><p>${capacity} players · ${capacity>16?'Single elimination until four remain. Double elimination starts at the semifinals. The lower finalist must win twice in the grand final.':!t.id||t.doubleElimination?'Double elimination. A first loss sends you to the lower bracket. A second loss eliminates you. The lower finalist must win twice in the grand final.':'Two rounds, semifinals and simultaneous gold and bronze matches.'} CPU trainers fill empty spots. After 12 minutes the prize leader wins. A tied score goes to the only player present or a coin toss.</p>
     <p>Challenger tokens · ${p.tickets.challenger||0}</p>
     ${t.id?`<div class="kt-stock"><b>1st · ${t.prizes[0]} &nbsp; 2nd · ${t.prizes[1]} &nbsp; 3rd · ${t.prizes[2]} coins</b>
       ${t.podium?t.podium.map((i,n)=>`<h3>${n+1} · ${label(i)}</h3>`).join(''):''}
@@ -128,7 +130,8 @@ export function showCup(root,p,{art,esc,send,confirm,status,play,history,request
         button.querySelector('small').textContent=roundProgress(t.rounds[n]);
       });
       board.querySelector('h3').textContent=rounds[selected]+' · Prizes taken';
-      find('.cup-grid').innerHTML=t.rounds[selected].map((g,j)=>{
+      const byes=selected===0 && t.byes?.length ? '<article class="kt-stock"><b>Opening byes</b><p>'+t.byes.map(label).join(', ')+'</p></article>' : '';
+      find('.cup-grid').innerHTML=byes+t.rounds[selected].map((g,j)=>{
         const title=g.stage?g.stage+' · Match '+(j+1):selected===3?(j?'Third place':'Championship'):'Match '+(j+1);
         return `<article class="kt-stock">
           <b>${title}</b> · <small>${esc(matchStatus(g))}</small>
@@ -166,10 +169,10 @@ export function showCup(root,p,{art,esc,send,confirm,status,play,history,request
   root.append(history);
   const box=find('.cup-action');
   if(t.phase==='Registration') {
-    box.innerHTML=`<p>${t.roster.length} / 16 · ${t.roster.map((_,i)=>label(i)).join(', ')}</p>
+    box.innerHTML=`<p>${t.roster.length} / ${capacity} · ${t.roster.map((_,i)=>label(i)).join(', ')}</p>
       <p>${t.mode==='Draft'?'Study 30 cards for 5 minutes. Pick 11 times per pack, 1 minute per pick. Build for 5 minutes. Keep your cards and saved deck.':
         (t.mode==='Limited'?'Preconstructed decks only.':'Custom and preconstructed decks allowed.')+' Your selection locks until the tournament ends.'}</p>`;
-    if(!joined && t.roster.length<16) {
+    if(!joined && t.roster.length<capacity) {
       const decks=p.decks.map(id=>({id,name:DECKS[id].name}));
       if(t.mode==='Unlimited') decks.push(...p.custom);
       box.innerHTML+=`<div class="kt-controls">${t.mode==='Draft'?'':`<label>Deck <select>${decks.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></label>`}
@@ -210,8 +213,9 @@ export function showCup(root,p,{art,esc,send,confirm,status,play,history,request
     let note='Eliminated · You can follow the rest of the bracket here.';
     if(t.doubleElimination && !t.game) {
       const losses=t.rounds.flat().filter(g=>g.loser===t.seat).length;
-      if(losses<2) note=(losses?'One loss':'Undefeated')+' · Waiting for the next round.';
-      else if(t.rounds.length>=7 && game) note='Match complete · Waiting for final standings.';
+      if(t.rounds.length===1 && t.byes?.includes(t.seat)) note='Opening bye · You advance directly to the next round.';
+      else if(!eliminated(t,t.seat)) note=(losses?'One loss':'Undefeated')+' · Waiting for the next round.';
+      else if(game && ['Lower final','Grand final','Reset final'].includes(game.stage)) note='Match complete · Waiting for final standings.';
     } else if(game) {
       if(t.game) note=(game.stage?game.stage+' · ':'')+'Your opponent · '+label(game.seats.find(i=>i!==t.seat))+' · Leaving an active match forfeits it.';
       else if(t.rounds.length===4) note='Match complete · Waiting for final standings.';
@@ -225,7 +229,7 @@ export function showCup(root,p,{art,esc,send,confirm,status,play,history,request
     box.querySelector('button').onclick=()=>play(t.game,started+t.end-t.now);
   }
   // Keep the selected round and keyboard focus through score and check-in updates.
-  const key=v=>JSON.stringify([v.id,v.phase,v.step,v.ready,v.chosen,v.roster,v.rounds?.length,v.game,v.spectatingLocked]);
+  const key=v=>JSON.stringify([v.id,v.next?.capacity,v.phase,v.step,v.ready,v.chosen,v.roster,v.rounds?.length,v.game,v.spectatingLocked]);
   const tick=async()=>{
     if(!pane.isConnected) return;
     const secs=Math.max(0,Math.ceil((t.end-t.now-Date.now()+started)/1000));

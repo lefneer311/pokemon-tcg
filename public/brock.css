@@ -162,13 +162,9 @@
     background:linear-gradient(112deg,transparent 30%,var(--accent,#ffe0a4) 47%,transparent 60%);
     animation:league-sweep 4.2s both;
   }
-  .introducing .pewter .pw-caption {animation:league-title .54s .1s both}
-  .introducing .pewter .pw-member {animation:league-rise .42s .25s both}
-  .introducing .pewter .pw-middle {animation-delay:.52s}
-  .introducing .pewter .pw-front {animation-delay:.78s}
+  .introducing .pewter .pw-caption {animation:league-title .48s .48s both}
 }
 @keyframes league-title {from {translate:-6cqw 0;opacity:0} to {translate:0;opacity:1}}
-@keyframes league-rise {from {translate:0 4cqh;opacity:0} to {translate:0;opacity:1}}
 @keyframes league-sweep {
   0%,77% {translate:-100% 0;opacity:0}
   87% {opacity:.36}
