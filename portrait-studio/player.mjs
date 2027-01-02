@@ -26,14 +26,15 @@ function download(blob,name) {
 }
 
 async function start() {
+  const noa = location.hash==="#noa";
   const projected = location.hash==="#lark-r3";
   const study = projected || location.hash==="#lark-r2";
   const lark = study || location.hash==="#lark";
-  const storageKey = projected ? "portrait-studio/player/lark-r3" : study ? "portrait-studio/player/lark-r2" : lark ? "portrait-studio/player/lark-r1" : relaxedKey;
-  el("pose").value = projected ? "lark-r3" : study ? "lark-r2" : lark ? "lark" : "relaxed";
+  const storageKey = noa ? "portrait-studio/player/noa-r1" : projected ? "portrait-studio/player/lark-r3" : study ? "portrait-studio/player/lark-r2" : lark ? "portrait-studio/player/lark-r1" : relaxedKey;
+  el("pose").value = noa ? "noa" : projected ? "lark-r3" : study ? "lark-r2" : lark ? "lark" : "relaxed";
   el("pose").onchange = () => { location.hash = el("pose").value; };
   window.onhashchange = () => location.reload();
-  const response = await fetch(lark ? "/lark.json" : "/pilot.json");
+  const response = await fetch(noa ? "/noa.json" : lark ? "/lark.json" : "/pilot.json");
   if (!response.ok) throw Error("Missing approved project");
   const base = await verify(validate(await response.json()));
   await Promise.all(scenes.slice(1).map(async id => {
@@ -58,6 +59,11 @@ async function start() {
     for(const key of ["shadows","materials"])el(key).onchange=e=>edit({[key]:e.target.checked});
     el("guides").onchange=draw;
   }
+  if(noa){
+    el("finish").hidden=false;
+    el("expression").onchange=e=>edit({expression:e.target.value});
+    for(const id of ["shadows","materials","guides"])el(id).parentElement.hidden=true;
+  }
   let state = initial(base);
   function draw() {
     const ctx = full.getContext("2d");
@@ -80,6 +86,7 @@ async function start() {
   function refresh() {
     const palette = {...base.palette,colors:state.colors,detached:state.detached};
     const ids = equipped(state);
+    if(noa)el("expression").value=state.expression;
     const fitted = applyEyes(base,state.size,state.tilt);
     const visible = fitted.layers.filter((layer,i) => {
       images.set(layer,images.get(base.layers[i]));
@@ -169,7 +176,7 @@ async function start() {
   el("png").onclick = ()=>full.toBlob(b=>download(b,"portrait.png"));
   el("clear").onclick = ()=>subject.toBlob(b=>download(b,"subject.png"));
   refresh();
-  notify(projected ? "Lark · Projected fit" : study ? "Lark · Expression study" : lark ? "Lark · Three-quarter draft" : "Relaxed portrait · Original fit");
+  notify(noa ? "Noa · Autonomous draft" : projected ? "Lark · Projected fit" : study ? "Lark · Expression study" : lark ? "Lark · Three-quarter draft" : "Relaxed portrait · Original fit");
   try {
     const saved = localStorage.getItem(storageKey);
     if (saved) restore(saved);

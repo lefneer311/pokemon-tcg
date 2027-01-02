@@ -1,5 +1,7 @@
 # Portrait Studio
 
+**[Noa · autonomous draft](reviews/noa.md)** is ready for visual review in `player.html#noa`. Independent review remains pending.
+
 **Gate 12 · [Lark retrospective](WORKFLOW.md#lark-replay)** returned to stage 3. The Stage 03 construction was rejected and removed. Registration remains open. Read the [production protocol](WORKFLOW.md) before beginning any run.
 
 Read [milestones](PLAN.md), [fitting](FIT.md), [review](REVIEW.md) and the [Academy guide](../docs/PTCG-Academy-Art-Style-Guide.md) §§1, 3–5, 8 and 10. Use its written direction. See [local editor](AUTHORING.md) for launch, controls and limitations. See [Krita and batch validation](KRITA.md) for export conventions, fit profiles and combination review sheets.

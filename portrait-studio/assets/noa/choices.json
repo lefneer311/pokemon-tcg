@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "catalog": "noa-r1/dye-r1",
+  "scene": "woodland",
+  "expression": "laugh",
+  "outfit": "vest",
+  "hair": "waves",
+  "size": 100,
+  "tilt": 0,
+  "fringe": true,
+  "glasses": false,
+  "chain": true,
+  "left": true,
+  "right": true,
+  "colors": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "detached": {}
+}

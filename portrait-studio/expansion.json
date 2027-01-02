@@ -48,5 +48,56 @@
       ["glasses","open","lark","Check large high far lash clearance"],
       ["left","open","lark","Far earring attachment inferred behind cheek"]
     ]
+  },
+  {
+    "doll": "noa-r1",
+    "registration": "ad1f63e1312f4620dedf01d67a14474b965bb4cb20eb50085ef35c349bc56c9a",
+    "project": "noa-project",
+    "sha256": "1359fb51b6a03b19a462e5e014eabcc6f94800f519e321ef851e258c10c3eea5",
+    "sessions": [],
+    "defects": [
+      [
+        "nose",
+        "resolved",
+        "noa",
+        "Too small and high"
+      ],
+      [
+        "mouth",
+        "resolved",
+        "noa",
+        "Both expressions too low and left"
+      ],
+      [
+        "chain",
+        "resolved",
+        "noa",
+        "Chain end escaped neck"
+      ],
+      [
+        "braid",
+        "resolved",
+        "noa",
+        "Gap below ear"
+      ],
+      [
+        "pine",
+        "open",
+        "noa",
+        "Recheck revised left shoulder pitch and armhole binding"
+      ],
+      [
+        "ivory",
+        "open",
+        "noa",
+        "Inspect raised collar roots in both stacks"
+      ],
+      [
+        "braid",
+        "open",
+        "noa",
+        "Assess weight and contact at coat collar"
+      ]
+    ]
   }
 ]

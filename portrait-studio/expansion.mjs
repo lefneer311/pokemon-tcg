@@ -4,7 +4,7 @@ import {createHash} from "node:crypto";
 import {pathToFileURL} from "node:url";
 import {validate} from "./geometry.mjs";
 import {verify} from "./production.mjs";
-import {equipped, outfits, styles, toggles} from "./choices.mjs";
+import {noaCatalog,equipped, outfits, styles, toggles} from "./choices.mjs";
 import {sizes, tilts} from "./eyes.mjs";
 
 export function measure(project, log) {
@@ -20,11 +20,13 @@ export function measure(project, log) {
   }
   const required = new Set(), missing = new Set();
   let stacks = 0, complete = 0;
+  const catalog=log.doll==="noa-r1"?noaCatalog:undefined;
+  for (const expression of catalog ? ["smile","laugh"] : ["smile"])
   for (const outfit of outfits) for (const hair of styles)
     for (let mask=0;mask<2**toggles.length;mask++) {
       const flags = Object.fromEntries(toggles.map((k,i)=>[k,Boolean(mask & (1<<i))]));
       let present = true;
-      for (const role of equipped({outfit,hair,...flags})) {
+      for (const role of equipped({catalog,expression,outfit,hair,...flags})) {
         required.add(role);
         if (!parts.has(role)) { missing.add(role); present = false; }
       }
