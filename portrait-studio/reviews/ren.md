@@ -2,6 +2,14 @@
 
 Autonomous review draft for Trainer Studio. Choose Ren in the [standalone build](../Trainer-Studio.html). Noa remains the opening example. Ren has a separate save slot. No game changes, independent sign-off or production promotion.
 
+## Trainer Studio collection · revision 3
+
+[Side part without frames](../assets/ren3/woodland.png) · [Crop](../assets/ren3/trail.png) · [Windswept](../assets/ren3/port.png) · [Soft squares](../assets/ren3/harbour.png) · [Round frames](../assets/ren3/dusk.png)
+
+Ren's masculine catalog keeps the registered doll, wardrobe, four rear lengths, two frame styles and corrected pupil centers. Clips, braids and ribbon controls are excluded from Ren's catalog, randomizer and rendering. Noa retains her own options. Existing Ren saves retain valid indices, so the corresponding new art appears on load. Earlier exports remain below.
+
+Three transparent image-generated sheets use the preceding woodland face as reference. The [socket sheet](../assets/ren3/sheet6.png) includes painted lid folds, shadow across the sclera and lower lid shading. Each brow pair follows eye style, tilt and size. The [kit](../assets/ren3/sheet7.png) adds four nose bridges, five mouths, compass, tag and fang pendants, studs and a hoop. Earrings default off. The [cuts](../assets/ren3/sheet8.png) share a tapered temple layer masked to the native doll. Review the edge above each ear with Short selected. The first fit left pale socket borders and exposed temple strips. The second pass softened the borders and extended the undercut. The independent art review remains pending.
+
 ## Trainer Studio collection · revision 2
 
 Compare [original eyes](../assets/ren/woodland.png) with [revised eyes](../assets/ren2/woodland.png) or compare the [original](../assets/ren/harbour.png) and [revised](../assets/ren2/harbour.png) frames. The native eye pivots move from 483 and 734 to 503 and 714 at y 459. The original pixels still rotate and scale about their own pupils. The new front-facing pairs use the same output contacts. This is a studio fit override only. The r1 project, its landmark file, source doll and garments are unchanged.

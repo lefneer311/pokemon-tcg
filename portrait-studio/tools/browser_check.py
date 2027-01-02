@@ -443,31 +443,48 @@ def atelier_check(p, url):
         page.locator("#export").click()
     assert export.value.path().read_bytes() == (ROOT / "assets/atelier/dawn.png").read_bytes()
     hit("Ren")
-    check("../ren2/harbour")
-    hit("Woodland","Laugh","Hair","Ponytail","Windswept")
-    page.get_by_role("button", name="None", exact=True).first.click()
+    check("../ren3/harbour")
+    def check_temples():
+        # Test on Short so rear hair cannot hide a missing front edge.
+        for x in [349, 842]:
+            exposed = page.locator("#portrait").evaluate("""(canvas,x) => {
+                const pixels = canvas.getContext("2d").getImageData(x,346,20,37).data;
+                let skin = 0;
+                for(let i=0;i<pixels.length;i+=4)
+                    if(pixels[i]>184 && pixels[i+1]>99) skin++;
+                return skin;
+            }""", x)
+            assert exposed < 74, (x, exposed)
+
+    hit("Woodland","Hair","Short")
+    assert "Braid" not in page.locator("#options").inner_text()
+    assert "Clip" not in page.locator("#options").inner_text()
     hit("Details")
     page.get_by_role("button", name="Off", exact=True).first.click()
     hit("Outfit","Vest")
-    check("../ren2/woodland")
-    hit("Face","Bright","Fine","Button","Joy","Hair","Quiff","Cascade","Laurel","Ribbon braid","On","Details","Round","Sun","Leaf")
-    check("../ren2/trail")
+    check("../ren3/woodland")
+    check_temples()
+    hit("Face","Alert","Fine","Ridge","Laugh","Hair","Crop","Details","Tag","Steel")
+    check("../ren3/trail")
+    check_temples()
     hit("Save look")
     page.reload()
     page.wait_for_selector("#dolls button")
     hit("Ren")
-    check("../ren2/trail")
-    hit("Face","Focused","Arch","Slim","Smirk","Hair","Waves","Shag","Compass","Braid","Off",
-        "Details","Soft square","Small","Moon","Star","Outfit","Shirt","Harbour")
-    check("../ren2/port")
-    hit("Face","Dreamy","Bold","Broad","Grin","Hair","Windswept","Short","Details","Round",
-        "Large","Turquoise","Outfit","Coat")
-    check("../ren2/dusk")
+    check("../ren3/trail")
+    check_temples()
+    hit("Face","Focused","Arch","Defined","Smirk","Hair","Windswept",
+        "Details","Fang","Brass","Outfit","Shirt","Harbour")
+    check("../ren3/port")
+    check_temples()
+    hit("Face","Calm","Bold","Broad","Grin","Hair","Side part","Cascade","Details","Round",
+        "Large","Hoop","Outfit","Coat")
+    check("../ren3/dusk")
     hit("Reset","Details")
     page.get_by_role("button", name="Off", exact=True).first.click()
     hit("Face")
     # Measure the rendered green irises, independent of the fitted source pivots.
-    for style in ["Classic","Focused","Bright","Dreamy"]:
+    for style in ["Classic","Focused","Alert","Calm"]:
         page.get_by_role("button", name=style, exact=True).first.click()
         for size in ["Small","Medium","Large"]:
             hit(size)

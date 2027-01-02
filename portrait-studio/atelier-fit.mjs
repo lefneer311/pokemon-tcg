@@ -11,68 +11,92 @@ export function paintOption(ctx,sheets,role,s,colors,skin,paint){
     for(let i=0;i<a.length;i+=4){
       if(cut?.(x+i/4%w,y+Math.floor(i/4/w))||a[i+3]<50)a[i+3]=0;
       const [r,b,c]=[a[i],a[i+1],a[i+2]];
-      if(channel===2 && !(b>r+4&&b>c&&b>38))continue;
+      if(sheet===8&&y===836){
+        const dx=Math.abs(i/4%w-300),v=Math.floor(i/4/w);
+        const nativeX=target[0]+(x+i/4%w-pivot[0])*scale;
+        const earLimit=nativeX<606?402:391;
+        const helix=earLimit+Math.max(0,250-Math.abs(nativeX-606))*.44;
+        a[i+3]*=Math.max(0,Math.min(1,(helix-target[1]-v*vertical)/6));
+        a[i+3]*=Math.max(0,Math.min(1,(349-v-0.21*(dx-208))/8,(dx-151)/34,(v-94)/28));
+      }
+      if(sheet===6){
+        const dx=x+i/4%w-pivot[0],dy=y+Math.floor(i/4/w)-pivot[1];
+        // Retain the painted lids and whites. Feather the orbital wash into Ren's warm skin.
+        const edge=Math.min(i/4%w,w-1-i/4%w);
+        const fade=Math.max(0,Math.min(1,Math.max((Math.abs(dy)-23)/16,(Math.abs(dx)-54)/18),(r-c)/48));
+        a[i+3]*=Math.min(1,edge/17)*Math.max(0,Math.min(1,(82-Math.abs(dy))/31));
+        a[i+3]*=1-fade*Math.min(1,Math.max(0,(b-103)/70));
+        a[i+1]-=13*fade;a[i+2]-=32*fade;
+        if(Math.hypot(dx,dy)>33||b<c+6||b<r-15)continue;
+        a[i+1]+=16;
+      }
+      if(sheet===7&&channel===4){
+        const u=Math.abs(x+i/4%w-pivot[0]),v=y+Math.floor(i/4/w);
+        a[i+3]*=Math.min(1,v/145)*Math.min(1,Math.max(0,(v+80-u*1.9)/80));
+      }
+      if(sheet!==6 && channel===2 && !(b>r+4&&b>c&&b>38))continue;
       if(channel===3 && !(r>b*1.45&&r>100))continue;
       mask.fill(255,i,i+4);
     }
     if(colors[channel])applyMask(a,mask,{color:colors[channel]},[68,63,94,130,150,0,0,0,150,98,130,150][channel]);
     g.putImageData(pixels,0,0);
+    if(sheet===8&&y===836){
+      g.globalCompositeOperation="destination-in";
+      g.setTransform(1/scale,0,0,1/vertical,pivot[0]-x-target[0]/scale,-target[1]/vertical);
+      g.drawImage(skin,0,0);
+    }
     ctx.save();ctx.translate(...target);ctx.rotate(angle*Math.PI/180);
     ctx.scale(scale,vertical);ctx.drawImage(tile,x-pivot[0],y-pivot[1]);ctx.restore();
   }
   if(paint){
     const pupil=renPupils[side];
+    const sign=side?-1:1;
+    const zoom=s.size/100;
     if(role.startsWith("eye-")){
-      if(!s.eyes)return false;
-      const [x,y]=[[[134,453],[323,453]],[[547,453],[731,453]],[[941,454],[1142,454]]][s.eyes-1][side];
-      const start=[[0,227],[443,624],[829,1056]][s.eyes-1][side];
-      stamp(3,[start,350,side?196:212,175],[x,y],[pupil,459],[.69,.85,.76][s.eyes-1]*s.size/100,2,side?-s.tilt:s.tilt);
+      const [left,right,y,scale]=[[573,761,270,.83],[141,320,270,.76],[135,325,685,.85],[573,762,685,.87]][s.eyes];
+      const x=side?right:left;
+      const start=(left>400?444:0)+(side?223:0);
+      stamp(6,[start,y-105,220,185],[x,y],[pupil,459],scale*zoom,2,sign*s.tilt);
     }else if(role.startsWith("brow-")){
-      if(!s.brows)return false;
-      const x=[[112,338],[534,737],[930,1147]][s.brows-1][side];
-      stamp(3,[x-102,107,204,130],[x,180],[pupil,369],.79,1);
-    }else if(role==="nose"&&s.nose){
-      const x=[235,631,1036][s.nose-1];
-      stamp(3,[x-105,610,210,236],[x,[800,820,817][s.nose-1]],[608,583],[.62,.51,.52][s.nose-1],4);
-    }else if(role==="mouth"&&s.lips){
-      const x=[224,639,1047][s.lips-1];
-      stamp(3,[x-173,910,346,210],[x,[991,1016,967][s.lips-1]],[608,636],.58,3);
-    }else if(role==="crest"&&s.front===2){
-      stamp(4,[0,0,646,540],[317,30],[603,18],1.21,0,0,.85);
+      const x=[[112,338],[112,338],[534,737],[930,1147]][s.brows][side];
+      // Track upper lid height and outer corner rise while keeping the inner brow stable.
+      const lift=([68,63,69,65][s.eyes]*zoom)+s.tilt*.32-(s.brows===2?7:0);
+      const arc=s.brows===3;
+      const width=[.78,.89,.9,.82][s.brows]*(1+(zoom-1)*.45);
+      stamp(3,[x-102,107,204,130],[x,arc?168:184],[pupil-sign*5,459-lift],
+        width,1,sign*(s.tilt*.62+(s.brows===1?6:0)),[.59,.79,.72,.55][s.brows]);
+    }else if(role==="nose"){
+      const x=[190,493,785,1089][s.nose];
+      stamp(7,[x-135,0,270,320],[x,298],[608,589],[.52,.51,.5,.44][s.nose],4,0,.47);
+    }else if(role==="mouth"||role==="laugh"){
+      const x=[143,396,635,873,1112][s.lips];
+      stamp(7,[x-118,355,236,156],[x,[421,406,430,424,394][s.lips]],[608,638],.78,3);
+    }else if(role==="crown"||role==="crest"){
+      const [top,h,mid,width]=[[0,405,621,1.21],[405,429,619,1.09],[824,430,623,1.23]][s.front];
+      // A cropped undercut is shared across cuts. Keep it inside the painted
+      // head, fading towards each ear rather than covering the upper helix.
+      stamp(8,[322,836,600,414],[623,836],[606,38],1.07,0,0,1.14);
+      stamp(8,[322,836,600,414],[623,836],[606,38],1.27,0,0,1.14);
+      ctx.save();contact(ctx);
+      stamp(8,[252,top,746,h],[mid,top],[608,15],width,0,0,1,
+        (u,v)=>s.front===1?v>823&&u>500&&u<752:s.front===2&&v<835&&(u<500||u>752));
+      ctx.restore();
     }else if(role==="back"&&s.back===3){
       stamp(4,[670,0,584,635],[939,27],[605,104],1.31,0,0,1.51);
     }else if(role==="left"||role==="right"){
-      if(!s.ear)return false;
-      const x=[114,330,544][s.ear-1];
-      stamp(5,[x-96,566,192,271],[x,[672,683,626][s.ear-1]],side?[833,569]:[388,578],.26,8,0,.26,u=>u>x+44);
-    }else if(role==="chain"&&s.jewel){
-      ctx.save();ctx.beginPath();ctx.rect(0,0,1254,1097);ctx.clip();paint();ctx.restore();
-      const x=s.jewel===1?812:1088;
+      const [x,y,w,h]=[[164,1076,190,202],[447,1076,129,170],[748,1076,124,142],[1076,1007,210,222]][s.ear];
+      const scale=[.15,.17,.17,.23][s.ear];
       ctx.save();contact(ctx);
-      stamp(5,[x-123,540,246,310],[x,580],[600,1087],.24,8);
+      stamp(7,[x-Math.floor(w/2),s.ear===3?965:y-h/2,w,h],[x,y],side?[833,569]:[388,578],scale,8);
+      ctx.restore();
+    }else if(role==="chain"){
+      ctx.save();ctx.beginPath();ctx.rect(0,0,1254,1096);ctx.clip();paint();ctx.restore();
+      const x=[276,627,952][s.jewel];
+      ctx.save();contact(ctx);
+      stamp(7,[x-140,523,280,401],[x,558],[600,1086],.19,s.jewel===2?9:8);
       ctx.restore();
     }else if(role==="glasses"){
       frames(ctx,s,paint,stamp);
-    }else if(role==="plait"){
-      // Place the root behind the ear and jaw, exposing the lower plait
-      // over the collar only after it crosses the neck turn.
-      stamp(4,[0,600,640,654],[533,711],[385,651],.94,0,-29);
-      ctx.save();ctx.globalCompositeOperation="destination-out";
-      ctx.drawImage(skin,0,0,1254,731,0,0,1254,731);
-      ctx.restore();
-      if(s.hair==="bow"){
-        ctx.save();contact(ctx);
-        stamp(4,[734,937,410,288],[938,1045],[255,1118],.49,10,21);
-        ctx.restore();
-      }
-    }else if(role==="extras"){
-      ctx.save();contact(ctx);
-      if(s.fringe)stamp(4,[800,639,319,294],[978,692],[586,176],.54,0,-12);
-      if(s.pin>1){
-        const x=s.pin===2?332:940;
-        stamp(5,[x-282,880,564,337],[x,1045],[817,s.front===2?292:268],.26,10,-20);
-      }
-      ctx.restore();
     }else return false;
     return true;
   }

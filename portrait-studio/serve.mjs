@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 
 const art = new Map([
+  ...[6,7,8].map(i=>[`/sheet${i}.png`,`assets/ren3/sheet${i}.png`]),
   ...[3,4,5].map(i=>[`/sheet${i}.png`,`assets/ren2/sheet${i}.png`]),
   ...[0,1,2].map(i=>[`/sheet${i}.png`,`assets/atelier/sheet${i}.png`]),
   ["/ren.json","assets/ren/project.json"],
@@ -18,7 +19,7 @@ const art = new Map([
 ]);
 const files = new Map([
   ["/Trainer-Studio.html","text/html"],
-  ...[0,1,2,3,4,5].map(i=>[`/sheet${i}.png`,"image/png"]),
+  ...[0,1,2,3,4,5,6,7,8].map(i=>[`/sheet${i}.png`,"image/png"]),
   ["/atelier.html","text/html"],["/atelier.css","text/css"],
   ["/atelier.mjs","text/javascript"],["/atelier-fit.mjs","text/javascript"],
   ["/ren.json","application/json"],
