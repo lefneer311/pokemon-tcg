@@ -3,9 +3,24 @@ Rocket Relay, Hidden Grove, Turning Tide, Final Round, Fernlight Café, Island F
 Voltage Rush, Sparring Partners, Prism Pursuit, Faultline March, Racing Ripples, Circuit Breaker,
 Petal Dance, Smoke and Shadows, Parallax, Caldera Run, Bedrock Crown, Thunderhead, Whiteout,
 Sunfall, Singularity, Glacier Palace, Iron Resolve, Willow Lanterns, Wings of Valor,
-Laurel Summit, thirteen league introductions, thirteen supporter clips, sixteen combat effects, Arena, Card, Coin, Evolve, Hit, Prize, Victory and Finish
+Laurel Summit, thirteen league introductions, sixteen combat effects, Arena, Card, Coin, Evolve, Hit, Prize, Victory and Finish
 are original synthesized audio files created for this project. No samples or
 third-party recordings were used.
+
+The thirteen *-crowd.mp3 files combine project effects with the following
+CC0 recordings. Source excerpts in scripts/supporters are also CC0.
+
+736924.wav — 100 STUDENTS CHEERING by Robo9418
+https://freesound.org/people/Robo9418/sounds/736924/
+859076.wav — KidApplause by StuffIamStuffIamnot
+https://freesound.org/people/StuffIamStuffIamnot/sounds/859076/
+dive.wav — 5 meters dive.wav by bruno.auzet
+https://freesound.org/people/bruno.auzet/sounds/529794/
+These three excerpts came via https://github.com/patrick-hanley/sound-picker
+(see library.json for license records).
+hall.flac — Applause in a large hall or church by eXpl0it3r, excerpt 1–13 seconds
+https://opengameart.org/content/applause-in-a-large-hall-or-church
+via https://github.com/zuujis-cc0/opengameart-sound-effect-10
 
 All MP3 files in this directory are dedicated to the public domain under
 CC0 1.0 Universal. You may copy, modify and redistribute them without credit.

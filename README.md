@@ -532,7 +532,7 @@ Gym leaders, the Elite Four and the Champion get a skippable entrance before the
 The trainer opens alone against the venue. Three featured Pokémon slide in from
 opposite sides, then supporters fade in at 2.18 seconds with a venue-specific
 cheer. Reduced motion replaces the slides with fades. The sound effects toggle
-controls cheers independently of music. Rebuild the clips with
+controls cheers independently of music. The supporter mixes use recorded cheers, applause and pool sounds from CC0 sources listed in `public/audio/LICENSE.txt`. Rebuild the clips with
 `python3 scripts/supporter-sounds.py` using NumPy and FFmpeg.
 The game uses the illustration window of each card, falling back to type and HP for
 unavailable or text-only prints. To supply a transparent character painting, put
