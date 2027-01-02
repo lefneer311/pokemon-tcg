@@ -194,6 +194,7 @@ async function engineState() {
 // ---------------------------------------------------------------- HTTP
 const PUBLIC = join(import.meta.dirname, 'public');
 const MIME = {
+  '.mjs': 'text/javascript; charset=utf-8',
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
   '.mp3': 'audio/mpeg',
@@ -353,6 +354,7 @@ const server = createServer(async (req, res) => {
   if (url.pathname === '/api/engine' && req.method === 'POST') return setEngine(req, res);
   if (url.pathname === '/api/engine/stop' && req.method === 'POST') { stopLocal(); return send(res, 200, await engineState()); }
 
+  if (url.pathname === '/studio' || url.pathname === '/studio/') url.pathname = '/studio/index.html';
   const path = normalize(join(PUBLIC, url.pathname === '/' ? 'index.html' : url.pathname));
   if (!path.startsWith(PUBLIC)) return send(res, 403, 'Forbidden', 'text/plain');
   try {
@@ -378,7 +380,9 @@ const server = createServer(async (req, res) => {
       res.setHeader('Content-Length', body.length);
     }
     // Bundled art can change at the same URL between TrueNAS releases.
-    if (url.pathname.startsWith('/art/')) {
+    if (url.pathname.startsWith('/studio/paint/')) {
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    } else if (url.pathname.startsWith('/art/') || url.pathname.startsWith('/studio/')) {
       const tag = '"'+createHash('sha256').update(body).digest('hex')+'"';
       res.setHeader('ETag', tag);
       res.setHeader('Cache-Control', 'no-cache');
