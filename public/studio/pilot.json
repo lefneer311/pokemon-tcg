@@ -1,0 +1,4051 @@
+{
+  "version": 2,
+  "template": {
+    "id": "relaxed-r1",
+    "sha256": "e9f4195f9eee4dc2ba2c7a3856a6e42d4bf248e071674ba1ef1fa8969a7b7eca"
+  },
+  "doll": {
+    "name": "doll.png",
+    "width": 1254,
+    "height": 1254,
+    "src": "paint/2b4b1bda1bdefec4a99933f13298340b6298d87d725f04fd43a4f8d18e07b4ba.png"
+  },
+  "points": [
+    {
+      "name": "Crown",
+      "x": 647,
+      "y": 68
+    },
+    {
+      "name": "Part root",
+      "x": 581,
+      "y": 162
+    },
+    {
+      "name": "Hairline",
+      "x": 638,
+      "y": 253
+    },
+    {
+      "name": "Temple L",
+      "x": 411,
+      "y": 394
+    },
+    {
+      "name": "Temple R",
+      "x": 861,
+      "y": 420
+    },
+    {
+      "name": "Socket L",
+      "x": 391,
+      "y": 424
+    },
+    {
+      "name": "Socket R",
+      "x": 875,
+      "y": 452
+    },
+    {
+      "name": "Nape",
+      "x": 610,
+      "y": 762
+    },
+    {
+      "name": "Rear tie",
+      "x": 784,
+      "y": 674
+    },
+    {
+      "name": "Gravity",
+      "x": 784,
+      "y": 963
+    },
+    {
+      "name": "Jaw L",
+      "x": 464,
+      "y": 706
+    },
+    {
+      "name": "Jaw R",
+      "x": 753,
+      "y": 738
+    },
+    {
+      "name": "Chin",
+      "x": 615,
+      "y": 805
+    },
+    {
+      "name": "Brow outer L",
+      "x": 438,
+      "y": 415
+    },
+    {
+      "name": "Brow inner L",
+      "x": 586,
+      "y": 433
+    },
+    {
+      "name": "Brow inner R",
+      "x": 680,
+      "y": 439
+    },
+    {
+      "name": "Brow outer R",
+      "x": 827,
+      "y": 439
+    },
+    {
+      "name": "Eye outer L",
+      "x": 447,
+      "y": 477
+    },
+    {
+      "name": "Pupil L",
+      "x": 517,
+      "y": 486
+    },
+    {
+      "name": "Eye inner L",
+      "x": 582,
+      "y": 493
+    },
+    {
+      "name": "Eye inner R",
+      "x": 677,
+      "y": 498
+    },
+    {
+      "name": "Pupil R",
+      "x": 744,
+      "y": 499
+    },
+    {
+      "name": "Eye outer R",
+      "x": 803,
+      "y": 496
+    },
+    {
+      "name": "Bridge",
+      "x": 630,
+      "y": 480
+    },
+    {
+      "name": "Nose tip",
+      "x": 619,
+      "y": 603
+    },
+    {
+      "name": "Mouth L",
+      "x": 551,
+      "y": 669
+    },
+    {
+      "name": "Lip center",
+      "x": 618,
+      "y": 677
+    },
+    {
+      "name": "Mouth R",
+      "x": 689,
+      "y": 677
+    },
+    {
+      "name": "Frame hinge L",
+      "x": 418,
+      "y": 468
+    },
+    {
+      "name": "Frame hinge R",
+      "x": 838,
+      "y": 492
+    },
+    {
+      "name": "Ear seat L",
+      "x": 381,
+      "y": 446
+    },
+    {
+      "name": "Ear seat R",
+      "x": 872,
+      "y": 477
+    },
+    {
+      "name": "Piercing L",
+      "x": 402,
+      "y": 598
+    },
+    {
+      "name": "Piercing R",
+      "x": 834,
+      "y": 623
+    },
+    {
+      "name": "Drop L",
+      "x": 402,
+      "y": 675
+    },
+    {
+      "name": "Drop R",
+      "x": 834,
+      "y": 700
+    },
+    {
+      "name": "Neck L",
+      "x": 475,
+      "y": 820
+    },
+    {
+      "name": "Neck R",
+      "x": 729,
+      "y": 870
+    },
+    {
+      "name": "Neck base L",
+      "x": 441,
+      "y": 895
+    },
+    {
+      "name": "Neck base R",
+      "x": 759,
+      "y": 945
+    },
+    {
+      "name": "Collar rear L",
+      "x": 477,
+      "y": 783
+    },
+    {
+      "name": "Collar rear R",
+      "x": 730,
+      "y": 828
+    },
+    {
+      "name": "Throat",
+      "x": 695,
+      "y": 1072
+    },
+    {
+      "name": "Chain L",
+      "x": 464,
+      "y": 861
+    },
+    {
+      "name": "Chain R",
+      "x": 735,
+      "y": 902
+    },
+    {
+      "name": "Pendant",
+      "x": 657,
+      "y": 1032
+    },
+    {
+      "name": "Shoulder L",
+      "x": 207,
+      "y": 957
+    },
+    {
+      "name": "Shoulder R",
+      "x": 1040,
+      "y": 1059
+    },
+    {
+      "name": "Clavicle L",
+      "x": 310,
+      "y": 976
+    },
+    {
+      "name": "Clavicle R",
+      "x": 945,
+      "y": 1056
+    },
+    {
+      "name": "Sleeve L",
+      "x": 311,
+      "y": 1253
+    },
+    {
+      "name": "Sleeve R",
+      "x": 1080,
+      "y": 1253
+    },
+    {
+      "name": "Sternum",
+      "x": 722,
+      "y": 1170
+    },
+    {
+      "name": "Placket",
+      "x": 737,
+      "y": 1253
+    }
+  ],
+  "paths": [
+    {
+      "name": "Face axis",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 647,
+          "y": 68
+        },
+        {
+          "x": 639,
+          "y": 456
+        },
+        {
+          "x": 615,
+          "y": 805
+        }
+      ]
+    },
+    {
+      "name": "Eye axis",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 447,
+          "y": 482
+        },
+        {
+          "x": 631,
+          "y": 493
+        },
+        {
+          "x": 803,
+          "y": 503
+        }
+      ]
+    },
+    {
+      "name": "Brow L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 438,
+          "y": 415
+        },
+        {
+          "x": 495,
+          "y": 380
+        },
+        {
+          "x": 586,
+          "y": 433
+        }
+      ]
+    },
+    {
+      "name": "Brow R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 680,
+          "y": 439
+        },
+        {
+          "x": 768,
+          "y": 396
+        },
+        {
+          "x": 827,
+          "y": 439
+        }
+      ]
+    },
+    {
+      "name": "Upper lid L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 447,
+          "y": 477
+        },
+        {
+          "x": 515,
+          "y": 434
+        },
+        {
+          "x": 582,
+          "y": 493
+        }
+      ]
+    },
+    {
+      "name": "Lower lid L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 447,
+          "y": 477
+        },
+        {
+          "x": 508,
+          "y": 523
+        },
+        {
+          "x": 582,
+          "y": 493
+        }
+      ]
+    },
+    {
+      "name": "Upper lid R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 677,
+          "y": 498
+        },
+        {
+          "x": 742,
+          "y": 447
+        },
+        {
+          "x": 803,
+          "y": 496
+        }
+      ]
+    },
+    {
+      "name": "Lower lid R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 677,
+          "y": 498
+        },
+        {
+          "x": 738,
+          "y": 536
+        },
+        {
+          "x": 803,
+          "y": 496
+        }
+      ]
+    },
+    {
+      "name": "Mouth axis",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 551,
+          "y": 669
+        },
+        {
+          "x": 615,
+          "y": 687
+        },
+        {
+          "x": 689,
+          "y": 677
+        }
+      ]
+    },
+    {
+      "name": "Jaw L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 425,
+          "y": 614
+        },
+        {
+          "x": 441,
+          "y": 686
+        },
+        {
+          "x": 464,
+          "y": 706
+        }
+      ]
+    },
+    {
+      "name": "Jaw R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 807,
+          "y": 640
+        },
+        {
+          "x": 782,
+          "y": 711
+        },
+        {
+          "x": 753,
+          "y": 738
+        }
+      ]
+    },
+    {
+      "name": "Chin L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 464,
+          "y": 706
+        },
+        {
+          "x": 583,
+          "y": 807
+        },
+        {
+          "x": 615,
+          "y": 805
+        }
+      ]
+    },
+    {
+      "name": "Chin R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 615,
+          "y": 805
+        },
+        {
+          "x": 644,
+          "y": 810
+        },
+        {
+          "x": 753,
+          "y": 738
+        }
+      ]
+    },
+    {
+      "name": "Hairline L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 411,
+          "y": 394
+        },
+        {
+          "x": 445,
+          "y": 235
+        },
+        {
+          "x": 638,
+          "y": 253
+        }
+      ]
+    },
+    {
+      "name": "Hairline R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 638,
+          "y": 253
+        },
+        {
+          "x": 822,
+          "y": 250
+        },
+        {
+          "x": 861,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "name": "Root L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 391,
+          "y": 424
+        },
+        {
+          "x": 374,
+          "y": 220
+        },
+        {
+          "x": 581,
+          "y": 162
+        }
+      ]
+    },
+    {
+      "name": "Root R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 581,
+          "y": 162
+        },
+        {
+          "x": 853,
+          "y": 148
+        },
+        {
+          "x": 875,
+          "y": 452
+        }
+      ]
+    },
+    {
+      "name": "Nape overlap",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 442,
+          "y": 682
+        },
+        {
+          "x": 598,
+          "y": 831
+        },
+        {
+          "x": 794,
+          "y": 709
+        }
+      ]
+    },
+    {
+      "name": "Extension gravity",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 784,
+          "y": 674
+        },
+        {
+          "x": 784,
+          "y": 820
+        },
+        {
+          "x": 784,
+          "y": 963
+        }
+      ]
+    },
+    {
+      "name": "Frame L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 381,
+          "y": 446
+        },
+        {
+          "x": 397,
+          "y": 456
+        },
+        {
+          "x": 418,
+          "y": 468
+        }
+      ]
+    },
+    {
+      "name": "Frame R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 838,
+          "y": 492
+        },
+        {
+          "x": 859,
+          "y": 485
+        },
+        {
+          "x": 872,
+          "y": 477
+        }
+      ]
+    },
+    {
+      "name": "Frame bridge",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 596,
+          "y": 490
+        },
+        {
+          "x": 630,
+          "y": 469
+        },
+        {
+          "x": 663,
+          "y": 494
+        }
+      ]
+    },
+    {
+      "name": "Drop L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 402,
+          "y": 598
+        },
+        {
+          "x": 402,
+          "y": 635
+        },
+        {
+          "x": 402,
+          "y": 675
+        }
+      ]
+    },
+    {
+      "name": "Drop R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 834,
+          "y": 623
+        },
+        {
+          "x": 834,
+          "y": 662
+        },
+        {
+          "x": 834,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "name": "Chain L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 464,
+          "y": 861
+        },
+        {
+          "x": 518,
+          "y": 985
+        },
+        {
+          "x": 657,
+          "y": 1032
+        }
+      ]
+    },
+    {
+      "name": "Chain R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 657,
+          "y": 1032
+        },
+        {
+          "x": 715,
+          "y": 996
+        },
+        {
+          "x": 735,
+          "y": 902
+        }
+      ]
+    },
+    {
+      "name": "Neck upper L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 472,
+          "y": 714
+        },
+        {
+          "x": 481,
+          "y": 772
+        },
+        {
+          "x": 475,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "name": "Neck lower L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 475,
+          "y": 820
+        },
+        {
+          "x": 470,
+          "y": 865
+        },
+        {
+          "x": 441,
+          "y": 895
+        }
+      ]
+    },
+    {
+      "name": "Neck upper R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 748,
+          "y": 743
+        },
+        {
+          "x": 727,
+          "y": 815
+        },
+        {
+          "x": 729,
+          "y": 870
+        }
+      ]
+    },
+    {
+      "name": "Neck lower R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 729,
+          "y": 870
+        },
+        {
+          "x": 733,
+          "y": 921
+        },
+        {
+          "x": 759,
+          "y": 945
+        }
+      ]
+    },
+    {
+      "name": "Clavicle L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 310,
+          "y": 976
+        },
+        {
+          "x": 448,
+          "y": 1024
+        },
+        {
+          "x": 585,
+          "y": 1026
+        }
+      ]
+    },
+    {
+      "name": "Clavicle hollow L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 585,
+          "y": 1026
+        },
+        {
+          "x": 654,
+          "y": 1033
+        },
+        {
+          "x": 683,
+          "y": 1086
+        }
+      ]
+    },
+    {
+      "name": "Clavicle R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 706,
+          "y": 1069
+        },
+        {
+          "x": 730,
+          "y": 1046
+        },
+        {
+          "x": 793,
+          "y": 1052
+        }
+      ]
+    },
+    {
+      "name": "Clavicle outer R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 793,
+          "y": 1052
+        },
+        {
+          "x": 868,
+          "y": 1059
+        },
+        {
+          "x": 945,
+          "y": 1056
+        }
+      ]
+    },
+    {
+      "name": "Shoulder L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 441,
+          "y": 895
+        },
+        {
+          "x": 376,
+          "y": 959
+        },
+        {
+          "x": 281,
+          "y": 962
+        }
+      ]
+    },
+    {
+      "name": "Shoulder cap L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 281,
+          "y": 962
+        },
+        {
+          "x": 234,
+          "y": 955
+        },
+        {
+          "x": 207,
+          "y": 957
+        }
+      ]
+    },
+    {
+      "name": "Shoulder R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 759,
+          "y": 945
+        },
+        {
+          "x": 845,
+          "y": 1029
+        },
+        {
+          "x": 956,
+          "y": 1052
+        }
+      ]
+    },
+    {
+      "name": "Shoulder cap R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 956,
+          "y": 1052
+        },
+        {
+          "x": 1000,
+          "y": 1054
+        },
+        {
+          "x": 1040,
+          "y": 1059
+        }
+      ]
+    },
+    {
+      "name": "Arm L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 207,
+          "y": 957
+        },
+        {
+          "x": 104,
+          "y": 960
+        },
+        {
+          "x": 61,
+          "y": 1070
+        }
+      ]
+    },
+    {
+      "name": "Upper arm L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 61,
+          "y": 1070
+        },
+        {
+          "x": 31,
+          "y": 1140
+        },
+        {
+          "x": 19,
+          "y": 1253
+        }
+      ]
+    },
+    {
+      "name": "Arm R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 1040,
+          "y": 1059
+        },
+        {
+          "x": 1124,
+          "y": 1069
+        },
+        {
+          "x": 1165,
+          "y": 1130
+        }
+      ]
+    },
+    {
+      "name": "Upper arm R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 1165,
+          "y": 1130
+        },
+        {
+          "x": 1194,
+          "y": 1173
+        },
+        {
+          "x": 1232,
+          "y": 1253
+        }
+      ]
+    },
+    {
+      "name": "Sleeve L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 207,
+          "y": 957
+        },
+        {
+          "x": 374,
+          "y": 1042
+        },
+        {
+          "x": 311,
+          "y": 1253
+        }
+      ]
+    },
+    {
+      "name": "Sleeve R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 1040,
+          "y": 1059
+        },
+        {
+          "x": 1107,
+          "y": 1112
+        },
+        {
+          "x": 1080,
+          "y": 1253
+        }
+      ]
+    },
+    {
+      "name": "Placket axis",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 695,
+          "y": 1072
+        },
+        {
+          "x": 725,
+          "y": 1171
+        },
+        {
+          "x": 737,
+          "y": 1253
+        }
+      ]
+    },
+    {
+      "name": "Rear collar",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 477,
+          "y": 783
+        },
+        {
+          "x": 605,
+          "y": 788
+        },
+        {
+          "x": 730,
+          "y": 828
+        }
+      ]
+    },
+    {
+      "name": "Collar L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 477,
+          "y": 783
+        },
+        {
+          "x": 530,
+          "y": 923
+        },
+        {
+          "x": 695,
+          "y": 1072
+        }
+      ]
+    },
+    {
+      "name": "Collar R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 730,
+          "y": 828
+        },
+        {
+          "x": 737,
+          "y": 974
+        },
+        {
+          "x": 695,
+          "y": 1072
+        }
+      ]
+    },
+    {
+      "name": "Scalp overlap",
+      "kind": "polygon",
+      "vertices": [
+        {
+          "x": 395,
+          "y": 358
+        },
+        {
+          "x": 410,
+          "y": 286
+        },
+        {
+          "x": 451,
+          "y": 219
+        },
+        {
+          "x": 524,
+          "y": 166
+        },
+        {
+          "x": 610,
+          "y": 138
+        },
+        {
+          "x": 703,
+          "y": 142
+        },
+        {
+          "x": 791,
+          "y": 179
+        },
+        {
+          "x": 851,
+          "y": 270
+        },
+        {
+          "x": 879,
+          "y": 374
+        },
+        {
+          "x": 855,
+          "y": 355
+        },
+        {
+          "x": 810,
+          "y": 260
+        },
+        {
+          "x": 755,
+          "y": 217
+        },
+        {
+          "x": 692,
+          "y": 192
+        },
+        {
+          "x": 593,
+          "y": 186
+        },
+        {
+          "x": 523,
+          "y": 206
+        },
+        {
+          "x": 470,
+          "y": 252
+        },
+        {
+          "x": 424,
+          "y": 345
+        }
+      ]
+    },
+    {
+      "name": "Eye clearance L",
+      "kind": "polygon",
+      "vertices": [
+        {
+          "x": 431,
+          "y": 454
+        },
+        {
+          "x": 524,
+          "y": 443
+        },
+        {
+          "x": 591,
+          "y": 473
+        },
+        {
+          "x": 586,
+          "y": 518
+        },
+        {
+          "x": 464,
+          "y": 515
+        },
+        {
+          "x": 434,
+          "y": 496
+        }
+      ]
+    },
+    {
+      "name": "Eye clearance R",
+      "kind": "polygon",
+      "vertices": [
+        {
+          "x": 669,
+          "y": 477
+        },
+        {
+          "x": 755,
+          "y": 461
+        },
+        {
+          "x": 820,
+          "y": 474
+        },
+        {
+          "x": 815,
+          "y": 517
+        },
+        {
+          "x": 782,
+          "y": 531
+        },
+        {
+          "x": 673,
+          "y": 524
+        }
+      ]
+    },
+    {
+      "name": "Bridge clearance",
+      "kind": "polygon",
+      "vertices": [
+        {
+          "x": 607,
+          "y": 467
+        },
+        {
+          "x": 651,
+          "y": 470
+        },
+        {
+          "x": 648,
+          "y": 511
+        },
+        {
+          "x": 604,
+          "y": 509
+        }
+      ]
+    },
+    {
+      "name": "Mouth clearance",
+      "kind": "polygon",
+      "vertices": [
+        {
+          "x": 537,
+          "y": 642
+        },
+        {
+          "x": 700,
+          "y": 652
+        },
+        {
+          "x": 698,
+          "y": 705
+        },
+        {
+          "x": 536,
+          "y": 696
+        }
+      ]
+    },
+    {
+      "name": "Lobe L",
+      "kind": "polygon",
+      "vertices": [
+        {
+          "x": 379,
+          "y": 578
+        },
+        {
+          "x": 411,
+          "y": 577
+        },
+        {
+          "x": 420,
+          "y": 610
+        },
+        {
+          "x": 396,
+          "y": 616
+        }
+      ]
+    },
+    {
+      "name": "Lobe R",
+      "kind": "polygon",
+      "vertices": [
+        {
+          "x": 818,
+          "y": 612
+        },
+        {
+          "x": 856,
+          "y": 599
+        },
+        {
+          "x": 849,
+          "y": 630
+        },
+        {
+          "x": 828,
+          "y": 641
+        },
+        {
+          "x": 817,
+          "y": 634
+        }
+      ]
+    },
+    {
+      "name": "Jaw shadow",
+      "kind": "polygon",
+      "vertices": [
+        {
+          "x": 497,
+          "y": 743
+        },
+        {
+          "x": 565,
+          "y": 795
+        },
+        {
+          "x": 609,
+          "y": 814
+        },
+        {
+          "x": 650,
+          "y": 808
+        },
+        {
+          "x": 735,
+          "y": 759
+        },
+        {
+          "x": 711,
+          "y": 833
+        },
+        {
+          "x": 678,
+          "y": 890
+        },
+        {
+          "x": 606,
+          "y": 846
+        }
+      ]
+    },
+    {
+      "name": "Neck opening",
+      "kind": "polygon",
+      "vertices": [
+        {
+          "x": 497,
+          "y": 801
+        },
+        {
+          "x": 586,
+          "y": 886
+        },
+        {
+          "x": 683,
+          "y": 933
+        },
+        {
+          "x": 712,
+          "y": 861
+        },
+        {
+          "x": 710,
+          "y": 962
+        },
+        {
+          "x": 687,
+          "y": 1037
+        },
+        {
+          "x": 598,
+          "y": 947
+        }
+      ]
+    },
+    {
+      "name": "Arm interior L",
+      "kind": "polygon",
+      "vertices": [
+        {
+          "x": 178,
+          "y": 985
+        },
+        {
+          "x": 240,
+          "y": 1006
+        },
+        {
+          "x": 299,
+          "y": 1100
+        },
+        {
+          "x": 302,
+          "y": 1180
+        },
+        {
+          "x": 291,
+          "y": 1248
+        },
+        {
+          "x": 35,
+          "y": 1248
+        },
+        {
+          "x": 56,
+          "y": 1135
+        },
+        {
+          "x": 97,
+          "y": 1038
+        }
+      ]
+    },
+    {
+      "name": "Arm interior R",
+      "kind": "polygon",
+      "vertices": [
+        {
+          "x": 1057,
+          "y": 1072
+        },
+        {
+          "x": 1111,
+          "y": 1095
+        },
+        {
+          "x": 1161,
+          "y": 1148
+        },
+        {
+          "x": 1216,
+          "y": 1248
+        },
+        {
+          "x": 1096,
+          "y": 1248
+        },
+        {
+          "x": 1101,
+          "y": 1160
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "name": "studio.front.chain.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/7c9376c41f6ed1b8bedc33b3176762df1d5fbdb86f94e19267ef9783831a307b.png",
+      "x": 627,
+      "y": 627,
+      "px": 627,
+      "py": 627,
+      "angle": 0,
+      "sx": 1,
+      "sy": 1,
+      "contacts": [
+        {
+          "name": "Neck L",
+          "x": 475,
+          "y": 820,
+          "limit": 1
+        },
+        {
+          "name": "Neck R",
+          "x": 729,
+          "y": 870,
+          "limit": 1
+        }
+      ],
+      "masks": [
+        null,
+        null,
+        null
+      ],
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "behind": false,
+      "rules": [
+        {
+          "name": "Scalp overlap",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Bridge clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Mouth clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Jaw shadow",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior R",
+          "lo": 0,
+          "hi": 0
+        }
+      ]
+    },
+    {
+      "name": "studio.front.ivory.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/6b7c475fc97c6fecbe08bfd50c5154914d67d82169bc367e2ec38e43efd3b209.png",
+      "x": 647,
+      "y": 544,
+      "px": 627,
+      "py": 627,
+      "angle": 0,
+      "sx": 1.05,
+      "sy": 1.14,
+      "contacts": [
+        {
+          "x": 188.7535528864237,
+          "y": 989.2807017543862,
+          "name": "Shoulder L",
+          "limit": 1
+        },
+        {
+          "x": 1083.070272769302,
+          "y": 1078.7543859649124,
+          "name": "Shoulder R",
+          "limit": 1
+        },
+        {
+          "x": 698.4285714285716,
+          "y": 1176.122807017544,
+          "name": "Sternum",
+          "limit": 1
+        },
+        {
+          "x": 712.7142857142858,
+          "y": 1248.9298245614036,
+          "name": "Placket",
+          "limit": 1
+        }
+      ],
+      "masks": [
+        {
+          "name": "cut.png",
+          "width": 1254,
+          "height": 1254,
+          "src": "paint/d1dff826f75b0b29eb58907995bef31f39da36570842447252fe286110190183.png",
+          "enabled": true,
+          "invert": false
+        },
+        {
+          "name": "studio.a.ivory.png",
+          "width": 1254,
+          "height": 1254,
+          "src": "paint/5fb19c551fba4a6a101c31a14de6e1d1a06863c4bd59217a341ea27f217123f0.png",
+          "enabled": false,
+          "invert": false,
+          "color": "#888888"
+        },
+        null
+      ],
+      "visible": true,
+      "locked": true,
+      "opacity": 1,
+      "behind": false,
+      "mesh": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 313.5,
+          "y": 0
+        },
+        {
+          "x": 627,
+          "y": 0
+        },
+        {
+          "x": 940.5,
+          "y": 0
+        },
+        {
+          "x": 1254,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 313.5
+        },
+        {
+          "x": 313.5,
+          "y": 313.5
+        },
+        {
+          "x": 627,
+          "y": 313.5
+        },
+        {
+          "x": 940.5,
+          "y": 313.5
+        },
+        {
+          "x": 1254,
+          "y": 313.5
+        },
+        {
+          "x": 0,
+          "y": 627
+        },
+        {
+          "x": 373.5,
+          "y": 627
+        },
+        {
+          "x": 627,
+          "y": 627
+        },
+        {
+          "x": 824.5,
+          "y": 627
+        },
+        {
+          "x": 1254,
+          "y": 627
+        },
+        {
+          "x": 0,
+          "y": 940.5
+        },
+        {
+          "x": 356.5,
+          "y": 940.5
+        },
+        {
+          "x": 627,
+          "y": 940.5
+        },
+        {
+          "x": 790.5,
+          "y": 940.5
+        },
+        {
+          "x": 1254,
+          "y": 940.5
+        },
+        {
+          "x": 0,
+          "y": 1254
+        },
+        {
+          "x": 313.5,
+          "y": 1254
+        },
+        {
+          "x": 627,
+          "y": 1254
+        },
+        {
+          "x": 940.5,
+          "y": 1254
+        },
+        {
+          "x": 1254,
+          "y": 1254
+        }
+      ],
+      "rules": [
+        {
+          "name": "Eye clearance L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Bridge clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Mouth clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Jaw shadow",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Neck opening",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior L",
+          "lo": 250,
+          "hi": 255
+        },
+        {
+          "name": "Arm interior R",
+          "lo": 250,
+          "hi": 255
+        }
+      ],
+      "approval": {
+        "revision": "ivory-r1",
+        "status": "approved",
+        "reviewer": "user",
+        "reference": "Milestone 04 at 29ffb7c",
+        "at": "2027-01-01T15:30:14.424Z",
+        "snapshot": "9e1dc5ff1879a49e1ac8020e275e43afeab49f7b5d772d61be243ac86384c90a",
+        "evidence": "69d366fbd7f3ec055120936f9ef8a654f8223fec02943d6e9629d2909d31f209",
+        "sha256": "3ce0dadaab2d73738a9ae40c119e5cf23206e0f87628723dba6e892c0be93fb9"
+      }
+    },
+    {
+      "name": "studio.front.pine.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/ef292d9570a2c4cf1ee5b4bd680c49c5739bed8289b34e650a4b5e389757d577.png",
+      "x": 627,
+      "y": 627,
+      "px": 627,
+      "py": 627,
+      "angle": 0,
+      "sx": 1,
+      "sy": 1,
+      "contacts": [
+        {
+          "name": "Shoulder L",
+          "x": 207,
+          "y": 957,
+          "limit": 1
+        },
+        {
+          "name": "Shoulder R",
+          "x": 1040,
+          "y": 1059,
+          "limit": 1
+        },
+        {
+          "name": "Sleeve L",
+          "x": 311,
+          "y": 1253,
+          "limit": 1
+        },
+        {
+          "name": "Sleeve R",
+          "x": 1080,
+          "y": 1253,
+          "limit": 1
+        },
+        {
+          "name": "Sternum",
+          "x": 722,
+          "y": 1170,
+          "limit": 1
+        },
+        {
+          "name": "Placket",
+          "x": 737,
+          "y": 1253,
+          "limit": 1
+        }
+      ],
+      "masks": [
+        {
+          "name": "studio.cut.pine.png",
+          "width": 1254,
+          "height": 1254,
+          "src": "paint/7852095717049d903de7c68ff66bf4aa62cbfa42c14da979574b3203d6735774.png",
+          "enabled": true,
+          "invert": false,
+          "whenApproved": "3ce0dadaab2d73738a9ae40c119e5cf23206e0f87628723dba6e892c0be93fb9"
+        },
+        {
+          "name": "studio.a.pine.png",
+          "width": 1254,
+          "height": 1254,
+          "src": "paint/5fb19c551fba4a6a101c31a14de6e1d1a06863c4bd59217a341ea27f217123f0.png",
+          "enabled": false,
+          "invert": false,
+          "color": "#888888"
+        },
+        null
+      ],
+      "visible": true,
+      "locked": true,
+      "opacity": 1,
+      "behind": false,
+      "rules": [
+        {
+          "name": "Scalp overlap",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Bridge clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Mouth clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Jaw shadow",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Neck opening",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior R",
+          "lo": 0,
+          "hi": 0
+        }
+      ],
+      "approval": {
+        "revision": "pine-r4",
+        "status": "approved",
+        "reviewer": "user",
+        "reference": "Gate 05 at ceb0407",
+        "at": "2027-01-01T16:49:14.641Z",
+        "snapshot": "aea6dfa02b9bf108a45d15ccfb4da58144fa6b6c8170567d482b65f3fee964db",
+        "evidence": "065083f7cbbbf45dd6bd5c602723b5fdde265ce36169062b034be446afadd124",
+        "sha256": "ad070981865223208e0c59222f86d51529cf47882111130869ffcbb27fbf90b8"
+      }
+    },
+    {
+      "name": "studio.rear.returns.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/2c09d7b29ac06232482e6d94190a7dca54f1de4bef4da52d2247c1c8ec535f28.png",
+      "x": 627,
+      "y": 627,
+      "px": 627,
+      "py": 627,
+      "angle": 0,
+      "sx": 1,
+      "sy": 1,
+      "contacts": [
+        {
+          "name": "Sternum",
+          "x": 722,
+          "y": 1170,
+          "limit": 1
+        },
+        {
+          "name": "Placket",
+          "x": 737,
+          "y": 1253,
+          "limit": 1
+        }
+      ],
+      "masks": [
+        null,
+        null,
+        null
+      ],
+      "visible": true,
+      "locked": true,
+      "opacity": 1,
+      "behind": true,
+      "rules": [
+        {
+          "name": "Scalp overlap",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Bridge clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Mouth clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Jaw shadow",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Neck opening",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior R",
+          "lo": 0,
+          "hi": 0
+        }
+      ],
+      "approval": {
+        "revision": "pine-back-r4",
+        "status": "approved",
+        "reviewer": "user",
+        "reference": "Gate 05 at ceb0407",
+        "at": "2027-01-01T16:49:14.981Z",
+        "snapshot": "9f01a0ac01a0698142220f57f924191bbfc4d2e82d361277fab115c8978ba0db",
+        "evidence": "065083f7cbbbf45dd6bd5c602723b5fdde265ce36169062b034be446afadd124",
+        "sha256": "b852594aa2d4252799dc9237efc4c9a9acfdb4af1afd324580dc97604af224d2"
+      }
+    },
+    {
+      "name": "studio.rear.lining.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/1203ed42296f3af6443957c21f401d0b0760cb0bf49014497150118c8626ab09.png",
+      "x": 627,
+      "y": 627,
+      "px": 627,
+      "py": 627,
+      "angle": 0,
+      "sx": 1,
+      "sy": 1,
+      "contacts": [
+        {
+          "name": "Collar rear L",
+          "x": 477,
+          "y": 783,
+          "limit": 1
+        },
+        {
+          "name": "Collar rear R",
+          "x": 730,
+          "y": 828,
+          "limit": 1
+        }
+      ],
+      "masks": [
+        null,
+        {
+          "name": "studio.a.lining.png",
+          "width": 1254,
+          "height": 1254,
+          "src": "paint/5fb19c551fba4a6a101c31a14de6e1d1a06863c4bd59217a341ea27f217123f0.png",
+          "enabled": false,
+          "invert": false,
+          "color": "#888888"
+        },
+        null
+      ],
+      "visible": true,
+      "locked": true,
+      "opacity": 1,
+      "behind": true,
+      "rules": [
+        {
+          "name": "Arm interior L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior R",
+          "lo": 0,
+          "hi": 0
+        }
+      ],
+      "approval": {
+        "revision": "plum-lining-r1",
+        "status": "approved",
+        "reviewer": "user",
+        "reference": "Gate 06 at 94b7f4a",
+        "at": "2027-01-01T16:57:23.923Z",
+        "snapshot": "d8303b7875b728f7558af289add65d3760127399991ea660b5d51796dad98434",
+        "evidence": "44428042bb75a3e4bcdcccdd7127ece83869174b74d0460fa499c11d4a1e17ae",
+        "sha256": "ddbfc4603c7d067bb3a16535fa4fe1fb5fba0e656ccd0336509b5b36b2c2b230"
+      }
+    },
+    {
+      "name": "studio.front.plum.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/b6e3db0123bd90efcd455edbccf9dbcb02f3476cf3bcd38ac6a1c40e95310dba.png",
+      "x": 627,
+      "y": 627,
+      "px": 627,
+      "py": 627,
+      "angle": 0,
+      "sx": 1,
+      "sy": 1,
+      "contacts": [
+        {
+          "name": "Neck base L",
+          "x": 441,
+          "y": 895,
+          "limit": 1
+        },
+        {
+          "name": "Neck base R",
+          "x": 759,
+          "y": 945,
+          "limit": 1
+        },
+        {
+          "name": "Shoulder L",
+          "x": 207,
+          "y": 957,
+          "limit": 1
+        },
+        {
+          "name": "Shoulder R",
+          "x": 1040,
+          "y": 1059,
+          "limit": 1
+        },
+        {
+          "name": "Sleeve L",
+          "x": 311,
+          "y": 1253,
+          "limit": 1
+        },
+        {
+          "name": "Sleeve R",
+          "x": 1080,
+          "y": 1253,
+          "limit": 1
+        }
+      ],
+      "masks": [
+        null,
+        {
+          "name": "studio.a.plum.png",
+          "width": 1254,
+          "height": 1254,
+          "src": "paint/5fb19c551fba4a6a101c31a14de6e1d1a06863c4bd59217a341ea27f217123f0.png",
+          "enabled": false,
+          "invert": false,
+          "color": "#888888"
+        },
+        null
+      ],
+      "visible": true,
+      "locked": true,
+      "opacity": 1,
+      "behind": false,
+      "rules": [
+        {
+          "name": "Scalp overlap",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Bridge clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Mouth clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Jaw shadow",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Neck opening",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior L",
+          "lo": 245,
+          "hi": 255
+        },
+        {
+          "name": "Arm interior R",
+          "lo": 245,
+          "hi": 255
+        }
+      ],
+      "approval": {
+        "revision": "plum-r1",
+        "status": "approved",
+        "reviewer": "user",
+        "reference": "Gate 06 at 94b7f4a",
+        "at": "2027-01-01T16:57:25.366Z",
+        "snapshot": "4ca40cb5852943b18d6b883d176de79e6f6223472224ac564d7b2ff8b96120f1",
+        "evidence": "44428042bb75a3e4bcdcccdd7127ece83869174b74d0460fa499c11d4a1e17ae",
+        "sha256": "e0cb1d13cbc0fbafe88ee15389ab57fde65dc0e759e0c5c6ece7653a32161843"
+      }
+    },
+    {
+      "name": "studio.front.eye-l.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/ca180c5e39ad77eedc74b83eea5124f985954a8f838a231127c42d264cc152c2.png",
+      "x": 627,
+      "y": 627,
+      "px": 627,
+      "py": 627,
+      "angle": 0,
+      "sx": 1,
+      "sy": 1,
+      "contacts": [
+        {
+          "name": "Eye outer L",
+          "x": 447,
+          "y": 477,
+          "limit": 1
+        },
+        {
+          "name": "Pupil L",
+          "x": 517,
+          "y": 486,
+          "limit": 1
+        },
+        {
+          "name": "Eye inner L",
+          "x": 582,
+          "y": 493,
+          "limit": 1
+        }
+      ],
+      "masks": [
+        null,
+        {
+          "name": "studio.a.eye-l.png",
+          "width": 1254,
+          "height": 1254,
+          "src": "paint/c5250292367b78502ee54e4f589a1a4ad828dc50cb2816ff2d96ef73a80ce3cc.png",
+          "enabled": false,
+          "invert": false,
+          "color": "#888888"
+        },
+        null
+      ],
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "behind": false,
+      "rules": [
+        {
+          "name": "Scalp overlap",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Bridge clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Mouth clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Jaw shadow",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Neck opening",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior R",
+          "lo": 0,
+          "hi": 0
+        }
+      ]
+    },
+    {
+      "name": "studio.front.eye-r.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/be8b18e0b719c9b156fdb7232d4d6ffb86bad787926d1a4079d3293f897cfa60.png",
+      "x": 627,
+      "y": 627,
+      "px": 627,
+      "py": 627,
+      "angle": 0,
+      "sx": 1,
+      "sy": 1,
+      "contacts": [
+        {
+          "name": "Eye inner R",
+          "x": 677,
+          "y": 498,
+          "limit": 1
+        },
+        {
+          "name": "Pupil R",
+          "x": 744,
+          "y": 499,
+          "limit": 1
+        },
+        {
+          "name": "Eye outer R",
+          "x": 803,
+          "y": 496,
+          "limit": 1
+        }
+      ],
+      "masks": [
+        null,
+        {
+          "name": "studio.a.eye-r.png",
+          "width": 1254,
+          "height": 1254,
+          "src": "paint/07ec3009bd8673fc080073c2beee245ec3f1dc2d09479750e413c5606e9a6aaa.png",
+          "enabled": false,
+          "invert": false,
+          "color": "#888888"
+        },
+        null
+      ],
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "behind": false,
+      "rules": [
+        {
+          "name": "Scalp overlap",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Bridge clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Mouth clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Jaw shadow",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Neck opening",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior R",
+          "lo": 0,
+          "hi": 0
+        }
+      ]
+    },
+    {
+      "name": "studio.front.brow-l.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/1029cdd3a309af445eb7577aaa616f047db2538fad7abc5b9a4cfb513d7938d7.png",
+      "x": 627,
+      "y": 627,
+      "px": 627,
+      "py": 627,
+      "angle": 0,
+      "sx": 1,
+      "sy": 1,
+      "contacts": [
+        {
+          "name": "Brow outer L",
+          "x": 438,
+          "y": 415,
+          "limit": 1
+        },
+        {
+          "name": "Brow inner L",
+          "x": 586,
+          "y": 433,
+          "limit": 1
+        }
+      ],
+      "masks": [
+        null,
+        {
+          "name": "studio.a.brow-l.png",
+          "width": 1254,
+          "height": 1254,
+          "src": "paint/5fb19c551fba4a6a101c31a14de6e1d1a06863c4bd59217a341ea27f217123f0.png",
+          "enabled": false,
+          "invert": false,
+          "color": "#888888"
+        },
+        null
+      ],
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "behind": false,
+      "rules": [
+        {
+          "name": "Scalp overlap",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Bridge clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Mouth clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Jaw shadow",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Neck opening",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior R",
+          "lo": 0,
+          "hi": 0
+        }
+      ]
+    },
+    {
+      "name": "studio.front.brow-r.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/8072db78619bfcc2530cca1061cd6575fbc8761ec74b32c517faf01f8b569298.png",
+      "x": 627,
+      "y": 627,
+      "px": 627,
+      "py": 627,
+      "angle": 0,
+      "sx": 1,
+      "sy": 1,
+      "contacts": [
+        {
+          "name": "Brow inner R",
+          "x": 680,
+          "y": 439,
+          "limit": 1
+        },
+        {
+          "name": "Brow outer R",
+          "x": 827,
+          "y": 439,
+          "limit": 1
+        }
+      ],
+      "masks": [
+        null,
+        {
+          "name": "studio.a.brow-r.png",
+          "width": 1254,
+          "height": 1254,
+          "src": "paint/5fb19c551fba4a6a101c31a14de6e1d1a06863c4bd59217a341ea27f217123f0.png",
+          "enabled": false,
+          "invert": false,
+          "color": "#888888"
+        },
+        null
+      ],
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "behind": false,
+      "rules": [
+        {
+          "name": "Scalp overlap",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Bridge clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Mouth clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Jaw shadow",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Neck opening",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior R",
+          "lo": 0,
+          "hi": 0
+        }
+      ]
+    },
+    {
+      "name": "studio.front.nose.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/61603199059ab204cc4741d725f8dc947e77b7c48891e0846ffe69baf3c98e8c.png",
+      "x": 627,
+      "y": 627,
+      "px": 627,
+      "py": 627,
+      "angle": 0,
+      "sx": 1,
+      "sy": 1,
+      "contacts": [
+        {
+          "name": "Bridge",
+          "x": 630,
+          "y": 480,
+          "limit": 1
+        },
+        {
+          "name": "Nose tip",
+          "x": 619,
+          "y": 603,
+          "limit": 1
+        }
+      ],
+      "masks": [
+        null,
+        null,
+        null
+      ],
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "behind": false,
+      "rules": [
+        {
+          "name": "Scalp overlap",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Bridge clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Mouth clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Jaw shadow",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Neck opening",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior R",
+          "lo": 0,
+          "hi": 0
+        }
+      ]
+    },
+    {
+      "name": "studio.front.mouth.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/af04dfa7cc876573a72effbca63ad74c7e09f13ea3c455f20e569170cb6110ce.png",
+      "x": 627,
+      "y": 627,
+      "px": 627,
+      "py": 627,
+      "angle": 0,
+      "sx": 1,
+      "sy": 1,
+      "contacts": [
+        {
+          "name": "Mouth L",
+          "x": 551,
+          "y": 669,
+          "limit": 1
+        },
+        {
+          "name": "Lip center",
+          "x": 618,
+          "y": 677,
+          "limit": 1
+        },
+        {
+          "name": "Mouth R",
+          "x": 689,
+          "y": 677,
+          "limit": 1
+        }
+      ],
+      "masks": [
+        null,
+        null,
+        null
+      ],
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "behind": false,
+      "rules": [
+        {
+          "name": "Scalp overlap",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Bridge clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Jaw shadow",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Neck opening",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior R",
+          "lo": 0,
+          "hi": 0
+        }
+      ]
+    },
+    {
+      "name": "studio.rear.back.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/4f1e0f20c0fd018e613ef91c90b17bbae5271d1a6adf2bd1e04aa90783ac4d34.png",
+      "x": 627,
+      "y": 627,
+      "px": 627,
+      "py": 627,
+      "angle": 0,
+      "sx": 1,
+      "sy": 1,
+      "contacts": [
+        {
+          "name": "Socket L",
+          "x": 391,
+          "y": 424,
+          "limit": 1
+        },
+        {
+          "name": "Socket R",
+          "x": 875,
+          "y": 452,
+          "limit": 1
+        }
+      ],
+      "masks": [
+        null,
+        null,
+        null
+      ],
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "behind": true,
+      "rules": [
+        {
+          "name": "Arm interior L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior R",
+          "lo": 0,
+          "hi": 0
+        }
+      ]
+    },
+    {
+      "name": "studio.front.crown.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/f2683f895849e7dd4bcebe523cc78b85c70689e268e5ec0c8317efd07c3e2524.png",
+      "x": 627,
+      "y": 627,
+      "px": 627,
+      "py": 627,
+      "angle": 0,
+      "sx": 1,
+      "sy": 1,
+      "contacts": [
+        {
+          "name": "Crown",
+          "x": 647,
+          "y": 68,
+          "limit": 1
+        },
+        {
+          "name": "Part root",
+          "x": 581,
+          "y": 162,
+          "limit": 1
+        }
+      ],
+      "masks": [
+        null,
+        null,
+        null
+      ],
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "behind": false,
+      "rules": [
+        {
+          "name": "Eye clearance L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Bridge clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Mouth clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Neck opening",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior R",
+          "lo": 0,
+          "hi": 0
+        }
+      ]
+    },
+    {
+      "name": "studio.front.fringe.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/3771d8691682a514c5e0648d720b77ad18f1f235677cbb738501590ca291b8d6.png",
+      "x": 627,
+      "y": 627,
+      "px": 627,
+      "py": 627,
+      "angle": 0,
+      "sx": 1,
+      "sy": 1,
+      "contacts": [
+        {
+          "name": "Part root",
+          "x": 581,
+          "y": 162,
+          "limit": 1
+        },
+        {
+          "name": "Hairline",
+          "x": 638,
+          "y": 253,
+          "limit": 1
+        }
+      ],
+      "masks": [
+        null,
+        null,
+        null
+      ],
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "behind": false,
+      "rules": [
+        {
+          "name": "Eye clearance L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Bridge clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Mouth clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Neck opening",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior R",
+          "lo": 0,
+          "hi": 0
+        }
+      ]
+    },
+    {
+      "name": "studio.front.braid.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/35a5919ae6d392efffe26b2da3dd46a96211901ca7691fdaf82057e0af4d5b5e.png",
+      "x": 627,
+      "y": 627,
+      "px": 627,
+      "py": 627,
+      "angle": 0,
+      "sx": 1,
+      "sy": 1,
+      "contacts": [
+        {
+          "name": "Rear tie",
+          "x": 784,
+          "y": 674,
+          "limit": 1
+        }
+      ],
+      "masks": [
+        null,
+        null,
+        null
+      ],
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "behind": false,
+      "rules": [
+        {
+          "name": "Eye clearance L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Bridge clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Mouth clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Neck opening",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior R",
+          "lo": 0,
+          "hi": 0
+        }
+      ]
+    },
+    {
+      "name": "studio.front.bow.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/29504d085fede133ee52c0e3086d3da3f62ef68a63d91756941c30fe3fb66da1.png",
+      "x": 627,
+      "y": 627,
+      "px": 627,
+      "py": 627,
+      "angle": 0,
+      "sx": 1,
+      "sy": 1,
+      "contacts": [
+        {
+          "name": "Rear tie",
+          "x": 784,
+          "y": 674,
+          "limit": 1
+        }
+      ],
+      "masks": [
+        null,
+        null,
+        null
+      ],
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "behind": false,
+      "rules": [
+        {
+          "name": "Eye clearance L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Bridge clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Mouth clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Neck opening",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior R",
+          "lo": 0,
+          "hi": 0
+        }
+      ]
+    },
+    {
+      "name": "studio.front.braid-light.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/3ac9d1687f34aa194f19364676cfccdfffa168dfcde09da2788c98502eb015ce.png",
+      "x": 627,
+      "y": 627,
+      "px": 627,
+      "py": 627,
+      "angle": 0,
+      "sx": 1,
+      "sy": 1,
+      "contacts": [
+        {
+          "name": "Rear tie",
+          "x": 784,
+          "y": 674,
+          "limit": 1
+        }
+      ],
+      "masks": [
+        null,
+        null,
+        null
+      ],
+      "visible": false,
+      "locked": false,
+      "opacity": 1,
+      "behind": false,
+      "rules": [
+        {
+          "name": "Eye clearance L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Bridge clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Mouth clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior R",
+          "lo": 0,
+          "hi": 0
+        }
+      ]
+    },
+    {
+      "name": "studio.front.bow-light.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/634ad3d48029903085954e5bc7359b2ec742678c2191349438e31aa77065adda.png",
+      "x": 627,
+      "y": 627,
+      "px": 627,
+      "py": 627,
+      "angle": 0,
+      "sx": 1,
+      "sy": 1,
+      "contacts": [
+        {
+          "name": "Rear tie",
+          "x": 784,
+          "y": 674,
+          "limit": 1
+        }
+      ],
+      "masks": [
+        null,
+        null,
+        null
+      ],
+      "visible": false,
+      "locked": false,
+      "opacity": 1,
+      "behind": false,
+      "rules": [
+        {
+          "name": "Eye clearance L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Bridge clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Mouth clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Neck opening",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior R",
+          "lo": 0,
+          "hi": 0
+        }
+      ]
+    },
+    {
+      "name": "studio.front.glasses.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/cfccd0393b9a8dbd4c294f78e40645a6f0851b0b489083ffc2a5e6fe4dd94ceb.png",
+      "x": 627,
+      "y": 627,
+      "px": 627,
+      "py": 627,
+      "angle": 0,
+      "sx": 1,
+      "sy": 1,
+      "contacts": [
+        {
+          "name": "Bridge",
+          "x": 630,
+          "y": 480,
+          "limit": 1
+        },
+        {
+          "name": "Ear seat L",
+          "x": 381,
+          "y": 446,
+          "limit": 1
+        },
+        {
+          "name": "Ear seat R",
+          "x": 872,
+          "y": 477,
+          "limit": 1
+        }
+      ],
+      "masks": [
+        null,
+        null,
+        null
+      ],
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "behind": false,
+      "rules": [
+        {
+          "name": "Scalp overlap",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Mouth clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Jaw shadow",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Neck opening",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior R",
+          "lo": 0,
+          "hi": 0
+        }
+      ]
+    },
+    {
+      "name": "studio.front.left.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/a6ffc41ad6ba927ff60039627ea4776e9431f1175f5ff2f10f8279dd0c4c3591.png",
+      "x": 627,
+      "y": 627,
+      "px": 627,
+      "py": 627,
+      "angle": 0,
+      "sx": 1,
+      "sy": 1,
+      "contacts": [
+        {
+          "name": "Piercing L",
+          "x": 402,
+          "y": 598,
+          "limit": 1
+        }
+      ],
+      "masks": [
+        null,
+        null,
+        null
+      ],
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "behind": false,
+      "rules": [
+        {
+          "name": "Scalp overlap",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Bridge clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Mouth clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Jaw shadow",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Neck opening",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior R",
+          "lo": 0,
+          "hi": 0
+        }
+      ]
+    },
+    {
+      "name": "studio.front.right.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/87c2a0fa9bfb4ad6de16672f74507eba1d29fffb798a08182e67d6df957382f7.png",
+      "x": 627,
+      "y": 627,
+      "px": 627,
+      "py": 627,
+      "angle": 0,
+      "sx": 1,
+      "sy": 1,
+      "contacts": [
+        {
+          "name": "Piercing R",
+          "x": 834,
+          "y": 623,
+          "limit": 1
+        }
+      ],
+      "masks": [
+        null,
+        null,
+        null
+      ],
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "behind": false,
+      "rules": [
+        {
+          "name": "Scalp overlap",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Eye clearance R",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Bridge clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Mouth clearance",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Lobe L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Jaw shadow",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Neck opening",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior L",
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "name": "Arm interior R",
+          "lo": 0,
+          "hi": 0
+        }
+      ]
+    }
+  ],
+  "palette": {
+    "names": [
+      "Hair",
+      "Brows",
+      "Iris",
+      "Shirt",
+      "Knit",
+      "Yarn highlights",
+      "Coat",
+      "Lining",
+      "Fasteners",
+      "Ribbon",
+      "Frames",
+      "Jewellery",
+      "Stones",
+      "Nose shadow",
+      "Mouth"
+    ],
+    "presets": [
+      {
+        "name": "Harbour",
+        "colors": [
+          "#243754",
+          "#382739",
+          "#228b8d",
+          "#cce8df",
+          "#984f38",
+          "#d99754",
+          "#235578",
+          "#19344d",
+          "#d79844",
+          "#b33639",
+          "#633735",
+          "#e6ae5a",
+          "#259baa",
+          null,
+          null
+        ]
+      },
+      {
+        "name": "Honey",
+        "colors": [
+          "#d79952",
+          "#845132",
+          "#428259",
+          "#efd6ac",
+          "#326462",
+          "#79a997",
+          "#884632",
+          "#512638",
+          "#e3aa51",
+          "#297069",
+          "#654129",
+          "#b97a34",
+          "#5b8951",
+          null,
+          null
+        ]
+      },
+      {
+        "name": "Pale",
+        "colors": [
+          "#e4dec8",
+          "#b89881",
+          "#85dce6",
+          "#fff2ed",
+          "#d7e7ec",
+          "#fffae1",
+          "#f9ddac",
+          "#c8a9af",
+          "#fff8dd",
+          "#ffe4ea",
+          "#e2d8ca",
+          "#eee7cc",
+          "#cddfff",
+          null,
+          null
+        ]
+      },
+      {
+        "name": "Midnight",
+        "colors": [
+          "#141121",
+          "#211425",
+          "#303152",
+          "#344053",
+          "#222038",
+          "#524161",
+          "#161931",
+          "#201531",
+          "#866b52",
+          "#2b1948",
+          "#221f29",
+          "#595675",
+          "#391d62",
+          null,
+          null
+        ]
+      },
+      {
+        "name": "Festival",
+        "colors": [
+          "#ae2844",
+          "#70243b",
+          "#21ac88",
+          "#ffc856",
+          "#1855a7",
+          "#38a1cc",
+          "#008477",
+          "#15325d",
+          "#ffac16",
+          "#d82566",
+          "#502576",
+          "#d4602c",
+          "#5033bf",
+          null,
+          null
+        ]
+      }
+    ],
+    "colors": [
+      "#8d3727",
+      "#382739",
+      "#228b8d",
+      "#cce8df",
+      "#984f38",
+      "#d99754",
+      "#185044",
+      "#19344d",
+      "#d79844",
+      "#b33639",
+      "#633735",
+      "#c6d7e5",
+      "#259baa",
+      null,
+      null
+    ],
+    "masks": [
+      {
+        "name": "studio.front.chain.png",
+        "owner": "563085a29a7e14eb43c145f73eaea6cb94b26c2226512173a09e7ff5b3d2a96f",
+        "channel": 11,
+        "pivot": 150,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/99a31dd4877ccf3da5904ec2e35de4d17f910c314d81763b850244bf642479e5.png"
+      },
+      {
+        "name": "studio.front.chain.png",
+        "owner": "563085a29a7e14eb43c145f73eaea6cb94b26c2226512173a09e7ff5b3d2a96f",
+        "channel": 12,
+        "pivot": 104,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/1d0db1a660344cfc6e646dda7d59829da76bd9eb3cd4049609266a6c17d896c5.png"
+      },
+      {
+        "name": "studio.front.ivory.png",
+        "owner": "573bbc745d3f331b9c59c00ceaa23405e12f2e58afb9bc59ffd025372c107cfc",
+        "channel": 3,
+        "pivot": 222,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/65630eaf2563036a1766d10a2d3dfa117dbf1a5c34c60f34d90e9f38a001aec7.png"
+      },
+      {
+        "name": "studio.front.ivory.png",
+        "owner": "573bbc745d3f331b9c59c00ceaa23405e12f2e58afb9bc59ffd025372c107cfc",
+        "channel": 8,
+        "pivot": 160,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/0b198b9693064b221cb804edb8591e75267b000be2f742c44f71c9aeaf16ec3a.png"
+      },
+      {
+        "name": "studio.front.pine.png",
+        "owner": "f3a99087664b2f2d9118ee0b532e9cd5643ec2778b1f54df8b3041826716a0be",
+        "channel": 4,
+        "pivot": 72,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/56da9710423fd7760eb1800db20642b134952f86f08299239312ffd22257ce1f.png"
+      },
+      {
+        "name": "studio.front.pine.png",
+        "owner": "f3a99087664b2f2d9118ee0b532e9cd5643ec2778b1f54df8b3041826716a0be",
+        "channel": 5,
+        "pivot": 168,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/2e0a77429d63bc57555f3a1b1f0e65dde8cb456a2f88034cd4978fc3eed7c8d5.png"
+      },
+      {
+        "name": "studio.rear.returns.png",
+        "owner": "f25cd7698a1f1f13a275076039bb1763ab5ffd48946a0d3a9079b0ca035944cb",
+        "channel": 4,
+        "pivot": 72,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/9becd002d8fcee05283a3b105b1661407aed383b47dd2d89dae7beec2aabbe82.png"
+      },
+      {
+        "name": "studio.rear.returns.png",
+        "owner": "f25cd7698a1f1f13a275076039bb1763ab5ffd48946a0d3a9079b0ca035944cb",
+        "channel": 5,
+        "pivot": 168,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/6e0a5e29195f51ab56e5aee90259aea414808bc7e8776141799df60257d3b668.png"
+      },
+      {
+        "name": "studio.rear.lining.png",
+        "owner": "7d8b620fcfba7f04fe463964d1f158a9261f0fd8a0982c5b95a0010cfd73d32e",
+        "channel": 7,
+        "pivot": 68,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/72a16607ce505a199ba9a1a2d7c474c6dbba13f0ebf31ba8cdd3cbda460f2d57.png"
+      },
+      {
+        "name": "studio.front.plum.png",
+        "owner": "1e9b6ca4b56e6df970092dee96276e8f65400c71dfbcf4859020fe75cdabe55d",
+        "channel": 6,
+        "pivot": 81,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/ab6426d25f7af44ca92dbfaa38d8c62bbb6de0a55c1ea08422329c4c66cbe795.png"
+      },
+      {
+        "name": "studio.front.plum.png",
+        "owner": "1e9b6ca4b56e6df970092dee96276e8f65400c71dfbcf4859020fe75cdabe55d",
+        "channel": 8,
+        "pivot": 150,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/3b8d7c97b34278abbd2075504bd59e3fa865d37d60a49fa2deac924f31b63c93.png"
+      },
+      {
+        "name": "studio.front.eye-l.png",
+        "owner": "da13cb5c295779090816750a0268d93611503ae6a38a4027a62a34dcc26af4e9",
+        "channel": 2,
+        "pivot": 104,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/72209835147988e645b238f85fa5492e6a982db4973e0173cd24755a3b6d3c39.png"
+      },
+      {
+        "name": "studio.front.eye-r.png",
+        "owner": "dc6f5265e2dab051d7fc63d973d242f314805e7864065f8735eefeabea7bab44",
+        "channel": 2,
+        "pivot": 104,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/695eb24645fd237f01289f6b5bb1072ddd2596ea688b57ffbf30c4cd5474f18b.png"
+      },
+      {
+        "name": "studio.front.brow-l.png",
+        "owner": "72f2b8db06dd6e0e830512818fc1a41d1ef45d617680847d4edd441c90a2fba9",
+        "channel": 1,
+        "pivot": 87,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/a22c486577c54dac166fe4bc59022f93c6d44f55e4c0c41c7d50d0ffac5d70b1.png"
+      },
+      {
+        "name": "studio.front.brow-r.png",
+        "owner": "bfcb8b77c061a6d67e0e7071adba23dfd1f57e8e473b78cfd0197bfb8147639d",
+        "channel": 1,
+        "pivot": 87,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/7daa940a6b6b7f12e5ea94d1ab36dfa5bf10061dbe868992472540f507bb4533.png"
+      },
+      {
+        "name": "studio.rear.back.png",
+        "owner": "cbaffb83d21ad1994a54764aeb6b733318e80cfca95eb9d772ebbe1e721a4fcd",
+        "channel": 0,
+        "pivot": 83,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/7a9c40d0124054920843662bd00fc29d29d7403189f3b3ea4cd4f48c9ab97133.png"
+      },
+      {
+        "name": "studio.front.crown.png",
+        "owner": "1680556e6fa25001c4bad150b430eefe5d415e4ab76f4c88133b8d776389eb9f",
+        "channel": 0,
+        "pivot": 83,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/f5601c7e7b698c81d19c4e74b366f1398b7a8c6c7d5483b5810989ce02481340.png"
+      },
+      {
+        "name": "studio.front.fringe.png",
+        "owner": "f60a68f72ba5783cf7940e70c1b1388f3372f7c73ea8772deac0eef3089ca3c5",
+        "channel": 0,
+        "pivot": 83,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/b98c13bed305035abc88607da6ab18aafe96e61a8a8ac3eb8df4d10064039622.png"
+      },
+      {
+        "name": "studio.front.braid.png",
+        "owner": "6fecc91ad0a8544d9e6c496e4a9fcabe14fe59feb0042e6b0701715397cac251",
+        "channel": 0,
+        "pivot": 83,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/c3bde33bf4f0905f934f0e18580eb9c1de6f848c9ff14c748889d13e199ca9e1.png"
+      },
+      {
+        "name": "studio.front.braid.png",
+        "owner": "6fecc91ad0a8544d9e6c496e4a9fcabe14fe59feb0042e6b0701715397cac251",
+        "channel": 9,
+        "pivot": 72,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/2f48dbc0ae936c04088b00c132e6358b85b0a5f1f8896c6dfb01257a9a014835.png"
+      },
+      {
+        "name": "studio.front.bow.png",
+        "owner": "a49880d05904df5910d16df2ee9d0057b3fd1189b6e9a0c7b40eb977e97f4a9a",
+        "channel": 9,
+        "pivot": 72,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/1d575b1d648a192ac0c80c117b55a2fa291ddb523badc41727a6372dd3068957.png"
+      },
+      {
+        "name": "studio.front.bow.png",
+        "owner": "a49880d05904df5910d16df2ee9d0057b3fd1189b6e9a0c7b40eb977e97f4a9a",
+        "channel": 8,
+        "pivot": 150,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/a6e7ce2a7b1aa27d7af50ee3fae94c8f87398e8a706b0de93c85858bf6c521c7.png"
+      },
+      {
+        "name": "studio.front.braid-light.png",
+        "owner": "a056d69d1ffc7088f2db4763e13375600be994d84a06aa96d5bf145d4ab6f944",
+        "channel": 0,
+        "pivot": 83,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/d2b0c8da2147e0d737458b80b31b790220b28e505e449e96d42326018a881467.png"
+      },
+      {
+        "name": "studio.front.braid-light.png",
+        "owner": "a056d69d1ffc7088f2db4763e13375600be994d84a06aa96d5bf145d4ab6f944",
+        "channel": 9,
+        "pivot": 72,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/cfd8b4ea4ee46786d2677eb684635028b0d2fd0616c71a1f0640348182236a3f.png"
+      },
+      {
+        "name": "studio.front.bow-light.png",
+        "owner": "f0034269cdde2b3c1e780c42f2c90c4ef6afd3fd94154da8eebd5c57af28893d",
+        "channel": 9,
+        "pivot": 72,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/c025b75504b015a95ca2a80310e59902421823167170e4c6546227ebb7db524a.png"
+      },
+      {
+        "name": "studio.front.bow-light.png",
+        "owner": "f0034269cdde2b3c1e780c42f2c90c4ef6afd3fd94154da8eebd5c57af28893d",
+        "channel": 8,
+        "pivot": 150,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/6b0731894e77b0dd26c468d2cc8e5b9d08c5cb14a121c0b54450842ce22507c3.png"
+      },
+      {
+        "name": "studio.front.glasses.png",
+        "owner": "eefdda43e85337b38ab6a3771c3fa568bc333b5aca4b1423250d72c3e2f6912e",
+        "channel": 10,
+        "pivot": 145,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/300be0de8f31de79e624e4b4f4b41c0eb928f3792f06aa0d8cce73aeece55dd5.png"
+      },
+      {
+        "name": "studio.front.left.png",
+        "owner": "ee02a370fba0f3df85c563fdeaa6d50699160311c3e7afce495f3ed231a56a04",
+        "channel": 11,
+        "pivot": 150,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/1bf0265b86652393e6d2ed24325e60a78105e4162d029696fd7d80876c720d57.png"
+      },
+      {
+        "name": "studio.front.left.png",
+        "owner": "ee02a370fba0f3df85c563fdeaa6d50699160311c3e7afce495f3ed231a56a04",
+        "channel": 12,
+        "pivot": 104,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/1a40d90c747c5ee1ad1732b409d698b246132ac8e07902dab1846b549a4fc78e.png"
+      },
+      {
+        "name": "studio.front.right.png",
+        "owner": "14a0b71c31777e2527abfb6b7cefde57d3f386583f55f7d17e86f77e62ff57e2",
+        "channel": 11,
+        "pivot": 150,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/4a89046742ceda8f5df214713425d07179b1dc2d5bd587656054faf590941bb1.png"
+      },
+      {
+        "name": "studio.front.right.png",
+        "owner": "14a0b71c31777e2527abfb6b7cefde57d3f386583f55f7d17e86f77e62ff57e2",
+        "channel": 12,
+        "pivot": 104,
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/4b5fd895adb570e447af13c22f856f544db3a45e6233bb65e4ac989236ada37e.png"
+      },
+      {
+        "name": "studio.front.nose.png",
+        "width": 1254,
+        "height": 1254,
+        "channel": 13,
+        "pivot": 145,
+        "owner": "c2f58fab7ff9800c7bf1fb36e417110aa069d805f28e261e151012e435cc62f7",
+        "src": "paint/3d104984312e1e5bb0ee0ef60cb710e52ff4ccfcc43c30941b0cfe6881dddbd1.png"
+      },
+      {
+        "name": "studio.front.mouth.png",
+        "width": 1254,
+        "height": 1254,
+        "channel": 14,
+        "pivot": 94,
+        "owner": "395f151c644d5b0146df74e1d9b27036035d6a648f87682d1a24f39c15afddd5",
+        "src": "paint/941f64ef2746f70aa1d6fb9dc10245fd3a1293ffe641c1c626752ce38460704e.png"
+      }
+    ],
+    "detached": {
+      "[\"studio.front.braid.png\",0]": "#ebaf59",
+      "[\"studio.front.chain.png\",11]": "#f7ad28",
+      "[\"studio.front.eye-r.png\",2]": "#c47b21"
+    }
+  }
+}

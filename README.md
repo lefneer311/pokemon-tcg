@@ -3,6 +3,7 @@
 </p>
 
 <h1 align="center">Pokémon TCG Academy</h1>
+[Trainer Studio on Story Mode](docs/trainer-studio.md) · Open `/studio` for painted portrait review.
 
 <p align="center">
   Learn the Pokémon Trading Card Game by playing it: 109 real decks, an AI opponent, and a coach that explains every move.<br>

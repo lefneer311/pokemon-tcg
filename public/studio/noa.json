@@ -1,0 +1,1876 @@
+{
+  "version": 2,
+  "doll": {
+    "name": "doll.png",
+    "width": 1254,
+    "height": 1254,
+    "src": "paint/fbd0a71e97930725fd2f754b9e939be7ba0edae98c93fb02bc627e510d884ca2.png"
+  },
+  "points": [
+    {
+      "name": "Neck turn L",
+      "x": 492,
+      "y": 744
+    },
+    {
+      "name": "Trapezius L",
+      "x": 425,
+      "y": 801
+    },
+    {
+      "name": "Shoulder slope L",
+      "x": 275,
+      "y": 838
+    },
+    {
+      "name": "Clavicle hollow L",
+      "x": 662,
+      "y": 940
+    },
+    {
+      "name": "Clavicle crossing L",
+      "x": 537,
+      "y": 893
+    },
+    {
+      "name": "Clavicle L",
+      "x": 324,
+      "y": 840
+    },
+    {
+      "name": "Chest plane L",
+      "x": 435,
+      "y": 970
+    },
+    {
+      "name": "Lower chest L",
+      "x": 485,
+      "y": 1150
+    },
+    {
+      "name": "Pupil L",
+      "x": 527,
+      "y": 427
+    },
+    {
+      "name": "Temple L",
+      "x": 413,
+      "y": 387
+    },
+    {
+      "name": "Piercing L",
+      "x": 443,
+      "y": 537
+    },
+    {
+      "name": "Mouth L",
+      "x": 560,
+      "y": 576
+    },
+    {
+      "name": "Sleeve L",
+      "x": 153,
+      "y": 906
+    },
+    {
+      "name": "Inner L",
+      "x": 576,
+      "y": 437
+    },
+    {
+      "name": "Outer L",
+      "x": 473,
+      "y": 425
+    },
+    {
+      "name": "Brow L",
+      "x": 505,
+      "y": 354
+    },
+    {
+      "name": "Jaw L",
+      "x": 495,
+      "y": 613
+    },
+    {
+      "name": "Neck turn R",
+      "x": 729,
+      "y": 800
+    },
+    {
+      "name": "Trapezius R",
+      "x": 795,
+      "y": 857
+    },
+    {
+      "name": "Shoulder slope R",
+      "x": 960,
+      "y": 910
+    },
+    {
+      "name": "Clavicle hollow R",
+      "x": 708,
+      "y": 938
+    },
+    {
+      "name": "Clavicle crossing R",
+      "x": 817,
+      "y": 920
+    },
+    {
+      "name": "Clavicle R",
+      "x": 924,
+      "y": 905
+    },
+    {
+      "name": "Chest plane R",
+      "x": 875,
+      "y": 990
+    },
+    {
+      "name": "Lower chest R",
+      "x": 844,
+      "y": 1160
+    },
+    {
+      "name": "Pupil R",
+      "x": 724,
+      "y": 427
+    },
+    {
+      "name": "Temple R",
+      "x": 833,
+      "y": 385
+    },
+    {
+      "name": "Piercing R",
+      "x": 807,
+      "y": 537
+    },
+    {
+      "name": "Mouth R",
+      "x": 701,
+      "y": 576
+    },
+    {
+      "name": "Sleeve R",
+      "x": 1056,
+      "y": 956
+    },
+    {
+      "name": "Inner R",
+      "x": 675,
+      "y": 437
+    },
+    {
+      "name": "Outer R",
+      "x": 778,
+      "y": 425
+    },
+    {
+      "name": "Brow R",
+      "x": 748,
+      "y": 354
+    },
+    {
+      "name": "Jaw R",
+      "x": 748,
+      "y": 622
+    },
+    {
+      "name": "Crown",
+      "x": 627,
+      "y": 84
+    },
+    {
+      "name": "Root",
+      "x": 625,
+      "y": 238
+    },
+    {
+      "name": "Nape",
+      "x": 623,
+      "y": 667
+    },
+    {
+      "name": "Chin",
+      "x": 629,
+      "y": 706
+    },
+    {
+      "name": "Bridge",
+      "x": 625,
+      "y": 426
+    },
+    {
+      "name": "Tip",
+      "x": 626,
+      "y": 529
+    },
+    {
+      "name": "Neck base",
+      "x": 679,
+      "y": 935
+    },
+    {
+      "name": "Sternum",
+      "x": 703,
+      "y": 1088
+    },
+    {
+      "name": "Philtrum",
+      "x": 626,
+      "y": 560
+    },
+    {
+      "name": "Pendant",
+      "x": 695,
+      "y": 990
+    },
+    {
+      "name": "Knot",
+      "x": 416,
+      "y": 1085
+    },
+    {
+      "name": "Light knot",
+      "x": 419,
+      "y": 1097
+    },
+    {
+      "name": "Lens L",
+      "x": 515,
+      "y": 454
+    },
+    {
+      "name": "Lens R",
+      "x": 735,
+      "y": 454
+    },
+    {
+      "name": "Ear rest L",
+      "x": 414,
+      "y": 393
+    },
+    {
+      "name": "Ear rest R",
+      "x": 836,
+      "y": 393
+    }
+  ],
+  "paths": [
+    {
+      "name": "Clavicle inner L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 662,
+          "y": 940
+        },
+        {
+          "x": 637,
+          "y": 897
+        },
+        {
+          "x": 537,
+          "y": 893
+        }
+      ]
+    },
+    {
+      "name": "Clavicle outer L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 537,
+          "y": 893
+        },
+        {
+          "x": 404,
+          "y": 870
+        },
+        {
+          "x": 324,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "name": "Shoulder L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 492,
+          "y": 744
+        },
+        {
+          "x": 425,
+          "y": 801
+        },
+        {
+          "x": 275,
+          "y": 838
+        }
+      ]
+    },
+    {
+      "name": "Clavicle inner R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 708,
+          "y": 938
+        },
+        {
+          "x": 730,
+          "y": 912
+        },
+        {
+          "x": 817,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "name": "Clavicle outer R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 817,
+          "y": 920
+        },
+        {
+          "x": 889,
+          "y": 920
+        },
+        {
+          "x": 924,
+          "y": 905
+        }
+      ]
+    },
+    {
+      "name": "Shoulder R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 729,
+          "y": 800
+        },
+        {
+          "x": 795,
+          "y": 857
+        },
+        {
+          "x": 960,
+          "y": 910
+        }
+      ]
+    },
+    {
+      "name": "Axis",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 624,
+          "y": 214
+        },
+        {
+          "x": 625,
+          "y": 505
+        },
+        {
+          "x": 629,
+          "y": 706
+        }
+      ]
+    },
+    {
+      "name": "Hairline",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 421,
+          "y": 373
+        },
+        {
+          "x": 617,
+          "y": 103
+        },
+        {
+          "x": 831,
+          "y": 376
+        }
+      ]
+    },
+    {
+      "name": "Protected face",
+      "kind": "polygon",
+      "vertices": [
+        {
+          "x": 453,
+          "y": 349
+        },
+        {
+          "x": 794,
+          "y": 349
+        },
+        {
+          "x": 786,
+          "y": 502
+        },
+        {
+          "x": 680,
+          "y": 641
+        },
+        {
+          "x": 566,
+          "y": 642
+        },
+        {
+          "x": 464,
+          "y": 506
+        }
+      ]
+    },
+    {
+      "name": "Throat",
+      "kind": "polygon",
+      "vertices": [
+        {
+          "x": 526,
+          "y": 713
+        },
+        {
+          "x": 708,
+          "y": 715
+        },
+        {
+          "x": 702,
+          "y": 846
+        },
+        {
+          "x": 544,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "name": "Placket",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 681,
+          "y": 940
+        },
+        {
+          "x": 715,
+          "y": 1080
+        },
+        {
+          "x": 720,
+          "y": 1254
+        }
+      ]
+    },
+    {
+      "name": "Extension root",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 404,
+          "y": 536
+        },
+        {
+          "x": 290,
+          "y": 626
+        },
+        {
+          "x": 418,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "name": "Extension fall",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 418,
+          "y": 800
+        },
+        {
+          "x": 552,
+          "y": 932
+        },
+        {
+          "x": 416,
+          "y": 1085
+        }
+      ]
+    },
+    {
+      "name": "Extension tuft",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 416,
+          "y": 1085
+        },
+        {
+          "x": 305,
+          "y": 1160
+        },
+        {
+          "x": 390,
+          "y": 1220
+        }
+      ]
+    },
+    {
+      "name": "Ridge L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 459,
+          "y": 353
+        },
+        {
+          "x": 505,
+          "y": 321
+        },
+        {
+          "x": 572,
+          "y": 364
+        }
+      ]
+    },
+    {
+      "name": "Ridge R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 680,
+          "y": 364
+        },
+        {
+          "x": 744,
+          "y": 320
+        },
+        {
+          "x": 791,
+          "y": 354
+        }
+      ]
+    },
+    {
+      "name": "Lip arc",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 560,
+          "y": 576
+        },
+        {
+          "x": 633,
+          "y": 601
+        },
+        {
+          "x": 701,
+          "y": 576
+        }
+      ]
+    },
+    {
+      "name": "Lid L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 473,
+          "y": 425
+        },
+        {
+          "x": 521,
+          "y": 383
+        },
+        {
+          "x": 576,
+          "y": 437
+        }
+      ]
+    },
+    {
+      "name": "Lid R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 675,
+          "y": 437
+        },
+        {
+          "x": 734,
+          "y": 382
+        },
+        {
+          "x": 778,
+          "y": 425
+        }
+      ]
+    },
+    {
+      "name": "Chain L",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 491,
+          "y": 741
+        },
+        {
+          "x": 525,
+          "y": 853
+        },
+        {
+          "x": 695,
+          "y": 937
+        }
+      ]
+    },
+    {
+      "name": "Chain R",
+      "kind": "curve",
+      "vertices": [
+        {
+          "x": 724,
+          "y": 770
+        },
+        {
+          "x": 738,
+          "y": 855
+        },
+        {
+          "x": 695,
+          "y": 937
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "name": "studio.rear.back.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/4aaea2975117fa7da9c8c43208904fbb56111b98da8a0643e5e3b4e95fd036a1.png",
+      "x": 623,
+      "y": 667,
+      "px": 623,
+      "py": 667,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Nape",
+          "x": 623,
+          "y": 667
+        }
+      ],
+      "behind": true,
+      "visible": true,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.chain.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/298f30d8e0b89095031195498d6592baef12cc5bdced930c89efd2640c0b3a5b.png",
+      "x": 695,
+      "y": 990,
+      "px": 695,
+      "py": 990,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Pendant",
+          "x": 695,
+          "y": 990
+        }
+      ],
+      "behind": false,
+      "visible": true,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.ivory.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/b49a5a1ca3755eb7e5d73eeb7bb4008494b83879376f99adb7815960ebb2ca2e.png",
+      "x": 703,
+      "y": 1088,
+      "px": 703,
+      "py": 1088,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Sternum",
+          "x": 703,
+          "y": 1088
+        }
+      ],
+      "behind": false,
+      "visible": true,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.pine.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/b49b9e3237936569e9f1ef205c241b3caec26d628b6bd0b82e12b676147f5d4d.png",
+      "x": 537,
+      "y": 893,
+      "px": 537,
+      "py": 893,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Clavicle crossing L",
+          "x": 537,
+          "y": 893
+        }
+      ],
+      "behind": false,
+      "visible": true,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.plum.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/8cbf0a832cc02f92285c4f1d71a0d6d72fdc1c646223710864209a6e5d3146cc.png",
+      "x": 275,
+      "y": 838,
+      "px": 275,
+      "py": 838,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Shoulder slope L",
+          "x": 275,
+          "y": 838
+        }
+      ],
+      "behind": false,
+      "visible": true,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.eye-l.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/630e566b477b394834b7ec84ade0161551e8f6a3f98b2f92a429cc6bc09976ab.png",
+      "x": 527,
+      "y": 427,
+      "px": 527,
+      "py": 427,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Pupil L",
+          "x": 527,
+          "y": 427
+        }
+      ],
+      "behind": false,
+      "visible": true,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.eye-r.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/31ca0c64c88c3ad4fcc66cda10f7fadb6066c27647157946fb2362044abd3399.png",
+      "x": 724,
+      "y": 427,
+      "px": 724,
+      "py": 427,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Pupil R",
+          "x": 724,
+          "y": 427
+        }
+      ],
+      "behind": false,
+      "visible": true,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.brow-l.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/1466d27a37a39694dae86acae07090380c28811b138a6abbdda2dedfed55e38c.png",
+      "x": 413,
+      "y": 387,
+      "px": 413,
+      "py": 387,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Temple L",
+          "x": 413,
+          "y": 387
+        }
+      ],
+      "behind": false,
+      "visible": true,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.brow-r.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/90cad21517cc68bc35f57c92d14ed4065a21dba63d153a7f566806c98dbc00ac.png",
+      "x": 833,
+      "y": 385,
+      "px": 833,
+      "py": 385,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Temple R",
+          "x": 833,
+          "y": 385
+        }
+      ],
+      "behind": false,
+      "visible": true,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.nose.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/0fe7d87e48d3768b477fe18a632145f1d3f430fde663856f3b453ba0adf68027.png",
+      "x": 626,
+      "y": 529,
+      "px": 626,
+      "py": 529,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Tip",
+          "x": 626,
+          "y": 529
+        }
+      ],
+      "behind": false,
+      "visible": true,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.mouth.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/7bd10ad5c660a6eb1119aa9631382044a610199da45ac61b9e8ac175c985489e.png",
+      "x": 560,
+      "y": 576,
+      "px": 560,
+      "py": 576,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Mouth L",
+          "x": 560,
+          "y": 576
+        }
+      ],
+      "behind": false,
+      "visible": true,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.laugh.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/c2874c4c65adf0f662ab8d2879012503737c594d28fd715fb5f2ae6d4f1249be.png",
+      "x": 560,
+      "y": 576,
+      "px": 560,
+      "py": 576,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Mouth L",
+          "x": 560,
+          "y": 576
+        }
+      ],
+      "behind": false,
+      "visible": false,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.braid.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/2784c155f49181908052c50a85256b502163e32100844df8f7646b4850362568.png",
+      "x": 623,
+      "y": 667,
+      "px": 623,
+      "py": 667,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Nape",
+          "x": 623,
+          "y": 667
+        }
+      ],
+      "behind": false,
+      "visible": true,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.braid-light.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/cee8dff6aab0a312821d1c8669a20a0d440412cc27fdbcecb683d4fc73b64edb.png",
+      "x": 623,
+      "y": 667,
+      "px": 623,
+      "py": 667,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Nape",
+          "x": 623,
+          "y": 667
+        }
+      ],
+      "behind": false,
+      "visible": false,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.crown.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/b1fcb6bd8f3e12f22dad432b8630af5fbdd9e78c119ef54266851f42753ce3b1.png",
+      "x": 627,
+      "y": 84,
+      "px": 627,
+      "py": 84,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Crown",
+          "x": 627,
+          "y": 84
+        }
+      ],
+      "behind": false,
+      "visible": true,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.fringe.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/721fb47add5dc18cc30cf24d166133b0d0a46972585026e476517eeee417e73e.png",
+      "x": 625,
+      "y": 238,
+      "px": 625,
+      "py": 238,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Root",
+          "x": 625,
+          "y": 238
+        }
+      ],
+      "behind": false,
+      "visible": true,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.left.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/8fb9ff07725d99d131f2aff115ee9e567fb7e32c45be689c377e181e2fc79c27.png",
+      "x": 443,
+      "y": 537,
+      "px": 443,
+      "py": 537,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Piercing L",
+          "x": 443,
+          "y": 537
+        }
+      ],
+      "behind": false,
+      "visible": true,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.right.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/9a35f8f260c02d4d22306a5aa9a8dc3a498de47f79450d0cd2e5cf9333b53b9b.png",
+      "x": 807,
+      "y": 537,
+      "px": 807,
+      "py": 537,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Piercing R",
+          "x": 807,
+          "y": 537
+        }
+      ],
+      "behind": false,
+      "visible": true,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.glasses.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/5f9547ab5efef1ecd7ef7ac063e88d8bf3f51e80125eefdc71b2742f047b5352.png",
+      "x": 625,
+      "y": 426,
+      "px": 625,
+      "py": 426,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Bridge",
+          "x": 625,
+          "y": 426
+        },
+        {
+          "name": "Lens L",
+          "x": 515,
+          "y": 454
+        },
+        {
+          "name": "Lens R",
+          "x": 735,
+          "y": 454
+        },
+        {
+          "name": "Ear rest L",
+          "x": 414,
+          "y": 393
+        },
+        {
+          "name": "Ear rest R",
+          "x": 836,
+          "y": 393
+        }
+      ],
+      "behind": false,
+      "visible": true,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.bow.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/21c7fb246b2e54d407c0fe3395f9738010e093782acce1a0a37288e9180c5cd9.png",
+      "x": 416,
+      "y": 1085,
+      "px": 416,
+      "py": 1085,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Knot",
+          "x": 416,
+          "y": 1085
+        }
+      ],
+      "behind": false,
+      "visible": true,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.bow-light.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/631e4aba8d34525ccc41842fcf62ba959f9598f059a08fc3a4d243b82ab923e3.png",
+      "x": 419,
+      "y": 1097,
+      "px": 419,
+      "py": 1097,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Light knot",
+          "x": 419,
+          "y": 1097
+        }
+      ],
+      "behind": false,
+      "visible": false,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.glasses-round-90.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/8b7f837206418dcb29a36d03d17f893ebcb50f4147c193ee58ce9fca7f2f6b36.png",
+      "x": 625,
+      "y": 426,
+      "px": 625,
+      "py": 426,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Bridge",
+          "x": 625,
+          "y": 426
+        },
+        {
+          "name": "Lens L",
+          "x": 515,
+          "y": 454
+        },
+        {
+          "name": "Lens R",
+          "x": 735,
+          "y": 454
+        },
+        {
+          "name": "Ear rest L",
+          "x": 414,
+          "y": 393
+        },
+        {
+          "name": "Ear rest R",
+          "x": 836,
+          "y": 393
+        }
+      ],
+      "behind": false,
+      "visible": false,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.glasses-round-110.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/95946a53b961ec27331efe119f8319c2321f10d5f3c15392d7889e0210d4d4a4.png",
+      "x": 625,
+      "y": 426,
+      "px": 625,
+      "py": 426,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Bridge",
+          "x": 625,
+          "y": 426
+        },
+        {
+          "name": "Lens L",
+          "x": 515,
+          "y": 454
+        },
+        {
+          "name": "Lens R",
+          "x": 735,
+          "y": 454
+        },
+        {
+          "name": "Ear rest L",
+          "x": 414,
+          "y": 393
+        },
+        {
+          "name": "Ear rest R",
+          "x": 836,
+          "y": 393
+        }
+      ],
+      "behind": false,
+      "visible": false,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.glasses-soft-90.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/49f8d66a1857b5fec847a3f539f920fee1768fee51768cecdf4e19297520b65b.png",
+      "x": 625,
+      "y": 426,
+      "px": 625,
+      "py": 426,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Bridge",
+          "x": 625,
+          "y": 426
+        },
+        {
+          "name": "Lens L",
+          "x": 515,
+          "y": 454
+        },
+        {
+          "name": "Lens R",
+          "x": 735,
+          "y": 454
+        },
+        {
+          "name": "Ear rest L",
+          "x": 414,
+          "y": 393
+        },
+        {
+          "name": "Ear rest R",
+          "x": 836,
+          "y": 393
+        }
+      ],
+      "behind": false,
+      "visible": false,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.glasses-soft-100.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/2d64f87060d792e0fc13a9aaf54764786183af313b1ea931b414f05ce69e88c7.png",
+      "x": 625,
+      "y": 426,
+      "px": 625,
+      "py": 426,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Bridge",
+          "x": 625,
+          "y": 426
+        },
+        {
+          "name": "Lens L",
+          "x": 515,
+          "y": 454
+        },
+        {
+          "name": "Lens R",
+          "x": 735,
+          "y": 454
+        },
+        {
+          "name": "Ear rest L",
+          "x": 414,
+          "y": 393
+        },
+        {
+          "name": "Ear rest R",
+          "x": 836,
+          "y": 393
+        }
+      ],
+      "behind": false,
+      "visible": false,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "studio.front.glasses-soft-110.png",
+      "width": 1254,
+      "height": 1254,
+      "src": "paint/0648066ddd0e65e4f0c0d7de3cd7064c1362888bb295a28e8ca0e4e19f601f3c.png",
+      "x": 625,
+      "y": 426,
+      "px": 625,
+      "py": 426,
+      "sx": 1,
+      "sy": 1,
+      "angle": 0,
+      "opacity": 1,
+      "contacts": [
+        {
+          "name": "Bridge",
+          "x": 625,
+          "y": 426
+        },
+        {
+          "name": "Lens L",
+          "x": 515,
+          "y": 454
+        },
+        {
+          "name": "Lens R",
+          "x": 735,
+          "y": 454
+        },
+        {
+          "name": "Ear rest L",
+          "x": 414,
+          "y": 393
+        },
+        {
+          "name": "Ear rest R",
+          "x": 836,
+          "y": 393
+        }
+      ],
+      "behind": false,
+      "visible": false,
+      "locked": false,
+      "masks": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "template": {
+    "id": "noa-r1",
+    "sha256": "45c9b17e33fb6f05ee58e47889e0276c4353b2cda1f5ea4118aa4a0cfd79dcb5"
+  },
+  "palette": {
+    "names": [
+      "Hair",
+      "Brows",
+      "Iris",
+      "Lips",
+      "Nose",
+      "Shirt",
+      "Knit",
+      "Canvas",
+      "Gold",
+      "Jade",
+      "Ribbon",
+      "Band"
+    ],
+    "colors": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "masks": [
+      {
+        "name": "studio.rear.back.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/f97bf330aa47fd685c9f004708a4eb2c122bddb5e78a016423664b26ade72820.png",
+        "owner": "affb2c3acd4d97972f9fb8a578c3b7cd19961a567725c873a05af92752b8cb8f",
+        "channel": 0,
+        "pivot": 61
+      },
+      {
+        "name": "studio.front.chain.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/198c275e51aa5db18dcbd726f2678441d7e8ac904594eb047f09e86a3eb5a564.png",
+        "owner": "a679f8e97f21ac3b5b762266bd8ae9efa2133d5407b6573e422cbd091236be5f",
+        "channel": 8,
+        "pivot": 101
+      },
+      {
+        "name": "studio.front.chain.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/830a1c967eef2187e7b028e909f958dab57b37b09c807107eb61d89cfcdd3e98.png",
+        "owner": "a679f8e97f21ac3b5b762266bd8ae9efa2133d5407b6573e422cbd091236be5f",
+        "channel": 9,
+        "pivot": 106
+      },
+      {
+        "name": "studio.front.ivory.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/1f7de43a428aa89b5f96a19057f540895cee4b6a4f65d431f1f3539fdb2d27f3.png",
+        "owner": "eb99e6c5d6f84c3cc5a8e5fb2b0972dca1c0e79b63c42ed9a7a6b725bfeff718",
+        "channel": 5,
+        "pivot": 195
+      },
+      {
+        "name": "studio.front.pine.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/d57abc629c2e4573409a66f58487bb8625436795cb1dd4e1d87f45e52957e8ec.png",
+        "owner": "20520ebd766eae7e10abf1f08c23e9011ceb1b49b4af7be5bed8b320ffa0f2c3",
+        "channel": 6,
+        "pivot": 73
+      },
+      {
+        "name": "studio.front.plum.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/b889e4db63f903a49cd74b7923f1e08804c7555baf61a745b6dcc005129074a6.png",
+        "owner": "846740a632385e31d2ee91bf0c4544ca80b8c7adbee3f2f8103169dbc5e6abcb",
+        "channel": 7,
+        "pivot": 90
+      },
+      {
+        "name": "studio.front.plum.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/1f6106b96fa579d1bb9cbb369cc9ce91748953378ab6ea6540dcf4c22887da7d.png",
+        "owner": "846740a632385e31d2ee91bf0c4544ca80b8c7adbee3f2f8103169dbc5e6abcb",
+        "channel": 8,
+        "pivot": 184
+      },
+      {
+        "name": "studio.front.eye-l.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/e22ab2bbe429c2ba586c9a79963a7dffe3468e0ed0b8a625d207801a2e13eec8.png",
+        "owner": "7b7f53831dd9932a611f20f2ebdddfa3bf00d0c7fb1a9dbdab07a64fae517593",
+        "channel": 2,
+        "pivot": 103
+      },
+      {
+        "name": "studio.front.eye-r.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/87bf33cc9a0c0c09c79c49716141c4ce97092cd03e95c33e4dbe3cdc74011f16.png",
+        "owner": "d9cca7d2d3390ee4ef390c6613568b0e09e7d6a7f607c2c469cc7bea42f675d3",
+        "channel": 2,
+        "pivot": 102
+      },
+      {
+        "name": "studio.front.brow-l.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/92f4502ab4e4711ff637fa22a5cc176a3a5b7c5e2ee56a3f6383b48933e09969.png",
+        "owner": "cdff604d7e1675540fbf7aee8d2764643d3a12858a92ede6d85be9a155006d71",
+        "channel": 1,
+        "pivot": 72
+      },
+      {
+        "name": "studio.front.brow-r.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/4f9da9ac15dd93538ed7a5cfd972dce920774e8d59dcd4056208fc860c2f80c6.png",
+        "owner": "01ead37bc184386a5bc7673c2303468ec793f475fc5d8408d5617f8501dd8c9a",
+        "channel": 1,
+        "pivot": 61
+      },
+      {
+        "name": "studio.front.nose.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/541f5cf7271f235a6eb87d02ad5213d451c809bbdc16eb925159a2127a9eff47.png",
+        "owner": "08671069aaec9cd2c1b733a99262f8e148519b131c4ce78bca6cdde072e952fd",
+        "channel": 4,
+        "pivot": 156
+      },
+      {
+        "name": "studio.front.mouth.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/31eb0b99aed0d3008149137e6b5ad48dd663a6032abcb6d27efd518e59e58e3d.png",
+        "owner": "49642a984b5ce7ca8bf139ddab08e2a8659e8a6ffcfffbc2aeb20594190aae5c",
+        "channel": 3,
+        "pivot": 130
+      },
+      {
+        "name": "studio.front.laugh.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/36e2e942885e5d87344a5b7a699761f2aaa322c2bfe527f0579b9b1b6d343851.png",
+        "owner": "b3b67b2607a39007b2083d50dcc5dcd75396058baf9947bdc04419587c2a8cb0",
+        "channel": 3,
+        "pivot": 131
+      },
+      {
+        "name": "studio.front.braid.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/c58513f09223030c75c0dff92c515175ddd92f3bdafd0edefd71babc7b5916de.png",
+        "owner": "ceb12dde2aa98921d576de3b7c054b12be0ea78db8bf64d5d23eb0f1a2ff6c2d",
+        "channel": 0,
+        "pivot": 86
+      },
+      {
+        "name": "studio.front.braid.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/881476abfee27a5c5eaa7c9acbb08e1fc4e2eca2f4e79ed336d1f0a740fe7844.png",
+        "owner": "ceb12dde2aa98921d576de3b7c054b12be0ea78db8bf64d5d23eb0f1a2ff6c2d",
+        "channel": 11,
+        "pivot": 130
+      },
+      {
+        "name": "studio.front.braid-light.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/345983b72990a660e253fbde317c32e4f83a7e815228d9d9d9b9f30cb58d6ba5.png",
+        "owner": "508923a5a68c70c6f94385cc2b1fa68589f78f9042fdd692b7a4886a55579668",
+        "channel": 0,
+        "pivot": 86
+      },
+      {
+        "name": "studio.front.braid-light.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/3dd5b9ec864cb7bce2b2fee111f87b8251612ca8b688388bac584046ba727df3.png",
+        "owner": "508923a5a68c70c6f94385cc2b1fa68589f78f9042fdd692b7a4886a55579668",
+        "channel": 11,
+        "pivot": 120
+      },
+      {
+        "name": "studio.front.crown.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/c49850a61696df390f7a4523e763b61959b9932191d22d1871eea1ff51854e27.png",
+        "owner": "d14557708a9fb3062ca8fdb75b49cbb3596904f2e86adec583e289c22dd2390e",
+        "channel": 0,
+        "pivot": 61
+      },
+      {
+        "name": "studio.front.fringe.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/e6f7c8ea5062e686e326a86550240a5612764f887ca8a092509db5d2a3e72b2a.png",
+        "owner": "f3426ddc276b75d7b830288074fe1cf80dbd6b8c6abe0d774c823e67b475a5c0",
+        "channel": 0,
+        "pivot": 86
+      },
+      {
+        "name": "studio.front.left.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/b63376ba2e699743a332dd628efa58648f2a62d46233c0ae26443013517fd477.png",
+        "owner": "4d5339dce92ac0ef37d36689f9ddba5f4f84d6d1436aa5cd7b000302488ca095",
+        "channel": 8,
+        "pivot": 109
+      },
+      {
+        "name": "studio.front.left.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/f9d619e23a91f973d2cae7af2addcb1450a330c1015b83b902f8b0f6f3a32d82.png",
+        "owner": "4d5339dce92ac0ef37d36689f9ddba5f4f84d6d1436aa5cd7b000302488ca095",
+        "channel": 9,
+        "pivot": 114
+      },
+      {
+        "name": "studio.front.right.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/c11c2cd3264988d01e2e6993c473c1fa799642a9ae208175a56000677a5a86ec.png",
+        "owner": "529a7669cc7487fc7311e2bd311db9478bbe7f1325d0e3e5619e57cd07976c80",
+        "channel": 8,
+        "pivot": 110
+      },
+      {
+        "name": "studio.front.right.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/5424b6740ed917f9c168e1a11d4784c2304292329111283d3e2bd63e5d636b54.png",
+        "owner": "529a7669cc7487fc7311e2bd311db9478bbe7f1325d0e3e5619e57cd07976c80",
+        "channel": 9,
+        "pivot": 114
+      },
+      {
+        "name": "studio.front.glasses.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/d5b4f07d39901b2245ff2eb2625078a55ac33b049558591967eba077a2513a8e.png",
+        "owner": "9434c27d2178bf61ccc821ab0d136b33b7a3135f2f40f6850b51048deccfdf2c",
+        "channel": 8,
+        "pivot": 115
+      },
+      {
+        "name": "studio.front.bow.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/6c63d687bb78d64e02f2ba766fed65bd8c80fcbc6a7a14bb8d5c388fc2c7ad11.png",
+        "owner": "bac815abc7f094400854cb2535d2c528a9427b1b16297e3e1292858ea67752b5",
+        "channel": 10,
+        "pivot": 81
+      },
+      {
+        "name": "studio.front.bow-light.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/82bdeaca5472c0a70bada3a6d9d66a36bc0b3efd6143583a3af3296a9db2caef.png",
+        "owner": "72ea6f5a2462976044a2126270fea6adc7a88c1edd9560a0b8c7b87098958799",
+        "channel": 10,
+        "pivot": 81
+      },
+      {
+        "name": "studio.front.glasses-round-90.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/19289f080ead52764ea4f84e99d0a548758449bd5f9e718f8a3493d0e2dda0a5.png",
+        "owner": "963b18b80b15f8838b99e3e2f2aac5c2dc6910fbfad8a4003526345992bd1dcb",
+        "channel": 8,
+        "pivot": 110
+      },
+      {
+        "name": "studio.front.glasses-round-110.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/2c8db884f375e14f662e5b9a2643f828fa948e0e3438edc45be46838cdbfe2bb.png",
+        "owner": "939b00a4493198cb6b84e13a54609d90ab1790c2e2d769a5995369dd2a355381",
+        "channel": 8,
+        "pivot": 110
+      },
+      {
+        "name": "studio.front.glasses-soft-90.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/864c3897a6ed03c010e04c95026dd9674a2a75f09c8f3f00afc56c36d4e36d30.png",
+        "owner": "84d65ec6a30673ffd357eaffc0a30faaaa4033847e567c4f03c3a43cdf034ec0",
+        "channel": 8,
+        "pivot": 110
+      },
+      {
+        "name": "studio.front.glasses-soft-100.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/8b181db327f0137e1141b4c3b55768c6848bd91bd512d21c028832b53afa6ba7.png",
+        "owner": "b5d4758ddaf65016acf64437442cfccc7422ba374df11d8df00e3c64a0328b90",
+        "channel": 8,
+        "pivot": 110
+      },
+      {
+        "name": "studio.front.glasses-soft-110.png",
+        "width": 1254,
+        "height": 1254,
+        "src": "paint/a0759109e78963efbfd8c6c616ac40adb6fdc023b577278107dedde009f1919b.png",
+        "owner": "3b48592a52374da381d810c895d8e0b4af2059482df98832bbc6775d952ae393",
+        "channel": 8,
+        "pivot": 110
+      }
+    ],
+    "presets": [
+      {
+        "name": "Blue hour",
+        "colors": [
+          "#442d41",
+          "#3a2436",
+          "#3a90cb",
+          "#92323e",
+          null,
+          "#efcfac",
+          "#842c3a",
+          "#375f99",
+          "#f8c34d",
+          "#f4963c",
+          "#298585",
+          "#644126"
+        ]
+      }
+    ]
+  }
+}
